@@ -973,14 +973,15 @@ function admQShift_(d, kind) {
 // Karta „Odpowiedzi ankiet”: Czas, Sesja, Temat (nr strony), Kod urządzenia, Rodzaj (G/O), Wartość, Id opinii, Ukryta.
 // Uczestnicy są anonimowi: na ekranie nie ma pseudonimów, urządzenie rozpoznaje losowy kod.
 var PTOP = 'Ankiety', PANS = 'Odpowiedzi ankiet', PCOLS = 10, PMAXLEN = 280, PMAXOP = 20;
-var PHEAD = ['Zestaw', 'Rodzaj (Głosowanie / Opinia)', 'Temat', 'Opcja 1', 'Opcja 2', 'Opcja 3', 'Opcja 4', 'Opcja 5', 'Opcja 6', 'Aktywne'];
+var PHEAD = ['Zestaw', 'Rodzaj (Głosowanie / Głosowanie jawne / Opinia)', 'Temat', 'Opcja 1', 'Opcja 2', 'Opcja 3', 'Opcja 4', 'Opcja 5', 'Opcja 6', 'Aktywne'];
 
 function pSheet_() {
   var s = sh_(PTOP);
   if (!s) { s = SpreadsheetApp.getActive().insertSheet(PTOP); s.getRange(1, 1, 1, PCOLS).setValues([PHEAD]); s.setFrozenRows(1); }
   return s;
 }
-function pkind_(v) { return String(v || '').toLowerCase().indexOf('opin') >= 0 ? 'opin' : 'vote'; }
+// vote = głosowanie anonimowe, open = głosowanie jawne (z imieniem i nazwiskiem), opin = opinie
+function pkind_(v) { v = String(v || '').toLowerCase(); return v.indexOf('jawn') >= 0 ? 'open' : (v.indexOf('opin') >= 0 ? 'opin' : 'vote'); }
 function ptopics_(set) {
   var s = sh_(PTOP), out = [];
   if (!s || s.getLastRow() < 2) return out;
@@ -989,7 +990,7 @@ function ptopics_(set) {
     if (set && set !== 'Wszystkie' && String(r[0]).trim() !== set) return;
     var t = { id: k + 2, set: String(r[0]).trim(), kind: pkind_(r[1]), t: String(r[2]).trim(),
       o: r.slice(3, 9).map(String).map(function (x) { return x.trim(); }).filter(function (x) { return x; }) };
-    if (t.kind === 'vote' && t.o.length < 2) return;
+    if (t.kind !== 'opin' && t.o.length < 2) return;
     out.push(t);
   });
   return out;
@@ -1003,18 +1004,20 @@ function pRows_(sid, i) {
   var cache = CacheService.getScriptCache(), ck = 'pr|' + sid + '|' + i, hit = cache.get(ck);
   if (hit) return JSON.parse(hit);
   var s = sh_(PANS), out = [];
-  if (s && s.getLastRow() >= 2) s.getRange(2, 1, s.getLastRow() - 1, 8).getValues().forEach(function (r) {
-    if (String(r[1]) === sid && Number(r[2]) === i) out.push([String(r[3]), String(r[4]), String(r[5]), String(r[6]), String(r[7]) === 'TAK' ? 1 : 0]);
+  if (s && s.getLastRow() >= 2) s.getRange(2, 1, s.getLastRow() - 1, 9).getValues().forEach(function (r) {
+    if (String(r[1]) === sid && Number(r[2]) === i) out.push([String(r[3]), String(r[4]), String(r[5]), String(r[6]), String(r[7]) === 'TAK' ? 1 : 0, String(r[8])]);
   });
   try { cache.put(ck, JSON.stringify(out), 2); } catch (e) {}
   return out;
 }
 function pAgg_(t, rows) {
-  if (t.kind === 'vote') {
-    var last = {}, d = t.o.map(function () { return 0; });
-    rows.forEach(function (r) { if (r[1] === 'G') last[r[0]] = Number(r[2]); });
-    Object.keys(last).forEach(function (k) { var v = last[k]; if (v >= 0 && v < d.length) d[v]++; });
-    return { counts: d, voters: Object.keys(last).length };
+  if (t.kind !== 'opin') {
+    var last = {}, who = {}, d = t.o.map(function () { return 0; }), names = t.o.map(function () { return []; });
+    rows.forEach(function (r) { if (r[1] === 'G') { last[r[0]] = Number(r[2]); who[r[0]] = r[5]; } });
+    Object.keys(last).forEach(function (k) { var v = last[k]; if (v >= 0 && v < d.length) { d[v]++; if (who[k]) names[v].push(who[k]); } });
+    var out = { counts: d, voters: Object.keys(last).length };
+    if (t.kind === 'open') out.names = names.map(function (a) { return a.sort(function (x, y) { return x.localeCompare(y, 'pl'); }); });
+    return out;
   }
   var ops = rows.filter(function (r) { return r[1] === 'O' && !r[4]; }).map(function (r) { return { id: r[3], text: r[2] }; });
   return { opinions: ops.slice(-300), authors: Object.keys(rows.reduce(function (m, r) { if (r[1] === 'O') m[r[0]] = 1; return m; }, {})).length, total: ops.length };
@@ -1027,10 +1030,10 @@ function pStateOut_(p, c) {
       out.t = { kind: t.kind, t: t.t, o: t.o };
       var rows = pRows_(ps.sid, ps.i), agg = pAgg_(t, rows);
       if (p.full) out.agg = agg;
-      else out.agg = t.kind === 'vote' ? { voters: agg.voters } : { authors: agg.authors };
+      else out.agg = t.kind !== 'opin' ? { voters: agg.voters } : { authors: agg.authors };
       if (p.tok) {
         var mine = rows.filter(function (r) { return r[0] === String(p.tok); });
-        if (t.kind === 'vote') { var g = mine.filter(function (r) { return r[1] === 'G'; }).pop(); out.mine = g ? Number(g[2]) : null; }
+        if (t.kind !== 'opin') { var g = mine.filter(function (r) { return r[1] === 'G'; }).pop(); out.mine = g ? Number(g[2]) : null; }
         else out.mine = mine.filter(function (r) { return r[1] === 'O'; }).length;
       }
     }
@@ -1046,19 +1049,22 @@ function pAnswer_(d, c) {
   var cache = CacheService.getScriptCache(), lk = LockService.getScriptLock(), row;
   if (d.type === 'pvote') {
     var ch = Number(d.choice);
-    if (t.kind !== 'vote' || !(ch >= 0 && ch < t.o.length && ch === Math.floor(ch))) return { ok: 0 };
-    row = [new Date(), ps.sid, ps.i, tok, 'G', ch, '', ''];
+    if (t.kind === 'opin' || !(ch >= 0 && ch < t.o.length && ch === Math.floor(ch))) return { ok: 0 };
+    var who = t.kind === 'open' ? String(d.who || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    if (t.kind === 'open' && who.length < 3) return { ok: 0, who: 1 };      // głosowanie jawne wymaga imienia i nazwiska
+    row = [new Date(), ps.sid, ps.i, tok, 'G', ch, '', '', /^[=+\-@]/.test(who) ? "'" + who : who];
   } else {
     var text = String(d.text || '').replace(/\s+/g, ' ').trim().slice(0, PMAXLEN), cid = String(d.cid || '').slice(0, 40);
     if (t.kind !== 'opin' || !text || !cid) return { ok: 0 };
     if (cache.get('pc|' + cid)) return { ok: 1, dup: 1 };                     // ponowienie tej samej opinii
     if (pRows_(ps.sid, ps.i).filter(function (r) { return r[0] === tok && r[1] === 'O'; }).length >= PMAXOP) return { ok: 0, limit: 1 };
-    row = [new Date(), ps.sid, ps.i, tok, 'O', /^[=+\-@]/.test(text) ? "'" + text : text, cid, ''];
+    row = [new Date(), ps.sid, ps.i, tok, 'O', /^[=+\-@]/.test(text) ? "'" + text : text, cid, '', ''];
   }
   lk.waitLock(10000);
   try {
     var s = sh_(PANS);
-    if (!s) { s = SpreadsheetApp.getActive().insertSheet(PANS); s.appendRow(['Czas', 'Sesja', 'Temat (nr)', 'Kod urządzenia', 'Rodzaj', 'Wartość', 'Id opinii', 'Ukryta']); s.setFrozenRows(1); }
+    if (!s) { s = SpreadsheetApp.getActive().insertSheet(PANS); s.appendRow(['Czas', 'Sesja', 'Temat (nr)', 'Kod urządzenia', 'Rodzaj', 'Wartość', 'Id opinii', 'Ukryta', 'Głosujący (głosowanie jawne)']); s.setFrozenRows(1); }
+    else if (s.getRange(1, 9).getValue() === '') s.getRange(1, 9).setValue('Głosujący (głosowanie jawne)');
     s.appendRow(row);
     SpreadsheetApp.flush();
     if (d.type === 'popin') cache.put('pc|' + row[6], '1', 21600);
@@ -1112,11 +1118,11 @@ function pActive_() { return getP_().phase === 'topic'; }
 function admPSave_(d) {
   var s = pSheet_(), v = (d.v || []).slice(0, PCOLS).map(function (x) { return String(x === undefined ? '' : x).trim(); });
   while (v.length < PCOLS) v.push('');
-  v[1] = pkind_(v[1]) === 'opin' ? 'Opinia' : 'Głosowanie';
+  v[1] = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' }[pkind_(v[1])];
   v[9] = v[9].toUpperCase() === 'NIE' ? 'NIE' : 'TAK';
   if (!v[0]) v[0] = 'Ogólny';
   if (!v[2]) return { ok: 0, error: 'Podaj temat.' };
-  if (v[1] === 'Głosowanie') {
+  if (v[1] !== 'Opinia') {
     var opts = v.slice(3, 9).filter(function (x) { return x; });
     if (opts.length < 2) return { ok: 0, error: 'Głosowanie wymaga co najmniej dwóch opcji.' };
     for (var k = 3; k < 9; k++) v[k] = opts[k - 3] || '';
