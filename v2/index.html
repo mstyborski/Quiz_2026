@@ -100,6 +100,16 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .rteam,.rstk{position:relative;margin-left:12px;font-size:.6em;opacity:.85}.rstk{color:var(--accent);opacity:1}
 .teamcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}.teamcol h3{font-size:22px;margin:0 0 8px;color:var(--accent)}
 .katex{font-size:1.05em}.tile .tx{display:block;white-space:normal}.tile .katex{color:inherit;font-size:1.15em}.big .katex{font-size:1em}
+/* ekran prowadzącego (#tv) na telefonie i wąskim oknie */
+@media(max-width:720px){
+.host .wrap{padding:16px 14px 120px}.host .big{font-size:clamp(22px,6vw,30px)}.host .sub{font-size:17px}.host .eyebrow{font-size:13px}
+.lobby{grid-template-columns:1fr;gap:18px;margin-top:16px}.qr{padding:10px}.qr img,.qr canvas{max-width:100%;height:auto}
+.host .tiles{grid-template-columns:1fr;gap:8px}.host .tile{font-size:17px;padding:10px 14px 10px 52px;min-height:48px}.host .tile .sym{left:14px;font-size:24px}.host .tile.nosym{padding-left:16px}.host .tile .cnt{font-size:22px;right:14px}
+.host .rk{font-size:17px;grid-template-columns:34px 1fr 90px;gap:8px}.host .chip{font-size:15px;padding:6px 12px}.timer{font-size:32px}
+.hostbar{padding:8px;gap:6px}.hostbar .btn{font-size:14px;padding:9px 11px}.hostbar input{width:72px;padding:8px;font-size:14px}.hostbar a.btn{margin-left:0!important}
+.corner{right:10px;top:10px;padding:5px}.vl{font-size:17px}.vt{height:22px}.bub{max-width:100%}.cloud{gap:8px}.host .expl{font-size:17px}
+.teamcol{grid-template-columns:1fr}
+}
 /* Panel prowadzącego (#admin) */
 .admin .wrap{max-width:1180px;padding-bottom:110px}
 .admin .big{font-size:clamp(22px,3.2vw,34px)}
@@ -213,7 +223,8 @@ function idField(){return IDL?'<input class="name" id="uid" maxlength="60" style
 function idSave(){var e=document.getElementById("uid");if(e)ls("uid",e.value.trim().slice(0,60))}
 function claim(scope,name){return get("action=claim&scope="+scope+"&name="+encodeURIComponent(name)+"&tok="+tok()+"&id="+encodeURIComponent(IDL?(ls("uid")||""):"")).then(function(d){return d}).catch(function(){return{ok:1,offline:1}})}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return ""}}
-function qr(el,size){if(el&&window.QRCode)new QRCode(el,{text:pageUrl(),width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
+/* kod QR mieści się na ekranie: najwyżej 70% krótszego boku okna (ważne na telefonie) */
+function qr(el,size){size=Math.max(110,Math.min(size,Math.floor(Math.min(window.innerWidth,window.innerHeight)*0.7)));if(el&&window.QRCode)new QRCode(el,{text:pageUrl(),width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
 function err(retry){show('<p class="eyebrow">'+QT+'</p><h1 class="big">Brak połączenia</h1><div class="msg">Nie udało się pobrać quizu. Sprawdź internet i spróbuj ponownie.</div><p><button class="btn" id="rt">Spróbuj ponownie</button></p>');document.getElementById("rt").onclick=retry}
 function fmtWhen(t){try{return new Date(t).toLocaleString("pl-PL",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
 function closedScreen(w){var m=w.status==="before"?"Gra rusza: "+fmtWhen(w.from)+(w.to?" i trwa do "+fmtWhen(w.to):"")+".":"Ta runda gry już się zakończyła"+(w.to?" ("+fmtWhen(w.to)+")":"")+".";show('<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">'+(w.status==="before"?"Jeszcze nie teraz":"Gra zamknięta")+'</h1><div class="msg">'+m+'</div>')}
