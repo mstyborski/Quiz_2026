@@ -67,7 +67,7 @@ with sync_playwright() as p:
     check("Liczba: telefon pokazuje poprawną wartość", "29 (± 2)" in P["Bartek"].inner_text("body"))
     host("next"); time.sleep(1); host("reveal"); host("next")
     # --- tryb dowolny ---
-    setv("Tryb gry", "Dowolny moment"); setv("Tryb dowolny: otwarty od", ""); setv("Tryb dowolny: otwarty do", "")
+    setv("Tryb gry", "Wyzwanie"); setv("Tryb dowolny: otwarty od", ""); setv("Tryb dowolny: otwarty do", "")
     f = page(390, 800); f.goto(B + "/v2/"); f.fill("#nm", "Zenek"); f.click("#go")
     f.wait_for_selector("button.tile"); f.click('button.tile[data-i="0"]'); f.click("#ok")
     f.wait_for_selector("text=Dobrze"); check("dowolny: P/F i wyjaśnienie", "Heinego" in f.inner_text("body"))

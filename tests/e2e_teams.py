@@ -60,7 +60,7 @@ with sync_playwright() as p:
     tr2 = {t["team"]: t for t in st()["trank"]}
     check("wynik drużyny jako suma", tr2["Czerwoni"]["pts"] == rk["Ala"]["pts"] + rk["Bartek"]["pts"])
     # tryb dowolny: bonus po stronie telefonu
-    setv("Tryb gry", "Dowolny moment"); setv("Tryb dowolny: otwarty od", ""); setv("Tryb dowolny: otwarty do", ""); setv("Zmiana odpowiedzi w czasie pytania", "Nie")
+    setv("Tryb gry", "Wyzwanie"); setv("Tryb dowolny: otwarty od", ""); setv("Tryb dowolny: otwarty do", ""); setv("Zmiana odpowiedzi w czasie pytania", "Nie")
     f = page(390, 800); f.goto(B + "/v2/"); f.fill("#nm", "Zuzia"); f.click("#go")
     for q, a in enumerate([1, 2]):
         f.wait_for_selector("button.tile"); f.click('button.tile[data-i="%d"]' % a); f.wait_for_selector("#nx")

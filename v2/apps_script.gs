@@ -640,7 +640,7 @@ function idReport() {
   liveRank_(game).forEach(function (r) { live[nkey_(r.name)] = r; });
   n.getRange(2, 1, n.getLastRow() - 1, 6).getValues().forEach(function (r) {
     var scope = String(r[0]), key = String(r[1]), sc = scope === 'free' ? free[key] : (scope === 'gp' ? gp[key] : (scope === game ? live[key] : null));
-    var mode = scope === 'free' ? 'Dowolny moment' : (scope === 'gp' ? 'Grand Prix' : (scope === game ? 'Na żywo (bieżąca gra)' : 'Na żywo (wcześniejsza gra)'));
+    var mode = scope === 'free' ? 'Wyzwanie' : (scope === 'gp' ? 'Grand Prix' : (scope === game ? 'Na żywo (bieżąca gra)' : 'Na żywo (wcześniejsza gra)'));
     out.push([mode, String(r[2]), String(r[5] || ''), sc ? (sc.pts !== undefined ? sc.pts : sc.total) : '', sc && sc.good !== undefined ? sc.good : '', r[4]]);
   });
   out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : (Number(b[3]) || 0) - (Number(a[3]) || 0); });

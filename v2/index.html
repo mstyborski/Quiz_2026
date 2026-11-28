@@ -263,7 +263,7 @@ function tilesHtml(q,o){var h='<div class="tiles">';for(var k=0;k<nOpt(q);k++){v
 function rankHtml(rows,n,max){var h="";rows.slice(0,n).forEach(function(r,k){var w=max?Math.round(100*r.pts/max):0;h+='<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+w+'%"></i><b>'+esc(r.name)+'</b>'+(r.team?'<small class="rteam">'+esc(r.team)+'</small>':'')+(r.streak>=2?'<small class="rstk" title="Seria poprawnych odpowiedzi">🔥 '+r.streak+'</small>':'')+'</span><span class="pt">'+r.pts+' pkt</span></div>'});return h}
 function teamHtml(tr,title){if(!tr||!tr.length)return"";var mx=tr[0].pts||1;return'<h2 style="margin-top:30px;font-size:32px">'+(title||"Drużyny")+'</h2>'+tr.map(function(t,k){return'<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+Math.round(100*t.pts/mx)+'%"></i><b>'+esc(t.team)+'</b><small class="rteam">'+t.n+' os.</small></span><span class="pt">'+t.pts+' pkt</span></div>'}).join("")}
 
-/* ---------- Telefon: tryb dowolny ---------- */
+/* ---------- Telefon: tryb Wyzwanie (dawniej „Dowolny moment”: każdy gra sam, kiedy chce) ---------- */
 function freePlayer(Q,TIME,openStart,change,FL,FB,STK,FR){
  var fst=0,lastB=0;
  var att="",tries=0,i=0,pts=0,good=0,left=TIME,tm=null,t0=0,name=ls("qn"),open=openStart,wt=null,sel=-1,selT=0;
@@ -519,6 +519,8 @@ function adminPage(){
   '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button></div>'}
  function draw(){var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
  /* --- ustawienia --- */
+ /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
+ function dispLabel(l){return String(l).replace(/^Tryb dowolny: /,"Wyzwanie: ").replace(" (tryb dowolny)"," (wyzwanie)")}
  function dtIn(v){return v?v.replace(" ","T"):""}
  function ctl(o,id){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;if(o.label==="Zestaw głosowań i opinii"&&!o.readonly)o={label:o.label,value:o.value,row:o.row,strict:true,opts:["Wszystkie"].concat(psets())};
   if(o.readonly)return /^https?:/.test(v)?'<a class="aval" href="'+esc(v)+'" target="_blank">'+esc(v)+'</a>':'<span class="aval">'+esc(v)+'</span>';
@@ -531,7 +533,7 @@ function adminPage(){
  function settingsHtml(){var h='<div class="agrid">',open=false,n=0;
   D.settings.forEach(function(o,k){if(o.section){if(open)h+='</div>';h+='<div class="acard"><h3 class="asec">'+esc(o.section)+'</h3>';open=true;return}
    if(!open){h+='<div class="acard">';open=true}
-   var id="f"+k,ch=dirty.hasOwnProperty(o.label);h+='<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(o.label)+'</label>'+ctl(o,id)+'</div>'});
+   var id="f"+k,ch=dirty.hasOwnProperty(o.label);h+='<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'});
   if(open)h+='</div>';h+='</div>';
   n=Object.keys(dirty).length;
   h+='<div class="asave'+(n?" on":"")+'"><span>'+(n?'Niezapisane zmiany: <b>'+n+'</b>':'Wszystkie zmiany zapisane')+'</span><button class="btn ghost" id="sdrop"'+(n?"":" disabled")+'>Odrzuć</button><button class="btn" id="ssave"'+(n?"":" disabled")+'>Zapisz zmiany</button></div>';

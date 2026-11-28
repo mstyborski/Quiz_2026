@@ -10,7 +10,7 @@ results = []
 def check(name, cond):
     results.append((name, bool(cond))); print(("OK  " if cond else "BŁĄD") + " " + name)
 api("/__reset")
-for k, v in [("Tryb gry", "Dowolny moment"), ("Tryb dowolny: otwarty od", ""), ("Tryb dowolny: otwarty do", ""), ("Zmiana odpowiedzi w czasie pytania", "Nie"), ("Liczba pytań w quizie", "2")]: setv(k, v)
+for k, v in [("Tryb gry", "Wyzwanie"), ("Tryb dowolny: otwarty od", ""), ("Tryb dowolny: otwarty do", ""), ("Zmiana odpowiedzi w czasie pytania", "Nie"), ("Liczba pytań w quizie", "2")]: setv(k, v)
 for n, pts in [("Ola", 1800), ("Piotr", 900), ("Rafał", 300), ("Sara", 0)]:
     post({"type": "result", "att": "a" + n, "name": n, "pts": pts, "good": pts // 900, "tok": "", "id": ""})
 with sync_playwright() as p:
