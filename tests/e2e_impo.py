@@ -88,8 +88,32 @@ with sync_playwright() as p:
     pg = pl[names[0]]; pg.click("#card"); time.sleep(3)
     check("karta zakryta po ponownym dotknięciu", "Dotknij, aby zobaczyć" in pg.inner_text("#card"))
 
-    host.click("#brev"); host.wait_for_selector(".reveal")
-    check("prowadzący odkrywa impostora", imps[0] in host.inner_text(".reveal"))
+    # głosowanie na telefonach
+    host.click("#bvote"); host.wait_for_selector("text=Kto jest impostorem?")
+    crew = [n for n in pl if n not in imps]
+    for nm, pg in pl.items():
+        pg.wait_for_selector(".vbtn", timeout=8000)
+    check("gracz nie widzi siebie na liście", all(nm not in [b.inner_text() for b in pg.query_selector_all(".vbtn")] for nm, pg in pl.items()))
+    # pierwszy z drużyny najpierw głosuje źle, potem zmienia głos
+    wrong = [n for n in crew if n != crew[0]][0]
+    pl[crew[0]].click('.vbtn[data-n="%s"]' % wrong); pl[crew[0]].wait_for_selector("text=Twój głos: %s" % wrong)
+    pl[crew[0]].click('.vbtn[data-n="%s"]' % imps[0]); pl[crew[0]].wait_for_selector("text=Twój głos: %s" % imps[0])
+    check("zmiana głosu", True)
+    for n in crew[1:]:
+        pl[n].click('.vbtn[data-n="%s"]' % imps[0])
+    shot(pl[crew[1]], "9_gracz_glosowanie")
+    host.wait_for_selector("text=3 / 4", timeout=8000)
+    check("prowadzący widzi postęp głosowania", True)
+    shot(host, "10_prowadzacy_glosowanie")
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "vote", "g": code, "tok": "zly", "target": imps[0]}).encode(), method="POST")).read())
+    check("obcy token nie może głosować", r.get("ok") == 0)
+    pl[imps[0]].click('.vbtn[data-n="%s"]' % crew[0])
+    host.wait_for_selector("text=Wszyscy zagłosowali", timeout=8000)
+    host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+    check("prowadzący odkrywa impostora", imps[0] in host.inner_text(".reveal:not(.vcount)"))
+    check("werdykt: złapany", "Złapany" in host.inner_text(".verdict"))
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "vote", "g": code, "tok": "x", "target": imps[0]}).encode(), method="POST")).read())
+    check("po odkryciu głosowanie zamknięte", r.get("ok") == 0)
     shot(host, "6_prowadzacy_odkrycie")
     for nm, pg in pl.items(): pg.wait_for_selector(".reveal", timeout=8000)
     check("gracze widzą odkrycie", all(imps[0] in pg.inner_text(".reveal") for pg in pl.values()))

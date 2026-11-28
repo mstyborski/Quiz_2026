@@ -183,8 +183,27 @@ function pub_(g, c) {
     o.at = g.deal.at; o.time = g.deal.opt.time; o.start = g.deal.start; o.nin = g.deal.in.length; o.dopt = g.deal.opt;
     o.inNames = names_(g, g.deal.in);
   }
-  if (g.phase === 'reveal' && g.deal) o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue };
+  if (g.phase === 'vote' && g.deal) o.voted = votedNames_(g);
+  if (g.phase === 'reveal' && g.deal) { o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue }; if (g.deal.v) o.rev.vote = tally_(g); }
   return o;
+}
+// Głosy: g.deal.v[i] = indeks (w g.deal.in) gracza, na którego głosuje i-ty gracz rundy, albo -1
+function votedNames_(g) {
+  var out = []; (g.deal.v || []).forEach(function (t, i) { if (t >= 0) out.push(g.deal.in[i]); });
+  return names_(g, out);
+}
+function tally_(g) {
+  var d = g.deal, n = d.in.length, cnt = [], who = [], i;
+  for (i = 0; i < n; i++) { cnt.push(0); who.push([]); }
+  d.v.forEach(function (t, i) { if (t >= 0) { cnt[t]++; who[t].push(d.in[i]); } });
+  var names = names_(g, d.in), rows = [];
+  for (i = 0; i < n; i++) rows.push({ name: names[i], n: cnt[i], by: names_(g, who[i]), imp: d.imps.indexOf(d.in[i]) >= 0 ? 1 : 0 });
+  rows.sort(function (a, b) { return b.n - a.n; });
+  var votes = cnt.reduce(function (a, b) { return a + b; }, 0), top = rows.length ? rows[0].n : 0;
+  var lead = rows.filter(function (r) { return r.n === top && top > 0; });
+  // Werdykt: jeden lider głosowania, który jest impostorem → złapany; remis lub brak głosów → nierozstrzygnięte
+  var verdict = !votes ? 'none' : (lead.length > 1 ? 'tie' : (lead[0].imp ? 'caught' : 'missed'));
+  return { rows: rows, votes: votes, of: n, verdict: verdict, top: lead.map(function (r) { return r.name; }) };
 }
 function me_(g, tok) {
   var p = null; g.players.forEach(function (x) { if (x.t === tok) p = x; });
@@ -198,6 +217,7 @@ function me_(g, tok) {
   else if (o.clue === 'under') { m.role = 'crew'; m.word = g.deal.h; m.cat = g.deal.c; }   // nie wie, że jest impostorem
   else { m.role = 'imp'; if (o.showCat) m.cat = g.deal.c; if (o.clue === 'hint' && g.deal.h) m.hint = g.deal.h; m.mates = o.imp > 1 ? 1 : 0; }
   if (g.phase === 'reveal') m.wasImp = imp ? 1 : 0;
+  if (g.deal.v) { var vi = g.deal.v[g.deal.in.indexOf(tok)]; if (vi >= 0) m.vote = names_(g, [g.deal.in[vi]])[0]; }
   return m;
 }
 
@@ -220,6 +240,7 @@ function doPost(e) {
   var d = JSON.parse(e.postData.contents), c = cfg_();
   try {
     if (d.type === 'join') return json_(join_(d, c));
+    if (d.type === 'vote') return json_(vote_(d, c));
     if (d.type === 'leave') return json_(withLock_(function () {
       var g = getG_(d.g); if (!g) return { ok: 0, error: 'nogame' };
       g.players = g.players.filter(function (p) { return p.t !== String(d.tok); }); putG_(g); return { ok: 1 };
@@ -246,6 +267,21 @@ function join_(d, c) {
   });
 }
 
+function vote_(d, c) {
+  var tok = String(d.tok || '');
+  return withLock_(function () {
+    var g = getG_(d.g);
+    if (!g || g.phase === 'end') return { ok: 0, error: 'nogame' };
+    if (g.phase !== 'vote' || !g.deal || !g.deal.v) return { ok: 0, late: 1, error: 'Głosowanie jest zamknięte.' };
+    var me = g.deal.in.indexOf(tok), names = names_(g, g.deal.in), t = -1;
+    names.forEach(function (n, i) { if (nkey_(n) === nkey_(d.target)) t = i; });
+    if (me < 0) return { ok: 0, error: 'Nie bierzesz udziału w tej rundzie.' };
+    if (t < 0 || t === me) return { ok: 0, error: 'Nieprawidłowy głos.' };
+    g.deal.v[me] = t; putG_(g);
+    var o = pub_(g, c); o.me = me_(g, tok); return o;
+  });
+}
+
 function pinOk_(d, c) {
   var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
   if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
@@ -268,7 +304,8 @@ function host_(d, c) {
     if (!g) return { ok: 0, error: 'nogame' };
     if (cmd === 'opts') { g.opt = normOpt_(d.opt, g.opt); }
     else if (cmd === 'deal') { if (d.opt) g.opt = normOpt_(d.opt, g.opt); var r = deal_(g); if (!r.ok) return r; }
-    else if (cmd === 'reveal') { if (g.phase !== 'play') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
+    else if (cmd === 'vote') { if (g.phase !== 'play') return { ok: 0, error: 'Głosowanie można rozpocząć tylko w trakcie rundy.' }; g.deal.v = g.deal.in.map(function () { return -1; }); g.phase = 'vote'; }
+    else if (cmd === 'reveal') { if (g.phase !== 'play' && g.phase !== 'vote') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
     else if (cmd === 'lobby') { g.phase = 'lobby'; }
     else if (cmd === 'kick') { var k = nkey_(d.name); g.players = g.players.filter(function (p) { return nkey_(p.n) !== k; }); }
     else if (cmd === 'end') { dropG_(g.code); return { ok: 1, ended: 1 }; }
