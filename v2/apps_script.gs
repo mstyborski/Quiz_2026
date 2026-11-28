@@ -62,6 +62,7 @@ function cfg_() {
     freeLimit: (function (v) { return (v === '' || v === undefined || String(v).toLowerCase().indexOf('bez') === 0) ? 999 : (Number(v) || 999); })(c['Tryb dowolny: limit prób']),
     freeBest: String(c['Tryb dowolny: zasada punktów'] || '').indexOf('Tylko') !== 0,
     random: c['Losowa kolejność pytań'] === 'Tak',
+    freeRank: c['Tryb dowolny: ranking po grze'] !== 'Nie',
     streak: c['Bonus za serię poprawnych odpowiedzi'] === 'Tak',
     teams: String(c['Drużyny (nazwy po przecinku)'] || '').split(/[,;\n]/).map(function (x) { return x.trim().slice(0, 30); }).filter(function (x) { return x; }).slice(0, 12),
     teamAvg: String(c['Wynik drużyny'] || '').indexOf('Suma') !== 0,
@@ -678,11 +679,18 @@ function releaseCore_(name) {
 function doGet(e) {
   var p = e.parameter || {}, action = p.action || '', c = cfg_();
   if (action === '') return json_({ open: c.open });                        // zgodność ze starą wersją quizu
-  if (action === 'config') return json_(withMeta_({ win: freeWindow_(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, streak: c.streak, teams: c.teams.length ? c.teams : null }, c));
+  if (action === 'config') return json_(withMeta_({ win: freeWindow_(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null }, c));
   if (action === 'questions') {
     return json_(withMeta_({ win: freeWindow_(c, 0), time: c.time, open: c.open, change: c.change, questions: pick_(c, freeSeed_(c)).map(function (q) { return pubQ_(q, c, true); }) }, c));
   }
   if (action === 'state') return json_(withMeta_(stateOut_(p), c));
+  if (action === 'freerank') {               // tryb dowolny: mój wynik na tle innych graczy
+    if (!c.freeRank) return json_({ ok: 0, off: 1 });
+    var fr = freeRanking_(c), key = nkey_(p.name || ''), me = null;
+    fr.forEach(function (r, k) { if (nkey_(r.name) === key) me = { place: k + 1, of: fr.length, pts: r.pts, good: r.good,
+      pct: fr.length > 1 ? Math.round(100 * fr.filter(function (x) { return x.pts < r.pts; }).length / (fr.length - 1)) : 100 }; });
+    return json_({ ok: 1, best: c.freeBest, top: fr.slice(0, 10).map(function (r) { return { name: r.name, pts: r.pts }; }), me: me });
+  }
   if (action === 'pstate') return json_(withMeta_(pStateOut_(p, c), c));
   if (action === 'gp') return json_(withMeta_(gpPublic_(c, String(p.name || '').slice(0, 20)), c));
   if (action === 'gpquestions') return json_(withMeta_(gpQuestions_(c, p), c));

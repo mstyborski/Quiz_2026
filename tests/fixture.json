@@ -140,6 +140,10 @@
      "Najlepszy wynik"
     ],
     [
+     "Tryb dowolny: ranking po grze",
+     "Tak"
+    ],
+    [
      "▸  GRAND PRIX (punkty kumulują się z rundy na rundę)"
     ],
     [
@@ -310,18 +314,18 @@
      ],
      "strict": true
     },
-    "38:2": {
+    "39:2": {
      "list": [
       "Włączone",
       "Wyłączone"
      ],
      "strict": true
     },
-    "41:2": {
+    "42:2": {
      "range": "Kategorie!$A$2:$A$20",
      "strict": true
     },
-    "42:2": {
+    "43:2": {
      "list": [
       "Bez limitu",
       "1",
@@ -331,7 +335,7 @@
      ],
      "strict": true
     },
-    "43:2": {
+    "44:2": {
      "list": [
       "Najlepszy wynik z rundy",
       "Tylko pierwsza próba"
@@ -356,6 +360,13 @@
      "list": [
       "Średnia",
       "Suma"
+     ],
+     "strict": true
+    },
+    "37:2": {
+     "list": [
+      "Tak",
+      "Nie"
      ],
      "strict": true
     }

@@ -97,6 +97,7 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .hostbar .btn{font-size:17px;padding:12px 18px}
 .qimg{display:block;max-width:100%;max-height:30vh;margin:16px auto;border-radius:14px;object-fit:contain}
 .corner{position:fixed;right:20px;top:20px;background:#fff;padding:8px;border-radius:10px}
+.rk.rme .nm{outline:3px solid var(--accent)}
 .rteam,.rstk{position:relative;margin-left:12px;font-size:.6em;opacity:.85}.rstk{color:var(--accent);opacity:1}
 .teamcol{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:20px}.teamcol h3{font-size:22px;margin:0 0 8px;color:var(--accent)}
 .katex{font-size:1.05em}.tile .tx{display:block;white-space:normal}.tile .katex{color:inherit;font-size:1.15em}.big .katex{font-size:1em}
@@ -109,6 +110,7 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .hostbar{padding:8px;gap:6px}.hostbar .btn{font-size:14px;padding:9px 11px}.hostbar input{width:72px;padding:8px;font-size:14px}.hostbar a.btn{margin-left:0!important}
 .corner{right:10px;top:10px;padding:5px}.vl{font-size:17px}.vt{height:22px}.bub{max-width:100%}.cloud{gap:8px}.host .expl{font-size:17px}
 .teamcol{grid-template-columns:1fr}
+.rk{font-size:18px;grid-template-columns:34px 1fr 96px;gap:8px}
 }
 /* Panel prowadzącego (#admin) */
 .admin .wrap{max-width:1180px;padding-bottom:110px}
@@ -262,7 +264,7 @@ function rankHtml(rows,n,max){var h="";rows.slice(0,n).forEach(function(r,k){var
 function teamHtml(tr,title){if(!tr||!tr.length)return"";var mx=tr[0].pts||1;return'<h2 style="margin-top:30px;font-size:32px">'+(title||"Drużyny")+'</h2>'+tr.map(function(t,k){return'<div class="rk"><span>'+(k+1)+'.</span><span class="nm"><i style="width:'+Math.round(100*t.pts/mx)+'%"></i><b>'+esc(t.team)+'</b><small class="rteam">'+t.n+' os.</small></span><span class="pt">'+t.pts+' pkt</span></div>'}).join("")}
 
 /* ---------- Telefon: tryb dowolny ---------- */
-function freePlayer(Q,TIME,openStart,change,FL,FB,STK){
+function freePlayer(Q,TIME,openStart,change,FL,FB,STK,FR){
  var fst=0,lastB=0;
  var att="",tries=0,i=0,pts=0,good=0,left=TIME,tm=null,t0=0,name=ls("qn"),open=openStart,wt=null,sel=-1,selT=0;
  function poll(cb){get("action=config").then(function(d){open=Number(d.open)||0;cb&&cb()}).catch(function(){cb&&cb()})}
@@ -283,7 +285,16 @@ function freePlayer(Q,TIME,openStart,change,FL,FB,STK){
   show('<p class="eyebrow">Pytanie '+(i+1)+' z '+Q.length+'</p><h1 class="big" style="font-size:clamp(19px,4vw,30px)">'+esc(q.q)+'</h1>'+mediaHtml(q)+body);
   app.querySelector(".wrap").insertAdjacentHTML("beforeend",'<div class="msg">'+(none?'<span class="bad">Czas minął.</span>':ok?'<span class="ok">Dobrze!</span>':'<span class="bad">Niestety, źle.</span>')+' +'+gain+' pkt'+(lastB?' (w tym bonus za serię +'+lastB+')':'')+', razem '+pts+' pkt.'+(q.cap?'<br>'+esc(q.cap):'')+'</div>'+explHtml(q)+'<p><button class="btn" id="nx" style="margin-top:20px">'+(i+1>=Q.length?"Zobacz wynik":"Dalej")+'</button></p>');
   document.getElementById("nx").onclick=function(){i++;next()}}
- function fin(){send();show('<p class="eyebrow">Koniec quizu</p><h1 class="big">'+esc(name)+', twój wynik: '+pts+' pkt</h1><div class="msg">Poprawnych odpowiedzi: '+good+' z '+Q.length+'. '+(FL<999?'<br>Wykorzystane podejścia: '+tries+' z '+FL+'.':'')+(!FB?'<br>W rankingu liczy się pierwsza próba.':'')+' Dziękujemy za grę!</div>'+(tries<FL?'<p><button class="btn ghost" id="again" style="margin-top:20px">Zagraj jeszcze raz</button></p>':''));var ag=document.getElementById("again");if(ag)ag.onclick=intro}
+ function fin(){send();setTimeout(function(){var rb=document.getElementById("frk");if(rb)rb.disabled=false},1200);show('<p class="eyebrow">Koniec quizu</p><h1 class="big">'+esc(name)+', twój wynik: '+pts+' pkt</h1><div class="msg">Poprawnych odpowiedzi: '+good+' z '+Q.length+'. '+(FL<999?'<br>Wykorzystane podejścia: '+tries+' z '+FL+'.':'')+(!FB?'<br>W rankingu liczy się pierwsza próba.':'')+' Dziękujemy za grę!</div><p class="row" style="margin-top:20px">'+(FR?'<button class="btn" id="frk" disabled>Jak wypadam na tle innych?</button>':'')+(tries<FL?'<button class="btn ghost" id="again">Zagraj jeszcze raz</button>':'')+'</p><div id="frout"></div>');var ag=document.getElementById("again");if(ag)ag.onclick=intro;var rb=document.getElementById("frk");if(rb)rb.onclick=function(){rb.disabled=true;rb.textContent="Ładowanie rankingu…";showRank(0)}}
+ /* ranking po grze: moje miejsce, odsetek graczy z niższym wynikiem i czołówka */
+ function showRank(n){get("action=freerank&name="+encodeURIComponent(name)).then(function(d){var rb=document.getElementById("frk"),o=document.getElementById("frout");if(!o)return;
+  if(!d.ok){o.innerHTML='<div class="msg">Ranking jest wyłączony.</div>';if(rb)rb.remove();return}
+  if(!d.me&&n<3){setTimeout(function(){showRank(n+1)},1500);return}
+  if(rb)rb.remove();var me=d.me,mx=d.top.length?d.top[0].pts:0,inTop=false;
+  var rows=d.top.map(function(r){var mine=me&&r.name.toLowerCase()===name.toLowerCase();if(mine)inTop=true;return mine?{name:r.name+" (Ty)",pts:r.pts,me:1}:r});
+  var h='<div class="msg">'+(me?'Twoje miejsce: <b>'+me.place+'</b> z '+me.of+(me.of>1?'. Masz wynik lepszy niż <b>'+me.pct+'%</b> pozostałych graczy.':'.')+(d.best?'':'<br>W rankingu liczy się pierwsza próba ('+me.pts+' pkt).'):'Twój wynik jeszcze się nie zapisał. Spróbuj za chwilę.')+'</div><h2 style="margin-top:24px">Najlepsze wyniki</h2>'+rankHtml(rows,10,mx);
+  if(me&&!inTop)h+='<div class="rk"><span>'+me.place+'.</span><span class="nm"><i style="width:'+(mx?Math.round(100*me.pts/mx):0)+'%"></i><b>'+esc(name)+' (Ty)</b></span><span class="pt">'+me.pts+' pkt</span></div>';
+  o.innerHTML=h;Array.prototype.forEach.call(o.querySelectorAll(".rk"),function(e){if(/\(Ty\)/.test(e.textContent))e.classList.add("rme")})}).catch(function(){var rb=document.getElementById("frk");if(rb){rb.disabled=false;rb.textContent="Spróbuj ponownie"}})}
  intro()}
 
 /* ---------- Telefon: tryb na żywo ---------- */
@@ -661,7 +672,7 @@ function boot(){
   if(c.win&&c.win.status!=="open"){closedScreen(c.win);return}
   get("action=questions").then(function(d){
    if(!d.questions||!d.questions.length){show('<p class="eyebrow">'+QT+'</p><h1 class="big">Brak pytań</h1>');return}
-   freePlayer(d.questions,d.time||20,Number(d.open)||0,!!d.change,Number(c.flimit)||999,c.fbest!==false,!!c.streak)}).catch(function(){err(boot)})
+   freePlayer(d.questions,d.time||20,Number(d.open)||0,!!d.change,Number(c.flimit)||999,c.fbest!==false,!!c.streak,c.frank!==false)}).catch(function(){err(boot)})
  }).catch(function(){err(boot)})}
 boot();
 </script>
