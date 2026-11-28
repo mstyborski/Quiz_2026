@@ -1,0 +1,436 @@
+// Q Impo: gra „Impostor” z rodziny Q. Osobny serwer Apps Script i osobny arkusz (np. „Q Impo – hasła”),
+// żeby wdrożenia i limity nie dotykały quizu. Karty arkusza: Sterowanie, Hasła, Historia rund.
+// Stan gier (pokoi) trzymany jest w Script Properties (trwale) i w CacheService (szybki odczyt).
+
+var SET = 'Sterowanie', WORDS = 'Hasła', HIST = 'Historia rund';
+var WHEAD = ['Kategoria', 'Hasło', 'Podobne hasła (dla impostora, oddzielone średnikiem)', 'Aktywne'];
+var MAXP = 40, MAXUSED = 150, GAME_TTL = 48 * 3600 * 1000;
+var CLUES = ['Nic', 'Podpowiedź (podobne hasło)', 'Podobne hasło bez informacji (tryb Tajniak)'];
+var PALS = ['Morska', 'Jasna', 'Grafit i limonka', 'Bordo i złoto', 'Zielony las', 'Fiolet', 'Granat i czerwień'];
+// Ustawienia w karcie Sterowanie (kolumna A: nazwa, B: wartość). PIN zmienia się tylko w arkuszu.
+var SETDEF = [
+  { label: 'Nazwa gry', def: 'Q Impo' },
+  { label: 'PIN prowadzącego', def: '', hidden: true },
+  { label: 'Paleta kolorów', def: 'Morska', opts: PALS },
+  { label: 'Domyślny czas rundy (min)', def: 3, opts: ['0', '1', '2', '3', '4', '5', '7', '10', '15'] },
+  { label: 'Domyślna liczba impostorów', def: 1, opts: ['1', '2', '3', '4'] },
+  { label: 'Impostor widzi kategorię', def: 'Tak', opts: ['Tak', 'Nie'] },
+  { label: 'Impostor dostaje', def: CLUES[1], opts: CLUES }
+];
+
+function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function nkey_(n) { return String(n).trim().toLowerCase().replace(/\s+/g, ' '); }
+function clean_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
+function rnd_(a) { return a[Math.floor(Math.random() * a.length)]; }
+function shuffle_(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function hash_(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+
+// ---------- arkusz ----------
+function ensure_() {
+  if (sh_(SET) && sh_(WORDS)) return;
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActive(), s;
+    if (!sh_(SET)) {
+      s = ss.insertSheet(SET);
+      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
+      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.setFrozenRows(1);
+    }
+    if (!sh_(WORDS)) {
+      s = ss.insertSheet(WORDS);
+      s.getRange(1, 1, 1, 4).setValues([WHEAD]);
+      s.setFrozenRows(1);
+      var rows = starter_();
+      s.getRange(2, 1, rows.length, 4).setValues(rows);
+    }
+  } finally { lock.releaseLock(); }
+}
+
+function cfg_() {
+  ensure_();
+  var s = sh_(SET), last = Math.max(2, s.getLastRow()), c = {};
+  s.getRange(2, 1, last - 1, 2).getValues().forEach(function (r) { if (r[0] !== '') c[String(r[0]).trim()] = r[1]; });
+  function v(l) { for (var i = 0; i < SETDEF.length; i++) if (SETDEF[i].label === l) return c.hasOwnProperty(l) && c[l] !== '' ? c[l] : SETDEF[i].def; return ''; }
+  var clue = String(v('Impostor dostaje'));
+  return {
+    raw: c,
+    title: String(v('Nazwa gry')),
+    pin: String(c['PIN prowadzącego'] === undefined ? '' : c['PIN prowadzącego']).trim(),
+    palette: String(v('Paleta kolorów')),
+    opt: {
+      cats: [],
+      time: Math.max(0, Math.min(60, Number(v('Domyślny czas rundy (min)')) || 0)),
+      imp: Math.max(1, Math.min(9, Number(v('Domyślna liczba impostorów')) || 1)),
+      showCat: String(v('Impostor widzi kategorię')) !== 'Nie',
+      clue: clue.indexOf('Tajniak') >= 0 ? 'under' : (clue.indexOf('Podpow') === 0 ? 'hint' : 'none')
+    }
+  };
+}
+
+// Hasła: [{row, cat, word, alt:[..], on}]
+function words_() {
+  ensure_();
+  var s = sh_(WORDS), last = s.getLastRow(), out = [];
+  if (last < 2) return out;
+  s.getRange(2, 1, last - 1, 4).getValues().forEach(function (r, i) {
+    var cat = clean_(r[0], 40), word = clean_(r[1], 60);
+    if (!cat || !word) return;
+    out.push({ row: i + 2, cat: cat, word: word, alt: String(r[2] || '').split(/[;\n]/).map(function (x) { return clean_(x, 60); }).filter(String), on: String(r[3]).toUpperCase() !== 'NIE' });
+  });
+  return out;
+}
+function cats_(ws) {
+  var m = {}, order = [];
+  ws.forEach(function (w) { if (!m[w.cat]) { m[w.cat] = { name: w.cat, n: 0, all: 0 }; order.push(w.cat); } m[w.cat].all++; if (w.on) m[w.cat].n++; });
+  return order.map(function (k) { return m[k]; });
+}
+
+// ---------- gry (pokoje) ----------
+function gk_(code) { return 'g_' + code; }
+function getG_(code) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  if (!code) return null;
+  var v = CacheService.getScriptCache().get(gk_(code));
+  if (!v) { v = PropertiesService.getScriptProperties().getProperty(gk_(code)); if (v) CacheService.getScriptCache().put(gk_(code), v, 21600); }
+  return v ? JSON.parse(v) : null;
+}
+function putG_(g) {
+  g.ver = (g.ver || 0) + 1; g.upd = Date.now();
+  var s = JSON.stringify(g);
+  PropertiesService.getScriptProperties().setProperty(gk_(g.code), s);
+  CacheService.getScriptCache().put(gk_(g.code), s, 21600);
+}
+function dropG_(code) {
+  PropertiesService.getScriptProperties().deleteProperty(gk_(code));
+  CacheService.getScriptCache().remove(gk_(code));
+}
+function prune_() {
+  var p = PropertiesService.getScriptProperties(), now = Date.now();
+  p.getKeys().forEach(function (k) {
+    if (k.indexOf('g_') !== 0) return;
+    try { var g = JSON.parse(p.getProperty(k)); if (!g || now - (g.upd || 0) > GAME_TTL) { p.deleteProperty(k); CacheService.getScriptCache().remove(k); } } catch (e) { p.deleteProperty(k); }
+  });
+}
+function newCode_() {
+  var A = 'ABCDEFGHJKLMNPRSTUVWXYZ', p = PropertiesService.getScriptProperties();
+  for (var t = 0; t < 50; t++) {
+    var c = ''; for (var i = 0; i < 4; i++) c += A.charAt(Math.floor(Math.random() * A.length));
+    if (!p.getProperty(gk_(c))) return c;
+  }
+  throw new Error('Nie udało się wylosować kodu gry.');
+}
+function withLock_(fn) {
+  var lock = LockService.getScriptLock(); lock.waitLock(10000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+
+function normOpt_(o, base, ncats) {
+  o = o || {}; base = base || {};
+  var cats = Array.isArray(o.cats) ? o.cats.map(function (x) { return clean_(x, 40); }).filter(String).slice(0, 60) : (base.cats || []);
+  return {
+    cats: cats,
+    time: Math.max(0, Math.min(60, o.time !== undefined ? Number(o.time) || 0 : base.time || 0)),
+    imp: Math.max(1, Math.min(9, o.imp !== undefined ? Math.floor(Number(o.imp)) || 1 : base.imp || 1)),
+    showCat: o.showCat !== undefined ? !!o.showCat : base.showCat !== false,
+    clue: ['none', 'hint', 'under'].indexOf(o.clue) >= 0 ? o.clue : (base.clue || 'hint')
+  };
+}
+
+// Losowanie hasła i ról
+function deal_(g) {
+  var n = g.players.length, k = g.opt.imp;
+  if (n < 3) return { ok: 0, error: 'Potrzeba co najmniej 3 graczy.' };
+  if (k > Math.floor((n - 1) / 2)) return { ok: 0, error: 'Za dużo impostorów: przy ' + n + ' graczach można wybrać najwyżej ' + Math.max(1, Math.floor((n - 1) / 2)) + '.' };
+  var all = words_().filter(function (w) { return w.on; });
+  var ws = g.opt.cats.length ? all.filter(function (w) { return g.opt.cats.indexOf(w.cat) >= 0; }) : all;
+  if (!ws.length) return { ok: 0, error: 'Brak aktywnych haseł w wybranych kategoriach.' };
+  var used = g.used || [];
+  var pool = ws.filter(function (w) { return used.indexOf(hash_(w.cat + '|' + w.word)) < 0; });
+  if (!pool.length) { used = []; pool = ws; }
+  var w = rnd_(pool);
+  used.push(hash_(w.cat + '|' + w.word)); if (used.length > MAXUSED) used = used.slice(-MAXUSED);
+  // Podobne hasło: z kolumny C, a gdy jej brak – inne hasło z tej samej kategorii
+  var hint = '';
+  if (w.alt.length) hint = rnd_(w.alt);
+  else {
+    var same = all.filter(function (x) { return x.cat === w.cat && nkey_(x.word) !== nkey_(w.word); });
+    if (same.length) hint = rnd_(same).word;
+  }
+  var order = shuffle_(g.players.map(function (p) { return p.t; }));
+  g.used = used;
+  g.round = (g.round || 0) + 1;
+  g.deal = { w: w.word, c: w.cat, h: hint, imps: order.slice(0, k), in: g.players.map(function (p) { return p.t; }), start: rnd_(g.players).n, at: Date.now(), opt: JSON.parse(JSON.stringify(g.opt)) };
+  if (g.deal.opt.clue === 'under' && !hint) g.deal.opt.clue = 'none';
+  g.phase = 'play';
+  try {
+    var s = sh_(HIST) || (function () { var x = SpreadsheetApp.getActive().insertSheet(HIST); x.appendRow(['Czas', 'Gra', 'Runda', 'Kategoria', 'Hasło', 'Podobne hasło', 'Impostorzy', 'Gracze']); x.setFrozenRows(1); return x; })();
+    s.appendRow([new Date(), g.code, g.round, w.cat, w.word, hint, names_(g, g.deal.imps).join(', '), g.players.map(function (p) { return p.n; }).join(', ')]);
+  } catch (e) {}
+  return { ok: 1 };
+}
+function names_(g, toks) {
+  var m = {}; g.players.forEach(function (p) { m[p.t] = p.n; });
+  return toks.map(function (t) { return m[t] || '(gracz usunięty)'; });
+}
+
+// Stan publiczny (ekran prowadzącego) i prywatny (telefon gracza)
+function pub_(g, c) {
+  var o = { ok: 1, code: g.code, title: c.title, palette: c.palette, phase: g.phase, round: g.round || 0, now: Date.now(), ver: g.ver,
+            names: g.players.map(function (p) { return p.n; }), opt: g.opt };
+  if (g.deal && g.phase !== 'lobby') {
+    o.at = g.deal.at; o.time = g.deal.opt.time; o.start = g.deal.start; o.nin = g.deal.in.length; o.dopt = g.deal.opt;
+    o.inNames = names_(g, g.deal.in);
+  }
+  if (g.phase === 'reveal' && g.deal) o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue };
+  return o;
+}
+function me_(g, tok) {
+  var p = null; g.players.forEach(function (x) { if (x.t === tok) p = x; });
+  if (!p) return { joined: 0 };
+  var m = { joined: 1, name: p.n };
+  if (!g.deal || g.phase === 'lobby') return m;
+  m.inRound = g.deal.in.indexOf(tok) >= 0 ? 1 : 0;
+  if (!m.inRound) return m;
+  var imp = g.deal.imps.indexOf(tok) >= 0, o = g.deal.opt;
+  if (!imp) { m.role = 'crew'; m.word = g.deal.w; m.cat = g.deal.c; }
+  else if (o.clue === 'under') { m.role = 'crew'; m.word = g.deal.h; m.cat = g.deal.c; }   // nie wie, że jest impostorem
+  else { m.role = 'imp'; if (o.showCat) m.cat = g.deal.c; if (o.clue === 'hint' && g.deal.h) m.hint = g.deal.h; m.mates = o.imp > 1 ? 1 : 0; }
+  if (g.phase === 'reveal') m.wasImp = imp ? 1 : 0;
+  return m;
+}
+
+// ---------- HTTP ----------
+function doGet(e) {
+  var p = e.parameter || {}, a = p.action || '', c = cfg_();
+  if (a === 'config') return json_({ ok: 1, title: c.title, palette: c.palette });
+  if (a === 'state' || a === 'hstate') {
+    var g = getG_(p.g);
+    if (!g || g.phase === 'end') return json_({ ok: 0, error: 'nogame', title: c.title, palette: c.palette });
+    var o = pub_(g, c);
+    if (a === 'state') o.me = me_(g, String(p.tok || ''));
+    return json_(o);
+  }
+  if (a === 'cats') return json_({ ok: 1, cats: cats_(words_()) });
+  return json_({ ok: 0, error: 'unknown action' });
+}
+
+function doPost(e) {
+  var d = JSON.parse(e.postData.contents), c = cfg_();
+  try {
+    if (d.type === 'join') return json_(join_(d, c));
+    if (d.type === 'leave') return json_(withLock_(function () {
+      var g = getG_(d.g); if (!g) return { ok: 0, error: 'nogame' };
+      g.players = g.players.filter(function (p) { return p.t !== String(d.tok); }); putG_(g); return { ok: 1 };
+    }));
+    if (d.type === 'host') return json_(host_(d, c));
+    if (d.type === 'admin') return json_(admin_(d, c));
+  } catch (err) { return json_({ ok: 0, error: String(err && err.message || err) }); }
+  return json_({ ok: 0, error: 'unknown type' });
+}
+
+function join_(d, c) {
+  var tok = String(d.tok || '').slice(0, 64), name = clean_(d.name, 20);
+  if (!tok || !name) return { ok: 0, error: 'Podaj pseudonim.' };
+  return withLock_(function () {
+    var g = getG_(d.g);
+    if (!g || g.phase === 'end') return { ok: 0, error: 'nogame' };
+    var mine = null, taken = false;
+    g.players.forEach(function (p) { if (p.t === tok) mine = p; else if (nkey_(p.n) === nkey_(name)) taken = true; });
+    if (taken) return { ok: 0, taken: 1, error: 'Ten pseudonim jest już zajęty w tej grze. Wybierz inny.' };
+    if (mine) mine.n = name;
+    else { if (g.players.length >= MAXP) return { ok: 0, error: 'Gra jest pełna (' + MAXP + ' graczy).' }; g.players.push({ t: tok, n: name }); }
+    putG_(g);
+    var o = pub_(g, c); o.me = me_(g, tok); return o;
+  });
+}
+
+function pinOk_(d, c) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  if (!c.pin) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(d.pin || '').trim() !== c.pin) { cache.put('pin_fail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+
+function host_(d, c) {
+  var bad = pinOk_(d, c); if (bad) return bad;
+  var cmd = d.cmd;
+  if (cmd === 'check') return { ok: 1 };
+  if (cmd === 'create') return withLock_(function () {
+    try { prune_(); } catch (e) {}
+    var g = { code: newCode_(), created: Date.now(), phase: 'lobby', round: 0, players: [], used: [], opt: normOpt_(d.opt, c.opt) };
+    putG_(g); return pub_(g, c);
+  });
+  return withLock_(function () {
+    var g = getG_(d.g);
+    if (!g) return { ok: 0, error: 'nogame' };
+    if (cmd === 'opts') { g.opt = normOpt_(d.opt, g.opt); }
+    else if (cmd === 'deal') { if (d.opt) g.opt = normOpt_(d.opt, g.opt); var r = deal_(g); if (!r.ok) return r; }
+    else if (cmd === 'reveal') { if (g.phase !== 'play') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
+    else if (cmd === 'lobby') { g.phase = 'lobby'; }
+    else if (cmd === 'kick') { var k = nkey_(d.name); g.players = g.players.filter(function (p) { return nkey_(p.n) !== k; }); }
+    else if (cmd === 'end') { dropG_(g.code); return { ok: 1, ended: 1 }; }
+    else return { ok: 0, error: 'Nieznane polecenie' };
+    putG_(g);
+    return pub_(g, c);
+  });
+}
+
+// ---------- panel haseł (#admin) ----------
+function admin_(d, c) {
+  var bad = pinOk_(d, c); if (bad) return bad;
+  var op = d.op;
+  if (op === 'load') return admLoad_(c);
+  var r = withLock_(function () {
+    if (op === 'set') return admSet_(d.changes || []);
+    if (op === 'wsave') return admWSave_(d);
+    if (op === 'wactive') return admWActive_(d);
+    if (op === 'wdelete') return admWDelete_(d);
+    if (op === 'wbulk') return admWBulk_(d);
+    if (op === 'catrename') return admCatRename_(d);
+    return { ok: 0, error: 'Nieznana operacja' };
+  });
+  if (!r.ok) return r;
+  var out = admLoad_(cfg_()); if (r.msg) out.msg = r.msg; return out;
+}
+function admLoad_(c) {
+  var ws = words_();
+  return {
+    ok: 1, title: c.title, palette: c.palette,
+    settings: SETDEF.filter(function (o) { return !o.hidden; }).map(function (o) { var v = c.raw.hasOwnProperty(o.label) ? c.raw[o.label] : o.def; return { label: o.label, value: String(v === '' ? o.def : v), opts: o.opts || null }; }),
+    words: ws.map(function (w) { return { row: w.row, cat: w.cat, word: w.word, alt: w.alt, on: w.on }; }),
+    cats: cats_(ws)
+  };
+}
+function admSet_(changes) {
+  var s = sh_(SET), last = s.getLastRow(), rows = s.getRange(2, 1, Math.max(1, last - 1), 1).getValues();
+  changes.forEach(function (ch) {
+    var def = null; SETDEF.forEach(function (o) { if (o.label === ch.label && !o.hidden) def = o; });
+    if (!def) return;
+    var val = clean_(ch.value, 80); if (def.opts && def.opts.indexOf(val) < 0) return;
+    var at = -1; rows.forEach(function (r, i) { if (String(r[0]).trim() === def.label) at = i + 2; });
+    if (at < 0) { s.appendRow([def.label, val]); rows.push([def.label]); } else s.getRange(at, 2).setValue(val);
+  });
+  return { ok: 1, msg: 'Ustawienia zapisane.' };
+}
+function admCheck_(row, orig) {
+  var s = sh_(WORDS); row = Number(row);
+  if (!(row >= 2 && row <= s.getLastRow()) || clean_(s.getRange(row, 2).getValue(), 60) !== clean_(orig, 60))
+    return { ok: 0, error: 'Arkusz zmienił się w międzyczasie. Odśwież panel i spróbuj ponownie.' };
+  return null;
+}
+function dup_(cat, word, skipRow) {
+  var k = nkey_(cat) + '|' + nkey_(word), hit = false;
+  words_().forEach(function (w) { if (w.row !== skipRow && nkey_(w.cat) + '|' + nkey_(w.word) === k) hit = true; });
+  return hit;
+}
+function admWSave_(d) {
+  var cat = clean_(d.cat, 40), word = clean_(d.word, 60);
+  var alt = (Array.isArray(d.alt) ? d.alt : String(d.alt || '').split(/[;\n]/)).map(function (x) { return clean_(x, 60); }).filter(String).join('; ');
+  if (!cat || !word) return { ok: 0, error: 'Podaj kategorię i hasło.' };
+  var s = sh_(WORDS), row = Number(d.row) || 0;
+  if (row) { var bad = admCheck_(row, d.orig); if (bad) return bad; }
+  if (dup_(cat, word, row)) return { ok: 0, error: 'Hasło „' + word + '” jest już w kategorii „' + cat + '”.' };
+  if (row) s.getRange(row, 1, 1, 3).setValues([[cat, word, alt]]);
+  else s.appendRow([cat, word, alt, 'TAK']);
+  return { ok: 1, msg: row ? 'Hasło zapisane.' : 'Hasło dodane.' };
+}
+function admWActive_(d) {
+  var items = d.items || [{ row: d.row, orig: d.orig }];
+  for (var i = 0; i < items.length; i++) { var bad = admCheck_(items[i].row, items[i].orig); if (bad) return bad; }
+  items.forEach(function (it) { sh_(WORDS).getRange(Number(it.row), 4).setValue(d.on ? 'TAK' : 'NIE'); });
+  return { ok: 1, msg: items.length > 1 ? 'Zmieniono ' + items.length + ' haseł.' : (d.on ? 'Hasło włączone.' : 'Hasło wyłączone.') };
+}
+function admWDelete_(d) {
+  var bad = admCheck_(d.row, d.orig); if (bad) return bad;
+  sh_(WORDS).deleteRow(Number(d.row));
+  return { ok: 1, msg: 'Hasło usunięte.' };
+}
+// Wiele haseł naraz: każda linia „hasło; podobne; podobne”
+function admWBulk_(d) {
+  var cat = clean_(d.cat, 40); if (!cat) return { ok: 0, error: 'Podaj kategorię.' };
+  var have = {}; words_().forEach(function (w) { have[nkey_(w.cat) + '|' + nkey_(w.word)] = 1; });
+  var rows = [], skip = 0;
+  String(d.text || '').split(/\r?\n/).slice(0, 500).forEach(function (line) {
+    var parts = line.split(/[;\t]/).map(function (x) { return clean_(x, 60); }).filter(String);
+    if (!parts.length) return;
+    var k = nkey_(cat) + '|' + nkey_(parts[0]);
+    if (have[k]) { skip++; return; }
+    have[k] = 1; rows.push([cat, parts[0], parts.slice(1).join('; '), 'TAK']);
+  });
+  if (!rows.length) return { ok: 0, error: skip ? 'Wszystkie podane hasła już są w tej kategorii.' : 'Wpisz co najmniej jedno hasło.' };
+  var s = sh_(WORDS); s.getRange(s.getLastRow() + 1, 1, rows.length, 4).setValues(rows);
+  return { ok: 1, msg: 'Dodano haseł: ' + rows.length + (skip ? ' (pominięto powtórzenia: ' + skip + ')' : '') + '.' };
+}
+function admCatRename_(d) {
+  var from = clean_(d.from, 40), to = clean_(d.to, 40);
+  if (!from || !to) return { ok: 0, error: 'Podaj nową nazwę kategorii.' };
+  var s = sh_(WORDS), last = s.getLastRow(); if (last < 2) return { ok: 1 };
+  var r = s.getRange(2, 1, last - 1, 1), v = r.getValues(), n = 0;
+  v.forEach(function (x) { if (clean_(x[0], 40) === from) { x[0] = to; n++; } });
+  r.setValues(v);
+  return { ok: 1, msg: 'Zmieniono nazwę kategorii (' + n + ' haseł).' };
+}
+
+// ---------- menu arkusza ----------
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Q Impo')
+    .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
+    .addItem('Dopisz brakujące hasła z bazy startowej', 'addStarter')
+    .addItem('Zakończ wszystkie otwarte gry', 'endAll')
+    .addToUi();
+}
+function setup() {
+  ensure_();
+  var ui = SpreadsheetApp.getUi(), r = ui.prompt('PIN prowadzącego (cyfry lub litery; potrzebny do tworzenia gier i panelu haseł):');
+  if (r.getSelectedButton() !== ui.Button.OK || !clean_(r.getResponseText(), 20)) return;
+  admSetPin_(clean_(r.getResponseText(), 20));
+  ui.alert('Gotowe. Arkusz ma karty Sterowanie i Hasła, PIN jest zapisany.');
+}
+function admSetPin_(pin) {
+  var s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
+  rows.forEach(function (x, i) { if (String(x[0]).trim() === 'PIN prowadzącego') at = i + 2; });
+  if (at < 0) s.appendRow(['PIN prowadzącego', pin]); else s.getRange(at, 2).setValue(pin);
+}
+function addStarter() {
+  ensure_();
+  var have = {}; words_().forEach(function (w) { have[nkey_(w.cat) + '|' + nkey_(w.word)] = 1; });
+  var rows = starter_().filter(function (r) { return !have[nkey_(r[0]) + '|' + nkey_(r[1])]; });
+  if (rows.length) { var s = sh_(WORDS); s.getRange(s.getLastRow() + 1, 1, rows.length, 4).setValues(rows); }
+  SpreadsheetApp.getUi().alert('Dopisano haseł: ' + rows.length + '.');
+}
+function endAll() {
+  var p = PropertiesService.getScriptProperties(), n = 0;
+  p.getKeys().forEach(function (k) { if (k.indexOf('g_') === 0) { p.deleteProperty(k); CacheService.getScriptCache().remove(k); n++; } });
+  SpreadsheetApp.getUi().alert('Zakończono gier: ' + n + '.');
+}
+
+// ---------- baza startowa ----------
+// Format: kategoria → "Hasło:podobne1/podobne2, …"
+var STARTER = {
+  'Zwierzęta': 'Kot:Tygrys/Pies, Pies:Wilk, Słoń:Nosorożec, Żyrafa:Zebra, Pingwin:Foka, Delfin:Rekin, Orzeł:Sokół, Sowa:Nietoperz, Wiewiórka:Chomik, Krokodyl:Jaszczurka, Koń:Osioł, Krowa:Owca, Pszczoła:Osa, Żaba:Ślimak, Lis:Borsuk, Niedźwiedź:Panda, Małpa:Leniwiec',
+  'Jedzenie': 'Pizza:Zapiekanka, Pierogi:Uszka, Sushi:Ramen, Rosół:Żurek, Bigos:Gulasz, Naleśniki:Gofry, Lody:Sorbet, Hamburger:Hot dog, Schabowy:Mielony, Frytki:Chipsy, Sernik:Szarlotka, Pączek:Faworki, Spaghetti:Lasagne, Jajecznica:Omlet, Popcorn:Prażynki, Czekolada:Kakao',
+  'Miejsca': 'Lotnisko:Dworzec, Szpital:Przychodnia, Szkoła:Przedszkole, Biblioteka:Księgarnia, Kino:Teatr, Plaża:Basen, Zoo:Cyrk, Kościół:Klasztor, Siłownia:Hala sportowa, Supermarket:Bazar, Muzeum:Galeria sztuki, Stadion:Tor wyścigowy, Zamek:Pałac, Las:Park, Restauracja:Bar mleczny, Apteka:Drogeria, Poczta:Bank, Kemping:Hotel',
+  'Zawody': 'Lekarz:Pielęgniarka, Strażak:Ratownik, Policjant:Strażnik miejski, Nauczyciel:Wykładowca, Kucharz:Kelner, Pilot:Stewardesa, Fryzjer:Kosmetyczka, Piekarz:Cukiernik, Listonosz:Kurier, Mechanik:Elektryk, Dentysta:Chirurg, Prawnik:Notariusz, Rolnik:Ogrodnik, Aktor:Piosenkarz, Programista:Informatyk, Architekt:Budowlaniec, Kierowca autobusu:Taksówkarz, Księgowy:Bankowiec',
+  'Sport': 'Piłka nożna:Piłka ręczna, Koszykówka:Siatkówka, Tenis:Badminton, Pływanie:Nurkowanie, Narciarstwo:Snowboard, Boks:Kickboxing, Szachy:Warcaby, Golf:Minigolf, Żeglarstwo:Windsurfing, Kolarstwo:Wrotkarstwo, Łyżwiarstwo:Hokej, Skoki narciarskie:Saneczkarstwo, Maraton:Triathlon, Wspinaczka:Parkour, Kajakarstwo:Wioślarstwo, Rzutki:Kręgle',
+  'W domu': 'Lodówka:Zamrażarka, Pralka:Zmywarka, Telewizor:Monitor, Kanapa:Fotel, Łóżko:Hamak, Lustro:Okno, Odkurzacz:Mop, Czajnik:Ekspres do kawy, Poduszka:Kołdra, Parasol:Peleryna, Nożyczki:Nóż, Szczoteczka do zębów:Grzebień, Klucze:Kłódka, Świeczka:Latarka, Zegar:Kalendarz, Kosz na śmieci:Wiadro',
+  'Żeglarstwo': 'Kotwica:Boja, Ster:Wiosło, Żagiel:Latawiec, Maszt:Bom, Kamizelka ratunkowa:Koło ratunkowe, Latarnia morska:Pława, Port:Marina, Sztorm:Flauta, Węzeł:Supeł, Kapitan:Bosman, Regaty:Rejs, Jacht:Motorówka, Mewa:Albatros, Mapa:Locja, Fala:Przypływ',
+  'Pojazdy': 'Rower:Hulajnoga, Samochód:Ciężarówka, Tramwaj:Trolejbus, Pociąg:Metro, Samolot:Helikopter, Statek:Prom, Balon:Sterowiec, Rakieta:Satelita, Traktor:Koparka, Karetka:Wóz strażacki, Taksówka:Limuzyna, Deskorolka:Rolki, Łódź podwodna:Batyskaf, Wyciąg narciarski:Kolejka linowa, Motocykl:Skuter',
+  'Święta i okazje': 'Wigilia:Sylwester, Urodziny:Imieniny, Wesele:Zaręczyny, Andrzejki:Halloween, Walentynki:Dzień Kobiet, Choinka:Stroik, Prezent:Niespodzianka, Tort:Babka, Karnawał:Bal przebierańców, Mikołajki:Gwiazdka, Śmigus-dyngus:Pisanki, Studniówka:Matura, Jarmark bożonarodzeniowy:Festyn, Wielkanoc:Boże Ciało',
+  'Natura i pogoda': 'Tęcza:Zorza polarna, Wulkan:Gejzer, Wodospad:Fontanna, Pustynia:Sawanna, Lodowiec:Góra lodowa, Piorun:Grzmot, Śnieg:Grad, Tornado:Huragan, Jaskinia:Kopalnia, Wyspa:Półwysep, Księżyc:Słońce, Gwiazda:Kometa, Mgła:Dym, Rzeka:Strumień, Jezioro:Staw, Burza:Ulewa',
+  'Muzyka': 'Gitara:Ukulele, Fortepian:Organy, Skrzypce:Wiolonczela, Perkusja:Tamburyn, Trąbka:Puzon, Flet:Klarnet, Harfa:Lira, Akordeon:Harmonijka, Saksofon:Obój, Mikrofon:Megafon, Koncert:Festiwal, Chór:Orkiestra, Słuchawki:Głośnik, Karaoke:Dyskoteka',
+  'Szkoła i uczelnia': 'Tablica:Flipchart, Kreda:Marker, Egzamin:Kolokwium, Wykład:Ćwiczenia, Dziekanat:Sekretariat, Stypendium:Nagroda, Plecak:Torba, Kalkulator:Liczydło, Podręcznik:Zeszyt, Akademik:Internat, Sesja:Poprawka, Dyplom:Certyfikat, Przerwa:Okienko, Linijka:Ekierka, Matematyka:Fizyka, Promotor:Recenzent',
+  'Technologia': 'Smartfon:Tablet, Laptop:Komputer stacjonarny, Drukarka:Skaner, Hasło:PIN, Wi-Fi:Bluetooth, Mysz:Touchpad, Klawiatura:Pilot, E-mail:SMS, Aplikacja:Strona internetowa, Wirus:Spam, Selfie:Zdjęcie grupowe, Ładowarka:Powerbank, Gra komputerowa:Gra planszowa, Pendrive:Chmura, Robot:Dron'
+};
+function starter_() {
+  var rows = [];
+  Object.keys(STARTER).forEach(function (cat) {
+    STARTER[cat].split(',').forEach(function (it) {
+      var p = it.split(':'), w = clean_(p[0], 60); if (!w) return;
+      rows.push([cat, w, (p[1] || '').split('/').map(function (x) { return clean_(x, 60); }).filter(String).join('; '), 'TAK']);
+    });
+  });
+  return rows;
+}

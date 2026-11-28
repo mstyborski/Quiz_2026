@@ -1,9 +1,11 @@
 // Lokalny mock Google Apps Script: uruchamia prawdziwy v2/apps_script.gs w Node
 // na arkuszu w pamięci i serwuje v2/index.html z podmienionym SCRIPT_URL.
 // Użycie: node tests/server.js [port]   (dane startowe: tests/fixture.json)
+// Q Impo: GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788   → http://localhost:8788/impo/
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), PORT = Number(process.argv[2]) || 8787;
+const GS = process.env.GS || 'v2/apps_script.gs', FIX = process.env.FIX || path.join(__dirname, 'fixture.json');
 
 // ---------- arkusz w pamięci ----------
 function colNum(s) { let n = 0; for (const ch of s) n = n * 26 + ch.charCodeAt(0) - 64; return n; }
@@ -51,7 +53,7 @@ function makeEnv(fx) {
   const stats = { answerPosts: 0, failNext: 0 };
   const env = {
     SpreadsheetApp: { flush() {}, getActive: () => ss, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; } }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; }, getKeys: () => Object.keys(props) }) },
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache[k]; if (!e || e.t < Date.now()) return null; return e.v; },
       put: (k, v, s) => { cache[k] = { v: String(v), t: Date.now() + (s || 600) * 1000 }; },
@@ -70,10 +72,10 @@ function makeEnv(fx) {
 
 let env;
 function load() {
-  const fx = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixture.json'), 'utf8'));
+  const fx = JSON.parse(fs.readFileSync(FIX, 'utf8'));
   env = makeEnv(fx);
   vm.createContext(env);
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'v2', 'apps_script.gs'), 'utf8'), env, { filename: 'apps_script.gs' });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, GS), 'utf8'), env, { filename: GS });
 }
 load();
 
@@ -104,7 +106,7 @@ http.createServer((req, res) => {
   if (u.pathname === '/__fail') { env.__stats.failNext = Number(u.searchParams.get('n')) || 1; sendJson(res, { ok: 1 }); return; }
   if (u.pathname === '/__set') { // ?label=..&value=..
     const s = env.__ss.getSheetByName('Sterowanie'); s.d.forEach(r => { if (r[0] === u.searchParams.get('label')) r[1] = u.searchParams.get('value'); }); sendJson(res, { ok: 1 }); return; }
-  let f = u.pathname === '/' ? '/v2/index.html' : u.pathname;
+  let f = u.pathname === '/' ? '/' + path.dirname(GS) + '/index.html' : u.pathname;
   if (f.endsWith('/')) f += 'index.html';
   const fp = path.join(ROOT, f);
   if (!fp.startsWith(ROOT) || !fs.existsSync(fp)) { res.writeHead(404); res.end(); return; }
@@ -112,4 +114,4 @@ http.createServer((req, res) => {
   if (fp.endsWith('.html')) { txt = String(txt).replace(/var SCRIPT_URL="[^"]*"/, 'var SCRIPT_URL="/exec"'); res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); res.end(txt); return; }
   const ct = { '.svg': 'image/svg+xml', '.png': 'image/png', '.js': 'text/javascript' }[path.extname(fp)];
   res.writeHead(200, ct ? { 'Content-Type': ct } : {}); res.end(txt);
-}).listen(PORT, () => console.log('mock na http://localhost:' + PORT + '/v2/'));
+}).listen(PORT, () => console.log('mock na http://localhost:' + PORT + '/' + path.dirname(GS) + '/'));

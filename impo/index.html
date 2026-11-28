@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0F2A43">
+<title>Q Impo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--hostbar:#0b1e31;--ok:#6FD08C;--bad:#FF9A8A;--pick:#FFFFFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 90px}
+.host .wrap,.admin .wrap{max-width:1240px;padding:24px 32px 110px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.big{font-size:clamp(26px,6vw,46px);line-height:1.15;font-weight:700}
+.sub{color:var(--muted);font-size:18px;line-height:1.45;margin:12px 0 0}
+button,input,select,textarea{font:inherit}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn.ghost{background:var(--card);color:var(--text)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:20px;margin:18px 0}
+input.code{text-transform:uppercase;letter-spacing:.3em;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:30px;text-align:center}
+.msg{background:var(--card);border-radius:16px;padding:20px 22px;font-size:18px;line-height:1.5;margin-top:20px}
+.bad{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{background:var(--card);border-radius:999px;padding:8px 14px;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.chip.me{outline:2px solid var(--accent)}
+.panel .chip{background:var(--bg)}
+.chip .x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0 0 0 2px}
+.chip .x:hover{color:var(--bad)}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand .bt{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:13px;font-weight:400;font-family:Inter,Arial,sans-serif}
+.amark{width:48px;height:48px;flex:none;border-radius:11px;box-shadow:0 0 0 1px var(--border)}
+.amark.big{width:84px;height:84px;border-radius:19px}
+.timer{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--accent);font-size:44px;font-variant-numeric:tabular-nums}
+.timer.out{color:var(--bad)}
+/* Karta z hasłem na telefonie */
+.card{position:relative;display:block;width:100%;border:0;border-radius:22px;min-height:46vh;margin-top:18px;padding:28px 22px;cursor:pointer;color:var(--text);background:var(--card);text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.card.cover{background:repeating-linear-gradient(135deg,var(--card) 0 22px,var(--bar) 22px 44px)}
+.card .in{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:calc(46vh - 56px);gap:14px}
+.card .lbl{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card .word{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(34px,11vw,64px);line-height:1.1;word-break:break-word}
+.card .hint{font-size:20px;color:var(--muted)}
+.card .hint b{color:var(--text)}
+.card.imp{background:#5A1E24;box-shadow:inset 0 0 0 4px var(--bad)}
+.card.imp .word{color:#FFD9D2}
+.card .tap{font-size:20px;font-weight:700;background:var(--bg);border-radius:14px;padding:14px 20px}
+.card .tip{font-size:14px;color:var(--muted)}
+/* Ekran prowadzącego */
+.hgrid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:28px;align-items:start;margin-top:8px}
+.panel{background:var(--card);border-radius:18px;padding:20px}
+.panel h2{font-size:20px;margin:0 0 6px}
+.qr{background:#fff;padding:14px;border-radius:14px;display:inline-block;line-height:0}
+.gcode{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:54px;letter-spacing:.18em;margin:10px 0 0}
+.glink{font-size:14px;color:var(--muted);word-break:break-all;margin-top:6px}
+.opt{margin-top:16px}
+.opt .alab{margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--bg);color:var(--text);border:2px solid var(--border);border-radius:10px;padding:8px 12px;font-size:15px;font-weight:600;cursor:pointer}
+.seg button.on{border-color:var(--accent);background:var(--accent);color:var(--btntext)}
+.seg button small{font-weight:400;opacity:.8;margin-left:4px}
+.step{display:inline-flex;align-items:center;gap:0;border:2px solid var(--border);border-radius:12px;overflow:hidden}
+.step button{background:var(--bg);color:var(--text);border:0;width:44px;height:42px;font-size:22px;cursor:pointer}
+.step span{min-width:52px;text-align:center;font-size:22px;font-weight:700}
+.warn{color:var(--bad);font-size:14px;margin-top:6px}
+.stage{text-align:center;padding:4vh 0 2vh}
+.stage .timer{font-size:clamp(80px,18vh,180px);line-height:1}
+.stage .big{font-size:clamp(28px,5vh,52px)}
+.reveal{font-size:clamp(34px,7vh,72px);font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--accent);margin:10px 0}
+.minqr{position:fixed;right:20px;top:20px;background:#fff;padding:8px;border-radius:10px;line-height:0;text-align:center}
+.minqr div{font:700 16px/1.2 'Space Grotesk',Arial,sans-serif;color:#0F2A43;margin-top:6px;letter-spacing:.15em}
+.hbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:flex-end;background:var(--hostbar);padding:10px 16px;flex-wrap:wrap;z-index:5}
+.hbar .btn{font-size:16px;padding:11px 16px}
+.hbar .sp{margin-right:auto;color:var(--muted);font-size:15px}
+/* Panel haseł (#admin) */
+.ahead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.abrand,.alogin{display:flex;align-items:center;gap:16px}
+.alinks{display:flex;gap:8px;flex-wrap:wrap}
+.alinks .btn{font-size:15px;padding:10px 14px}
+.atabs{display:flex;gap:4px;margin:20px 0 18px;border-bottom:2px solid var(--border)}
+.atab{background:none;border:0;color:var(--muted);font-weight:700;font-size:17px;padding:10px 18px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.atab.on{color:var(--text);border-bottom-color:var(--accent)}
+.acard{background:var(--card);border-radius:16px;padding:18px}
+.alab{display:block;font-size:14px;color:var(--muted);margin:0 0 5px;font-weight:600}
+.ain{width:100%;padding:10px 12px;border-radius:10px;border:2px solid var(--border);background:var(--bg);color:var(--text);font-size:16px}
+.ain:focus{outline:none;border-color:var(--accent)}
+textarea.ain{resize:vertical;min-height:160px}
+.abar{display:grid;grid-template-columns:minmax(170px,240px) minmax(130px,170px) 1fr auto auto;gap:10px;align-items:center}
+.abar .btn{font-size:15px;padding:10px 14px;white-space:nowrap}
+.ainfo{font-size:15px;color:var(--muted);margin:12px 0 0}
+#wlist{margin-top:12px;display:grid;gap:6px}
+.wrow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}
+.wrow.off{opacity:.55}
+.wbody{cursor:pointer;min-width:0}
+.wcat{color:var(--accent);font-size:13px;font-weight:600}
+.wword{font-size:17px;font-weight:700}
+.walt{font-size:14px;color:var(--muted)}
+.ib{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px;line-height:1}
+.ib:hover{border-color:var(--accent)}.ib.del:hover{border-color:var(--bad);color:var(--bad)}
+.sw{position:relative;display:inline-block;width:46px;height:26px;cursor:pointer;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--border);border-radius:13px;transition:.2s}
+.sw span:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(20px)}
+.sw input:focus-visible+span{outline:2px solid var(--accent)}
+.swl{display:flex;align-items:center;gap:10px;font-size:16px;cursor:pointer}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.afield{margin-bottom:14px}
+.aover{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:flex-start;justify-content:center;padding:6vh 12px;overflow:auto;z-index:20}
+.amodal{background:var(--card);border-radius:18px;padding:20px 22px;width:min(620px,100%);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.amodal h2{font-size:22px;margin-bottom:14px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
+.toast.bad{background:var(--bad)}
+body.busy{cursor:progress}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.host .wrap,.admin .wrap{padding:20px 16px 120px}.minqr{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Adres wdrożenia Apps Script z pliku impo/apps_script.gs (osobny projekt, nie quizowy). */
+var SCRIPT_URL="";
+var BRAND="Q Impo",QT=BRAND;
+var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#BFD4E8",hostbar:"#E4E0D6",ok:"#1E7B46",bad:"#B3261E",pick:"#111111"},
+"Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",hostbar:"#111315",ok:"#7BE08F",bad:"#FF9A8A"},
+"Bordo i złoto":{bg:"#3A0F1E",card:"#541A2D",text:"#F8EFE0",muted:"#E3CFC0",accent:"#E7B84B",btn:"#E7B84B",btntext:"#3A0F1E",border:"#8A4A5E",bar:"#7A2A45",hostbar:"#260A14",ok:"#8EDC9E",bad:"#FFA79A"},
+"Zielony las":{bg:"#10301F",card:"#1A4A31",text:"#F1F4EA",muted:"#CADBCB",accent:"#F2B35E",btn:"#F2B35E",btntext:"#10301F",border:"#4F7A5E",bar:"#2E6B4A",hostbar:"#0A2014",ok:"#8EE0A0",bad:"#FFA79A"},
+"Fiolet":{bg:"#24143F",card:"#36215C",text:"#F5F0FA",muted:"#D5C9E6",accent:"#FF9FD0",btn:"#FF9FD0",btntext:"#24143F",border:"#6F5A99",bar:"#563A8C",hostbar:"#170C2B",ok:"#8EE0A8",bad:"#FFA79A"},
+"Granat i czerwień":{bg:"#0B1F3A",card:"#14325A",text:"#F4F4F6",muted:"#C7D2E0",accent:"#FF6B6B",btn:"#E63946",btntext:"#FFFFFF",border:"#476A96",bar:"#2B5A94",hostbar:"#07152A",ok:"#6FD08C",bad:"#FFB3A8"}};
+var palKey="";
+function applyPal(n){if(n===palKey)return;palKey=n;var p=PAL[n]||{},r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
+var IMARK='<svg class="amark" role="img" aria-label="Logo Q Impo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M9 27 C15 22 23 23 31 27 C39 23 47 22 53 27 C52 34 46 37 40 35 C36 34 33 32 31 32 C29 32 26 34 22 35 C16 37 10 34 9 27 Z" fill="#E8742B"/><ellipse cx="22" cy="29.5" rx="3.6" ry="2.4" fill="#0F2A43"/><ellipse cx="40" cy="29.5" rx="3.6" ry="2.4" fill="#0F2A43"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
+var app=document.getElementById("app");
+
+/* ---------- Narzędzia ---------- */
+function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function show(h){app.innerHTML='<div class="wrap">'+h+'</div>'}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem("impo_"+k)||"";localStorage.setItem("impo_"+k,v)}catch(e){return ""}}
+function tok(){var t=ls("tok");if(!t){t=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36);ls("tok",t)}return t}
+function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function base(){return location.href.split("#")[0].split("?")[0]}
+function joinUrl(code){return base()+"?g="+code}
+function qr(el,text,size){if(el&&window.QRCode)new QRCode(el,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
+function setTitle(v){document.title=BRAND+(v?" · "+v:"")}
+function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z rodziny Q")+'</small></div></div>'}
+function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
+function theme(d){if(!d)return;if(d.title){QT=d.title}applyPal(d.palette||"")}
+function plOs(n){var d=n%10,s=n%100;return n===1?"osoba":(d>=2&&d<=4&&(s<12||s>14))?"osoby":"osób"}
+function mmss(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+var OFF=0;
+function left(d){return d.time?d.time*60-(Date.now()+OFF-d.at)/1000:null}
+var tickers=[];function every(ms,f){tickers.push(setInterval(f,ms))}
+function code4(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}
+
+/* ---------- Gracz ---------- */
+function player(code){
+ setTitle("Gra");
+ var st=null,sig="",shown={},busy=false,errN=0;
+ if(!code){codeScreen("");return}
+ function codeScreen(msg){
+  show(brand()+'<p class="eyebrow">Dołącz do gry</p><h1 class="big">Wpisz kod gry</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="name code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD" value="'+esc(code||"")+'">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button><p class="sub" style="font-size:14px;margin-top:28px"><a href="#host" style="color:var(--muted)">Jestem prowadzącym →</a></p>');
+  var i=$("gc");i.focus();function go(){var c=code4(i.value);if(c.length<4){i.focus();return}location.href=joinUrl(c)}$("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+ function nameScreen(err){
+  var nm=ls("name");
+  show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Podaj pseudonim</h1><p class="sub">Bez logowania. Każdy zobaczy na telefonie tajne hasło, z wyjątkiem impostora.</p><input class="name" id="nm" maxlength="20" autocomplete="nickname" placeholder="Twój pseudonim" value="'+esc(nm)+'">'+(err?'<p class="bad">'+esc(err)+'</p>':'')+'<button class="btn wide" id="go">Dołącz</button>');
+  var i=$("nm");if(!nm)i.focus();
+  function go(){var v=i.value.replace(/\s+/g," ").trim().slice(0,20);if(!v){i.focus();return}var b=$("go");b.disabled=true;
+   postJ({type:"join",g:code,tok:tok(),name:v}).then(function(d){if(!d.ok){if(d.error==="nogame"){gone();return}nameScreen(d.error||"Nie udało się dołączyć.");$("nm").value=v;return}ls("name",v);take(d)}).catch(function(){b.disabled=false;toast("Brak połączenia. Spróbuj ponownie.",1)})}
+  $("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+ function gone(){st=null;sig="gone";show(brand()+'<p class="eyebrow">Gra '+esc(code)+'</p><h1 class="big">Nie ma takiej gry</h1><div class="msg">Gra o tym kodzie nie istnieje albo prowadzący już ją zakończył.</div><p style="margin-top:20px"><a class="btn" href="'+esc(base())+'">Wpisz inny kod</a></p>')}
+ function take(d){theme(d);OFF=d.now-Date.now();st=d;draw()}
+ function draw(){
+  var d=st,m=d.me||{};
+  if(!m.joined){if(sig!=="name"){sig="name";nameScreen()}return}
+  var s=JSON.stringify([d.phase,d.round,d.names,m,d.rev,d.start,d.time,!!shown[d.round]]);if(s===sig)return;sig=s;
+  var head='<p class="eyebrow">'+esc(QT)+' · gra '+esc(d.code)+(d.round?' · runda '+d.round:'')+'</p>';
+  if(d.phase==="lobby"){
+   show(brand()+head+'<h1 class="big">Jesteś w grze, '+esc(m.name)+'!</h1><div class="msg">Czekamy, aż prowadzący rozda hasła. Nie zamykaj tej strony.</div><p class="sub">W grze: '+d.names.length+' '+plOs(d.names.length)+'</p><div class="chips">'+d.names.map(function(n){return'<span class="chip'+(n===m.name?' me':'')+'">'+esc(n)+'</span>'}).join("")+'</div><p style="margin-top:28px"><button class="btn ghost" id="lv">Opuść grę</button></p>');
+   $("lv").onclick=leave;return}
+  if(d.phase==="play"&&!m.inRound){show(brand()+head+'<h1 class="big">Runda trwa</h1><div class="msg">Dołączyłeś w trakcie rundy. Hasło dostaniesz w następnej.</div>');return}
+  if(d.phase==="play"){
+   var open=!!shown[d.round],imp=m.role==="imp",inner;
+   if(!open)inner='<span class="lbl">Twoje hasło</span><span class="tap">Dotknij, aby zobaczyć</span><span class="tip">Upewnij się, że nikt nie patrzy na ekran.</span>';
+   else if(imp)inner='<span class="lbl">Twoja rola</span><span class="word">Jesteś impostorem</span>'+(m.cat?'<span class="hint">Kategoria: <b>'+esc(m.cat)+'</b></span>':'<span class="hint">Nie znasz kategorii.</span>')+(m.hint?'<span class="hint">Podpowiedź: <b>'+esc(m.hint)+'</b></span>':'')+(m.mates?'<span class="hint">W tej rundzie jest więcej niż jeden impostor.</span>':'')+'<span class="tip">Dotknij, aby zakryć.</span>';
+   else inner='<span class="lbl">Twoje hasło</span><span class="word">'+esc(m.word)+'</span>'+(m.cat?'<span class="hint">Kategoria: <b>'+esc(m.cat)+'</b></span>':'')+'<span class="tip">Dotknij, aby zakryć.</span>';
+   show(head+'<div class="row" style="justify-content:space-between"><div><p class="sub" style="margin:0">Zaczyna: <b>'+esc(d.start)+'</b></p></div>'+(d.time?'<div class="timer" id="tm"></div>':'')+'</div><button class="card'+(open?(imp?' imp':''):' cover')+'" id="card"><span class="in">'+inner+'</span></button><p class="sub" style="font-size:15px">Opisujcie hasło po kolei jednym słowem, tak żeby impostor się nie domyślił. Potem głosujcie, kto nim jest.</p>');
+   $("card").onclick=function(){shown[d.round]=!shown[d.round];draw()};tm();return}
+  if(d.phase==="reveal"){var r=d.rev||{},one=r.imps&&r.imps.length===1;
+   show(brand()+head+'<p class="eyebrow" style="color:var(--muted)">'+(one?'Impostorem był(a)':'Impostorami byli')+'</p><div class="reveal" style="font-size:clamp(32px,10vw,56px)">'+esc((r.imps||[]).join(", "))+'</div><div class="msg">Hasło: <b>'+esc(r.word)+'</b> <span style="color:var(--muted)">('+esc(r.cat)+')</span>'+(r.hint&&r.clue!=="none"?'<br>Impostor '+(r.clue==="under"?'dostał hasło':'dostał podpowiedź')+': <b>'+esc(r.hint)+'</b>':'')+'</div>'+(m.inRound?'<p class="sub">'+(m.wasImp?'<span class="bad">Byłeś impostorem.</span>':'Byłeś w drużynie znającej hasło.')+'</p>':'')+'<p class="sub">Za chwilę prowadzący rozda kolejną rundę.</p>');return}
+ }
+ function tm(){var e=$("tm");if(!e||!st||st.phase!=="play")return;var l=left(st);if(l===null)return;e.textContent=mmss(l);e.className="timer"+(l<=0?" out":"")}
+ function leave(){if(!confirm("Opuścić grę?"))return;postJ({type:"leave",g:code,tok:tok()}).catch(function(){});location.href=base()}
+ function poll(){if(busy)return;busy=true;get("action=state&g="+encodeURIComponent(code)+"&tok="+tok()).then(function(d){busy=false;errN=0;if(!d.ok){theme(d);if(d.error==="nogame")gone();return}take(d)}).catch(function(){busy=false;if(++errN===4)toast("Problem z połączeniem. Próbuję dalej…",1)})}
+ show(brand()+'<p class="sub">Łączenie z grą '+esc(code)+'…</p>');
+ poll();every(2500,function(){if(sig!=="gone"&&!(st&&!st.me.joined))poll()});every(250,tm);
+}
+
+/* ---------- Logowanie prowadzącego ---------- */
+function pinLogin(title,cb,msg){
+ show('<div class="alogin">'+IMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+esc(QT)+'</p><h1 class="big">'+esc(title)+'</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" autocomplete="current-password"><button class="btn wide" id="ago" style="margin-top:14px">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
+ var i=$("apin");i.focus();function go(){var p=i.value.trim();if(!p)return;$("ago").disabled=true;postJ({type:"host",cmd:"check",pin:p}).then(function(d){if(!d.ok){pinLogin(title,cb,d.error==="pin"?"Nieprawidłowy PIN.":d.error);return}ls("pin",p);cb(p)}).catch(function(){pinLogin(title,cb,"Brak połączenia z serwerem.")})}
+ $("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+
+/* ---------- Ekran prowadzącego ---------- */
+function hostPage(code){
+ document.body.className="host";setTitle("Ekran prowadzącego");
+ var pin=ls("pin"),st=null,sig="",O=null,cats=null,saveT=null,busy=false;
+ function api(o){o.type="host";o.pin=pin;return postJ(o).then(function(d){if(!d.ok&&d.error==="pin"){ls("pin","");pinLogin("Ekran prowadzącego",function(p){pin=p;start()},"Sesja wygasła. Zaloguj się ponownie.")}return d})}
+ function start(){if(!code)home();else{loadCats();poll()}}
+ function home(){
+  var last=ls("hostg");
+  show(brand("Ekran prowadzącego")+'<h1 class="big">Nowa gra Impostor</h1><p class="sub">Utworzysz grę z kodem i kodem QR. Gracze dołączają z telefonów, a ty rozdajesz hasła z tego ekranu.</p><p style="margin-top:22px" class="row"><button class="btn" id="new">Utwórz grę</button>'+(last?'<a class="btn ghost" href="#host/'+esc(last)+'">Wróć do gry '+esc(last)+'</a>':'')+'<a class="btn ghost" href="#admin">Baza haseł</a></p>');
+  $("new").onclick=function(){this.disabled=true;api({cmd:"create"}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);home();return}ls("hostg",d.code);location.hash="host/"+d.code}).catch(function(){toast("Brak połączenia z serwerem.",1);home()})}}
+ function loadCats(){get("action=cats").then(function(d){cats=d.cats||[];sig="";draw()}).catch(function(){})}
+ function poll(){if(busy)return;busy=true;get("action=hstate&g="+encodeURIComponent(code)).then(function(d){busy=false;if(!d.ok){theme(d);if(d.error==="nogame")ended();return}theme(d);OFF=d.now-Date.now();st=d;if(!O)O=JSON.parse(JSON.stringify(d.opt));draw()}).catch(function(){busy=false})}
+ function ended(){st=null;sig="end";if(ls("hostg")===code)ls("hostg","");show(brand("Ekran prowadzącego")+'<h1 class="big">Gra '+esc(code)+' jest zakończona</h1><p style="margin-top:20px"><a class="btn" href="#host">Nowa gra</a></p>')}
+ function maxImp(n){return Math.max(1,Math.floor((n-1)/2))}
+ function optsHtml(){var n=st.names.length,mx=maxImp(n);
+  var h='<div class="panel" style="margin-top:20px"><h2>Ustawienia rundy</h2>';
+  h+='<div class="opt"><span class="alab">Kategorie</span><div class="seg" id="ocat"><button data-c="" class="'+(O.cats.length?"":"on")+'">Wszystkie</button>'+(cats||[]).filter(function(c){return c.n>0}).map(function(c){return'<button data-c="'+esc(c.name)+'" class="'+(O.cats.indexOf(c.name)>=0?"on":"")+'">'+esc(c.name)+'<small>'+c.n+'</small></button>'}).join("")+'</div>'+(cats===null?'<p class="ainfo">Wczytywanie kategorii…</p>':'')+'</div>';
+  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Liczba impostorów</span><div class="step"><button id="im-">−</button><span>'+O.imp+'</span><button id="im+">+</button></div>'+(n>=3&&O.imp>mx?'<div class="warn">Przy '+n+' graczach najwyżej '+mx+'.</div>':'')+'</div>';
+  h+='<div class="opt"><span class="alab">Czas rundy</span><div class="seg" id="otime">'+[0,1,2,3,5,7,10].map(function(t){return'<button data-t="'+t+'" class="'+(O.time===t?"on":"")+'">'+(t?t+" min":"bez limitu")+'</button>'}).join("")+'</div></div></div>';
+  h+='<div class="row" style="gap:28px;align-items:flex-start"><div class="opt"><span class="alab">Impostor dostaje</span><div class="seg" id="oclue">'+[["none","nic"],["hint","podpowiedź (podobne hasło)"],["under","podobne hasło, ale nie wie, że jest impostorem"]].map(function(c){return'<button data-v="'+c[0]+'" class="'+(O.clue===c[0]?"on":"")+'">'+c[1]+'</button>'}).join("")+'</div></div>';
+  h+='<div class="opt"><span class="alab">Kategoria dla impostora</span><label class="swl"><span class="sw"><input type="checkbox" id="oshow"'+(O.showCat?" checked":"")+(O.clue==="under"?" disabled":"")+'><span></span></span>'+(O.clue==="under"?'widzi (w trybie Tajniak zawsze)':'impostor widzi kategorię')+'</label></div></div>';
+  return h+'</div>'}
+ function wireOpts(){
+  Array.prototype.forEach.call(document.querySelectorAll("#ocat button"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(!c)O.cats=[];else{var k=O.cats.indexOf(c);if(k>=0)O.cats.splice(k,1);else O.cats.push(c)}changed()}});
+  Array.prototype.forEach.call(document.querySelectorAll("#otime button"),function(b){b.onclick=function(){O.time=+b.getAttribute("data-t");changed()}});
+  Array.prototype.forEach.call(document.querySelectorAll("#oclue button"),function(b){b.onclick=function(){O.clue=b.getAttribute("data-v");changed()}});
+  $("im-").onclick=function(){if(O.imp>1){O.imp--;changed()}};$("im+").onclick=function(){if(O.imp<9){O.imp++;changed()}};
+  var sh=$("oshow");if(sh)sh.onchange=function(){O.showCat=sh.checked;changed()}}
+ function changed(){sig="";draw();clearTimeout(saveT);saveT=setTimeout(function(){api({cmd:"opts",g:code,opt:O}).catch(function(){})},700)}
+ function playersHtml(){var n=st.names.length;return'<div class="panel"><h2>Gracze: '+n+'</h2>'+(n?'<div class="chips">'+st.names.map(function(x){return'<span class="chip">'+esc(x)+'<button class="x" data-n="'+esc(x)+'" title="Usuń gracza">×</button></span>'}).join("")+'</div>':'<p class="sub">Czekamy na pierwszych graczy. Prowadzący też może grać: wystarczy zeskanować kod telefonem.</p>')+(n<3?'<p class="ainfo">Do gry potrzeba co najmniej 3 osób.</p>':'')+'</div>'}
+ function joinHtml(){return'<div class="panel" style="text-align:center"><p class="eyebrow">Zeskanuj i dołącz</p><div class="qr" id="qr"></div><div class="gcode">'+esc(code)+'</div><div class="glink">'+esc(joinUrl(code))+'</div><p style="margin-top:12px"><button class="btn ghost" id="cp" style="font-size:15px;padding:10px 14px">Kopiuj link do wysłania</button></p></div>'}
+ function bar(){var p=st.phase;return'<div class="hbar"><span class="sp">Gra '+esc(code)+(st.round?' · runda '+st.round:'')+'</span>'+(p==="play"?'<button class="btn ghost" id="blob">Przerwij rundę</button><button class="btn" id="brev">Odkryj impostora</button>':'<button class="btn" id="bdeal">'+(p==="reveal"?'Kolejna runda':'Rozdaj hasła')+'</button>')+'<a class="btn ghost" href="#admin" target="_blank">Baza haseł ↗</a><button class="btn ghost" id="bend">Zakończ grę</button></div>'}
+ function draw(){if(!st)return;var d=st;
+  var s=JSON.stringify([d.phase,d.round,d.names,d.rev,d.start,d.time,O,cats&&cats.length]);if(s===sig)return;sig=s;
+  var h=brand("Ekran prowadzącego · gra "+code);
+  if(d.phase==="play"){
+   h+='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">Runda '+d.round+' · w grze '+d.nin+' '+plOs(d.nin)+'</p>'+(d.time?'<div class="timer" id="tm"></div>':'<div class="big" style="margin:3vh 0">Bez limitu czasu</div>')+'<h1 class="big" style="margin-top:3vh">Zaczyna: '+esc(d.start)+'</h1><p class="sub" id="tmsg">Każdy po kolei mówi jedno słowo związane z hasłem. Potem głosujecie, kto jest impostorem.</p><p class="sub">Kategorie: '+esc(d.dopt.cats.length?d.dopt.cats.join(", "):"wszystkie")+' · impostorów: '+d.dopt.imp+'</p></div>';
+  }else{
+   if(d.phase==="reveal"){var r=d.rev||{},one=r.imps&&r.imps.length===1;h+='<div class="panel" style="text-align:center;margin-bottom:20px"><p class="eyebrow">Runda '+d.round+' · '+(one?'impostorem był(a)':'impostorami byli')+'</p><div class="reveal">'+esc((r.imps||[]).join(", "))+'</div><p class="sub" style="font-size:24px">Hasło: <b style="color:var(--text)">'+esc(r.word)+'</b> ('+esc(r.cat)+')'+(r.hint&&r.clue!=="none"?' · impostor '+(r.clue==="under"?'miał hasło':'miał podpowiedź')+': <b style="color:var(--text)">'+esc(r.hint)+'</b>':'')+'</p></div>'}
+   h+='<div class="hgrid"><div>'+joinHtml()+'</div><div>'+playersHtml()+optsHtml()+'</div></div>';
+  }
+  show(h+bar());
+  var q=$("qr");if(q)qr(q,joinUrl(code),d.phase==="play"?110:240);if(q&&d.phase==="play")q.insertAdjacentHTML("beforeend",'<div>'+esc(code)+'</div>');
+  if(d.phase!=="play"){wireOpts();var cp=$("cp");if(cp)cp.onclick=function(){var t=joinUrl(code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Link skopiowany.")}).catch(function(){prompt("Skopiuj link:",t)})};
+   Array.prototype.forEach.call(document.querySelectorAll(".chip .x"),function(b){b.onclick=function(){var n=b.getAttribute("data-n");if(confirm("Usunąć gracza „"+n+"” z gry?"))cmd({cmd:"kick",name:n})}})}
+  var bd=$("bdeal");if(bd)bd.onclick=function(){clearTimeout(saveT);cmd({cmd:"deal",opt:O})};
+  var br=$("brev");if(br)br.onclick=function(){cmd({cmd:"reveal"})};
+  var bl=$("blob");if(bl)bl.onclick=function(){if(confirm("Przerwać rundę i wrócić do ustawień? Hasło nie zostanie ujawnione."))cmd({cmd:"lobby"})};
+  $("bend").onclick=function(){if(confirm("Zakończyć grę "+code+"? Gracze zobaczą komunikat o końcu gry."))api({cmd:"end",g:code}).then(function(){ended()})};
+  tm()}
+ function cmd(o){o.g=code;document.body.classList.add("busy");Array.prototype.forEach.call(document.querySelectorAll(".hbar .btn"),function(b){b.disabled=true});
+  return api(o).then(function(d){document.body.classList.remove("busy");if(!d.ok){if(d.error!=="pin")toast(d.error==="nogame"?"Gra już nie istnieje.":(d.error||"Błąd"),1);sig="";draw();return}var t=$("toast");if(t)t.style.opacity=0;OFF=d.now-Date.now();st=d;sig="";draw()}).catch(function(){document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1);sig="";draw()})}
+ function tm(){var e=$("tm");if(!e||!st||st.phase!=="play")return;var l=left(st);if(l===null)return;e.textContent=mmss(l);e.className="timer"+(l<=0?" out":"");var m=$("tmsg");if(l<=0&&m&&!m._o){m._o=1;m.innerHTML='<b style="color:var(--bad)">Czas minął!</b> Głosujcie: kto jest impostorem?'}}
+ if(code)ls("hostg",code);
+ every(2000,function(){if(code&&sig!=="end"&&pin)poll()});every(250,tm);
+ if(pin)start();else pinLogin("Ekran prowadzącego",function(p){pin=p;start()});
+}
+
+/* ---------- Baza haseł (#admin) ---------- */
+function adminPage(){
+ document.body.className="admin";setTitle("Baza haseł");
+ var pin=ls("pin"),D=null,tab=ls("admtab")||"w",F={cat:"",st:"",q:""},dirty={},busy=false;
+ function api(o){o.type="admin";o.pin=pin;return postJ(o)}
+ function load(){if(!D)show('<p class="sub">Ładowanie…</p>');api({op:"load"}).then(function(d){if(!d.ok){if(d.error==="pin"){ls("pin","");pinLogin("Baza haseł",function(p){pin=p;load()},"Nieprawidłowy PIN.")}else pinLogin("Baza haseł",function(p){pin=p;load()},d.error);return}take(d);draw()}).catch(function(){if(D)toast("Brak połączenia z serwerem.",1);else pinLogin("Baza haseł",function(p){pin=p;load()},"Brak połączenia z serwerem.")})}
+ function take(d){D=d;theme(d);dirty={}}
+ function run(o){if(busy)return Promise.resolve(false);busy=true;document.body.classList.add("busy");return api(o).then(function(d){busy=false;document.body.classList.remove("busy");if(!d.ok){toast(d.error==="pin"?"Nieprawidłowy PIN.":(d.error||"Błąd"),1);return false}take(d);closeModal();draw();if(d.msg)toast(d.msg);return true}).catch(function(){busy=false;document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1);return false})}
+ function head(){var on=D.words.filter(function(w){return w.on}).length;return'<div class="ahead"><div class="abrand">'+IMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big" style="font-size:clamp(22px,3.2vw,34px)">'+esc(QT)+' · baza haseł</h1></div></div><div class="alinks"><a class="btn ghost" href="#host">Ekran prowadzącego</a><button class="btn ghost" id="arf">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div><p class="ainfo">Haseł: '+D.words.length+' (aktywnych '+on+') w '+D.cats.length+' kategoriach. Hasła możesz też edytować bezpośrednio w arkuszu, w karcie „Hasła”.</p><div class="atabs"><button class="atab'+(tab==="w"?" on":"")+'" data-t="w">Hasła</button><button class="atab'+(tab==="s"?" on":"")+'" data-t="s">Ustawienia</button></div>'}
+ function visible(){var q=F.q.toLowerCase();return D.words.filter(function(w){if(F.cat&&w.cat!==F.cat)return false;if(F.st==="on"&&!w.on)return false;if(F.st==="off"&&w.on)return false;if(q&&(w.word+" "+w.alt.join(" ")).toLowerCase().indexOf(q)<0)return false;return true})}
+ function wordsHtml(){var v=visible();
+  var h='<div class="abar"><select class="ain" id="fcat"><option value="">Wszystkie kategorie</option>'+D.cats.map(function(c){return'<option'+(F.cat===c.name?" selected":"")+' value="'+esc(c.name)+'">'+esc(c.name)+' ('+c.all+')</option>'}).join("")+'</select><select class="ain" id="fst"><option value="">Wszystkie</option><option value="on"'+(F.st==="on"?" selected":"")+'>Włączone</option><option value="off"'+(F.st==="off"?" selected":"")+'>Wyłączone</option></select><input class="ain" id="fq" placeholder="Szukaj hasła…" value="'+esc(F.q)+'"><button class="btn" id="wnew">+ Hasło</button><button class="btn ghost" id="wbulk">+ Wiele haseł</button></div>';
+  if(F.cat){var all=D.words.filter(function(w){return w.cat===F.cat}),allOn=all.every(function(w){return w.on});h+='<p class="ainfo row"><span>Kategoria „'+esc(F.cat)+'”: '+all.length+' haseł.</span><button class="btn ghost" id="cren" style="font-size:14px;padding:7px 12px">Zmień nazwę</button><button class="btn ghost" id="call" style="font-size:14px;padding:7px 12px">'+(allOn?'Wyłącz całą kategorię':'Włącz całą kategorię')+'</button></p>'}
+  h+='<div id="wlist">'+(v.length?v.map(function(w){return'<div class="wrow'+(w.on?'':' off')+'" data-r="'+w.row+'"><label class="sw" title="Aktywne w losowaniu"><input type="checkbox" class="wact"'+(w.on?" checked":"")+'><span></span></label><div class="wbody"><div class="wcat">'+esc(w.cat)+'</div><div class="wword">'+esc(w.word)+'</div>'+(w.alt.length?'<div class="walt">Dla impostora: '+esc(w.alt.join(" · "))+'</div>':'<div class="walt" style="opacity:.7">Bez podobnego hasła: impostor dostanie inne hasło z tej kategorii</div>')+'</div><div class="row" style="gap:6px"><button class="ib" data-a="ed" title="Edytuj">✎</button><button class="ib del" data-a="del" title="Usuń">🗑</button></div></div>'}).join(""):'<div class="msg">Brak haseł spełniających kryteria.</div>')+'</div>';
+  return h}
+ function setHtml(){return'<div class="agrid"><div class="acard">'+D.settings.map(function(o,k){var v=dirty.hasOwnProperty(o.label)?dirty[o.label]:o.value;return'<div class="afield"><label class="alab" for="s'+k+'">'+esc(o.label)+'</label>'+(o.opts?'<select class="ain" id="s'+k+'">'+o.opts.map(function(x){return'<option'+(x===v?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select>':'<input class="ain" id="s'+k+'" value="'+esc(v)+'">')+'</div>'}).join("")+'<button class="btn" id="ssave"'+(Object.keys(dirty).length?'':' disabled')+'>Zapisz ustawienia</button></div><div class="acard"><p class="sub" style="margin:0;font-size:16px">Wartości domyślne obowiązują w nowo tworzonych grach; w trakcie gry prowadzący zmienia je na swoim ekranie. PIN prowadzącego zmienia się w arkuszu (karta „Sterowanie”) albo z menu arkusza „Q Impo”.</p></div></div>'}
+ function draw(){show(head()+(tab==="w"?wordsHtml():setHtml()));wire()}
+ function byRow(r){var x=null;D.words.forEach(function(w){if(w.row===r)x=w});return x}
+ function catList(){return'<datalist id="catl">'+D.cats.map(function(c){return'<option value="'+esc(c.name)+'">'}).join("")+'</datalist>'}
+ function modal(h){closeModal();document.body.insertAdjacentHTML("beforeend",'<div class="aover" id="ov"><div class="amodal">'+h+'</div></div>');$("ov").onclick=function(e){if(e.target.id==="ov")closeModal()};var f=document.querySelector("#ov input,#ov textarea");if(f)f.focus()}
+ function closeModal(){var o=$("ov");if(o)o.remove()}
+ function editor(w){modal('<h2>'+(w?'Edytuj hasło':'Nowe hasło')+'</h2><div class="afield"><label class="alab" for="ecat">Kategoria</label><input class="ain" id="ecat" list="catl" maxlength="40" value="'+esc(w?w.cat:(F.cat||ls("lastcat")))+'">'+catList()+'</div><div class="afield"><label class="alab" for="eword">Hasło</label><input class="ain" id="eword" maxlength="60" value="'+esc(w?w.word:"")+'"></div><div class="afield"><label class="alab" for="ealt">Podobne hasła dla impostora (opcjonalnie, oddziel średnikiem)</label><input class="ain" id="ealt" placeholder="np. Tygrys; Pies" value="'+esc(w?w.alt.join("; "):"")+'"></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="ecan">Anuluj</button><button class="btn" id="esav">Zapisz</button></div>');
+  if(w)$("eword").focus();$("ecan").onclick=closeModal;
+  function sv(){var c=$("ecat").value.trim(),t=$("eword").value.trim();if(!c){$("ecat").focus();return}if(!t){$("eword").focus();return}ls("lastcat",c);run({op:"wsave",row:w?w.row:0,orig:w?w.word:"",cat:c,word:t,alt:$("ealt").value})}
+  $("esav").onclick=sv;Array.prototype.forEach.call(document.querySelectorAll("#ov input"),function(i){i.onkeydown=function(e){if(e.key==="Enter")sv()}})}
+ function bulk(){modal('<h2>Dodaj wiele haseł</h2><div class="afield"><label class="alab" for="bcat">Kategoria (istniejąca lub nowa)</label><input class="ain" id="bcat" list="catl" maxlength="40" value="'+esc(F.cat||ls("lastcat"))+'">'+catList()+'</div><div class="afield"><label class="alab" for="btxt">Jedno hasło w linii; po średniku możesz dopisać podobne hasła</label><textarea class="ain" id="btxt" placeholder="Gdańsk; Gdynia; Sopot&#10;Westerplatte&#10;Żuraw; Brama Wyżynna"></textarea></div><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="bcan">Anuluj</button><button class="btn" id="bsav">Dodaj</button></div>');
+  $("bcan").onclick=closeModal;$("bsav").onclick=function(){var c=$("bcat").value.trim();if(!c){$("bcat").focus();return}ls("lastcat",c);run({op:"wbulk",cat:c,text:$("btxt").value})}}
+ function wire(){
+  Array.prototype.forEach.call(document.querySelectorAll(".atab"),function(b){b.onclick=function(){if(Object.keys(dirty).length&&!confirm("Porzucić niezapisane ustawienia?"))return;dirty={};tab=b.getAttribute("data-t");ls("admtab",tab);draw()}});
+  $("arf").onclick=load;$("aout").onclick=function(){ls("pin","");pin="";D=null;pinLogin("Baza haseł",function(p){pin=p;load()})};
+  if(tab==="s"){D.settings.forEach(function(o,k){var e=$("s"+k);e.oninput=e.onchange=function(){if(e.value===o.value)delete dirty[o.label];else dirty[o.label]=e.value;$("ssave").disabled=!Object.keys(dirty).length;if(o.label==="Paleta kolorów")applyPal(e.value)}});
+   $("ssave").onclick=function(){run({op:"set",changes:Object.keys(dirty).map(function(l){return{label:l,value:dirty[l]}})})};return}
+  $("fcat").onchange=function(){F.cat=this.value;draw()};$("fst").onchange=function(){F.st=this.value;draw()};
+  var fq=$("fq"),ft=null;fq.oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){F.q=v;draw();var e=$("fq");e.focus();e.setSelectionRange(v.length,v.length)},300)};
+  $("wnew").onclick=function(){editor(null)};$("wbulk").onclick=bulk;
+  var cr=$("cren");if(cr)cr.onclick=function(){var n=prompt("Nowa nazwa kategorii „"+F.cat+"”:",F.cat);if(!n||!n.trim()||n.trim()===F.cat)return;var from=F.cat;F.cat=n.trim();run({op:"catrename",from:from,to:n.trim()})};
+  var ca=$("call");if(ca)ca.onclick=function(){var all=D.words.filter(function(w){return w.cat===F.cat}),on=!all.every(function(w){return w.on});run({op:"wactive",on:on,items:all.map(function(w){return{row:w.row,orig:w.word}})})};
+  Array.prototype.forEach.call(document.querySelectorAll(".wrow"),function(rw){var w=byRow(+rw.getAttribute("data-r"));
+   rw.querySelector(".wact").onchange=function(){var on=this.checked;run({op:"wactive",on:on,row:w.row,orig:w.word}).then(function(ok){if(!ok)draw()})};
+   rw.querySelector(".wbody").onclick=function(){editor(w)};
+   rw.querySelector('[data-a="ed"]').onclick=function(){editor(w)};
+   rw.querySelector('[data-a="del"]').onclick=function(){if(confirm("Usunąć hasło „"+w.word+"” ("+w.cat+")?"))run({op:"wdelete",row:w.row,orig:w.word})}})}
+ if(pin)load();else pinLogin("Baza haseł",function(p){pin=p;load()});
+}
+
+/* ---------- Start ---------- */
+function route(){
+ tickers.forEach(clearInterval);tickers=[];document.body.className="";
+ var h=location.hash.replace("#","");
+ if(!SCRIPT_URL){show(brand()+'<h1 class="big">Gra nie jest jeszcze podłączona</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku impo/index.html).</div>');return}
+ if(h==="admin"){adminPage();return}
+ if(h==="host"||h.indexOf("host/")===0){hostPage(code4(h.split("/")[1]||""));return}
+ var m=location.search.match(/[?&]g=([^&]+)/);
+ player(m?code4(decodeURIComponent(m[1])):"");
+}
+if(SCRIPT_URL)get("action=config").then(theme).catch(function(){});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

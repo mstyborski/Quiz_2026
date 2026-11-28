@@ -1,0 +1,143 @@
+# Test gry Q Impo na mocku:
+#   GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788
+#   python3 tests/e2e_impo.py [http://localhost:8788] [katalog_na_zrzuty]
+# Sprawdza: tworzenie gry, dołączanie, rozdanie (dokładnie jeden impostor), odkrycie,
+# tryb Tajniak, limit impostorów, usuwanie gracza, panel haseł (dodawanie pojedyncze i wiele).
+import json, os, re, sys, time, urllib.request, urllib.parse
+from playwright.sync_api import sync_playwright
+
+B = sys.argv[1] if len(sys.argv) > 1 else "http://localhost:8788"
+SHOTS = sys.argv[2] if len(sys.argv) > 2 else ""
+def api(p): return json.loads(urllib.request.urlopen(B + p).read())
+
+results = []
+def check(name, cond):
+    results.append((name, bool(cond))); print(("OK  " if cond else "BŁĄD") + " " + name)
+QRJS = os.environ.get("QRJS", "")   # opcjonalnie lokalna kopia qrcode.min.js (zrzuty z kodem QR bez dostępu do CDN)
+def block_cdn(ctx):
+    def h(r):
+        if QRJS and "qrcode" in r.request.url: r.fulfill(path=QRJS, content_type="text/javascript")
+        else: r.abort()
+    ctx.route(re.compile(r"^https?://(?!localhost|127\.0\.0\.1)"), h)
+def shot(pg, name):
+    if SHOTS: os.makedirs(SHOTS, exist_ok=True); pg.screenshot(path=os.path.join(SHOTS, name + ".png"), full_page=True)
+
+api("/__reset")
+with sync_playwright() as p:
+    br = p.chromium.launch()
+    hctx = br.new_context(viewport={"width": 1366, "height": 860}); block_cdn(hctx)
+    host = hctx.new_page(); host.goto(B + "/impo/#host")
+    host.fill("#apin", "1213"); host.click("#ago")
+    host.click("#new")
+    host.wait_for_function("location.hash.indexOf('host/')===1")
+    code = host.evaluate("location.hash.split('/')[1]")
+    check("utworzono grę z kodem", re.fullmatch(r"[A-Z]{4}", code or ""))
+    host.wait_for_selector(".gcode")
+
+    names = ["Ala", "Bartek", "Celina", "Darek", "Ewa"]
+    pl = {}
+    for nm in names:
+        ctx = br.new_context(viewport={"width": 390, "height": 800}, has_touch=True); block_cdn(ctx)
+        pg = ctx.new_page(); pg.goto(B + "/impo/?g=" + code)
+        pg.fill("#nm", nm); pg.click("#go"); pl[nm] = pg
+    for pg in pl.values(): pg.wait_for_selector("text=Jesteś w grze")
+    shot(pl["Ala"], "1_gracz_lobby")
+    # zajęty pseudonim
+    ctx = br.new_context(viewport={"width": 390, "height": 800}); block_cdn(ctx); dup = ctx.new_page(); dup.goto(B + "/impo/?g=" + code)
+    dup.fill("#nm", "ala"); dup.click("#go"); dup.wait_for_selector("text=zajęty")
+    check("zajęty pseudonim odrzucony", True)
+    host.wait_for_function("document.querySelectorAll('.chip .x').length===5", timeout=8000)
+    check("prowadzący widzi 5 graczy", True)
+    # usunięcie gracza Ewa
+    host.once("dialog", lambda d: d.accept())
+    host.click('.chip .x[data-n="Ewa"]')
+    host.wait_for_function("document.querySelectorAll('.chip .x').length===4", timeout=8000)
+    check("usunięcie gracza", True)
+    pl["Ewa"].wait_for_selector("#nm", timeout=8000)
+    check("usunięty gracz widzi ekran pseudonimu", True)
+    del pl["Ewa"]
+
+    # ustawienia: kategoria Zwierzęta, 2 impostorów (za dużo przy 4), podpowiedź, 3 min
+    host.click('#ocat button[data-c="Zwierzęta"]')
+    host.click("#im\\+")
+    host.wait_for_selector(".warn")
+    check("ostrzeżenie o zbyt wielu impostorach", "najwyżej 1" in host.inner_text(".warn"))
+    shot(host, "2_prowadzacy_lobby")
+    host.click("#bdeal"); host.wait_for_selector(".toast.bad")
+    check("serwer odrzuca 2 impostorów przy 4 graczach", "najwyżej 1" in host.inner_text(".toast"))
+    host.click("#im-"); time.sleep(0.3)
+    host.click("#bdeal"); host.wait_for_selector("#brev")
+    check("rozdanie: ekran rundy z czasem", host.query_selector("#tm") is not None)
+    shot(host, "3_prowadzacy_runda")
+
+    words, imps = {}, []
+    for nm, pg in pl.items():
+        pg.wait_for_selector("#card")
+        if nm == "Ala": shot(pg, "4_gracz_zakryte")
+        pg.click("#card"); time.sleep(0.2)
+        t = pg.inner_text("#card")
+        if "Jesteś impostorem" in t:
+            imps.append(nm); shot(pg, "5_gracz_impostor")
+            check("impostor widzi kategorię i podpowiedź", "Zwierzęta" in t and "Podpowiedź" in t)
+        else:
+            words[nm] = pg.inner_text("#card .word")
+            if len(words) == 1: shot(pg, "5_gracz_haslo")
+    check("dokładnie jeden impostor", len(imps) == 1)
+    check("pozostali mają to samo hasło", len(set(words.values())) == 1 and len(words) == 3)
+    # ponowne dotknięcie zakrywa hasło, odświeżenie stanu go nie odsłania
+    pg = pl[names[0]]; pg.click("#card"); time.sleep(3)
+    check("karta zakryta po ponownym dotknięciu", "Dotknij, aby zobaczyć" in pg.inner_text("#card"))
+
+    host.click("#brev"); host.wait_for_selector(".reveal")
+    check("prowadzący odkrywa impostora", imps[0] in host.inner_text(".reveal"))
+    shot(host, "6_prowadzacy_odkrycie")
+    for nm, pg in pl.items(): pg.wait_for_selector(".reveal", timeout=8000)
+    check("gracze widzą odkrycie", all(imps[0] in pg.inner_text(".reveal") for pg in pl.values()))
+    shot(pl[imps[0]], "7_gracz_odkrycie")
+
+    # tryb Tajniak: wszyscy widzą „Twoje hasło”, jedno hasło inne
+    host.click('#oclue button[data-v="under"]'); time.sleep(0.2)
+    host.click("#bdeal"); host.wait_for_selector("#brev")
+    ws = {}
+    for nm, pg in pl.items():
+        pg.wait_for_selector("text=Runda") ; pg.wait_for_selector("#card.cover", timeout=8000)
+        pg.click("#card"); time.sleep(0.2)
+        t = pg.inner_text("#card"); ws[nm] = pg.inner_text("#card .word")
+        check("Tajniak: " + nm + " nie widzi roli impostora", "impostorem" not in t)
+    vals = list(ws.values())
+    check("Tajniak: dokładnie jedno hasło odmienne", sorted(vals.count(v) for v in set(vals)) == [1, 3])
+    st = api("/exec?action=hstate&g=" + code)
+    check("ekran prowadzącego nie zdradza hasła w trakcie rundy", "rev" not in st and all(v not in json.dumps(st) for v in set(vals)))
+
+    # panel haseł
+    adm = hctx.new_page(); adm.goto(B + "/impo/#admin")
+    adm.wait_for_selector("#wlist")
+    n0 = len(adm.query_selector_all(".wrow"))
+    adm.click("#wnew"); adm.fill("#ecat", "Pomorze"); adm.fill("#eword", "Gdańsk"); adm.fill("#ealt", "Gdynia; Sopot"); adm.click("#esav")
+    adm.wait_for_selector(".toast:not(.bad)")
+    adm.click("#wbulk"); adm.fill("#bcat", "Pomorze"); adm.fill("#btxt", "Westerplatte\nŻuraw; Brama Wyżynna\nGdańsk"); adm.click("#bsav")
+    adm.wait_for_function("document.querySelectorAll('.wrow').length===%d" % (n0 + 3), timeout=8000)
+    check("dodano 3 hasła (powtórzenie pominięte)", "pominięto powtórzenia: 1" in adm.inner_text("#toast"))
+    adm.select_option("#fcat", "Pomorze"); time.sleep(0.3)
+    shot(adm, "8_panel_hasel")
+    sheet = api("/__sheet?n=" + urllib.parse.quote("Hasła"))
+    check("arkusz: Gdańsk z podobnymi", any(r[:3] == ["Pomorze", "Gdańsk", "Gdynia; Sopot"] for r in sheet))
+    # wyłączenie kategorii i rozdanie tylko z niej → błąd
+    adm.click("#call"); adm.wait_for_function("document.querySelectorAll('.wrow.off').length===3", timeout=8000)
+    check("wyłączenie całej kategorii", True)
+    host.click("#brev"); host.wait_for_selector(".reveal")
+    host.click('#ocat button[data-c=""]'); time.sleep(0.2)
+    # kategoria Pomorze nie jest widoczna (0 aktywnych) do czasu odświeżenia listy; sprawdzamy przez API
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "pin": "1213", "cmd": "deal", "g": code, "opt": {"cats": ["Pomorze"]}}).encode(), method="POST")).read())
+    check("brak aktywnych haseł w kategorii → komunikat", r.get("ok") == 0 and "Brak aktywnych" in r.get("error", ""))
+
+    # zakończenie gry
+    host.once("dialog", lambda d: d.accept())
+    host.click("#bend"); host.wait_for_selector("text=jest zakończona")
+    pl["Ala"].wait_for_selector("text=Nie ma takiej gry", timeout=8000)
+    check("po zakończeniu gracze widzą komunikat", True)
+    br.close()
+
+bad = [n for n, ok in results if not ok]
+print("\n%d/%d OK" % (len(results) - len(bad), len(results)))
+sys.exit(1 if bad else 0)
