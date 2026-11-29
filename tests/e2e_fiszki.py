@@ -87,9 +87,9 @@ with sync_playwright() as p:
     if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_talie.png')
     pg.click('.deck [data-i="0"]'); pg.wait_for_selector('#fc')
     ok('1 / 3' in pg.inner_text('.prog'), 'limit nowych kart w sesji (3)')
-    if KATEX: ok(pg.locator('#fc .katex').count() > 0, 'wzór wyrenderowany przez KaTeX')
     # pierwsza: nie wiem (wraca w sesji), potem wiem
     pg.click('#fc'); pg.wait_for_selector('.grade')
+    if KATEX: ok(pg.locator('#fc .back .katex').count() > 0, 'wzór na odwrocie wyrenderowany przez KaTeX')
     if SHOTS: pg.screenshot(path=SHOTS + '/fiszki_karta.png')
     pg.click('[data-r="bad"]')
     # zerwane połączenie przy zapisie: odpowiedzi zostają w kolejce
@@ -110,7 +110,7 @@ with sync_playwright() as p:
     ok('1 / 4' in pg.inner_text('.prog') and 'nauka dowolna' in pg.inner_text('.brand'), 'Ucz się teraz: cała talia mimo braku zaległych powtórek')
     pg.click('#fc'); pg.click('[data-r="ok"]'); pg.click('#ex'); pg.wait_for_selector('.sum'); pg.click('#bk'); pg.wait_for_selector('.deck')
     pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
-    ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') == [1, 2, 2], 'nauka dowolna: wiem nie przesuwa kart')
+    ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') in ([1, 2, 2], [1, 1, 2, 2]), 'nauka dowolna: wiem nie przesuwa kart (nowa karta najwyżej do pudełka 1)')
     # panel prowadzącego
     pg2 = b.new_page(viewport={'width': 1280, 'height': 900})
     pg2.route('https://cdn.jsdelivr.net/**', route); pg2.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())

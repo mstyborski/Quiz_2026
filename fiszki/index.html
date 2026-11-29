@@ -155,7 +155,7 @@ function home(d){
   var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,999);
   h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b>'+(!k.due&&k.next?' · następna powtórka '+fmtDay(k.next):'')+'</div>'+boxesHtml(k.boxes,k.n)+
   '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Ucz się':'Zacznij')+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Ucz się teraz</button></div>'+
-  (todo?'':'<p class="small" style="margin:10px 0 0">Zaplanowane powtórki zrobione. „Ucz się teraz” przechodzi przez całą talię od najsłabszych kart.</p>')+'</div>';
+  (todo?'':'<p class="small" style="margin:10px 0 0">Zaplanowane powtórki zrobione. „Ucz się teraz” przechodzi przez całą talię w losowej kolejności.</p>')+'</div>';
  });
  if(pend.length)h+='<p class="small" style="margin-top:14px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
@@ -166,12 +166,11 @@ function study(deck,mode){
  show(brand(deck)+'<p class="sub">Wczytywanie kart…</p>');
  postJ({type:"load",name:ls("name"),pin:ls("pin"),deck:deck}).then(function(d){
   if(!d.ok){if(d.relogin)logout(d.error);else{toast(d.error||"Błąd",1);home()}return}
-  // Kolejność: zaległe powtórki (od najniższego pudełka), potem nowe karty do limitu sesji
-  var due=shuffle(d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)})).sort(function(a,b){return a.box-b.box});
-  var fresh=d.cards.filter(function(c){return c.box===0}).slice(0,d.newMax);
-  var q=due.concat(fresh),free=mode==="free"||!q.length;
-  // Nauka dowolna: cała talia, najpierw najniższe pudełka (nowe karty między 1 a 2) i najczęstsze pomyłki
-  if(free)q=shuffle(d.cards).sort(function(a,b){return (a.box||1.5)-(b.box||1.5)||b.bad-a.bad});
+  // Kolejność losowa: zaległe powtórki i losowo wybrane nowe karty (do limitu sesji), wymieszane razem
+  var due=d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)});
+  var fresh=shuffle(d.cards.filter(function(c){return c.box===0})).slice(0,d.newMax);
+  var q=shuffle(due.concat(fresh)),free=mode==="free"||!q.length;
+  if(free)q=shuffle(d.cards);   // nauka dowolna: cała talia w losowej kolejności
   run(deck,q,free);
  }).catch(function(){toast("Brak połączenia z serwerem.",1);home()});
 }
@@ -198,8 +197,8 @@ function run(deck,q,free){
   var c=q[i];
   if(!first[c.id]){first[c.id]=r;cnt[r]++;
    var it={id:c.id,r:r,sid:sid};if(free)it.free=1;pend.push(it);savePend();if(pend.length>=5)flush()}
-  // Nieznana karta wraca jeszcze w tej sesji (do 3 razy), ale do serwera trafia tylko pierwsza ocena
-  if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+4,q.length),0,c)}
+  // Nieznana karta wraca jeszcze w tej sesji (do 3 razy, po 3–6 innych kartach), ale do serwera trafia tylko pierwsza ocena
+  if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+3+Math.floor(Math.random()*4),q.length),0,c)}
   i++;flipped=false;hintOn=false;draw();
  }
  function finish(){
