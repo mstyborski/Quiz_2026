@@ -2,6 +2,7 @@
 // na arkuszu w pamięci i serwuje v2/index.html z podmienionym SCRIPT_URL.
 // Użycie: node tests/server.js [port]   (dane startowe: tests/fixture.json)
 // Q Impo: GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788   → http://localhost:8788/impo/
+// Q Fiszki: GS=fiszki/apps_script.gs FIX=tests/fiszki_fixture.json node tests/server.js 8789   → http://localhost:8789/fiszki/
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), PORT = Number(process.argv[2]) || 8787;
@@ -52,7 +53,7 @@ function makeEnv(fx) {
   const ss = new SS(fx), props = {}, cache = {};
   const stats = { answerPosts: 0, failNext: 0 };
   const env = {
-    SpreadsheetApp: { flush() {}, getActive: () => ss, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
+    SpreadsheetApp: { flush() {}, getActive: () => ss, openById: () => ss, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; }, getKeys: () => Object.keys(props) }) },
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache[k]; if (!e || e.t < Date.now()) return null; return e.v; },

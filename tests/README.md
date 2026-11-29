@@ -19,3 +19,10 @@ Pomocnicze adresy mocka: `/__reset`, `/__sheet?n=<karta>`, `/__set?label=..&valu
 GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788   # http://localhost:8788/impo/  (#host, #admin; PIN 1213)
 python3 tests/e2e_impo.py http://localhost:8788 [katalog_na_zrzuty]          # QRJS=<ścieżka do qrcode.min.js> rysuje kody QR bez CDN
 ```
+
+## Q Fiszki
+
+```
+GS=fiszki/apps_script.gs FIX=tests/fiszki_fixture.json node tests/server.js 8789   # http://localhost:8789/fiszki/  (#admin; PIN 1213)
+python3 tests/e2e_fiszki.py http://localhost:8789 [katalog_na_zrzuty]             # KATEX=<katalog katex/dist> renderuje wzory bez CDN
+```

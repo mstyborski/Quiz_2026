@@ -1,0 +1,31 @@
+# Q Fiszki
+
+Nauka z fiszek z rodziny Q. Osobny adres (`/fiszki/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
+
+Adresy: `fiszki/` (uczestnik: pseudonim + PIN), `fiszki/#admin` (prowadzący: postępy i import z quizu).
+
+## Uruchomienie (jednorazowo)
+
+1. Utwórz nowy arkusz Google, np. „Q Fiszki – talie”.
+2. Rozszerzenia → Apps Script, wklej całość `fiszki/apps_script.gs`, zapisz.
+3. Wróć do arkusza i odśwież stronę; w menu „Q Fiszki” wybierz „Przygotuj arkusz i ustaw PIN…”. Powstaną karty Sterowanie, Karty (z przykładową talią RR2), Uczestnicy i Postępy.
+4. Apps Script → Wdróż → Nowe wdrożenie → Aplikacja internetowa; wykonuj jako: ja; dostęp: każdy.
+5. Adres wdrożenia wpisz w `fiszki/index.html` w `var SCRIPT_URL=""`.
+6. Import z quizu: w karcie Sterowanie wklej link do arkusza quizu („Arkusz quizu do importu”). Przy pierwszym imporcie Apps Script poprosi o zgodę na odczyt innych arkuszy.
+
+## Arkusz
+
+**Karty**: Talia | Przód | Tył | Podpowiedź | Aktywne (TAK/NIE) | Id. Id nadaje skrypt; poprawianie treści karty nie kasuje postępów, usunięcie Id tak.
+Wzory: `$…$` w tekście, `$$…$$` jako wzór wyświetlany (KaTeX). Nowa linia w komórce (Ctrl+Enter) jest zachowana.
+
+**Uczestnicy**: konto zakłada się przy pierwszym wejściu; PIN zapisany jako skrót. Reset PIN-u: usuń wiersz uczestnika (postępy w karcie Postępy zostają i wrócą po ponownej rejestracji tym samym pseudonimem).
+
+**Postępy**: wiersz na uczestnika i kartę (pudełko 1–5, data następnej powtórki, liczba odpowiedzi i pomyłek).
+Menu „Odśwież kartę Statystyki” tworzy tabelę uczestnik × talia do wydruku lub dalszej analizy.
+
+## Powtórki (system Leitnera)
+
+„Wiem” przenosi kartę pudełko wyżej, „Nie wiem” do pudełka 1, „Prawie” zostawia w pudełku z powtórką jutro.
+Odstępy pudełek 1–5 ustawia się w Sterowaniu (domyślnie 1, 2, 4, 8, 16 dni). Sesja: najpierw zaległe powtórki, potem nowe karty do limitu.
+Karta oceniona „Nie wiem” wraca jeszcze w tej samej sesji, ale do postępów liczy się tylko pierwsza ocena. Opanowana = pudełko 4–5.
+Odpowiedzi czekają w kolejce w przeglądarce i są wysyłane paczkami, więc brak zasięgu niczego nie gubi.
