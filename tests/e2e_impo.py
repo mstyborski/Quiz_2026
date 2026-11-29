@@ -183,7 +183,37 @@ with sync_playwright() as p:
     shot(pl[names[1]], "13_gracz_glosowanie_online")
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "clue", "g": code, "tok": "x", "word": "a", "t": 8}).encode(), method="POST")).read())
     check("online: po zakończeniu kolejki słowa nie są przyjmowane", r.get("ok") == 0)
-    host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+    host.wait_for_selector(".vcount", timeout=8000)
+    host.once("dialog", lambda d: d.accept()); host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+    # odgadywanie hasła przez impostora (online): najpierw błędnie, potem poprawnie
+    def tokof(pg): return pg.evaluate("localStorage.getItem('impo_tok')")
+    host.click('#oclue button[data-v="hint"]'); time.sleep(0.3)
+    for attempt in ("zle", "dobrze"):
+        host.click("#bdeal"); host.wait_for_selector("#bskip")
+        imp = None
+        for nm, pg in pl.items():
+            pg.wait_for_selector("#card.cover", timeout=8000); pg.click("#card"); time.sleep(0.2)
+            if "Jesteś impostorem" in pg.inner_text("#card"): imp = nm
+            else: word = pg.inner_text("#card .word")
+        crew = [n for n in pl if n != imp]
+        check("odgadywanie (%s): przycisk tylko u impostora" % attempt, pl[imp].query_selector("#gst") is not None and all(pl[n].query_selector("#gst") is None for n in crew))
+        pl[imp].once("dialog", lambda d: d.accept()); pl[imp].click("#gst")
+        pl[imp].wait_for_selector("#gw", timeout=8000)
+        pl[crew[0]].wait_for_selector("text=odgaduje hasło", timeout=8000)
+        host.wait_for_selector("text=odgaduje hasło", timeout=8000)
+        if attempt == "zle": shot(pl[crew[0]], "14_gracz_impostor_odgaduje"); shot(pl[imp], "15_impostor_wpisuje")
+        r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "clue", "g": code, "tok": tokof(pl[crew[0]]), "word": "x", "t": 0}).encode(), method="POST")).read())
+        check("odgadywanie (%s): wypowiedzi wstrzymane" % attempt, r.get("ok") == 0)
+        pl[imp].fill("#gw", "Nietrafione" if attempt == "zle" else word.lower().replace("ż", "z").replace("ó", "o"))
+        pl[imp].press("#gw", "Enter")
+        host.wait_for_selector(".verdict", timeout=8000)
+        v = host.inner_text(".verdict")
+        check("odgadywanie (%s): werdykt" % attempt, ("przegrywa" in v) if attempt == "zle" else ("wygrywa" in v))
+        pl[crew[1]].wait_for_selector(".verdict", timeout=8000)
+        if attempt == "zle": shot(pl[crew[1]], "16_gracz_wynik_odgadywania")
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "guess", "step": "start", "g": code, "tok": tokof(pl[imp])}).encode(), method="POST")).read())
+    check("po odkryciu nie można ponownie odgadywać", r.get("ok") == 0)
+
     # tryb „aplikacja wskazuje”: przycisk „Gotowe” przekazuje kolejkę
     host.click('#oturn button[data-v="show"]'); time.sleep(0.2); host.click('#olaps button[data-n="1"]'); time.sleep(0.2)
     host.click("#bdeal"); host.wait_for_selector("#bskip")

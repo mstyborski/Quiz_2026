@@ -27,6 +27,11 @@ function nkey_(n) { return String(n).trim().toLowerCase().replace(/\s+/g, ' '); 
 function clean_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
 function rnd_(a) { return a[Math.floor(Math.random() * a.length)]; }
 function shuffle_(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+// Porównanie odpowiedzi: bez wielkości liter, polskich znaków, spacji i interpunkcji
+function norm_(s) {
+  var m = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' };
+  return String(s || '').toLowerCase().replace(/[ąćęłńóśźż]/g, function (c) { return m[c]; }).replace(/[^a-z0-9]/g, '');
+}
 function hash_(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
 
 // ---------- arkusz ----------
@@ -223,7 +228,8 @@ function pub_(g, c) {
     }
   }
   if (g.phase === 'vote' && g.deal) o.voted = votedNames_(g);
-  if (g.phase === 'reveal' && g.deal) { o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue }; if (g.deal.v) o.rev.vote = tally_(g); }
+  if (g.deal && g.deal.gs) o.guesser = names_(g, [g.deal.gs.t])[0];
+  if (g.phase === 'reveal' && g.deal) { o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue }; if (g.deal.v) o.rev.vote = tally_(g); if (g.deal.gs && g.deal.gs.w !== undefined) o.rev.guess = { by: o.guesser, word: g.deal.gs.w, ok: g.deal.gs.ok }; }
   return o;
 }
 // Głosy: g.deal.v[i] = indeks (w g.deal.in) gracza, na którego głosuje i-ty gracz rundy, albo -1
@@ -256,6 +262,8 @@ function me_(g, tok) {
   else if (o.clue === 'under') { m.role = 'crew'; m.word = g.deal.h; m.cat = g.deal.c; }   // nie wie, że jest impostorem
   else { m.role = 'imp'; if (o.showCat) m.cat = g.deal.c; if (o.clue === 'hint' && g.deal.h) m.hint = g.deal.h; m.mates = o.imp > 1 ? 1 : 0; }
   if (g.phase === 'reveal') m.wasImp = imp ? 1 : 0;
+  if (canGuess_(g, tok)) m.canGuess = 1;
+  if (g.phase === 'guess' && g.deal.gs && g.deal.gs.t === tok) m.guessing = 1;
   if (g.deal.v) { var vi = g.deal.v[g.deal.in.indexOf(tok)]; if (vi >= 0) m.vote = names_(g, [g.deal.in[vi]])[0]; }
   return m;
 }
@@ -281,6 +289,7 @@ function doPost(e) {
     if (d.type === 'join') return json_(join_(d, c));
     if (d.type === 'vote') return json_(vote_(d, c));
     if (d.type === 'clue' || d.type === 'next') return json_(clue_(d, c));
+    if (d.type === 'guess') return json_(guess_(d, c));
     if (d.type === 'leave') return json_(withLock_(function () {
       var g = getG_(d.g); if (!g) return { ok: 0, error: 'nogame' };
       g.players = g.players.filter(function (p) { return p.t !== String(d.tok); }); putG_(g); return { ok: 1 };
@@ -339,6 +348,30 @@ function clue_(d, c) {
   });
 }
 
+// Impostor zgłasza, że odgaduje hasło (tylko tryb online, jeden raz na rundę)
+function canGuess_(g, tok) {
+  var d = g.deal;
+  return !!(d && d.opt.turns === 'online' && d.opt.clue !== 'under' && !d.gs && (g.phase === 'play' || g.phase === 'vote') && d.imps.indexOf(tok) >= 0);
+}
+function guess_(d, c) {
+  var tok = String(d.tok || '');
+  return withLock_(function () {
+    var g = getG_(d.g);
+    if (!g || g.phase === 'end') return { ok: 0, error: 'nogame' };
+    if (d.step === 'start') {
+      if (!canGuess_(g, tok)) return { ok: 0, late: 1, error: 'Nie możesz teraz odgadywać hasła.' };
+      g.deal.gs = { t: tok, at: Date.now() }; g.phase = 'guess';
+    } else {
+      if (g.phase !== 'guess' || !g.deal.gs || g.deal.gs.t !== tok) return { ok: 0, late: 1, error: 'Odgadywanie zostało zakończone.' };
+      var w = clean_(d.word, 60); if (!w) return { ok: 0, error: 'Wpisz hasło.' };
+      g.deal.gs.w = w; g.deal.gs.ok = norm_(w) === norm_(g.deal.w) ? 1 : 0;
+      g.phase = 'reveal';
+    }
+    putG_(g);
+    var o = pub_(g, c); o.me = me_(g, tok); return o;
+  });
+}
+
 function pinOk_(d, c) {
   var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
   if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
@@ -362,7 +395,7 @@ function host_(d, c) {
     if (cmd === 'opts') { g.opt = normOpt_(d.opt, g.opt); }
     else if (cmd === 'deal') { if (d.opt) g.opt = normOpt_(d.opt, g.opt); var r = deal_(g); if (!r.ok) return r; }
     else if (cmd === 'vote') { if (g.phase !== 'play') return { ok: 0, error: 'Głosowanie można rozpocząć tylko w trakcie rundy.' }; g.deal.v = g.deal.in.map(function () { return -1; }); g.phase = 'vote'; }
-    else if (cmd === 'reveal') { if (g.phase !== 'play' && g.phase !== 'vote') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
+    else if (cmd === 'reveal') { if (g.phase !== 'play' && g.phase !== 'vote' && g.phase !== 'guess') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
     else if (cmd === 'lobby') { g.phase = 'lobby'; }
     else if (cmd === 'skip') {
       if (g.phase !== 'play' || !g.deal || !g.deal.ord || g.deal.t >= turnsTotal_(g)) return { ok: 0, error: 'Nie ma kogo pominąć.' };
