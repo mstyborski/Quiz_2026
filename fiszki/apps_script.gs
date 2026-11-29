@@ -1,11 +1,14 @@
 // Q Fiszki: nauka z fiszek z rodziny Q. Osobny serwer Apps Script i osobny arkusz (np. „Q Fiszki – talie”),
-// żeby wdrożenia nie dotykały quizu. Karty arkusza: Sterowanie, Karty, Uczestnicy, Postępy, Statystyki.
+// żeby wdrożenia nie dotykały quizu. Karty arkusza: Sterowanie, Karty, Grupy, Uczestnicy, Postępy, Statystyki.
+// Dostęp: nowe konto wymaga kodu zaproszenia grupy (karta Grupy); grupa wyznacza widoczne talie.
+// Prowadzący może zablokować uczestnika (Uczestnicy, kolumna Aktywny) albo całą grupę (Grupy, Aktywna).
 // Powtórki: system Leitnera (pudełka 1–5, odstępy z karty Sterowanie). Postęp zapisuje serwer,
 // więc prowadzący widzi wyniki uczestników, a uczestnik może uczyć się z różnych urządzeń.
 
+var GROUPS = 'Grupy', GHEAD = ['Grupa', 'Kod zaproszenia', 'Talie (puste = wszystkie; oddziel średnikiem)', 'Aktywna'];
 var SET = 'Sterowanie', CARDS = 'Karty', USERS = 'Uczestnicy', PROG = 'Postępy', STATS = 'Statystyki';
 var CHEAD = ['Talia', 'Przód', 'Tył', 'Podpowiedź', 'Aktywne', 'Id (nie zmieniaj)'];
-var UHEAD = ['Klucz', 'Pseudonim', 'PIN (skrót)', 'Utworzono', 'Ostatnia aktywność', 'Dane uczestnika'];
+var UHEAD = ['Klucz', 'Pseudonim', 'PIN (skrót)', 'Utworzono', 'Ostatnia aktywność', 'Dane uczestnika', 'Grupa (puste = wszystkie talie)', 'Aktywny'];
 var PHEAD = ['Klucz', 'Id karty', 'Talia', 'Pudełko', 'Następna powtórka', 'Odpowiedzi', 'Pomyłki', 'Ostatnio', 'Ostatnia sesja'];
 var PALS = ['Morska', 'Jasna', 'Grafit i limonka', 'Bordo i złoto', 'Zielony las', 'Fiolet', 'Granat i czerwień'];
 var SETDEF = [
@@ -41,7 +44,7 @@ function addDays_(ymd, n) {
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(CARDS) && sh_(USERS) && sh_(PROG)) return;
+  if (sh_(SET) && sh_(CARDS) && sh_(USERS) && sh_(PROG) && sh_(GROUPS)) { ensureUserCols_(); return; }
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -55,9 +58,37 @@ function ensure_() {
       var rows = starter_(); s.getRange(2, 1, rows.length, CHEAD.length).setValues(rows);
     }
     if (!sh_(USERS)) { s = ss.insertSheet(USERS); s.getRange(1, 1, 1, UHEAD.length).setValues([UHEAD]); s.setFrozenRows(1); }
+    if (!sh_(GROUPS)) { s = ss.insertSheet(GROUPS); s.getRange(1, 1, 2, GHEAD.length).setValues([GHEAD, ['Moja grupa', newCode_(), '', 'TAK']]); s.setFrozenRows(1); }
     if (!sh_(PROG)) { s = ss.insertSheet(PROG); s.getRange(1, 1, 1, PHEAD.length).setValues([PHEAD]); s.setFrozenRows(1); }
   });
 }
+
+// Arkusze sprzed wprowadzenia grup dostają kolumny Grupa i Aktywny
+function ensureUserCols_() {
+  var s = sh_(USERS); if (String(s.getRange(1, 7).getValue()) === UHEAD[6]) return;
+  s.getRange(1, 7, 1, 2).setValues([[UHEAD[6], UHEAD[7]]]);
+}
+// Kod zaproszenia: 6 znaków bez mylących liter i cyfr (0/O, 1/I/L)
+function newCode_() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = ''; for (var i = 0; i < 6; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
+function ckey_(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function groups_() {
+  var s = sh_(GROUPS), last = s.getLastRow(), out = [];
+  if (last < 2) return out;
+  s.getRange(2, 1, last - 1, GHEAD.length).getValues().forEach(function (r, i) {
+    var name = clean_(r[0], 40); if (!name) return;
+    var decks = String(r[2] || '').split(/[;\n]/).map(function (x) { return clean_(x, 60); }).filter(String);
+    out.push({ row: i + 2, name: name, code: ckey_(r[1]), decks: decks, on: String(r[3]).toUpperCase() !== 'NIE' });
+  });
+  return out;
+}
+// Talie widoczne dla uczestnika: null = wszystkie (konto bez grupy, np. prowadzącego)
+function allowed_(u, gs) {
+  if (!u.group) return null;
+  var g = (gs || groups_()).filter(function (x) { return nkey_(x.name) === nkey_(u.group); })[0];
+  if (!g) return [];
+  return g.decks.length ? g.decks : null;
+}
+function canSee_(al, deck) { return al === null || al.some(function (x) { return nkey_(x) === nkey_(deck); }); }
 
 function cfg_() {
   ensure_();
@@ -122,11 +153,13 @@ function users_() {
   var s = sh_(USERS), last = s.getLastRow(), out = [];
   if (last < 2) return out;
   s.getRange(2, 1, last - 1, UHEAD.length).getValues().forEach(function (r, i) {
-    if (r[0]) out.push({ row: i + 2, key: String(r[0]), name: String(r[1]), ph: String(r[2]), created: r[3], last: r[4], uid: String(r[5] || '') });
+    if (r[0]) out.push({ row: i + 2, key: String(r[0]), name: String(r[1]), ph: String(r[2]), created: r[3], last: r[4], uid: String(r[5] || ''),
+      group: clean_(r[6], 40), on: String(r[7]).toUpperCase() !== 'NIE' });
   });
   return out;
 }
-// Logowanie pseudonimem i PIN-em (4–8 cyfr). create=1 zakłada konto przy pierwszym wejściu.
+// Logowanie pseudonimem i PIN-em (4–8 cyfr). create=1 zakłada konto przy pierwszym wejściu,
+// ale tylko z ważnym kodem zaproszenia aktywnej grupy. Zwraca też listę dozwolonych talii (al).
 function auth_(d, c, create) {
   var name = clean_(d.name, 24), key = nkey_(name), pin = String(d.pin || '').trim();
   if (name.length < 2) return { error: 'Pseudonim musi mieć co najmniej 2 znaki.' };
@@ -136,19 +169,35 @@ function auth_(d, c, create) {
   var ph = hash_(key + '|' + pin + '|qf'), u = users_().filter(function (x) { return x.key === key; })[0];
   if (u) {
     if (u.ph !== ph) { cache.put(fk, String(fails + 1), 600); return { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' }; }
-    return { key: key, name: u.name, row: u.row };
+    return access_(u, { key: key, name: u.name, row: u.row });
   }
   if (!create) return { error: 'Nie ma takiego uczestnika. Zaloguj się ponownie.' };
   if (!c.reg) return { error: 'Rejestracja nowych uczestników jest zamknięta. Zapytaj prowadzącego.' };
+  var code = ckey_(d.code), ck = 'code_fail', cf = Number(cache.get(ck) || 0);
+  if (!code) return { error: 'Nowe konto wymaga kodu zaproszenia od prowadzącego.', needCode: 1 };
+  if (cf >= 20) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.', needCode: 1 };
+  var g = groups_().filter(function (x) { return x.on && x.code && x.code === code; })[0];
+  if (!g) { cache.put(ck, String(cf + 1), 600); return { error: 'Nieprawidłowy albo nieaktywny kod zaproszenia.', needCode: 1 }; }
   return withLock_(function () {
     var again = users_().filter(function (x) { return x.key === key; })[0];
-    if (again) return again.ph === ph ? { key: key, name: again.name, row: again.row } : { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
-    sh_(USERS).appendRow([key, name, ph, new Date(), new Date(), clean_(d.uid, 80)]);
-    return { key: key, name: name, row: sh_(USERS).getLastRow(), created: 1 };
+    if (again) return again.ph === ph ? access_(again, { key: key, name: again.name, row: again.row }) : { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
+    sh_(USERS).appendRow([key, name, ph, new Date(), new Date(), clean_(d.uid, 80), g.name, 'TAK']);
+    return { key: key, name: name, row: sh_(USERS).getLastRow(), created: 1, al: g.decks.length ? g.decks : null };
   });
 }
 
 // Podsumowanie talii dla uczestnika: liczba kart, do powtórki dziś, nowe, opanowane, rozkład pudełek
+// Blokada uczestnika lub grupy działa od następnego zapytania (także w trwającej sesji)
+function access_(u, out) {
+  if (!u.on) return { error: 'Dostęp do fiszek został wyłączony. Skontaktuj się z prowadzącym.' };
+  if (u.group) {
+    var gs = groups_(), g = gs.filter(function (x) { return nkey_(x.name) === nkey_(u.group); })[0];
+    if (!g || !g.on) return { error: 'Twoja grupa nie ma już dostępu do fiszek. Skontaktuj się z prowadzącym.' };
+    out.al = allowed_(u, gs);
+  } else out.al = null;
+  return out;
+}
+
 function summary_(deck, cs, pm, today) {
   var o = { name: deck.name, n: 0, due: 0, fresh: 0, known: 0, boxes: [0, 0, 0, 0, 0], next: '' };
   cs.forEach(function (c) {
@@ -165,13 +214,14 @@ function summary_(deck, cs, pm, today) {
 function pmap_(rows) { var m = {}; rows.forEach(function (p) { m[p.id] = p; }); return m; }
 
 function login_(d, c) {
-  var u = auth_(d, c, !!d.create); if (u.error) return { ok: 0, error: u.error };
+  var u = auth_(d, c, !!d.create); if (u.error) return { ok: 0, error: u.error, needCode: u.needCode || 0 };
   var cs = cards_(), pm = pmap_(prog_(u.key)), today = today_();
-  return { ok: 1, name: u.name, created: u.created || 0, today: today, decks: decks_(cs).map(function (dk) { return summary_(dk, cs, pm, today); }) };
+  return { ok: 1, name: u.name, created: u.created || 0, today: today, decks: decks_(cs).filter(function (dk) { return canSee_(u.al, dk.name); }).map(function (dk) { return summary_(dk, cs, pm, today); }) };
 }
 
 function load_(d, c) {
   var u = auth_(d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+  if (!canSee_(u.al, d.deck)) return { ok: 0, error: 'Ta talia nie jest dostępna dla Twojej grupy.' };
   var pm = pmap_(prog_(u.key)), today = today_();
   var cards = cards_().filter(function (x) { return x.on && x.deck === d.deck; }).map(function (x) {
     var p = pm[x.id]; return { id: x.id, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
@@ -194,7 +244,7 @@ function leitner_(box, r, ivals, today, free, next) {
 function sync_(d, c) {
   var u = auth_(d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
   var items = (d.items || []).slice(0, 200), deckOf = {};
-  cards_().forEach(function (x) { deckOf[x.id] = x.deck; });
+  cards_().forEach(function (x) { if (canSee_(u.al, x.deck)) deckOf[x.id] = x.deck; });
   return withLock_(function () {
     var s = sh_(PROG), pm = pmap_(prog_(u.key)), today = today_(), now = new Date(), add = [], saved = 0;
     items.forEach(function (it) {
@@ -242,9 +292,10 @@ function stats_(deck) {
     var k = card[p.id] || (card[p.id] = { n: 0, bad: 0, users: 0, box1: 0, boxSum: 0 });
     k.n += p.n; k.bad += p.bad; k.users++; k.boxSum += p.box; if (p.box === 1) k.box1++;
   });
-  var people = users_().map(function (u) {
+  var gs = groups_();
+  var people = users_().filter(function (u) { return canSee_(allowed_(u, gs), deck) || by[u.key]; }).map(function (u) {
     var b = by[u.key] || { seen: 0, known: 0, due: 0, n: 0, bad: 0, boxes: [0, 0, 0, 0, 0], last: null };
-    return { name: u.name, uid: u.uid, total: cs.length, seen: b.seen, known: b.known, due: b.due, fresh: cs.length - b.seen, answers: b.n,
+    return { name: u.name, uid: u.uid, group: u.group, on: u.on, total: cs.length, seen: b.seen, known: b.known, due: b.due, fresh: cs.length - b.seen, answers: b.n,
       acc: b.n ? Math.round(100 * (b.n - b.bad) / b.n) : null, boxes: b.boxes, last: b.last ? Utilities.formatDate(b.last, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : '' };
   }).sort(function (a, b) { return b.known - a.known || b.seen - a.seen || (a.name < b.name ? -1 : 1); });
   var hard = cs.map(function (x) {
@@ -264,7 +315,52 @@ function admin_(d, c) {
   if (op === 'stats') return { ok: 1, stats: stats_(String(d.deck || '')) };
   if (op === 'quizcats') return quizCats_(c);
   if (op === 'import') return withLock_(function () { return importQuiz_(c, d); });
+  if (op === 'access') return access2_();
+  if (op === 'uset' || op === 'gadd' || op === 'gset') {
+    var r = withLock_(function () { return op === 'uset' ? uSet_(d) : (op === 'gadd' ? gAdd_(d) : gSet_(d)); });
+    if (!r.ok) return r;
+    var out = access2_(); out.msg = r.msg; return out;
+  }
   return { ok: 0, error: 'Nieznana operacja' };
+}
+
+// ---------- dostęp: grupy i uczestnicy (panel prowadzącego) ----------
+function access2_() {
+  var gs = groups_(), us = users_(), n = {};
+  us.forEach(function (u) { var k = nkey_(u.group); n[k] = (n[k] || 0) + 1; });
+  return { ok: 1, decks: decks_(cards_()).map(function (d) { return d.name; }),
+    groups: gs.map(function (g) { return { name: g.name, code: g.code, decks: g.decks, on: g.on, users: n[nkey_(g.name)] || 0 }; }),
+    users: us.map(function (u) { return { key: u.key, name: u.name, uid: u.uid, group: u.group, on: u.on,
+      last: u.last instanceof Date ? Utilities.formatDate(u.last, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : String(u.last || '') }; }) };
+}
+function uSet_(d) {
+  var u = users_().filter(function (x) { return x.key === String(d.key); })[0];
+  if (!u) return { ok: 0, error: 'Nie ma takiego uczestnika.' };
+  var s = sh_(USERS);
+  if (d.hasOwnProperty('group')) {
+    var g = clean_(d.group, 40);
+    if (g && !groups_().some(function (x) { return nkey_(x.name) === nkey_(g); })) return { ok: 0, error: 'Nie ma takiej grupy.' };
+    s.getRange(u.row, 7).setValue(g);
+  }
+  if (d.hasOwnProperty('on')) s.getRange(u.row, 8).setValue(d.on ? 'TAK' : 'NIE');
+  return { ok: 1, msg: 'Zapisano: ' + u.name + '.' };
+}
+function gDecks_(v) { return (v || []).map(function (x) { return clean_(x, 60); }).filter(String).join('; '); }
+function gAdd_(d) {
+  var name = clean_(d.name, 40);
+  if (!name) return { ok: 0, error: 'Podaj nazwę grupy.' };
+  if (groups_().some(function (x) { return nkey_(x.name) === nkey_(name); })) return { ok: 0, error: 'Grupa o tej nazwie już istnieje.' };
+  sh_(GROUPS).appendRow([name, newCode_(), gDecks_(d.decks), 'TAK']);
+  return { ok: 1, msg: 'Dodano grupę ' + name + '.' };
+}
+function gSet_(d) {
+  var g = groups_().filter(function (x) { return nkey_(x.name) === nkey_(d.name); })[0];
+  if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
+  var s = sh_(GROUPS);
+  if (d.newCode) s.getRange(g.row, 2).setValue(newCode_());
+  if (d.hasOwnProperty('decks')) s.getRange(g.row, 3).setValue(gDecks_(d.decks));
+  if (d.hasOwnProperty('on')) s.getRange(g.row, 4).setValue(d.on ? 'TAK' : 'NIE');
+  return { ok: 1, msg: d.newCode ? 'Nowy kod grupy ' + g.name + ' (stary przestał działać).' : 'Zapisano grupę ' + g.name + '.' };
 }
 
 // ---------- import z quizu (karta Pytania, tylko odczyt) ----------
@@ -314,7 +410,6 @@ function importQuiz_(c, d) {
 function doGet(e) {
   var p = e.parameter || {}, a = p.action || '', c = cfg_();
   if (a === 'config') return json_({ ok: 1, title: c.title, palette: c.palette, idLabel: c.idLabel, reg: c.reg });
-  if (a === 'decks') return json_({ ok: 1, decks: decks_(cards_()) });
   return json_({ ok: 0, error: 'unknown action' });
 }
 function doPost(e) {

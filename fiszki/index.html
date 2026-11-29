@@ -73,6 +73,11 @@ td .mini i{display:block;height:100%}
 .cf{max-width:520px;white-space:pre-line}
 .small{font-size:13px;color:var(--muted)}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grp{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:12px}.grp.off{opacity:.6}
+.code{font:700 24px 'Space Grotesk',Arial,sans-serif;letter-spacing:.2em;background:var(--card);border-radius:10px;padding:6px 12px}
+.btn.sm{font-size:14px;padding:9px 12px}.sel.sm{min-width:0;font-size:14px;padding:6px 8px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:15px;background:var(--card);border-radius:999px;padding:6px 12px}
+.bl{color:var(--bad);font-size:12px;font-weight:700}tr.offr td{opacity:.55}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
 .toast.bad{background:var(--bad)}
 @media(max-width:860px){.admin .wrap{padding:20px 14px 90px}}
@@ -130,18 +135,21 @@ window.addEventListener("online",flush);
 
 /* ---------- Uczestnik ---------- */
 function logout(info){ls("name",null);ls("pin",null);loginPage(info||"")}
+// Kod z linku zaproszenia (?k=KOD) wypełnia pole w formularzu
+function inviteCode(){var m=location.search.match(/[?&]k=([^&#]+)/);if(m)ls("code",decodeURIComponent(m[1]).toUpperCase().replace(/[^A-Z0-9]/g,""));return ls("code")}
 function loginPage(info){
  document.title=BRAND;
- show(brand()+'<h1 class="big">Nauka z fiszek</h1><p class="sub">Wpisz pseudonim i PIN (4–8 cyfr). Za pierwszym razem konto zakłada się samo; zapamiętaj PIN, żeby wrócić do swoich postępów na dowolnym urządzeniu.</p>'+
+ show(brand()+'<h1 class="big">Nauka z fiszek</h1><p class="sub">Wpisz pseudonim i PIN (4–8 cyfr). Nowe konto zakładasz z kodem zaproszenia od prowadzącego; zapamiętaj PIN, żeby wrócić do swoich postępów na dowolnym urządzeniu.</p>'+
  '<form id="lf" style="margin-top:18px"><label class="lab" for="nm">Pseudonim</label><input class="in" id="nm" maxlength="24" autocomplete="nickname" value="'+esc(ls("last"))+'">'+
  '<label class="lab" for="pn">PIN</label><input class="in" id="pn" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="current-password">'+
  (CFG.idLabel?'<label class="lab" for="ud">'+esc(CFG.idLabel)+' (opcjonalnie, widzi tylko prowadzący)</label><input class="in" id="ud" maxlength="80">':'')+
+ '<label class="lab" for="kc">Kod zaproszenia (tylko przy pierwszym wejściu)</label><input class="in" id="kc" maxlength="12" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:.15em" value="'+esc(inviteCode())+'">'+
  '<button class="btn wide" id="lb">Wejdź</button><div class="err" id="le">'+esc(info||"")+'</div></form>');
  $("lf").onsubmit=function(e){e.preventDefault();
   var n=$("nm").value.trim(),p=$("pn").value.trim();$("le").textContent="";$("lb").disabled=true;
-  postJ({type:"login",create:1,name:n,pin:p,uid:$("ud")?$("ud").value.trim():""}).then(function(d){
+  postJ({type:"login",create:1,name:n,pin:p,code:$("kc").value.trim(),uid:$("ud")?$("ud").value.trim():""}).then(function(d){
    $("lb").disabled=false;
-   if(!d.ok){$("le").textContent=d.error||"Nie udało się zalogować.";return}
+   if(!d.ok){$("le").textContent=d.error||"Nie udało się zalogować.";if(d.needCode)$("kc").focus();return}
    ls("name",n);ls("pin",p);ls("last",n);if(d.created)toast("Konto założone. Zapamiętaj PIN!");home(d);
   }).catch(function(){$("lb").disabled=false;$("le").textContent="Brak połączenia z serwerem. Spróbuj ponownie."});
  };
@@ -230,19 +238,20 @@ function adminPage(){
  }
  function frame(body){
   show('<div class="top">'+brand("panel prowadzącego")+'<span class="small">Uczestników: '+info.users+'</span></div>'+
-   '<div class="atabs"><button class="atab'+(tab==="stats"?' on':'')+'" data-t="stats">Postępy</button><button class="atab'+(tab==="imp"?' on':'')+'" data-t="imp">Import z quizu</button></div>'+body);
+   '<div class="atabs"><button class="atab'+(tab==="stats"?' on':'')+'" data-t="stats">Postępy</button><button class="atab'+(tab==="imp"?' on':'')+'" data-t="imp">Import z quizu</button><button class="atab'+(tab==="acc"?' on':'')+'" data-t="acc">Dostęp</button></div>'+body);
   Array.prototype.forEach.call(app.querySelectorAll("[data-t]"),function(b){b.onclick=function(){tab=b.getAttribute("data-t");draw()}});
  }
  function draw(){
   if(tab==="imp"){impTab();return}
+  if(tab==="acc"){accTab();return}
   if(!info.decks.length){frame('<div class="msg">Brak aktywnych talii. Dodaj karty w arkuszu (karta Karty) albo zaimportuj pytania z quizu.</div>');return}
   frame('<div class="row"><select class="sel" id="dk">'+info.decks.map(function(k){return'<option'+(k.name===deck?' selected':'')+'>'+esc(k.name)+'</option>'}).join("")+'</select><button class="btn ghost" id="rf" style="font-size:15px;padding:10px 14px">Odśwież</button></div><div id="st"><p class="sub">Wczytywanie…</p></div>');
   $("dk").onchange=function(){deck=this.value;draw()};$("rf").onclick=draw;
   api({op:"stats",deck:deck}).then(function(d){if(!d.ok){toast(d.error||"Błąd",1);return}var s=d.stats,el=$("st");if(!el)return;
    var ppl=s.people.filter(function(p){return p.seen>0}),idle=s.people.length-ppl.length;
    var h='<div class="acard" style="margin-top:16px"><h2>Uczestnicy ('+ppl.length+(idle?', bez nauki w tej talii: '+idle:'')+')</h2>';
-   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Dane</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Skuteczność</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
-    return'<tr><td><b>'+esc(p.name)+'</b>'+boxesHtml(p.boxes,s.cards,"mini")+'</td><td>'+esc(p.uid)+'</td><td class="n">'+p.seen+' / '+s.cards+'</td><td class="n">'+p.known+'</td><td class="n">'+p.due+'</td><td class="n">'+(p.acc===null?'–':p.acc+'%')+'</td><td class="n">'+esc(p.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie uczył się z tej talii.</p>';
+   h+=ppl.length?'<table><tr><th>Pseudonim</th><th>Grupa</th><th>Dane</th><th>Widziane</th><th>Opanowane</th><th>Do powtórki</th><th>Skuteczność</th><th>Ostatnio</th></tr>'+ppl.map(function(p){
+    return'<tr><td><b>'+esc(p.name)+'</b>'+boxesHtml(p.boxes,s.cards,"mini")+'</td><td>'+esc(p.group||"wszystkie talie")+(p.on?'':' <span class="bl">zablokowany</span>')+'</td><td>'+esc(p.uid)+'</td><td class="n">'+p.seen+' / '+s.cards+'</td><td class="n">'+p.known+'</td><td class="n">'+p.due+'</td><td class="n">'+(p.acc===null?'–':p.acc+'%')+'</td><td class="n">'+esc(p.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie uczył się z tej talii.</p>';
    h+='<p class="small" style="margin-top:10px">Pasek: rozkład kart w pudełkach 1–5 (czerwony: od nowa, zielony: opanowane). Skuteczność: odsetek odpowiedzi innych niż „nie wiem”.</p></div>';
    var hard=s.hard.filter(function(k){return k.answers>0}).slice(0,15);
    h+='<div class="acard"><h2>Najtrudniejsze karty</h2>'+(hard.length?'<table><tr><th>Karta</th><th>Odpowiedź</th><th>Błędy</th><th>W pudełku 1</th><th>Śr. pudełko</th></tr>'+hard.map(function(k){
@@ -250,6 +259,38 @@ function adminPage(){
    el.innerHTML=h;math(el);
   });
  }
+ function accTab(){
+  frame('<div id="ac"><p class="sub">Wczytywanie…</p></div>');
+  api({op:"access"}).then(drawAcc);
+ }
+ function drawAcc(d){var el=$("ac");if(!el)return;if(!d.ok){toast(d.error||"Błąd",1);return}if(d.msg)toast(d.msg);
+  var link=function(c){return location.href.split("#")[0].split("?")[0]+"?k="+c};
+  var h='<div class="acard"><h2>Grupy i kody zaproszenia</h2><p class="sub" style="margin-top:0">Nowe konto można założyć tylko z kodem aktywnej grupy. Wyślij członkom grupy link zaproszenia; kod wpisze się sam. Grupa widzi zaznaczone talie (nic nie zaznaczone = wszystkie). Nowy kod unieważnia stary, ale nie wylogowuje już zarejestrowanych.</p>';
+  d.groups.forEach(function(g,gi){
+   h+='<div class="grp'+(g.on?'':' off')+'"><div class="row" style="justify-content:space-between"><div><b style="font-size:19px">'+esc(g.name)+'</b> <span class="small">· uczestników: '+g.users+'</span></div>'+
+    '<label class="row small"><input type="checkbox" data-gon="'+gi+'"'+(g.on?' checked':'')+'> aktywna</label></div>'+
+    '<div class="row" style="margin-top:10px"><span class="code">'+esc(g.code)+'</span><button class="btn ghost sm" data-gcopy="'+gi+'">Kopiuj link zaproszenia</button><button class="btn ghost sm" data-gnew="'+gi+'">Nowy kod</button></div>'+
+    '<div class="small" style="margin-top:6px;word-break:break-all">'+esc(link(g.code))+'</div>'+
+    '<div class="row" style="margin-top:10px">'+d.decks.map(function(k){return'<label class="chk"><input type="checkbox" data-gdeck="'+gi+'" value="'+esc(k)+'"'+(g.decks.indexOf(k)>=0?' checked':'')+'> '+esc(k)+'</label>'}).join("")+'</div></div>';
+  });
+  h+='<form class="row" id="ga" style="margin-top:14px"><input class="sel" id="gn" maxlength="40" placeholder="Nazwa nowej grupy, np. Rodzina"><button class="btn sm">Dodaj grupę</button></form></div>';
+  h+='<div class="acard"><h2>Uczestnicy</h2>'+(d.users.length?'<table><tr><th>Pseudonim</th><th>Dane</th><th>Grupa</th><th>Dostęp</th><th>Ostatnio</th></tr>'+d.users.map(function(u,ui){
+   return'<tr'+(u.on?'':' class="offr"')+'><td><b>'+esc(u.name)+'</b></td><td>'+esc(u.uid)+'</td><td><select class="sel sm" data-ugrp="'+ui+'"><option value="">wszystkie talie (bez grupy)</option>'+d.groups.map(function(g){return'<option'+(g.name===u.group?' selected':'')+'>'+esc(g.name)+'</option>'}).join("")+'</select></td>'+
+    '<td><label class="row small"><input type="checkbox" data-uon="'+ui+'"'+(u.on?' checked':'')+'> aktywny</label></td><td class="n">'+esc(u.last)+'</td></tr>'}).join("")+'</table>':'<p class="sub">Nikt jeszcze nie założył konta.</p>')+
+   '<p class="small" style="margin-top:10px">Odznaczenie „aktywny” blokuje konto od razu, także w trwającej sesji. Konto bez grupy widzi wszystkie talie; zostaw tak tylko swoje.</p></div>';
+  el.innerHTML=h;
+  function q(sel,f){Array.prototype.forEach.call(el.querySelectorAll(sel),f)}
+  function send(o){o.op=o.op;api(o).then(drawAcc).catch(function(){toast("Brak połączenia z serwerem.",1)})}
+  q("[data-gon]",function(b){b.onchange=function(){send({op:"gset",name:d.groups[+b.getAttribute("data-gon")].name,on:b.checked})}});
+  q("[data-gnew]",function(b){b.onclick=function(){var g=d.groups[+b.getAttribute("data-gnew")];if(confirmBox(b,"Na pewno? Stary kod przestanie działać."))send({op:"gset",name:g.name,newCode:1})}});
+  q("[data-gcopy]",function(b){b.onclick=function(){var t=link(d.groups[+b.getAttribute("data-gcopy")].code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Skopiowano link zaproszenia")}).catch(function(){prompt("Skopiuj link:",t)})}});
+  q("[data-gdeck]",function(b){b.onchange=function(){var gi=b.getAttribute("data-gdeck"),v=[];q('[data-gdeck="'+gi+'"]',function(x){if(x.checked)v.push(x.value)});send({op:"gset",name:d.groups[+gi].name,decks:v})}});
+  q("[data-ugrp]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-ugrp")].key,group:b.value})}});
+  q("[data-uon]",function(b){b.onchange=function(){send({op:"uset",key:d.users[+b.getAttribute("data-uon")].key,on:b.checked})}});
+  $("ga").onsubmit=function(e){e.preventDefault();var n=$("gn").value.trim();if(n)send({op:"gadd",name:n,decks:[]})};
+ }
+ // Potwierdzenie bez okna przeglądarki: pierwsze kliknięcie zmienia napis, drugie wykonuje
+ function confirmBox(b,txt){if(b.dataset.armed){return true}b.dataset.armed=1;var o=b.textContent;b.textContent=txt;setTimeout(function(){delete b.dataset.armed;b.textContent=o},4000);return false}
  function impTab(){
   frame('<div class="acard"><h2>Import pytań z quizu</h2><p class="sub" style="margin-top:0">Pytanie trafia na przód karty, poprawna odpowiedź i wyjaśnienie na tył. Karty z tą samą treścią w talii są pomijane. Adres arkusza quizu ustawia się w karcie Sterowanie.</p>'+
    (info.quiz?'<div id="ic"><p class="sub">Wczytywanie kategorii…</p></div>':'<div class="msg">Najpierw wpisz link do arkusza quizu w karcie Sterowanie (pole „Arkusz quizu do importu”).</div>')+'</div>');

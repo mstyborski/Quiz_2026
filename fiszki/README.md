@@ -18,7 +18,11 @@ Adresy: `fiszki/` (uczestnik: pseudonim + PIN), `fiszki/#admin` (prowadzący: po
 **Karty**: Talia | Przód | Tył | Podpowiedź | Aktywne (TAK/NIE) | Id. Id nadaje skrypt; poprawianie treści karty nie kasuje postępów, usunięcie Id tak.
 Wzory: `$…$` w tekście, `$$…$$` jako wzór wyświetlany (KaTeX). Nowa linia w komórce (Ctrl+Enter) jest zachowana.
 
-**Uczestnicy**: konto zakłada się przy pierwszym wejściu; PIN zapisany jako skrót. Reset PIN-u: usuń wiersz uczestnika (postępy w karcie Postępy zostają i wrócą po ponownej rejestracji tym samym pseudonimem).
+**Grupy**: Grupa | Kod zaproszenia | Talie (puste = wszystkie; oddziel średnikiem) | Aktywna.
+Nowe konto można założyć tylko z kodem aktywnej grupy; link zaproszenia `fiszki/?k=KOD` wpisuje kod sam. Grupa widzi tylko swoje talie.
+Nowy kod (panel `#admin` → Dostęp) unieważnia stary bez wylogowania zarejestrowanych. Wyłączenie grupy blokuje wszystkich jej członków.
+
+**Uczestnicy**: konto zakłada się przy pierwszym wejściu (z kodem zaproszenia); kolumna Grupa (puste = wszystkie talie, np. konto prowadzącego) i Aktywny (NIE = blokada od razu, także w trwającej sesji); PIN zapisany jako skrót. Reset PIN-u: usuń wiersz uczestnika (postępy w karcie Postępy zostają i wrócą po ponownej rejestracji tym samym pseudonimem).
 
 **Postępy**: wiersz na uczestnika i kartę (pudełko 1–5, data następnej powtórki, liczba odpowiedzi i pomyłek).
 Menu „Odśwież kartę Statystyki” tworzy tabelę uczestnik × talia do wydruku lub dalszej analizy.
