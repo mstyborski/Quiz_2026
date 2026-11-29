@@ -28,4 +28,5 @@ Menu „Odśwież kartę Statystyki” tworzy tabelę uczestnik × talia do wydr
 „Wiem” przenosi kartę pudełko wyżej, „Nie wiem” do pudełka 1, „Prawie” zostawia w pudełku z powtórką jutro.
 Odstępy pudełek 1–5 ustawia się w Sterowaniu (domyślnie 1, 2, 4, 8, 16 dni). Sesja: najpierw zaległe powtórki, potem nowe karty do limitu.
 Karta oceniona „Nie wiem” wraca jeszcze w tej samej sesji, ale do postępów liczy się tylko pierwsza ocena. Opanowana = pudełko 4–5.
+Przycisk „Ucz się teraz” daje naukę dowolną w każdej chwili: cała talia, od najniższych pudełek i najczęstszych pomyłek. Tu tylko „Nie wiem” zmienia plan (pudełko 1), a „Wiem” i „Prawie” nie przesuwają karty ani terminu, żeby nauka tuż po powtórce nie zawyżała opanowania; odpowiedzi liczą się do statystyk.
 Odpowiedzi czekają w kolejce w przeglądarce i są wysyłane paczkami, więc brak zasięgu niczego nie gubi.

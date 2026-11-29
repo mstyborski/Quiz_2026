@@ -154,38 +154,40 @@ function home(d){
  d.decks.forEach(function(k,i){
   var seen=k.n-k.fresh,todo=k.due+Math.min(k.fresh,999);
   h+='<div class="deck"><h2>'+esc(k.name)+'</h2><div class="meta">'+k.n+' '+plK(k.n)+' · do powtórki <b>'+k.due+'</b> · nowe <b>'+k.fresh+'</b> · opanowane <b>'+k.known+'</b>'+(!k.due&&k.next?' · następna powtórka '+fmtDay(k.next):'')+'</div>'+boxesHtml(k.boxes,k.n)+
-  '<button class="btn'+(todo?'':' ghost')+'" data-i="'+i+'">'+(todo?(seen?'Ucz się':'Zacznij'):'Powtórz bez zapisu')+'</button></div>';
+  '<div class="row">'+(todo?'<button class="btn" data-i="'+i+'" data-m="due">'+(seen?'Ucz się':'Zacznij')+'</button>':'')+'<button class="btn ghost" data-i="'+i+'" data-m="free">Ucz się teraz</button></div>'+
+  (todo?'':'<p class="small" style="margin:10px 0 0">Zaplanowane powtórki zrobione. „Ucz się teraz” przechodzi przez całą talię od najsłabszych kart.</p>')+'</div>';
  });
  if(pend.length)h+='<p class="small" style="margin-top:14px">Odpowiedzi czekające na zapis: '+pend.length+'</p>';
  show(h);
  $("lo").onclick=function(){flush();logout()};
- Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){study(d.decks[+b.getAttribute("data-i")].name)}});
+ Array.prototype.forEach.call(app.querySelectorAll("[data-i]"),function(b){b.onclick=function(){study(d.decks[+b.getAttribute("data-i")].name,b.getAttribute("data-m"))}});
 }
-function study(deck){
+function study(deck,mode){
  show(brand(deck)+'<p class="sub">Wczytywanie kart…</p>');
  postJ({type:"load",name:ls("name"),pin:ls("pin"),deck:deck}).then(function(d){
   if(!d.ok){if(d.relogin)logout(d.error);else{toast(d.error||"Błąd",1);home()}return}
   // Kolejność: zaległe powtórki (od najniższego pudełka), potem nowe karty do limitu sesji
   var due=shuffle(d.cards.filter(function(c){return c.box>0&&(!c.next||c.next<=d.today)})).sort(function(a,b){return a.box-b.box});
   var fresh=d.cards.filter(function(c){return c.box===0}).slice(0,d.newMax);
-  var q=due.concat(fresh),practice=false;
-  if(!q.length){q=shuffle(d.cards);practice=true}
-  run(deck,q,practice);
+  var q=due.concat(fresh),free=mode==="free"||!q.length;
+  // Nauka dowolna: cała talia, najpierw najniższe pudełka (nowe karty między 1 a 2) i najczęstsze pomyłki
+  if(free)q=shuffle(d.cards).sort(function(a,b){return (a.box||1.5)-(b.box||1.5)||b.bad-a.bad});
+  run(deck,q,free);
  }).catch(function(){toast("Brak połączenia z serwerem.",1);home()});
 }
-function run(deck,q,practice){
+function run(deck,q,free){
  var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,6),i=0,first={},rep={},cnt={ok:0,almost:0,bad:0},total=q.length,flipped=false,hintOn=false;
  document.title=BRAND+" · "+deck;
  function draw(){
   if(i>=q.length){finish();return}
   var c=q[i],done=Object.keys(first).length;
   var tag=c.box?'Pudełko '+c.box+' z 5':'Nowa karta';
-  var h='<div class="top">'+brand(deck+(practice?' · powtórka bez zapisu':''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
+  var h='<div class="top">'+brand(deck+(free?' · nauka dowolna':''))+'<button class="lnk" id="ex">Zakończ</button></div>'+
    '<div class="prog"><span>'+Math.min(done+1,total)+' / '+total+'</span><span>'+tag+(rep[c.id]?' · jeszcze raz':'')+'</span></div><div class="pbar"><i style="width:'+(100*done/total)+'%"></i></div>'+
    '<button class="fc" id="fc"><div class="tag">Pytanie</div><div class="face">'+esc(c.f)+'</div>'+
    (flipped?'<div class="back"><div class="tag">Odpowiedź</div><div class="face">'+esc(c.b||"(brak odpowiedzi w arkuszu)")+'</div></div>':'<span class="tap">Pokaż odpowiedź</span>')+'</button>';
   if(!flipped&&c.h)h+=hintOn?'<div class="hint">💡 '+esc(c.h)+'</div>':'<button class="lnk" id="hb">Podpowiedź</button>';
-  if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>od nowa</small></button><button class="g-mid" data-r="almost">Prawie<small>jutro</small></button><button class="g-ok" data-r="ok">Wiem<small>'+(practice?'dalej':'pudełko wyżej')+'</small></button></div>';
+  if(flipped)h+='<div class="grade"><button class="g-bad" data-r="bad">Nie wiem<small>od nowa</small></button><button class="g-mid" data-r="almost">Prawie<small>'+(free?'bez zmian':'jutro')+'</small></button><button class="g-ok" data-r="ok">Wiem<small>'+(free?'bez zmian':'pudełko wyżej')+'</small></button></div>';
   show(h);
   $("fc").onclick=function(){if(!flipped){flipped=true;draw()}};
   if($("hb"))$("hb").onclick=function(){hintOn=true;draw()};
@@ -195,7 +197,7 @@ function run(deck,q,practice){
  function grade(r){
   var c=q[i];
   if(!first[c.id]){first[c.id]=r;cnt[r]++;
-   if(!practice){pend.push({id:c.id,r:r,sid:sid});savePend();if(pend.length>=5)flush()}}
+   var it={id:c.id,r:r,sid:sid};if(free)it.free=1;pend.push(it);savePend();if(pend.length>=5)flush()}
   // Nieznana karta wraca jeszcze w tej sesji (do 3 razy), ale do serwera trafia tylko pierwsza ocena
   if(r==="bad"&&(rep[c.id]||0)<3){rep[c.id]=(rep[c.id]||0)+1;q.splice(Math.min(i+4,q.length),0,c)}
   i++;flipped=false;hintOn=false;draw();
@@ -203,7 +205,7 @@ function run(deck,q,practice){
  function finish(){
   document.onkeydown=null;flush();
   var n=Object.keys(first).length;
-  show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">'+(practice?'To była powtórka bez zapisu postępów.':'Przejrzane karty: '+n+'. Postępy zapisują się automatycznie.')+'</p>'+
+  show(brand(deck)+'<h1 class="big">'+(n?'Koniec sesji':'Sesja przerwana')+'</h1><p class="sub">'+'Przejrzane karty: '+n+'. '+(free?'W nauce dowolnej tylko „nie wiem” zmienia plan powtórek.':'Postępy zapisują się automatycznie.')+'</p>'+
    '<div class="sum"><div><b>'+cnt.ok+'</b>wiem</div><div><b>'+cnt.almost+'</b>prawie</div><div><b>'+cnt.bad+'</b>nie wiem</div></div>'+
    '<button class="btn wide" style="margin-top:20px" id="bk">Wróć do talii</button>');
   $("bk").onclick=function(){home()};

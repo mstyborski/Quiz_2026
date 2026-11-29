@@ -44,12 +44,19 @@ ok(P[ids[2]][3] == 1 and P[ids[2]][4] == str(today + timedelta(1)), 'prawie: pow
 api({'type': 'sync', 'name': 'Ala', 'pin': '1234', 'items': [{'id': ids[0], 'r': 'ok', 'sid': 'B'}]})
 P = {row[1]: row for row in sheet('Postępy')[1:]}
 ok(P[ids[0]][3] == 3 and P[ids[0]][4] == str(today + timedelta(4)), 'druga sesja: pudełko 3, powtórka za 4 dni')
+api({'type': 'sync', 'name': 'Ala', 'pin': '1234', 'items': [{'id': ids[0], 'r': 'ok', 'sid': 'F', 'free': 1}]})
+P = {row[1]: row for row in sheet('Postępy')[1:]}
+ok(P[ids[0]][3] == 3 and P[ids[0]][4] == str(today + timedelta(4)) and P[ids[0]][5] == 3, 'nauka dowolna, wiem: pudełko i termin bez zmian, odpowiedź policzona')
 ok(api({'type': 'sync', 'name': 'Ala', 'pin': '0000', 'items': []}).get('relogin') == 1, 'zły PIN przy zapisie wymaga logowania')
 
 A = api({'type': 'admin', 'pin': '1213', 'op': 'stats', 'deck': 'RR2'})['stats']
 ala = A['people'][0]
 ok(ala['name'] == 'Ala' and ala['uid'] == 's123' and ala['seen'] == 3 and ala['fresh'] == 1, 'statystyki uczestnika')
 ok(A['hard'][0]['id'] == ids[1] and A['hard'][0]['err'] == 100, 'najtrudniejsza karta na górze')
+api({'type': 'sync', 'name': 'Ala', 'pin': '1234', 'items': [{'id': ids[3], 'r': 'ok', 'sid': 'F', 'free': 1}, {'id': ids[0], 'r': 'bad', 'sid': 'G', 'free': 1}]})
+P = {row[1]: row for row in sheet('Postępy')[1:]}
+ok(P[ids[3]][3] == 1 and P[ids[3]][4] == str(today + timedelta(1)), 'nauka dowolna: nowa karta do pudełka 1')
+ok(P[ids[0]][3] == 1 and P[ids[0]][4] == str(today + timedelta(1)), 'nauka dowolna, nie wiem: pudełko 1')
 ok(api({'type': 'admin', 'pin': 'zly', 'op': 'load'})['error'] == 'pin', 'panel wymaga PIN-u')
 cats = api({'type': 'admin', 'pin': '1213', 'op': 'quizcats'})['cats']
 ok([c['name'] for c in cats] == ['Żeglarstwo', 'Inne'], 'kategorie z quizu')
@@ -99,6 +106,11 @@ with sync_playwright() as p:
     rows = [r for r in sheet('Postępy')[1:] if r[0] == 'bartek']
     ok(len(rows) == 3 and sorted(r[3] for r in rows) == [1, 2, 2], 'po powrocie sieci kolejka zapisana (pudełka 1, 2, 2)')
     ok('do powtórki 0' in pg.inner_text('.deck') and 'nowe 1' in pg.inner_text('.deck'), 'ekran talii po sesji')
+    pg.click('.deck [data-m="free"]'); pg.wait_for_selector('#fc')
+    ok('1 / 4' in pg.inner_text('.prog') and 'nauka dowolna' in pg.inner_text('.brand'), 'Ucz się teraz: cała talia mimo braku zaległych powtórek')
+    pg.click('#fc'); pg.click('[data-r="ok"]'); pg.click('#ex'); pg.wait_for_selector('.sum'); pg.click('#bk'); pg.wait_for_selector('.deck')
+    pg.wait_for_function('JSON.parse(localStorage.getItem("qf_pend")||"[]").length===0')
+    ok(sorted(r[3] for r in sheet('Postępy')[1:] if r[0] == 'bartek') == [1, 2, 2], 'nauka dowolna: wiem nie przesuwa kart')
     # panel prowadzącego
     pg2 = b.new_page(viewport={'width': 1280, 'height': 900})
     pg2.route('https://cdn.jsdelivr.net/**', route); pg2.route('https://fonts.googleapis.com/**', lambda rt: rt.abort())

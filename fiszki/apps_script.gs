@@ -174,19 +174,22 @@ function load_(d, c) {
   var u = auth_(d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
   var pm = pmap_(prog_(u.key)), today = today_();
   var cards = cards_().filter(function (x) { return x.on && x.deck === d.deck; }).map(function (x) {
-    var p = pm[x.id]; return { id: x.id, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '' };
+    var p = pm[x.id]; return { id: x.id, f: x.f, b: x.b, h: x.h, box: p ? p.box : 0, next: p ? p.next : '', bad: p ? p.bad : 0 };
   });
   if (!cards.length) return { ok: 0, error: 'Ta talia jest pusta albo została wyłączona.' };
   return { ok: 1, deck: d.deck, today: today, ivals: c.ivals, newMax: c.newMax, cards: cards };
 }
 
-// Leitner: wiem → pudełko wyżej, nie wiem → pudełko 1, prawie → to samo pudełko i powtórka jutro
-function leitner_(box, r, ivals, today) {
+// Leitner: wiem → pudełko wyżej, nie wiem → pudełko 1, prawie → to samo pudełko i powtórka jutro.
+// Nauka dowolna (poza terminem): tylko „nie wiem” cofa kartę do pudełka 1; „wiem” i „prawie” nie zmieniają
+// pudełka ani terminu, żeby powtórki tuż po nauce nie zawyżały opanowania. Nowa karta trafia do pudełka 1.
+function leitner_(box, r, ivals, today, free, next) {
+  if (free && r !== 'bad') return box > 0 ? { box: box, next: next || today } : { box: 1, next: addDays_(today, ivals[0]) };
   var nb = r === 'ok' ? Math.min(5, Math.max(1, box) + 1) : (r === 'bad' ? 1 : Math.max(1, box));
   return { box: nb, next: addDays_(today, r === 'almost' ? 1 : ivals[nb - 1]) };
 }
 
-// Zapis odpowiedzi: items [{id, r: ok|almost|bad, sid}]. Jedna karta w jednej sesji liczy się raz,
+// Zapis odpowiedzi: items [{id, r: ok|almost|bad, sid, free: 1 w nauce dowolnej}]. Jedna karta w jednej sesji liczy się raz,
 // więc ponowne wysłanie tej samej paczki po zerwanym połączeniu niczego nie psuje.
 function sync_(d, c) {
   var u = auth_(d, c, false); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
@@ -199,7 +202,7 @@ function sync_(d, c) {
       if (!deckOf[id]) return;
       var p = pm[id];
       if (p && sid && p.sid === sid) return;
-      var nx = leitner_(p ? p.box : 0, r, c.ivals, today);
+      var nx = leitner_(p ? p.box : 0, r, c.ivals, today, !!it.free, p ? p.next : '');
       if (p) {
         p.box = nx.box; p.next = nx.next; p.n++; if (r === 'bad') p.bad++; p.sid = sid;
         s.getRange(p.row, 4, 1, 6).setValues([[p.box, p.next, p.n, p.bad, now, sid]]);
