@@ -201,7 +201,7 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 var palKey="";
 function applyPal(n){if(n===palKey)return;palKey=n;var base=PAL["Morska"],p=PAL[n]||base,r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
 /* Tytuł karty: „Q · <widok>”, niezależnie od nazwy quizu i wydarzenia */
-function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
+function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h.split("/")[0]==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
 function setT(d){if(d&&d.title){QT=d.title;QS=d.sub||"";tabTitle(d.mode)}if(d){LOGO=d.logo||"";IDL=d.idl||null;if(d.brk)BRK=d.brk;applyPal(d.palette||"")}}
 var QMARK='<svg class="amark" role="img" aria-label="Logo quizu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var SYM=["▲","◆","●","■"],LET=["A","B","C","D"];
@@ -504,7 +504,7 @@ function gpPage(){
 /* ---------- Panel prowadzącego (#admin): ustawienia i pytania ---------- */
 function adminPage(){
  document.body.className="admin";
- var D=null,pin=ls("pin"),tab=ls("admtab")||"set",dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
+ var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
  function api(o){o.type="admin";o.pin=pin;return postJ(o)}
  function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
@@ -667,7 +667,7 @@ function adminPage(){
 function boot(){
  tabTitle("");
  if(hash==="tv"){get("action=config").then(function(c){setT(c);if(c.mode==="poll"||FORCEP){setP(c);tvPoll()}else tvPage()}).catch(function(){if(FORCEP)tvPoll();else tvPage()});return}
- if(hash==="admin"){adminPage();return}
+ if(hash.split("/")[0]==="admin"){adminPage();return}   /* #admin/glosowanie otwiera zakładkę głosowań */
  if(hash==="gp"){gpPage();return}
  if(hash==="qr"){document.body.className="host";show('<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Zeskanuj i zagraj</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu. Bez logowania.</p><p class="sub">'+esc(pageUrl())+'</p></div></div>');qr(document.getElementById("qr"),380);return}
  show('<p class="sub">Ładowanie quizu…</p>');
