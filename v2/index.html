@@ -201,11 +201,14 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 var palKey="";
 function applyPal(n){if(n===palKey)return;palKey=n;var base=PAL["Morska"],p=PAL[n]||base,r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
 /* Tytuł karty: „Q · <widok>”, niezależnie od nazwy quizu i wydarzenia */
-function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":mode==="poll"?"Głosowanie i opinie":"Quiz")}
+function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
 function setT(d){if(d&&d.title){QT=d.title;QS=d.sub||"";tabTitle(d.mode)}if(d){LOGO=d.logo||"";IDL=d.idl||null;if(d.brk)BRK=d.brk;applyPal(d.palette||"")}}
 var QMARK='<svg class="amark" role="img" aria-label="Logo quizu" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var SYM=["▲","◆","●","■"],LET=["A","B","C","D"];
 var app=document.getElementById("app"),hash=location.hash.replace("#","");
+/* Adres z ?glosowanie otwiera Głosowanie i opinie niezależnie od ustawienia „Tryb gry” (stan głosowań jest osobny od quizu). */
+var FORCEP=/[?&]glosowanie(=|&|$)/.test(location.search);
+function pollUrl(){return location.href.split("#")[0].split("?")[0]+"?glosowanie"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function show(h){app.innerHTML='<div class="wrap">'+(LOGO?'<img class="logo" src="'+esc(LOGO)+'" alt="">':'')+h+'</div>';fit();Array.prototype.forEach.call(app.querySelectorAll('img'),function(i){if(!i.complete)i.onload=fit});if(/\$|\\\(|\\\[/.test(h))tex(app)}
 /* Ekran z pytaniem ma się zmieścić bez przewijania: w razie potrzeby całość jest proporcjonalnie zmniejszana (do 55%). */
@@ -429,7 +432,7 @@ function pollPlayer(){
   var pc=document.getElementById("pwch");if(pc)pc.onclick=function(e){e.preventDefault();ls("pwho","");struct="";draw()};
   var sb=document.getElementById("psend");if(sb){sb.onclick=opinion;var ta=document.getElementById("pop");ta.oninput=cnt;ta.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))opinion()}}
   status()}
- function tick(){get("action=pstate&tok="+tok()).then(function(d){setP(d);if(d.mode!=="poll"){location.reload();return}st=d;draw()}).catch(function(){})}
+ function tick(){get("action=pstate&tok="+tok()).then(function(d){setP(d);if(d.mode!=="poll"&&!FORCEP){location.reload();return}st=d;draw()}).catch(function(){})}
  draw();tick();setInterval(tick,2500)}
 
 /* ---------- Głosowanie i opinie: ekran główny ---------- */
@@ -460,7 +463,7 @@ function tvPoll(){
   app.insertAdjacentHTML("beforeend",bar());
   Array.prototype.forEach.call(document.querySelectorAll("[data-c]"),function(b){b.onclick=function(){var c=b.getAttribute("data-c");if(c==="preset"&&!confirm("Zacząć nową sesję? Ekran wróci do strony startowej; dotychczasowe odpowiedzi zostają w arkuszu."))return;pin=document.getElementById("pin").value;ls("pin",pin);cmd(c)}});
   Array.prototype.forEach.call(document.querySelectorAll(".bub"),function(e){e.onclick=function(){pin=document.getElementById("pin").value;if(!pin)return;if(!confirm("Ukryć tę opinię z ekranu?\n\n„"+e.textContent+"”\n\nPozostanie w arkuszu z oznaczeniem „ukryta”."))return;ls("pin",pin);var ids=e.getAttribute("data-o").split(",");ids.reduce(function(pr,id){return pr.then(function(){return cmd("phide",{oid:id})})},Promise.resolve())}})}
- function tick(){get("action=pstate&full=1").then(function(d){setP(d);if(d.mode!=="poll"){location.reload();return}st=d;draw()}).catch(function(){})}
+ function tick(){get("action=pstate&full=1").then(function(d){setP(d);if(d.mode!=="poll"&&!FORCEP){location.reload();return}st=d;draw()}).catch(function(){})}
  draw();tick();setInterval(tick,2000)}
 
 /* ---------- Grand Prix (wiele rund, punkty się kumulują) ---------- */
@@ -603,7 +606,7 @@ function adminPage(){
  function pvisible(){return D.topics.filter(function(t){return!PF.set||t.v[0]===PF.set})}
  function topicsHtml(){var ss=psets(),vis=pvisible(),set=setting("Zestaw głosowań i opinii")||"Wszystkie",live=setting("Tryb gry").indexOf("Głosowanie")===0,pg=D.pgame||{};
   var h='<div class="abar" style="grid-template-columns:minmax(200px,300px) 1fr auto"><select class="ain" id="pfs"><option value="">Wszystkie zestawy ('+D.topics.length+')</option>'+ss.map(function(x){return'<option'+(PF.set===x?" selected":"")+'>'+esc(x)+'</option>'}).join("")+'</select><span></span><button class="btn" id="pnew">+ Nowy temat</button></div>';
-  h+='<p class="sub ainfo">'+(live?'':'<span class="bad">Tryb gry nie jest ustawiony na „Głosowanie i opinie”.</span> ')+'Na ekranie pojawi się <b>'+D.puse.length+'</b> aktywnych tematów z zestawu „'+esc(set)+'” (ustawienie „Zestaw głosowań i opinii”), w kolejności z listy. Numer w zielonym kółku to numer strony na ekranie.'+(pg.phase==="topic"?' <span class="bad">Trwa sesja: usuwanie i zmiana kolejności są zablokowane.</span>':'')+'</p>';
+  h+='<p class="sub ainfo">'+(live?'':'<span class="bad">Tryb gry nie jest ustawiony na „Głosowanie i opinie”</span>, więc głosowanie działa tylko pod linkiem bezpośrednim. ')+'Link dla uczestników: <a href="'+esc(pollUrl())+'" target="_blank" style="color:var(--accent)">'+esc(pollUrl())+'</a>, ekran: <a href="'+esc(pollUrl())+'#tv" target="_blank" style="color:var(--accent)">…?glosowanie#tv</a>. '+'Na ekranie pojawi się <b>'+D.puse.length+'</b> aktywnych tematów z zestawu „'+esc(set)+'” (ustawienie „Zestaw głosowań i opinii”), w kolejności z listy. Numer w zielonym kółku to numer strony na ekranie.'+(pg.phase==="topic"?' <span class="bad">Trwa sesja: usuwanie i zmiana kolejności są zablokowane.</span>':'')+'</p>';
   h+='<div id="plist">'+(vis.length?vis.map(function(t,k){var v=t.v,on=v[9]!=="NIE",gi=D.puse.indexOf(t.row),kd=pkind(v[1]);
    return'<div class="qrow'+(on?"":" off")+'" data-r="'+t.row+'"><label class="sw"><input type="checkbox" class="pact"'+(on?" checked":"")+'><span></span></label><div class="qpos">'+(gi>=0?'<span class="ing">'+(gi+1)+'</span>':'')+'<small>w. '+t.row+'</small></div>'+
     '<div class="qbody"><div class="qmeta"><span class="qcat">'+esc(v[0])+'</span><span class="qkind">'+({opin:"Opinia",open:"Głosowanie jawne",vote:"Głosowanie"}[kd])+'</span></div><div class="qtext">'+esc(v[2])+'</div>'+(kd!=="opin"?'<div class="qans">'+v.slice(3,9).filter(function(x){return x}).map(function(x,j){return'<span><b>'+(j+1)+'.</b> '+esc(x)+'</span>'}).join("")+'</div>':'<div class="qans"><span>Uczestnicy wpisują krótkie opinie (do 280 znaków).</span></div>')+'</div>'+
@@ -663,13 +666,13 @@ function adminPage(){
 /* ---------- Start ---------- */
 function boot(){
  tabTitle("");
- if(hash==="tv"){get("action=config").then(function(c){setT(c);if(c.mode==="poll"){setP(c);tvPoll()}else tvPage()}).catch(function(){tvPage()});return}
+ if(hash==="tv"){get("action=config").then(function(c){setT(c);if(c.mode==="poll"||FORCEP){setP(c);tvPoll()}else tvPage()}).catch(function(){if(FORCEP)tvPoll();else tvPage()});return}
  if(hash==="admin"){adminPage();return}
  if(hash==="gp"){gpPage();return}
  if(hash==="qr"){document.body.className="host";show('<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Zeskanuj i zagraj</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu. Bez logowania.</p><p class="sub">'+esc(pageUrl())+'</p></div></div>');qr(document.getElementById("qr"),380);return}
  show('<p class="sub">Ładowanie quizu…</p>');
  get("action=config").then(function(c){setT(c);
-  if(c.mode==="poll"){setP(c);pollPlayer();return}
+  if(c.mode==="poll"||FORCEP){setP(c);pollPlayer();return}
   if(c.mode==="live"){livePlayer(c);return}
   if(c.win&&c.win.status!=="open"){closedScreen(c.win);return}
   get("action=questions").then(function(d){
