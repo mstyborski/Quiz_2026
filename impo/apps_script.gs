@@ -6,6 +6,7 @@ var SET = 'Sterowanie', WORDS = 'Hasła', HIST = 'Historia rund';
 var WHEAD = ['Kategoria', 'Hasło', 'Podobne hasła (dla impostora, oddzielone średnikiem)', 'Aktywne'];
 var MAXP = 40, MAXUSED = 150, GAME_TTL = 48 * 3600 * 1000;
 var CLUES = ['Nic', 'Podpowiedź (podobne hasło)', 'Podobne hasło bez informacji (tryb Tajniak)'];
+var TURNS = ['Naturalna (przy stole)', 'Aplikacja wskazuje, kto mówi', 'Online: słowa wpisywane w aplikacji'];
 var PALS = ['Morska', 'Jasna', 'Grafit i limonka', 'Bordo i złoto', 'Zielony las', 'Fiolet', 'Granat i czerwień'];
 // Ustawienia w karcie Sterowanie (kolumna A: nazwa, B: wartość). PIN zmienia się tylko w arkuszu.
 var SETDEF = [
@@ -15,7 +16,9 @@ var SETDEF = [
   { label: 'Domyślny czas rundy (min)', def: 3, opts: ['0', '1', '2', '3', '4', '5', '7', '10', '15'] },
   { label: 'Domyślna liczba impostorów', def: 1, opts: ['1', '2', '3', '4'] },
   { label: 'Impostor widzi kategorię', def: 'Tak', opts: ['Tak', 'Nie'] },
-  { label: 'Impostor dostaje', def: CLUES[1], opts: CLUES }
+  { label: 'Impostor dostaje', def: CLUES[1], opts: CLUES },
+  { label: 'Kolejka wypowiedzi', def: TURNS[0], opts: TURNS },
+  { label: 'Liczba kolejek wypowiedzi', def: 1, opts: ['1', '2', '3'] }
 ];
 
 function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
@@ -64,7 +67,9 @@ function cfg_() {
       time: Math.max(0, Math.min(60, Number(v('Domyślny czas rundy (min)')) || 0)),
       imp: Math.max(1, Math.min(9, Number(v('Domyślna liczba impostorów')) || 1)),
       showCat: String(v('Impostor widzi kategorię')) !== 'Nie',
-      clue: clue.indexOf('Tajniak') >= 0 ? 'under' : (clue.indexOf('Podpow') === 0 ? 'hint' : 'none')
+      clue: clue.indexOf('Tajniak') >= 0 ? 'under' : (clue.indexOf('Podpow') === 0 ? 'hint' : 'none'),
+      turns: (function (t) { return t.indexOf('Online') === 0 ? 'online' : (t.indexOf('Aplikacja') === 0 ? 'show' : 'off'); })(String(v('Kolejka wypowiedzi'))),
+      laps: Math.max(1, Math.min(3, Number(v('Liczba kolejek wypowiedzi')) || 1))
     }
   };
 }
@@ -109,6 +114,7 @@ function dropG_(code) {
 function prune_() {
   var p = PropertiesService.getScriptProperties(), now = Date.now();
   p.getKeys().forEach(function (k) {
+    if (k.indexOf('c_') === 0) { if (!p.getProperty('g_' + k.slice(2))) p.deleteProperty(k); return; }
     if (k.indexOf('g_') !== 0) return;
     try { var g = JSON.parse(p.getProperty(k)); if (!g || now - (g.upd || 0) > GAME_TTL) { p.deleteProperty(k); CacheService.getScriptCache().remove(k); } } catch (e) { p.deleteProperty(k); }
   });
@@ -134,7 +140,10 @@ function normOpt_(o, base, ncats) {
     time: Math.max(0, Math.min(60, o.time !== undefined ? Number(o.time) || 0 : base.time || 0)),
     imp: Math.max(1, Math.min(9, o.imp !== undefined ? Math.floor(Number(o.imp)) || 1 : base.imp || 1)),
     showCat: o.showCat !== undefined ? !!o.showCat : base.showCat !== false,
-    clue: ['none', 'hint', 'under'].indexOf(o.clue) >= 0 ? o.clue : (base.clue || 'hint')
+    clue: ['none', 'hint', 'under'].indexOf(o.clue) >= 0 ? o.clue : (base.clue || 'hint'),
+    // Kolejka wypowiedzi: 'off' (naturalna kolejność przy stole), 'show' (aplikacja wskazuje, kto mówi), 'online' (słowa wpisywane w aplikacji)
+    turns: ['off', 'show', 'online'].indexOf(o.turns) >= 0 ? o.turns : (base.turns || 'off'),
+    laps: Math.max(1, Math.min(3, o.laps !== undefined ? Math.floor(Number(o.laps)) || 1 : base.laps || 1))
   };
 }
 
@@ -161,7 +170,14 @@ function deal_(g) {
   var order = shuffle_(g.players.map(function (p) { return p.t; }));
   g.used = used;
   g.round = (g.round || 0) + 1;
-  g.deal = { w: w.word, c: w.cat, h: hint, imps: order.slice(0, k), in: g.players.map(function (p) { return p.t; }), start: rnd_(g.players).n, at: Date.now(), opt: JSON.parse(JSON.stringify(g.opt)) };
+  var ins = g.players.map(function (p) { return p.t; }), si = Math.floor(Math.random() * ins.length);
+  g.deal = { w: w.word, c: w.cat, h: hint, imps: order.slice(0, k), in: ins, start: g.players[si].n, at: Date.now(), opt: JSON.parse(JSON.stringify(g.opt)) };
+  if (g.deal.opt.turns !== 'off') {
+    // Kolejność: od losowej osoby, dalej w kolejności dołączenia (jak przy stole); g.deal.t = numer bieżącej wypowiedzi
+    g.deal.ord = ins.map(function (x, i) { return (si + i) % ins.length; });
+    g.deal.t = 0;
+  }
+  putC_(g.code, []);
   if (g.deal.opt.clue === 'under' && !hint) g.deal.opt.clue = 'none';
   g.phase = 'play';
   try {
@@ -176,12 +192,35 @@ function names_(g, toks) {
 }
 
 // Stan publiczny (ekran prowadzącego) i prywatny (telefon gracza)
+// Słowa wpisane w trybie online trzymane są osobno (limit rozmiaru jednej właściwości)
+function getC_(code) {
+  var v = CacheService.getScriptCache().get('c_' + code);
+  if (v === null) { v = PropertiesService.getScriptProperties().getProperty('c_' + code); if (v) CacheService.getScriptCache().put('c_' + code, v, 21600); }
+  return v ? JSON.parse(v) : [];
+}
+function putC_(code, arr) {
+  var s = JSON.stringify(arr);
+  PropertiesService.getScriptProperties().setProperty('c_' + code, s);
+  CacheService.getScriptCache().put('c_' + code, s, 21600);
+}
+function turnsTotal_(g) { return g.deal && g.deal.ord ? g.deal.ord.length * g.deal.opt.laps : 0; }
+function turnTok_(g) { var d = g.deal; return d && d.ord && d.t < turnsTotal_(g) ? d.in[d.ord[d.t % d.ord.length]] : null; }
+// Przejście do następnej wypowiedzi; po ostatniej w trybie online od razu głosowanie
+function advance_(g) {
+  g.deal.t++;
+  if (g.deal.t >= turnsTotal_(g) && g.deal.opt.turns === 'online' && g.phase === 'play') { g.deal.v = g.deal.in.map(function () { return -1; }); g.phase = 'vote'; }
+}
 function pub_(g, c) {
   var o = { ok: 1, code: g.code, title: c.title, palette: c.palette, phase: g.phase, round: g.round || 0, now: Date.now(), ver: g.ver,
             names: g.players.map(function (p) { return p.n; }), opt: g.opt };
   if (g.deal && g.phase !== 'lobby') {
     o.at = g.deal.at; o.time = g.deal.opt.time; o.start = g.deal.start; o.nin = g.deal.in.length; o.dopt = g.deal.opt;
     o.inNames = names_(g, g.deal.in);
+    if (g.deal.ord) {
+      o.order = g.deal.ord.map(function (i) { return o.inNames[i]; });
+      o.turn = g.deal.t; o.total = turnsTotal_(g); o.laps = g.deal.opt.laps; o.turns = g.deal.opt.turns;
+      if (g.deal.opt.turns === 'online') o.clues = getC_(g.code);
+    }
   }
   if (g.phase === 'vote' && g.deal) o.voted = votedNames_(g);
   if (g.phase === 'reveal' && g.deal) { o.rev = { word: g.deal.w, cat: g.deal.c, hint: g.deal.h, imps: names_(g, g.deal.imps), clue: g.deal.opt.clue }; if (g.deal.v) o.rev.vote = tally_(g); }
@@ -241,6 +280,7 @@ function doPost(e) {
   try {
     if (d.type === 'join') return json_(join_(d, c));
     if (d.type === 'vote') return json_(vote_(d, c));
+    if (d.type === 'clue' || d.type === 'next') return json_(clue_(d, c));
     if (d.type === 'leave') return json_(withLock_(function () {
       var g = getG_(d.g); if (!g) return { ok: 0, error: 'nogame' };
       g.players = g.players.filter(function (p) { return p.t !== String(d.tok); }); putG_(g); return { ok: 1 };
@@ -282,6 +322,23 @@ function vote_(d, c) {
   });
 }
 
+function clue_(d, c) {
+  var tok = String(d.tok || '');
+  return withLock_(function () {
+    var g = getG_(d.g);
+    if (!g || g.phase === 'end') return { ok: 0, error: 'nogame' };
+    if (g.phase !== 'play' || !g.deal || !g.deal.ord) return { ok: 0, late: 1, error: 'Runda nie przyjmuje teraz wypowiedzi.' };
+    if (turnTok_(g) !== tok || Number(d.t) !== g.deal.t) return { ok: 0, late: 1, error: 'To nie twoja kolej.' };
+    if (d.type === 'clue') {
+      if (g.deal.opt.turns !== 'online') return { ok: 0, error: 'W tej rundzie słowa mówi się na głos.' };
+      var w = clean_(d.word, 30); if (!w) return { ok: 0, error: 'Wpisz słowo.' };
+      var cl = getC_(g.code); cl[g.deal.t] = w; putC_(g.code, cl);
+    }
+    advance_(g); putG_(g);
+    var o = pub_(g, c); o.me = me_(g, tok); return o;
+  });
+}
+
 function pinOk_(d, c) {
   var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
   if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
@@ -307,8 +364,13 @@ function host_(d, c) {
     else if (cmd === 'vote') { if (g.phase !== 'play') return { ok: 0, error: 'Głosowanie można rozpocząć tylko w trakcie rundy.' }; g.deal.v = g.deal.in.map(function () { return -1; }); g.phase = 'vote'; }
     else if (cmd === 'reveal') { if (g.phase !== 'play' && g.phase !== 'vote') return { ok: 0, error: 'Najpierw rozdaj hasła.' }; g.phase = 'reveal'; }
     else if (cmd === 'lobby') { g.phase = 'lobby'; }
+    else if (cmd === 'skip') {
+      if (g.phase !== 'play' || !g.deal || !g.deal.ord || g.deal.t >= turnsTotal_(g)) return { ok: 0, error: 'Nie ma kogo pominąć.' };
+      if (g.deal.opt.turns === 'online') { var cl = getC_(g.code); cl[g.deal.t] = '—'; putC_(g.code, cl); }
+      advance_(g);
+    }
     else if (cmd === 'kick') { var k = nkey_(d.name); g.players = g.players.filter(function (p) { return nkey_(p.n) !== k; }); }
-    else if (cmd === 'end') { dropG_(g.code); return { ok: 1, ended: 1 }; }
+    else if (cmd === 'end') { dropG_(g.code); PropertiesService.getScriptProperties().deleteProperty('c_' + g.code); return { ok: 1, ended: 1 }; }
     else return { ok: 0, error: 'Nieznane polecenie' };
     putG_(g);
     return pub_(g, c);
@@ -440,7 +502,7 @@ function addStarter() {
 }
 function endAll() {
   var p = PropertiesService.getScriptProperties(), n = 0;
-  p.getKeys().forEach(function (k) { if (k.indexOf('g_') === 0) { p.deleteProperty(k); CacheService.getScriptCache().remove(k); n++; } });
+  p.getKeys().forEach(function (k) { if (k.indexOf('g_') === 0 || k.indexOf('c_') === 0) { p.deleteProperty(k); CacheService.getScriptCache().remove(k); if (k.indexOf('g_') === 0) n++; } });
   SpreadsheetApp.getUi().alert('Zakończono gier: ' + n + '.');
 }
 

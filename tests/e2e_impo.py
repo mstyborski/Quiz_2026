@@ -155,6 +155,45 @@ with sync_playwright() as p:
     r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "pin": "1213", "cmd": "deal", "g": code, "opt": {"cats": ["Pomorze"]}}).encode(), method="POST")).read())
     check("brak aktywnych haseł w kategorii → komunikat", r.get("ok") == 0 and "Brak aktywnych" in r.get("error", ""))
 
+    # tryb online: słowa wpisywane w aplikacji, po ostatnim słowie głosowanie rusza samo
+    host.click('#oturn button[data-v="online"]'); time.sleep(0.2)
+    host.click('#olaps button[data-n="2"]'); time.sleep(0.2)
+    host.click('#ocat button[data-c="Zwierzęta"]'); time.sleep(0.2)
+    host.click("#bdeal"); host.wait_for_selector("#bskip")
+    st = api("/exec?action=hstate&g=" + code)
+    check("online: kolejność i 8 wypowiedzi (2 kolejki)", len(st["order"]) == 4 and st["total"] == 8)
+    for t in range(st["total"]):
+        cur = st["order"][t % 4]
+        if t == 5:
+            host.click("#bskip"); time.sleep(0.5)
+        else:
+            pg = pl[cur]; pg.wait_for_selector("#cw", timeout=8000)
+            others = [o for n, o in pl.items() if n != cur]
+            if t == 0:
+                check("online: tylko bieżący gracz ma pole na słowo", all(o.query_selector("#cw") is None for o in others))
+                shot(pg, "11_gracz_twoja_kolej")
+            pg.fill("#cw", "trop%d" % t); pg.press("#cw", "Enter")
+            pg.wait_for_function("!document.getElementById('cw')", timeout=8000)
+        st = api("/exec?action=hstate&g=" + code)
+        if t == 2: shot(host, "12_prowadzacy_online")
+    check("online: po ostatnim słowie faza głosowania", st["phase"] == "vote")
+    check("online: słowa zapisane, pominięte oznaczone", st["clues"][0] == "trop0" and st["clues"][5] == "—" and len(st["clues"]) == 8)
+    pl[names[1]].wait_for_selector(".vbtn", timeout=8000)
+    check("online: gracze widzą słowa przy głosowaniu", "trop7" in pl[names[1]].inner_text(".cl"))
+    shot(pl[names[1]], "13_gracz_glosowanie_online")
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "clue", "g": code, "tok": "x", "word": "a", "t": 8}).encode(), method="POST")).read())
+    check("online: po zakończeniu kolejki słowa nie są przyjmowane", r.get("ok") == 0)
+    host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+    # tryb „aplikacja wskazuje”: przycisk „Gotowe” przekazuje kolejkę
+    host.click('#oturn button[data-v="show"]'); time.sleep(0.2); host.click('#olaps button[data-n="1"]'); time.sleep(0.2)
+    host.click("#bdeal"); host.wait_for_selector("#bskip")
+    st = api("/exec?action=hstate&g=" + code); cur = st["order"][0]
+    pl[cur].wait_for_selector("#cwn", timeout=8000); pl[cur].click("#cwn")
+    nxt = st["order"][1]; pl[nxt].wait_for_selector("#cwn", timeout=8000)
+    check("wskazywanie: kolejka przechodzi do następnej osoby", api("/exec?action=hstate&g=" + code)["turn"] == 1)
+    check("wskazywanie: brak pola na słowo", pl[nxt].query_selector("#cw") is None)
+    host.click("#brev"); host.wait_for_selector(".reveal:not(.vcount)")
+
     # zakończenie gry
     host.once("dialog", lambda d: d.accept())
     host.click("#bend"); host.wait_for_selector("text=jest zakończona")
