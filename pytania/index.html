@@ -130,7 +130,7 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 "Granat i czerwień":{bg:"#0B1F3A",card:"#14325A",text:"#F4F4F6",muted:"#C7D2E0",accent:"#FF6B6B",btn:"#E63946",btntext:"#FFFFFF",border:"#476A96",bar:"#2B5A94",hostbar:"#07152A",ok:"#6FD08C",bad:"#FFB3A8"}};
 var palKey="";
 function applyPal(n){if(n===palKey)return;palKey=n;var p=PAL[n]||{},r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
-var IMARK='<svg class="amark" role="img" aria-label="Logo Q Pytania" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M19 17 H43 a4 4 0 0 1 4 4 V34 a4 4 0 0 1 -4 4 H29 L22 44 V38 H19 a4 4 0 0 1 -4 -4 V21 a4 4 0 0 1 4 -4 Z" fill="#E8742B"/><path d="M27 24.5 a4 4 0 1 1 5.5 3.7 c-1 .4 -1.5 1 -1.5 2.1 V31" fill="none" stroke="#0F2A43" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="34.6" r="1.7" fill="#0F2A43"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
+var IMARK='<svg class="amark" role="img" aria-label="Logo Q Pytania" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><circle cx="31" cy="30" r="9.5" fill="#E8742B"/><path d="M28 27.2 a3.1 3.1 0 1 1 4.3 2.9 c-.8 .35 -1.3 .9 -1.3 1.8 V32.4" fill="none" stroke="#0F2A43" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="35.5" r="1.45" fill="#0F2A43"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var app=document.getElementById("app");
 
 /* ---------- Narzędzia ---------- */
@@ -145,7 +145,7 @@ function base(){return location.href.split("#")[0].split("?")[0]}
 function joinUrl(c){return base()+"?s="+c}
 function qr(el,text,size){if(el&&window.QRCode)new QRCode(el,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
 function setTitle(v){document.title=BRAND+(v?" · "+v:"")}
-function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z rodziny Q")+'</small></div></div>'}
+function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
 function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
 function theme(d){if(!d)return;if(d.title)QT=d.title;applyPal(d.palette||"")}
 function code4(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}

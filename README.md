@@ -1,1 +1,3 @@
-# Quiz_2026
+# QUOZ
+
+Platforma gier i narzędzi dla grup: https://mstyborski.github.io/quoz/

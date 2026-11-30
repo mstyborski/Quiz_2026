@@ -174,7 +174,7 @@ function base(){return location.href.split("#")[0].split("?")[0]}
 function joinUrl(code){return base()+"?g="+code}
 function qr(el,text,size){if(el&&window.QRCode)new QRCode(el,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
 function setTitle(v){document.title=BRAND+(v?" · "+v:"")}
-function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z rodziny Q")+'</small></div></div>'}
+function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z platformy QUOZ")+'</small></div></div>'}
 function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
 function theme(d){if(!d)return;if(d.title){QT=d.title}applyPal(d.palette||"")}
 function plOs(n){var d=n%10,s=n%100;return n===1?"osoba":(d>=2&&d<=4&&(s<12||s>14))?"osoby":"osób"}

@@ -1,6 +1,6 @@
 # Q Pytania
 
-Pytania z sali z głosowaniem (w stylu Slido) z rodziny Q. Osobny adres (`/pytania/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
+Pytania z sali z głosowaniem (w stylu Slido) z platformy QUOZ. Osobny adres (`/pytania/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
 Adresy: `pytania/` (uczestnik, link z kodem `?s=ABCD`), `pytania/#host` (prowadzący: lista sesji, nowa sesja), `pytania/#host/ABCD` (prowadzenie sesji i tryb prezentacji na rzutnik).
 

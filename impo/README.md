@@ -1,6 +1,6 @@
 # Q Impo
 
-Gra „Impostor” z rodziny Q. Osobny adres (`/impo/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
+Gra „Impostor” z platformy QUOZ. Osobny adres (`/impo/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
 Adresy: `impo/` (gracz, link z kodem `?g=ABCD`), `impo/#host` (ekran prowadzącego), `impo/#admin` (baza haseł i ustawienia).
 

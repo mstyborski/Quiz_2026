@@ -1,6 +1,6 @@
 # Q Fiszki
 
-Nauka z fiszek z rodziny Q. Osobny adres (`/fiszki/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
+Nauka z fiszek z platformy QUOZ. Osobny adres (`/fiszki/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
 
 Adresy: `fiszki/` (uczestnik: pseudonim + PIN), `fiszki/#admin` (prowadzący: postępy i import z quizu).
 
