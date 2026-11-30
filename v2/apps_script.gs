@@ -814,6 +814,9 @@ function admin_(d, c) {
   var op = d.op;
   try {
     if (op === 'load') return admLoad_(c);
+    if (op === 'phist') return { ok: 1, sessions: pHistAll_(), title: c.title };
+    if (op === 'pexport') return admPExport_(d);
+    if (op === 'phname') { var rn = admPHistName_(d); return rn.ok ? { ok: 1, sessions: pHistAll_() } : rn; }
     var lock = LockService.getScriptLock(); lock.waitLock(10000);
     try {
       var r;
@@ -1088,6 +1091,7 @@ function pHost_(d, c) {
       var ids = ptopics_(c.pset).map(function (t) { return t.id; });
       if (!ids.length) return { ok: 0, error: 'Brak aktywnych tematów w zestawie „' + c.pset + '”.' };
       ps = { sid: 'p' + Date.now(), phase: 'topic', i: 0, ids: ids };
+      try { pLogSession_(ps, c.pset); } catch (e) {}
     } else if (cmd === 'pnext') { if (ps.phase === 'topic') { if (ps.i + 1 < ps.ids.length) ps.i++; else ps.phase = 'end'; } }
     else if (cmd === 'pprev') { if (ps.phase === 'end') ps.phase = 'topic'; else if (ps.i > 0) ps.i--; }
     else if (cmd === 'pend') ps.phase = 'end';
@@ -1104,6 +1108,120 @@ function pHost_(d, c) {
     setP_(ps);
   } finally { lk.releaseLock(); }
   return { ok: 1, phase: ps.phase, i: ps.i };
+}
+
+// --- historia sesji głosowań: karta „Historia głosowań” (spis tematów każdej sesji) ---
+// Odpowiedzi zapisują tylko numer tematu w sesji, więc przy starcie sesji zapisujemy, jakie tematy (treść i opcje) w niej były.
+var PHIST = 'Historia głosowań', PHHEAD = ['Sesja', 'Rozpoczęta', 'Nazwa', 'Zestaw', 'Nr', 'Rodzaj', 'Temat', 'Opcje (oddzielone |)'];
+function pHistSheet_() {
+  var s = sh_(PHIST);
+  if (!s) { s = SpreadsheetApp.getActive().insertSheet(PHIST); s.getRange(1, 1, 1, PHHEAD.length).setValues([PHHEAD]); s.setFrozenRows(1); }
+  return s;
+}
+function pLogSession_(ps, set) {
+  var now = new Date(), rows = ps.ids.map(function (id, i) {
+    var t = ptopicById_(id) || { kind: 'vote', t: '(temat usunięty)', o: [] };
+    return [ps.sid, now, '', set, i + 1, { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' }[t.kind], t.t, t.o.join(' | ')];
+  });
+  if (!rows.length) return;
+  var s = pHistSheet_(); s.getRange(s.getLastRow() + 1, 1, rows.length, PHHEAD.length).setValues(rows);
+}
+// Wszystkie sesje: spis z karty historii + sesje z odpowiedzi, których nie ma w spisie (sprzed wprowadzenia historii)
+function pHistAll_() {
+  var ses = {}, order = [], hs = sh_(PHIST);
+  function S(sid) { if (!ses[sid]) { ses[sid] = { sid: sid, start: 0, name: '', set: '', topics: {}, first: 0, last: 0, logged: false }; order.push(sid); } return ses[sid]; }
+  if (hs && hs.getLastRow() >= 2) hs.getRange(2, 1, hs.getLastRow() - 1, PHHEAD.length).getValues().forEach(function (r) {
+    var sid = String(r[0]); if (!sid) return;
+    var x = S(sid); x.logged = true;
+    if (r[1] instanceof Date) x.start = r[1].getTime();
+    if (r[2]) x.name = String(r[2]); if (r[3]) x.set = String(r[3]);
+    var i = Number(r[4]) - 1; if (i < 0) return;
+    x.topics[i] = { i: i, kind: pkind_(r[5]), t: String(r[6]), o: String(r[7] || '').split('|').map(function (v) { return v.trim(); }).filter(String) };
+  });
+  var cur = getP_(), as = sh_(PANS);
+  if (cur.ids && cur.ids.length && !ses[cur.sid]) {   // bieżąca sesja sprzed wprowadzenia historii: tematy znane ze stanu
+    var y = S(cur.sid); y.start = Number(String(cur.sid).slice(1)) || 0;
+    cur.ids.forEach(function (id, i) { var t = ptopicById_(id); if (t) y.topics[i] = { i: i, kind: t.kind, t: t.t, o: t.o }; });
+  }
+  if (as && as.getLastRow() >= 2) as.getRange(2, 1, as.getLastRow() - 1, 9).getValues().forEach(function (r) {
+    var sid = String(r[1]); if (!sid || sid === 'p0') return;
+    var x = S(sid), i = Number(r[2]), tm = r[0] instanceof Date ? r[0].getTime() : 0;
+    if (tm) { if (!x.first || tm < x.first) x.first = tm; if (tm > x.last) x.last = tm; }
+    var t = x.topics[i];
+    if (!t) t = x.topics[i] = { i: i, kind: String(r[4]) === 'O' ? 'opin' : 'vote', t: 'Temat nr ' + (i + 1) + ' (treść nieznana: sesja sprzed zapisu historii)', o: [], unknown: 1 };
+    (t.rows || (t.rows = [])).push(r);
+  });
+  return order.map(function (sid) {
+    var x = ses[sid]; if (!x.start) x.start = x.first || Number(String(sid).slice(1)) || 0;
+    var ts = Object.keys(x.topics).map(Number).sort(function (a, b) { return a - b; }).map(function (i) { return pHistTopic_(x.topics[i]); });
+    var people = {}; ts.forEach(function (t) { (t._who || []).forEach(function (w) { people[w] = 1; }); delete t._who; });
+    return { sid: sid, start: x.start, name: x.name, set: x.set, logged: x.logged, topics: ts, people: Object.keys(people).length, answers: ts.reduce(function (a, t) { return a + (t.kind === 'opin' ? t.total : t.voters); }, 0) };
+  }).filter(function (x) { return x.topics.length; }).sort(function (a, b) { return b.start - a.start; });
+}
+function pHistTopic_(t) {
+  var rows = t.rows || [], out = { i: t.i, kind: t.kind, t: t.t, o: t.o.slice(), unknown: t.unknown ? 1 : 0 }, who = {};
+  rows.forEach(function (r) { who[String(r[3])] = 1; });
+  out._who = Object.keys(who);
+  if (t.kind !== 'opin') {
+    var last = {}, nm = {};
+    rows.forEach(function (r) { if (String(r[4]) === 'G') { last[String(r[3])] = Number(r[5]); nm[String(r[3])] = String(r[8] || ''); } });
+    var mx = Object.keys(last).reduce(function (m, k) { return Math.max(m, last[k] + 1); }, 0);
+    while (out.o.length < mx) out.o.push('Opcja ' + (out.o.length + 1));
+    out.counts = out.o.map(function () { return 0; });
+    if (t.kind === 'open') out.names = out.o.map(function () { return []; });
+    Object.keys(last).forEach(function (k) { var v = last[k]; if (v >= 0 && v < out.counts.length) { out.counts[v]++; if (out.names && nm[k]) out.names[v].push(nm[k]); } });
+    out.voters = Object.keys(last).length;
+  } else {
+    out.opinions = rows.filter(function (r) { return String(r[4]) === 'O'; }).map(function (r) { return { text: String(r[5]).replace(/^'/, ''), at: r[0] instanceof Date ? r[0].getTime() : 0, hidden: String(r[7]) === 'TAK' ? 1 : 0 }; });
+    out.total = out.opinions.filter(function (o) { return !o.hidden; }).length;
+    out.authors = out._who.length;
+  }
+  return out;
+}
+function pHistLabel_(x) { return x.name || (Utilities.formatDate(new Date(x.start), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') + (x.set && x.set !== 'Wszystkie' ? ' · ' + x.set : '')); }
+function admPHistName_(d) {
+  var s = sh_(PHIST), sid = String(d.sid || ''), name = String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 80), n = 0;
+  if (!s || s.getLastRow() < 2) return { ok: 0, error: 'Tej sesji nie ma w karcie „' + PHIST + '” (sesja sprzed zapisu historii).' };
+  var col = s.getRange(2, 1, s.getLastRow() - 1, 1).getValues();
+  col.forEach(function (r, k) { if (String(r[0]) === sid) { s.getRange(k + 2, 3).setValue(/^[=+\-@]/.test(name) ? "'" + name : name); n++; } });
+  return n ? { ok: 1 } : { ok: 0, error: 'Tej sesji nie ma w karcie „' + PHIST + '” (sesja sprzed zapisu historii).' };
+}
+// Eksport do nowego arkusza Google (w tym samym folderze co arkusz quizu): dane w układzie długim + tabele z wykresami
+function admPExport_(d) {
+  var all = pHistAll_(), want = d.sid === '*' ? all : all.filter(function (x) { return x.sid === String(d.sid); });
+  if (!want.length) return { ok: 0, error: 'Nie znaleziono sesji.' };
+  var tz = Session.getScriptTimeZone(), title = 'QUOZ Głos – ' + (want.length === 1 ? pHistLabel_(want[0]) : 'wszystkie sesje (' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd') + ')');
+  var ss = SpreadsheetApp.create(title), data = [['Sesja', 'Data', 'Nr', 'Temat', 'Rodzaj', 'Opcja', 'Głosy', 'Udział (%)', 'Głosujących']], ops = [['Sesja', 'Data', 'Nr', 'Temat', 'Opinia', 'Czas', 'Ukryta']], open = [['Sesja', 'Nr', 'Temat', 'Opcja', 'Głosujący']];
+  want.forEach(function (x) {
+    var lab = pHistLabel_(x), dt = new Date(x.start);
+    x.topics.forEach(function (t) {
+      var kind = { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' }[t.kind];
+      if (t.kind === 'opin') t.opinions.forEach(function (o) { ops.push([lab, dt, t.i + 1, t.t, o.text, o.at ? new Date(o.at) : '', o.hidden ? 'TAK' : '']); });
+      else t.o.forEach(function (op, k) {
+        data.push([lab, dt, t.i + 1, t.t, kind, op, t.counts[k], t.voters ? Math.round(1000 * t.counts[k] / t.voters) / 10 : 0, t.voters]);
+        if (t.names) t.names[k].forEach(function (n) { open.push([lab, t.i + 1, t.t, op, n]); });
+      });
+    });
+  });
+  var sh = ss.getSheets()[0]; sh.setName('Dane');
+  sh.getRange(1, 1, data.length, data[0].length).setValues(data); sh.setFrozenRows(1);
+  var so = ss.insertSheet('Opinie'); so.getRange(1, 1, ops.length, ops[0].length).setValues(ops); so.setFrozenRows(1);
+  if (open.length > 1) { var sj = ss.insertSheet('Głosy jawne'); sj.getRange(1, 1, open.length, open[0].length).setValues(open); sj.setFrozenRows(1); }
+  if (want.length === 1) {   // jedna sesja: tabela i wykres słupkowy dla każdego głosowania
+    var sw = ss.insertSheet('Wykresy', 0), row = 1;
+    want[0].topics.forEach(function (t) {
+      if (t.kind === 'opin') return;
+      sw.getRange(row, 1).setValue((t.i + 1) + '. ' + t.t + ' (głosujących: ' + t.voters + ')').setFontWeight('bold');
+      var tb = [['Opcja', 'Głosy']].concat(t.o.map(function (op, k) { return [op, t.counts[k]]; }));
+      sw.getRange(row + 1, 1, tb.length, 2).setValues(tb);
+      try { sw.insertChart(sw.newChart().setChartType(Charts.ChartType.BAR).addRange(sw.getRange(row + 1, 1, tb.length, 2)).setOption('legend', { position: 'none' }).setOption('title', t.t).setPosition(row, 4, 0, 0).build()); } catch (e) {}
+      row += Math.max(tb.length + 2, 18);
+    });
+    sw.setColumnWidth(1, 260);
+  }
+  var url = ss.getUrl();
+  try { var me = DriveApp.getFileById(SpreadsheetApp.getActive().getId()).getParents(); if (me.hasNext()) DriveApp.getFileById(ss.getId()).moveTo(me.next()); } catch (e) {}
+  return { ok: 1, url: url, xlsx: 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=xlsx', title: title };
 }
 
 // --- panel: tematy głosowań i opinii ---

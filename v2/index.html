@@ -138,6 +138,22 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .ain:focus{outline:none;border-color:var(--accent)}
 textarea.ain{resize:vertical;min-height:70px}
 select.ain{cursor:pointer}
+.atab.lk{text-decoration:none;margin-left:auto}
+/* Historia głosowań (#historia) */
+.hgr{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:22px;align-items:start;margin-top:18px}
+.hses{display:grid;gap:8px}
+.hs{background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;border:2px solid transparent;text-align:left;color:var(--text);font:inherit;width:100%}
+.hs.on{border-color:var(--accent)}.acard .btn.ghost{background:var(--bg)}.hs b{display:block;font-size:16px}.hs small{color:var(--muted);font-size:13px}
+.htop{background:var(--card);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.htop h3{font-size:19px;margin:0 0 4px}.htop .mt{color:var(--muted);font-size:14px;margin-bottom:8px}
+.hbar{display:grid;grid-template-columns:minmax(110px,32%) 1fr 92px;gap:10px;align-items:center;margin-top:7px;font-size:16px}
+.hbar .tr{background:var(--bg);border-radius:7px;height:22px;overflow:hidden}.hbar .tr i{display:block;height:100%;background:var(--accent)}
+.hbar .nv{text-align:right;font-variant-numeric:tabular-nums}.hbar .nv small{color:var(--muted)}
+.hnames{grid-column:1/-1;color:var(--muted);font-size:13px;margin:-2px 0 2px}
+.hcmp{margin-top:10px;font-size:13px;color:var(--muted);border-top:1px solid var(--border);padding-top:8px}
+.hops{display:grid;gap:6px;margin-top:8px}.hop{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:15px}.hop.hid{opacity:.5}
+.hop small{color:var(--muted);margin-left:8px}
+@media(max-width:860px){.hgr{grid-template-columns:1fr}}
 .aval{font-size:15px;word-break:break-all;color:var(--text)}
 .asave{position:fixed;left:0;right:0;bottom:0;display:flex;gap:12px;justify-content:flex-end;align-items:center;background:var(--hostbar);padding:12px 20px;transform:translateY(100%);transition:transform .2s}
 .asave.on{transform:none}.asave span{margin-right:auto;font-size:16px}
@@ -519,7 +535,7 @@ function adminPage(){
  function head(){var g=D.game,live=setting("Tryb gry")==="Na żywo";
   return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="#tv" target="_blank">Ekran TV ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
   '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(live?'<span class="chip">Gra na żywo: <b>'+esc(PH[g.phase]||g.phase)+'</b>'+(g.n&&g.i>=0?' · pytanie '+(g.i+1)+' z '+g.n:'')+'</span>':'')+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
-  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button></div>'}
+  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
  function draw(){var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
  /* --- ustawienia --- */
  /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
@@ -663,10 +679,71 @@ function adminPage(){
  window.addEventListener("beforeunload",function(e){if(Object.keys(dirty).length){e.preventDefault();e.returnValue=""}});
  if(pin)load();else login("")}
 
+/* ---------- Historia głosowań i opinii (#historia): rozkłady, porównanie sesji, eksport XLSX i do arkusza Google ---------- */
+function historyPage(){
+ document.body.className="admin";document.title="Q · Historia głosowań";
+ var pin=ls("pin"),S=null,sel="",fq="",showHid=false,busy=false,KIND={vote:"Głosowanie",open:"Głosowanie jawne",opin:"Opinie"};
+ function api(o){o.type="admin";o.pin=pin;return postJ(o)}
+ function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:3000)}
+ function $(i){return document.getElementById(i)}
+ function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+esc(QT)+'</p><h1 class="big">Historia głosowań</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px;padding-bottom:18px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" autocomplete="current-password"><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
+  var i=$("apin");i.focus();function go(){pin=i.value.trim();if(pin)load(true)}$("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+ function load(fromLogin){if(!S)show('<p class="sub">Ładowanie historii…</p>');api({op:"phist"}).then(function(d){if(!d.ok){if(d.error==="pin"){ls("pin","");login(fromLogin?"Nieprawidłowy PIN.":"")}else login(d.error);return}ls("pin",pin);S=d.sessions||[];if(!sel||!find(sel))sel=S.length?S[0].sid:"";draw()}).catch(function(){if(S)toast("Brak połączenia z serwerem.",1);else login("Brak połączenia z serwerem.")})}
+ function find(id){for(var i=0;i<S.length;i++)if(S[i].sid===id)return S[i];return null}
+ function two(n){return("0"+n).slice(-2)}
+ function dstr(t){var d=new Date(t);return d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate())+" "+two(d.getHours())+":"+two(d.getMinutes())}
+ function label(x){return x.name||(dstr(x.start)+(x.set&&x.set!=="Wszystkie"?" · "+x.set:""))}
+ function pct(n,of){return of?Math.round(1000*n/of)/10:0}
+ function plOs(n){var d=n%10,s=n%100;return n===1?"osoba":(d>=2&&d<=4&&(s<12||s>14))?"osoby":"osób"}
+ /* ten sam temat (treść i rodzaj) w innych sesjach: udział procentowy opcji */
+ function others(x,t){var out=[];S.forEach(function(y){if(y.sid===x.sid)return;y.topics.forEach(function(u){if(u.kind!=="opin"&&u.t===t.t&&!u.unknown&&u.o.join("|")===t.o.join("|"))out.push({y:y,u:u})})});return out}
+ function topicHtml(x,t){
+  var h='<div class="htop"><h3>'+(t.i+1)+'. '+esc(t.t)+'</h3>';
+  if(t.kind!=="opin"){var mx=Math.max.apply(null,t.counts.concat([1]));
+   h+='<div class="mt">'+KIND[t.kind]+' · głosujących: '+t.voters+'</div>'+t.o.map(function(o,k){var c=t.counts[k];return'<div class="hbar"><span>'+esc(o)+'</span><span class="tr"><i style="width:'+Math.round(100*c/mx)+'%"></i></span><span class="nv">'+c+' <small>('+pct(c,t.voters)+'%)</small></span>'+(t.names&&t.names[k].length?'<span class="hnames">'+esc(t.names[k].join(", "))+'</span>':'')+'</div>'}).join("");
+   var oth=others(x,t);if(oth.length)h+='<div class="hcmp"><b>Ten sam temat w innych sesjach</b> (udział opcji: '+t.o.map(esc).join(" / ")+')'+oth.map(function(z){return'<div>'+esc(label(z.y))+': '+z.u.counts.map(function(c){return pct(c,z.u.voters)+'%'}).join(" / ")+' <small>(głosujących: '+z.u.voters+')</small></div>'}).join("")+'</div>';
+  }else{var q=fq.toLowerCase(),list=t.opinions.filter(function(o){return(showHid||!o.hidden)&&(!q||o.text.toLowerCase().indexOf(q)>=0)});
+   h+='<div class="mt">Opinie: '+t.total+' · autorów: '+t.authors+(t.opinions.length>t.total?' · ukrytych: '+(t.opinions.length-t.total):'')+(q?' · pasujących do „'+esc(fq)+'”: '+list.length:'')+'</div><div class="hops">'+(list.length?list.map(function(o){return'<div class="hop'+(o.hidden?' hid':'')+'">'+esc(o.text)+(o.at?'<small>'+dstr(o.at).slice(11)+'</small>':'')+(o.hidden?'<small>ukryta</small>':'')+'</div>'}).join(""):'<div class="hop" style="color:var(--muted)">Brak opinii'+(q?' pasujących do wyszukiwania':'')+'.</div>')+'</div>'}
+  return h+'</div>'}
+ function draw(){
+  var x=find(sel),h='<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">Historia głosowań i opinii</h1></div></div><div class="alinks"><button class="btn ghost" id="xall" title="Wszystkie sesje w jednym pliku Excel">Wszystkie do XLSX</button><button class="btn ghost" id="gall">Wszystkie do arkusza Google</button><button class="btn ghost" id="hrf">Odśwież</button><a class="btn ghost" href="#admin/glosowanie" target="_blank">Tematy ↗</a></div></div>';
+  if(!S.length){show(h+'<div class="acard" style="margin-top:18px;padding-bottom:18px">Nie ma jeszcze żadnych wyników głosowań ani opinii.</div>');wire();return}
+  h+='<div class="hgr"><div class="hses">'+S.map(function(y){return'<button class="hs'+(y.sid===sel?' on':'')+'" data-s="'+esc(y.sid)+'"><b>'+esc(label(y))+'</b><small>'+(y.name?dstr(y.start)+' · ':'')+y.topics.length+' tem.'+' · '+y.people+' '+plOs(y.people)+(y.logged?'':' · sprzed historii')+'</small></button>'}).join("")+'</div><div>';
+  h+='<div class="acard" style="padding-bottom:14px;margin-bottom:12px"><div class="ahead"><div><h2>'+esc(label(x))+'</h2><p class="sub" style="font-size:15px;margin:4px 0 0">'+(x.name?dstr(x.start)+' · ':'')+(x.set?'zestaw: '+esc(x.set)+' · ':'')+'tematów: '+x.topics.length+' · uczestników: '+x.people+'</p></div><div class="alinks">'+(x.logged?'<button class="btn ghost" id="hren">Zmień nazwę</button>':'')+'<button class="btn" id="xone">Pobierz XLSX</button><button class="btn ghost" id="gone">Arkusz Google</button></div></div>'+
+   (x.topics.some(function(t){return t.kind==="opin"})?'<div class="row" style="gap:12px;margin-top:12px;align-items:center"><input class="ain" id="hq" placeholder="Szukaj w opiniach…" value="'+esc(fq)+'" style="max-width:340px"><label style="font-size:15px;color:var(--muted)"><input type="checkbox" id="hhid"'+(showHid?' checked':'')+'> pokaż ukryte</label></div>':'')+'</div>';
+  h+=x.topics.map(function(t){return topicHtml(x,t)}).join("")+'</div></div>';
+  show(h);wire()}
+ function wire(){
+  $("hrf").onclick=function(){load()};$("xall").onclick=function(){xlsx(S,"wszystkie sesje")};$("gall").onclick=function(){gexp("*")};
+  Array.prototype.forEach.call(document.querySelectorAll(".hs"),function(b){b.onclick=function(){sel=b.getAttribute("data-s");fq="";draw();window.scrollTo(0,0)}});
+  var x=find(sel);if(!x)return;
+  $("xone").onclick=function(){xlsx([x],label(x))};$("gone").onclick=function(){gexp(x.sid)};
+  var rn=$("hren");if(rn)rn.onclick=function(){var n=prompt("Nazwa sesji (np. „RR2 – wykład 7”):",x.name||"");if(n===null)return;api({op:"phname",sid:x.sid,name:n}).then(function(d){if(!d.ok){toast(d.error||"Nie udało się.",1);return}S=d.sessions;draw();toast("Nazwa zapisana.")}).catch(function(){toast("Brak połączenia z serwerem.",1)})};
+  var q=$("hq"),qt=null;if(q)q.oninput=function(){var v=q.value;clearTimeout(qt);qt=setTimeout(function(){fq=v;draw();var e=$("hq");e.focus();e.setSelectionRange(v.length,v.length)},250)};
+  var hh=$("hhid");if(hh)hh.onchange=function(){showHid=hh.checked;draw()}}
+ function rowsOf(list){var data=[["Sesja","Data","Nr","Temat","Rodzaj","Opcja","Głosy","Udział (%)","Głosujących"]],ops=[["Sesja","Data","Nr","Temat","Opinia","Czas","Ukryta"]],open=[["Sesja","Nr","Temat","Opcja","Głosujący"]];
+  list.forEach(function(x){var lab=label(x),dt=new Date(x.start);x.topics.forEach(function(t){
+   if(t.kind==="opin")t.opinions.forEach(function(o){ops.push([lab,dt,t.i+1,t.t,o.text,o.at?new Date(o.at):"",o.hidden?"TAK":""])});
+   else t.o.forEach(function(o,k){data.push([lab,dt,t.i+1,t.t,KIND[t.kind],o,t.counts[k],pct(t.counts[k],t.voters),t.voters]);if(t.names)t.names[k].forEach(function(n){open.push([lab,t.i+1,t.t,o,n])})})})});
+  return{data:data,ops:ops,open:open}}
+ function lib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
+ function xlsx(list,name){lib().then(function(X){var r=rowsOf(list),wb=X.utils.book_new();
+   function add(a,n,w){var ws=X.utils.aoa_to_sheet(a,{cellDates:true,dateNF:"yyyy-mm-dd hh:mm"});ws["!cols"]=w.map(function(x){return{wch:x}});ws["!autofilter"]={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:a.length-1,c:a[0].length-1}})};X.utils.book_append_sheet(wb,ws,n)}
+   add(r.data,"Głosowania",[28,16,5,50,16,30,8,10,11]);add(r.ops,"Opinie",[28,16,5,40,70,16,8]);if(r.open.length>1)add(r.open,"Głosy jawne",[28,5,40,30,30]);
+   X.writeFile(wb,("QUOZ Głos – "+name).replace(/[\\\/:*?"<>|]/g,"-")+".xlsx");toast("Plik XLSX pobrany.")})
+  .catch(function(){toast("Nie udało się wczytać biblioteki do plików Excel. Spróbuj eksportu do arkusza Google.",1)})}
+ function gexp(sid){if(busy)return;busy=true;document.body.classList.add("busy");toast("Tworzę arkusz Google…");
+  api({op:"pexport",sid:sid}).then(function(d){busy=false;document.body.classList.remove("busy");if(!d.ok){toast(d.error||"Nie udało się utworzyć arkusza.",1);return}
+   var o=document.createElement("div");o.className="aover";o.id="hov";o.innerHTML='<div class="amodal"><h2>Arkusz gotowy</h2><p class="sub" style="font-size:16px">„'+esc(d.title)+'” jest w tym samym folderze na Dysku co arkusz quizu.</p><p class="row" style="gap:10px;margin-top:16px"><a class="btn" href="'+esc(d.url)+'" target="_blank">Otwórz w Arkuszach</a><a class="btn ghost" href="'+esc(d.xlsx)+'" target="_blank">Pobierz jako XLSX</a><button class="btn ghost" id="hcl">Zamknij</button></p></div>';
+   document.body.appendChild(o);o.onclick=function(e){if(e.target===o)o.remove()};$("hcl").onclick=function(){o.remove()}})
+  .catch(function(){busy=false;document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1)})}
+ if(pin)load();else login("")}
+
 /* ---------- Start ---------- */
 function boot(){
  tabTitle("");
  if(hash==="tv"){get("action=config").then(function(c){setT(c);if(c.mode==="poll"||FORCEP){setP(c);tvPoll()}else tvPage()}).catch(function(){if(FORCEP)tvPoll();else tvPage()});return}
+ if(hash==="historia"){historyPage();return}
  if(hash.split("/")[0]==="admin"){adminPage();return}   /* #admin/glosowanie otwiera zakładkę głosowań */
  if(hash==="gp"){gpPage();return}
  if(hash==="qr"){document.body.className="host";show('<p class="eyebrow">'+QT+QSUB()+'</p><h1 class="big">Zeskanuj i zagraj</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Zeskanuj kod aparatem telefonu lub tabletu. Bez logowania.</p><p class="sub">'+esc(pageUrl())+'</p></div></div>');qr(document.getElementById("qr"),380);return}

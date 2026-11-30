@@ -33,3 +33,10 @@ python3 tests/e2e_fiszki.py http://localhost:8789 [katalog_na_zrzuty]           
 GS=pytania/apps_script.gs FIX=tests/pytania_fixture.json node tests/server.js 8790   # http://localhost:8790/pytania/  (#host; PIN 1213)
 python3 tests/e2e_pytania.py http://localhost:8790 [katalog_na_zrzuty]
 ```
+
+## Historia głosowań i opinii
+
+```
+node tests/server.js 8787
+XLSXJS=<ścieżka do xlsx.full.min.js> python3 tests/e2e_hist.py http://localhost:8787 [katalog_na_zrzuty]   # bez XLSXJS pomija test pliku XLSX
+```

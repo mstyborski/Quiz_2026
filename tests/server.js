@@ -26,6 +26,7 @@ class Range {
   clearContent() { return this.setValue(''); }
   getDataValidations() { const o = []; for (let i = 0; i < this.nr; i++) { const row = []; for (let j = 0; j < this.nc; j++) { const k = (this.r + i) + ':' + (this.c + j), r = this.sh.dv[k]; row.push(r ? new Rule(r, this.sh.ss) : null); } o.push(row); } return o; }
   getRow() { return this.r; }
+  setFontWeight() { return this; }
 }
 class Sheet {
   constructor(ss, name, d, dv) { this.ss = ss; this.name = name; this.d = d || []; this.dv = dv || {}; }
@@ -40,6 +41,10 @@ class Sheet {
   deleteRow(r) { this.d.splice(r - 1, 1); return this; }
   insertRowAfter(r) { this.d.splice(r, 0, []); return this; }
   setFrozenRows() { return this; }
+  setName(n) { this.name = n; return this; }
+  setColumnWidth() { return this; }
+  insertChart() { return this; }
+  newChart() { throw new Error('brak wykresów w mocku'); }
 }
 class SS {
   constructor(fx) { this.sheets = {}; for (const [n, s] of Object.entries(fx.sheets)) this.sheets[n] = new Sheet(this, n, JSON.parse(JSON.stringify(s.data)), s.dv || {}); }
@@ -47,14 +52,18 @@ class SS {
   insertSheet(n) { return (this.sheets[n] = new Sheet(this, n)); }
   range_(a1) { const m = a1.replace(/\$/g, '').replace(/^=/, '').match(/^(.+)!(.+)$/); return this.sheets[m[1]].getRange(m[2]); }
   toast() {}
+  getSheets() { return Object.values(this.sheets); }
+  getId() { return this.id || 'mock-active'; }
+  getUrl() { return 'https://docs.google.com/spreadsheets/d/' + this.getId() + '/edit'; }
+  getName() { return this.title || 'mock'; }
 }
 
 // ---------- usługi Apps Script ----------
 function makeEnv(fx) {
-  const ss = new SS(fx), props = {}, cache = {};
+  const ss = new SS(fx), props = {}, cache = {}, created = [];
   const stats = { answerPosts: 0, failNext: 0 };
   const env = {
-    SpreadsheetApp: { flush() {}, getActive: () => ss, openById: () => ss, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
+    SpreadsheetApp: { flush() {}, getActive: () => ss, openById: () => ss, create: (t) => { const n = new SS({ sheets: { 'Arkusz1': { data: [] } } }); n.title = t; n.id = 'mock-' + (created.length + 1); created.push(n); return n; }, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
     PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; }, getKeys: () => Object.keys(props) }) },
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache[k]; if (!e || e.t < Date.now()) return null; return e.v; },
@@ -68,7 +77,7 @@ function makeEnv(fx) {
     UrlFetchApp: { fetch: () => ({ getContentText: () => '{"results":[]}' }) },
     console
   };
-  env.__ss = ss; env.__props = props; env.__cache = cache; env.__stats = stats;
+  env.__created = created; env.__ss = ss; env.__props = props; env.__cache = cache; env.__stats = stats;
   return env;
 }
 
@@ -104,6 +113,7 @@ http.createServer((req, res) => {
   // Pomocnicze endpointy testowe
   if (u.pathname === '/__reset') { load(); sendJson(res, { ok: 1 }); return; }
   if (u.pathname === '/__sheet') { const s = env.__ss.getSheetByName(u.searchParams.get('n')); sendJson(res, s ? s.d : null); return; }
+  if (u.pathname === '/__created') { sendJson(res, env.__created.map(c => ({ title: c.title, sheets: Object.fromEntries(Object.values(c.sheets).map(v => [v.name, v.d])) }))); return; }
   if (u.pathname === '/__stats') { sendJson(res, env.__stats); return; }
   if (u.pathname === '/__fail') { env.__stats.failNext = Number(u.searchParams.get('n')) || 1; sendJson(res, { ok: 1 }); return; }
   if (u.pathname === '/__set') { // ?label=..&value=..
