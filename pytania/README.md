@@ -16,7 +16,7 @@ Adresy: `pytania/` (uczestnik, link z kodem `?s=ABCD`), `pytania/#host` (prowadz
 
 Uczestnik wchodzi kodem lub QR, bez logowania i pseudonimu. Zadaje pytanie (domyślnie anonimowo; z włączonymi podpisami może się podpisać) i głosuje „▲” na pytania innych; głos można cofnąć, na własne pytanie głosować nie można. Lista ma zakładki Popularne, Najnowsze i Odpowiedziane.
 
-Prowadzący widzi listę z liczbą głosów i dla każdego pytania ma: ★ Pokaż (wyróżnienie na ekranie i u uczestników), ✓ Odpowiedziane, Ukryj (pytanie znika z listy, zostaje w arkuszu). Przełączniki sesji: przyjmowanie pytań (wyłączone: można tylko głosować), moderacja (nowe pytania czekają na akceptację, widzi je tylko autor), podpisy. Tryb prezentacji pokazuje na rzutniku wyróżnione pytanie, sześć najczęściej wybieranych i mały kod QR.
+Prowadzący widzi listę z liczbą głosów i dla każdego pytania ma: ★ Pokaż (wyróżnienie na ekranie i u uczestników), ✓ Odpowiedziane, Ukryj (pytanie znika z listy, zostaje w arkuszu). Przełączniki sesji: przyjmowanie pytań (wyłączone: można tylko głosować), moderacja (nowe pytania czekają na akceptację, widzi je tylko autor), podpisy. Zakończoną sesję można usunąć z listy sesji albo z jej ekranu („Usuń sesję”): znika wiersz z karty Sesje i wszystkie jej pytania z karty Pytania; operacja jest nieodwracalna, więc przed usunięciem warto pobrać dane, jeśli będą potrzebne. Tryb prezentacji pokazuje na rzutniku wyróżnione pytanie, sześć najczęściej wybieranych i mały kod QR.
 
 Ochrona przed nadużyciami: odstęp między pytaniami jednej osoby (Sterowanie), najwyżej 15 pytań z urządzenia i 250 w sesji, odrzucanie identycznych pytań (z prośbą o zagłosowanie na istniejące).
 

@@ -123,6 +123,18 @@ with sync_playwright() as p:
     host.click("a[href='#host']"); host.wait_for_selector(".srow")
     check("lista sesji: zakończona, liczba pytań", "zakończona" in host.inner_text(".slist") and "pyta" in host.inner_text(".slist"))
     shot(host, "sesje")
+    # druga sesja (otwarta) i usunięcie zakończonej
+    host.fill("#nn", "Druga sesja"); host.click("#new"); host.wait_for_function("location.hash.indexOf('host/')===1 && location.hash.split('/')[1]!=='%s'" % code)
+    code2 = host.evaluate("location.hash.split('/')[1]"); host.wait_for_selector(".gcode")
+    host.click("a[href='#host']"); host.wait_for_selector(".srow")
+    check("usuwanie tylko dla zakończonych sesji", host.locator("[data-del]").count() == 1 and host.locator('[data-del="%s"]' % code).count() == 1)
+    host.click('[data-del="%s"]' % code); host.wait_for_function("!document.querySelector('[data-del]')")
+    ses = [r for r in api("/__sheet?n=Sesje")[1:] if r and r[0]]
+    check("usunięta sesja i jej pytania znikają z arkusza", [r[0] for r in ses] == [code2] and not rows())
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "cmd": "state", "s": code2, "pin": "1213"}).encode())).read())
+    check("pozostała sesja nadal działa po przesunięciu wierszy", r.get("ok") == 1 and r.get("name") == "Druga sesja")
+    r = json.loads(urllib.request.urlopen(urllib.request.Request(B + "/exec", data=json.dumps({"type": "host", "cmd": "delete", "s": code2, "pin": "1213"}).encode())).read())
+    check("serwer odmawia usunięcia otwartej sesji", r.get("ok") == 0)
     check("brak błędów JS", not errs)
     if errs: print(errs)
     br.close()

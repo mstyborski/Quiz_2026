@@ -94,7 +94,15 @@ function cache_(S) {
   catch (e) { CacheService.getScriptCache().remove('s_' + S.code); }   // za duży stan: odczyt z arkusza
 }
 function touch_(S) { S.ver = Math.max(Date.now(), (S.ver || 0) + 1); cache_(S); }
-function writeS_(S) { sh_(SES).getRange(S.row, 1, 1, SHEAD.length).setValues([[S.code, S.name, new Date(S.created), tn_(S.open), tn_(S.mod), tn_(S.sig), S.hl || '', tn_(S.ended)]]); }
+function writeS_(S) {
+  var sh = sh_(SES);
+  if (code_(sh.getRange(S.row, 1).getValue()) !== S.code) {   // wiersze przesunięte (np. po usunięciu innej sesji): szukamy po kodzie
+    var last = sh.getLastRow(), col = last >= 2 ? sh.getRange(2, 1, last - 1, 1).getValues() : [];
+    S.row = 0; col.forEach(function (r, i) { if (code_(r[0]) === S.code) S.row = i + 2; });
+    if (!S.row) S.row = last + 1;
+  }
+  sh.getRange(S.row, 1, 1, SHEAD.length).setValues([[S.code, S.name, new Date(S.created), tn_(S.open), tn_(S.mod), tn_(S.sig), S.hl || '', tn_(S.ended)]]);
+}
 function qrow_(q, code) { return [new Date(q.t), code, q.id, q.txt, q.sig, ST[q.st], q.vs.length, q.a, q.vs.join(',')]; }
 // Zapis wiersza pytania; jeśli ktoś przestawił wiersze w arkuszu, wiersz jest odszukiwany po Id
 function writeQ_(S, q) {
@@ -251,6 +259,7 @@ function host_(d, c) {
     S.row = sh_(SES).getLastRow() + 1; writeS_(S); touch_(S);
     return host_view_(S, c);
   });
+  if (cmd === 'delete') return withLock_(function () { return del_(d, c); });
   if (cmd === 'state') {
     var S0 = load_(d.s); if (!S0) return { ok: 0, error: 'nosession' };
     return host_view_(S0, c);
@@ -281,6 +290,19 @@ function host_(d, c) {
     touch_(S);
     return host_view_(S, c);
   });
+}
+
+// Usunięcie zakończonej sesji: wiersz w karcie Sesje i wszystkie jej pytania (nieodwracalne)
+function del_(d, c) {
+  var code = code_(d.s), S = build_(code);
+  if (!S) return { ok: 0, error: 'nosession' };
+  if (!S.ended) return { ok: 0, error: 'Usunąć można tylko zakończoną sesję.' };
+  var q = sh_(QS), ql = q.getLastRow(), rows = [];
+  if (ql >= 2) q.getRange(2, 2, ql - 1, 1).getValues().forEach(function (r, i) { if (code_(r[0]) === code) rows.push(i + 2); });
+  for (var k = rows.length - 1; k >= 0; k--) q.deleteRow(rows[k]);   // od dołu, żeby numery wierszy się nie przesuwały
+  sh_(SES).deleteRow(S.row);
+  CacheService.getScriptCache().remove('s_' + code);
+  var out = list_(c); out.deleted = code; out.n = rows.length; return out;
 }
 
 // ---------- menu arkusza ----------
