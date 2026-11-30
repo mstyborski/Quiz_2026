@@ -2,6 +2,7 @@
 // na arkuszu w pamięci i serwuje v2/index.html z podmienionym SCRIPT_URL.
 // Użycie: node tests/server.js [port]   (dane startowe: tests/fixture.json)
 // Q Impo: GS=impo/apps_script.gs FIX=tests/impo_fixture.json node tests/server.js 8788   → http://localhost:8788/impo/
+// Q Pytania: GS=pytania/apps_script.gs FIX=tests/pytania_fixture.json node tests/server.js 8790   → http://localhost:8790/pytania/
 // Q Fiszki: GS=fiszki/apps_script.gs FIX=tests/fiszki_fixture.json node tests/server.js 8789   → http://localhost:8789/fiszki/
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), vm = require('vm');

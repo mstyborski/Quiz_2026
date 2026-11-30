@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0F2A43">
+<title>Q Pytania</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<style>
+:root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--hostbar:#0b1e31;--ok:#6FD08C;--bad:#FF9A8A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 90px}
+.host .wrap{max-width:1280px;padding:24px 32px 110px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.big{font-size:clamp(26px,6vw,44px);line-height:1.15;font-weight:700}
+.sub{color:var(--muted);font-size:18px;line-height:1.45;margin:12px 0 0}
+button,input,select,textarea{font:inherit}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;display:inline-block;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.btn.ghost{background:var(--card);color:var(--text)}
+.btn.wide{width:100%}
+.btn.sm{font-size:15px;padding:9px 14px;border-radius:10px}
+.btn:disabled{opacity:.45;cursor:default}
+.inp{width:100%;padding:14px;border-radius:12px;border:2px solid var(--border);background:var(--card);color:var(--text);font-size:19px}
+.inp:focus{outline:none;border-color:var(--accent)}
+textarea.inp{resize:vertical;min-height:96px;line-height:1.4}
+input.code{text-transform:uppercase;letter-spacing:.3em;font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:30px;text-align:center;margin:18px 0}
+.msg{background:var(--card);border-radius:16px;padding:18px 20px;font-size:17px;line-height:1.5;margin-top:16px}
+.bad{color:var(--bad);font-weight:700}.ok{color:var(--ok);font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.brand .bt{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:20px}
+.brand small{display:block;color:var(--muted);font-size:13px;font-weight:400;font-family:Inter,Arial,sans-serif}
+.amark{width:48px;height:48px;flex:none;border-radius:11px;box-shadow:0 0 0 1px var(--border)}
+.amark.big{width:84px;height:84px;border-radius:19px}
+/* Pole pytania */
+.askbox{background:var(--card);border-radius:18px;padding:16px;margin-top:18px}
+.askbox textarea.inp{background:var(--bg);margin:0}
+.askbox input.inp{background:var(--bg);font-size:16px;padding:10px 12px;margin-top:10px}
+.askfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.askfoot small{color:var(--muted);font-size:14px}
+.pendl{margin-top:12px;font-size:15px;color:var(--muted)}
+.pendl div{background:var(--card);border-radius:12px;padding:10px 14px;margin-top:6px;border:1px dashed var(--border)}
+/* Wyróżnione pytanie */
+.hl{background:var(--bar);border-radius:18px;padding:16px 18px;margin-top:18px;box-shadow:inset 0 0 0 3px var(--accent)}
+.hl .lbl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.hl .tx{font-size:20px;font-weight:700;margin-top:6px;white-space:pre-wrap;word-break:break-word;line-height:1.35}
+/* Lista */
+.tabs{display:flex;gap:4px;margin:22px 0 4px;border-bottom:2px solid var(--border);flex-wrap:wrap}
+.tab{background:none;border:0;color:var(--muted);font-weight:700;font-size:16px;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tab.on{color:var(--text);border-bottom-color:var(--accent)}
+.tab small{font-weight:400;margin-left:4px;opacity:.85}
+.list{display:grid;gap:8px;margin-top:12px}
+.qi{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:12px}
+.qi.ans{opacity:.7}
+.qi.hlq{box-shadow:inset 0 0 0 2px var(--accent)}
+.qv{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;min-height:56px;border-radius:12px;background:var(--bg);color:var(--text);border:2px solid var(--border);font-weight:700;font-size:18px;line-height:1.1;padding:4px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button.qv{cursor:pointer}
+.qv .ar{font-size:14px}
+.qv.on{background:var(--accent);border-color:var(--accent);color:var(--btntext)}
+.qv.wait{opacity:.6}
+.qt{font-size:17px;line-height:1.4;white-space:pre-wrap;word-break:break-word}
+.qm{font-size:13px;color:var(--muted);margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.badge{background:var(--bg);border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700;color:var(--accent)}
+.badge.okb{color:var(--ok)}
+.lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px;padding:0}
+.empty{color:var(--muted);font-size:16px;padding:20px 4px}
+/* Prowadzący */
+.hgrid{display:grid;grid-template-columns:minmax(290px,350px) 1fr;gap:28px;align-items:start;margin-top:8px}
+.panel{background:var(--card);border-radius:18px;padding:20px;margin-bottom:18px}
+.panel h2{font-size:20px;margin:0 0 10px}
+.qr{background:#fff;padding:14px;border-radius:14px;display:inline-block;line-height:0}
+.gcode{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:54px;letter-spacing:.18em;margin:10px 0 0}
+.glink{font-size:14px;color:var(--muted);word-break:break-all;margin-top:6px}
+.sw{position:relative;display:inline-block;width:46px;height:26px;cursor:pointer;flex:none}
+.sw input{opacity:0;width:0;height:0;position:absolute}
+.sw span{position:absolute;inset:0;background:var(--border);border-radius:13px;transition:.2s}
+.sw span:before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+.sw input:checked+span{background:var(--ok)}.sw input:checked+span:before{transform:translateX(20px)}
+.swl{display:flex;align-items:center;gap:12px;font-size:16px;cursor:pointer;margin-top:12px}
+.swl small{display:block;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-family:'Space Grotesk',Arial,sans-serif;font-size:30px}
+.stats span{font-size:13px;color:var(--muted)}
+.host .qi{grid-template-columns:auto 1fr auto}
+.host .qt{font-size:19px}
+.qa{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:240px}
+.ib{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:9px;min-width:38px;height:38px;cursor:pointer;font-size:15px;padding:0 10px;white-space:nowrap}
+.ib:hover{border-color:var(--accent)}.ib.on{background:var(--accent);color:var(--btntext);border-color:var(--accent)}
+.ib.del:hover{border-color:var(--bad);color:var(--bad)}
+.pendp{border:2px dashed var(--accent)}
+.hlbig{background:var(--bar);border-radius:22px;padding:22px 26px;margin-bottom:18px;box-shadow:inset 0 0 0 4px var(--accent)}
+.hlbig .tx{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,40px);line-height:1.25;white-space:pre-wrap;word-break:break-word;margin-top:8px}
+.hlbig .qm{font-size:16px}
+/* Tryb prezentacji */
+.pres .stage{max-width:1100px;margin:0 auto;padding-top:2vh}
+.pres .hlbig .tx{font-size:clamp(30px,5vh,58px)}
+.pres .qi{padding:16px 18px}
+.pres .qt{font-size:clamp(20px,2.8vh,30px)}
+.pres .qv{min-width:76px;min-height:66px;font-size:clamp(20px,2.8vh,28px)}
+.minqr{position:fixed;right:20px;top:20px;background:#fff;padding:8px;border-radius:10px;line-height:0;text-align:center;z-index:3}
+.minqr div{font:700 16px/1.2 'Space Grotesk',Arial,sans-serif;color:#0F2A43;margin-top:6px;letter-spacing:.15em}
+.hbar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:flex-end;background:var(--hostbar);padding:10px 16px;flex-wrap:wrap;z-index:5}
+.hbar .btn{font-size:16px;padding:11px 16px}
+.hbar .sp{margin-right:auto;color:var(--muted);font-size:15px}
+.slist{display:grid;gap:8px;margin-top:12px}
+.srow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 16px;text-decoration:none;color:inherit}
+.srow:hover{box-shadow:inset 0 0 0 2px var(--accent)}
+.srow .nm{font-weight:700;font-size:17px}.srow .mt{font-size:14px;color:var(--muted);margin-top:2px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ok);color:var(--bg);padding:12px 20px;border-radius:12px;font-weight:700;z-index:30;transition:opacity .3s;opacity:0;pointer-events:none;max-width:90vw}
+.toast.bad{background:var(--bad)}
+body.busy{cursor:progress}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.host .wrap{padding:20px 16px 130px}.minqr{display:none}.host .qi{grid-template-columns:auto 1fr}.qa{grid-column:1/-1;max-width:none;justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* Adres wdrożenia Apps Script z pliku pytania/apps_script.gs (osobny projekt, nie quizowy). */
+var SCRIPT_URL="";
+var BRAND="Q Pytania",QT=BRAND;
+var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#BFD4E8",hostbar:"#E4E0D6",ok:"#1E7B46",bad:"#B3261E"},
+"Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",hostbar:"#111315",ok:"#7BE08F",bad:"#FF9A8A"},
+"Bordo i złoto":{bg:"#3A0F1E",card:"#541A2D",text:"#F8EFE0",muted:"#E3CFC0",accent:"#E7B84B",btn:"#E7B84B",btntext:"#3A0F1E",border:"#8A4A5E",bar:"#7A2A45",hostbar:"#260A14",ok:"#8EDC9E",bad:"#FFA79A"},
+"Zielony las":{bg:"#10301F",card:"#1A4A31",text:"#F1F4EA",muted:"#CADBCB",accent:"#F2B35E",btn:"#F2B35E",btntext:"#10301F",border:"#4F7A5E",bar:"#2E6B4A",hostbar:"#0A2014",ok:"#8EE0A0",bad:"#FFA79A"},
+"Fiolet":{bg:"#24143F",card:"#36215C",text:"#F5F0FA",muted:"#D5C9E6",accent:"#FF9FD0",btn:"#FF9FD0",btntext:"#24143F",border:"#6F5A99",bar:"#563A8C",hostbar:"#170C2B",ok:"#8EE0A8",bad:"#FFA79A"},
+"Granat i czerwień":{bg:"#0B1F3A",card:"#14325A",text:"#F4F4F6",muted:"#C7D2E0",accent:"#FF6B6B",btn:"#E63946",btntext:"#FFFFFF",border:"#476A96",bar:"#2B5A94",hostbar:"#07152A",ok:"#6FD08C",bad:"#FFB3A8"}};
+var palKey="";
+function applyPal(n){if(n===palKey)return;palKey=n;var p=PAL[n]||{},r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
+var IMARK='<svg class="amark" role="img" aria-label="Logo Q Pytania" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M19 17 H43 a4 4 0 0 1 4 4 V34 a4 4 0 0 1 -4 4 H29 L22 44 V38 H19 a4 4 0 0 1 -4 -4 V21 a4 4 0 0 1 4 -4 Z" fill="#E8742B"/><path d="M27 24.5 a4 4 0 1 1 5.5 3.7 c-1 .4 -1.5 1 -1.5 2.1 V31" fill="none" stroke="#0F2A43" stroke-width="2.8" stroke-linecap="round"/><circle cx="31" cy="34.6" r="1.7" fill="#0F2A43"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
+var app=document.getElementById("app");
+
+/* ---------- Narzędzia ---------- */
+function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(id){return document.getElementById(id)}
+function show(h){app.innerHTML='<div class="wrap">'+h+'</div>'}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem("qp_"+k)||"";localStorage.setItem("qp_"+k,v)}catch(e){return ""}}
+function tok(){var t=ls("tok");if(!t){t=Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)+Date.now().toString(36);ls("tok",t)}return t}
+function get(q){return fetch(SCRIPT_URL+"?"+q+"&t="+Date.now()).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function postJ(o){return fetch(SCRIPT_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(o)}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})}
+function base(){return location.href.split("#")[0].split("?")[0]}
+function joinUrl(c){return base()+"?s="+c}
+function qr(el,text,size){if(el&&window.QRCode)new QRCode(el,{text:text,width:size,height:size,correctLevel:QRCode.CorrectLevel.M})}
+function setTitle(v){document.title=BRAND+(v?" · "+v:"")}
+function brand(sub){return'<div class="brand">'+IMARK+'<div><div class="bt">'+esc(QT)+'</div><small>'+esc(sub||"z rodziny Q")+'</small></div></div>'}
+function toast(t,bad){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
+function theme(d){if(!d)return;if(d.title)QT=d.title;applyPal(d.palette||"")}
+function code4(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6)}
+var OFF=0;
+function ago(t){var s=Math.max(0,(Date.now()+OFF-t)/1000);if(s<60)return"przed chwilą";if(s<3600)return Math.floor(s/60)+" min temu";var d=new Date(t);return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function plG(n){var d=n%10,s=n%100;return n===1?"głos":(d>=2&&d<=4&&(s<12||s>14))?"głosy":"głosów"}
+function plP(n){var d=n%10,s=n%100;return n===1?"pytanie":(d>=2&&d<=4&&(s<12||s>14))?"pytania":"pytań"}
+/* Sortowanie: popularne (głosy, potem starsze wyżej), najnowsze */
+function sorted(a,how){a=a.slice();if(how==="new")a.sort(function(x,y){return y.t-x.t});else a.sort(function(x,y){return y.v-x.v||x.t-y.t});return a}
+var tickers=[];function every(ms,f){tickers.push(setInterval(f,ms))}
+
+/* ---------- Uczestnik ---------- */
+function participant(code){
+ setTitle("Pytania");
+ if(!code){codeScreen("");return}
+ var st=null,ver="",tab=ls("tab")||"top",sending=false,pv={},sigs={},busy=false,errN=0,dead=false;
+ function codeScreen(msg){
+  show(brand()+'<p class="eyebrow">Pytania z sali</p><h1 class="big">Wpisz kod sesji</h1><p class="sub">Kod widać na ekranie prowadzącego. Możesz też zeskanować kod QR.</p><input class="inp code" id="gc" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="ABCD">'+(msg?'<p class="bad">'+esc(msg)+'</p>':'')+'<button class="btn wide" id="go">Dalej</button><p class="sub" style="font-size:14px;margin-top:28px"><a href="#host" style="color:var(--muted)">Jestem prowadzącym →</a></p>');
+  var i=$("gc");i.focus();function go(){var c=code4(i.value);if(c.length<4){i.focus();return}location.href=joinUrl(c)}$("go").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+ function gone(d){dead=true;show(brand()+'<p class="eyebrow">Sesja '+esc(code)+'</p><h1 class="big">'+(d.error==="ended"?'Sesja zakończona':'Nie ma takiej sesji')+'</h1><div class="msg">'+(d.error==="ended"?'Prowadzący zakończył sesję'+(d.name?' „'+esc(d.name)+'”':'')+'. Dziękujemy za pytania!':'Sesja o tym kodzie nie istnieje. Sprawdź kod na ekranie prowadzącego.')+'</div><p style="margin-top:20px"><a class="btn" href="'+esc(base())+'">Wpisz inny kod</a></p>')}
+ function shell(){
+  show(brand()+'<p class="eyebrow">Pytania · sesja '+esc(code)+'</p><h1 class="big" id="nm"></h1><div id="hl"></div><div id="ask"></div><div id="pend"></div><div class="tabs" id="tabs"></div><div class="list" id="list"></div>');
+  app.onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.getAttribute("data-a"),id=b.getAttribute("data-id");
+   if(a==="vote")vote(id);else if(a==="tab"){tab=b.getAttribute("data-t");ls("tab",tab);sigs.tabs=sigs.list="";draw()}else if(a==="wd"){if(confirm("Wycofać to pytanie?"))withdraw(id)}else if(a==="send")ask()}}
+ function take(d){theme(d);if(d.same)return;OFF=d.now-Date.now();st=d;ver=d.ver;draw()}
+ function part(id,key,html,after){if(sigs[id]===key)return;sigs[id]=key;$(id).innerHTML=html;if(after)after()}
+ function item(q){var w=!!pv[q.id],on=w?pv[q.id].on:q.mine,v=q.v+(w?(pv[q.id].on?1:0)-(q.mine?1:0):0);
+  var vb=q.ans||q.own?'<div class="qv" title="'+(q.own?'Twoje pytanie':'Odpowiedziane')+'"><span class="ar">▲</span>'+v+'</div>':'<button class="qv'+(on?' on':'')+(w?' wait':'')+'" data-a="vote" data-id="'+esc(q.id)+'" aria-pressed="'+(on?'true':'false')+'" title="'+(on?'Cofnij głos':'Też chcę to wiedzieć')+'"><span class="ar">▲</span>'+v+'</button>';
+  return'<div class="qi'+(q.ans?' ans':'')+'">'+vb+'<div><div class="qt">'+esc(q.txt)+'</div><div class="qm"><span>'+(q.sig?esc(q.sig):'Anonimowo')+' · '+ago(q.t)+'</span>'+(q.ans?'<span class="badge okb">✓ Odpowiedziane</span>':'')+(q.own?'<span class="badge">Twoje</span>'+(q.ans?'':'<button class="lnk" data-a="wd" data-id="'+esc(q.id)+'">wycofaj</button>'):'')+'</div></div></div>'}
+ function draw(){if(!st)return;var d=st;
+  if(!$("list"))shell();
+  setTitle(d.name);
+  part("nm",d.name,esc(d.name));
+  part("hl",JSON.stringify(d.hl),d.hl?'<div class="hl"><div class="lbl">Teraz omawiane</div><div class="tx">'+esc(d.hl.txt)+'</div></div>':'');
+  part("ask",JSON.stringify([d.open,d.sig,d.mod,d.maxLen,sending]),d.open?'<div class="askbox"><label class="eyebrow" for="qt" style="display:block;margin-bottom:8px">Zadaj pytanie</label><textarea class="inp" id="qt" maxlength="'+d.maxLen+'" placeholder="Czego nie rozumiesz? Co warto powtórzyć?"'+(sending?' disabled':'')+'></textarea>'+(d.sig?'<input class="inp" id="qsg" maxlength="30" placeholder="Podpis (opcjonalnie)" value="'+esc(ls("sig"))+'">':'')+'<div class="askfoot"><small id="qc">'+(d.sig?'Podpis jest opcjonalny.':'Pytanie jest anonimowe.')+(d.mod?' Prowadzący zatwierdza pytania przed publikacją.':'')+'</small><button class="btn" data-a="send"'+(sending?' disabled':'')+'>'+(sending?'Wysyłam…':'Wyślij')+'</button></div></div>':'<div class="msg">Prowadzący wstrzymał przyjmowanie nowych pytań. Nadal możesz głosować na pytania z listy.</div>',function(){
+   var t=$("qt");if(!t)return;t.value=ls("draft_"+code);t.oninput=function(){ls("draft_"+code,t.value);var n=t.value.length;$("qc").textContent=n>d.maxLen*0.8?n+" / "+d.maxLen:(d.sig?'Podpis jest opcjonalny.':'Pytanie jest anonimowe.')+(d.mod?' Prowadzący zatwierdza pytania przed publikacją.':'')};
+   t.onkeydown=function(e){if(e.key==="Enter"&&(e.ctrlKey||e.metaKey))ask()};var g=$("qsg");if(g)g.oninput=function(){ls("sig",g.value)}});
+  part("pend",JSON.stringify(d.pend),d.pend&&d.pend.length?'<div class="pendl">Czeka na akceptację prowadzącego:'+d.pend.map(function(q){return'<div>'+esc(q.txt)+' <button class="lnk" data-a="wd" data-id="'+esc(q.id)+'">wycofaj</button></div>'}).join("")+'</div>':'');
+  var open=d.qs.filter(function(q){return!q.ans}),ans=d.qs.filter(function(q){return q.ans});
+  part("tabs",JSON.stringify([tab,open.length,ans.length]),[["top","Popularne",open.length],["new","Najnowsze",open.length],["ans","Odpowiedziane",ans.length]].map(function(t){return'<button class="tab'+(tab===t[0]?' on':'')+'" data-a="tab" data-t="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join(""));
+  var L=tab==="ans"?sorted(ans,"new"):sorted(open,tab);
+  part("list",JSON.stringify([L,pv,tab,Math.floor(Date.now()/60000)]),L.length?L.map(item).join(""):'<div class="empty">'+(tab==="ans"?'Prowadzący nie oznaczył jeszcze żadnego pytania jako odpowiedzianego.':'Nie ma jeszcze pytań. Zadaj pierwsze, a inni będą mogli na nie zagłosować.')+'</div>')}
+ function ask(){if(sending||!st)return;var t=$("qt"),v=t?t.value.trim():"";if(v.length<3){if(t)t.focus();return}
+  var g=$("qsg"),cid=tok().slice(0,8)+Date.now().toString(36);sending=true;draw();var k=0;
+  (function go(){postJ({type:"ask",s:code,tok:tok(),txt:v,sig:g?g.value:"",cid:cid}).then(function(d){sending=false;if(!d.ok){if(d.error==="nosession"||d.error==="ended"){gone(d);return}sigs.ask="";draw();toast(d.error||"Nie udało się wysłać.",1);return}
+    ls("draft_"+code,"");sigs.ask="";take(d);draw();toast(d.sent==="pend"?"Wysłane. Pytanie pojawi się po akceptacji prowadzącego.":"Pytanie wysłane.");if(d.sent!=="pend"){tab="new";ls("tab",tab);sigs.tabs=sigs.list="";draw()}})
+   .catch(function(){if(++k<4)setTimeout(go,800*k);else{sending=false;sigs.ask="";draw();toast("Brak połączenia. Pytanie nie zostało wysłane.",1)}})})()}
+ function vote(id){if(pv[id])return;var q=null;st.qs.forEach(function(x){if(x.id===id)q=x});if(!q)return;var on=!q.mine;pv[id]={on:on};draw();var k=0;
+  (function go(){postJ({type:"vote",s:code,tok:tok(),id:id,on:on}).then(function(d){delete pv[id];if(!d.ok){if(d.error==="nosession"||d.error==="ended"){gone(d);return}toast(d.error||"Nie udało się zagłosować.",1);sigs.list="";poll(true);return}take(d)})
+   .catch(function(){if(++k<4)setTimeout(go,700*k);else{delete pv[id];sigs.list="";draw();toast("Brak połączenia. Głos nie został zapisany.",1)}})})()}
+ function withdraw(id){postJ({type:"withdraw",s:code,tok:tok(),id:id}).then(function(d){if(!d.ok){toast(d.error||"Nie udało się.",1);return}take(d);toast("Pytanie wycofane.")}).catch(function(){toast("Brak połączenia.",1)})}
+ function poll(force){if(busy||dead)return;busy=true;get("action=state&s="+encodeURIComponent(code)+"&tok="+tok()+(ver&&!force?"&v="+ver:"")).then(function(d){busy=false;errN=0;if(!d.ok){theme(d);gone(d);return}take(d)}).catch(function(){busy=false;if(++errN===4)toast("Problem z połączeniem. Próbuję dalej…",1)})}
+ show(brand()+'<p class="sub">Łączenie z sesją '+esc(code)+'…</p>');
+ poll();every(4000,function(){poll()});every(30000,function(){sigs.list="";draw()});
+}
+
+/* ---------- Logowanie prowadzącego ---------- */
+function pinLogin(title,cb,msg){
+ show('<div class="row" style="gap:16px">'+IMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+esc(QT)+'</p><h1 class="big">'+esc(title)+'</h1></div></div><div class="panel" style="max-width:420px;margin-top:24px"><label class="eyebrow" for="apin" style="display:block">PIN prowadzącego</label><input class="inp" id="apin" type="password" autocomplete="current-password" style="background:var(--bg)"><button class="btn wide" id="ago" style="margin-top:14px">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
+ var i=$("apin");i.focus();function go(){var p=i.value.trim();if(!p)return;$("ago").disabled=true;postJ({type:"host",cmd:"check",pin:p}).then(function(d){if(!d.ok){pinLogin(title,cb,d.error==="pin"?"Nieprawidłowy PIN.":d.error);return}ls("pin",p);cb(p)}).catch(function(){pinLogin(title,cb,"Brak połączenia z serwerem.")})}
+ $("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
+
+/* ---------- Prowadzący ---------- */
+function hostPage(code){
+ document.body.className="host";setTitle("Prowadzący");
+ var pin=ls("pin"),st=null,sig="",tab="top",pres=ls("pres")==="1",busy=false;
+ function api(o){o.type="host";o.pin=pin;return postJ(o).then(function(d){if(!d.ok&&d.error==="pin"){ls("pin","");pinLogin("Prowadzący",function(p){pin=p;start()},"Sesja wygasła. Zaloguj się ponownie.")}return d})}
+ function start(){if(code)poll();else home()}
+ function home(){show(brand("Prowadzący")+'<p class="sub">Ładowanie sesji…</p>');
+  api({cmd:"list"}).then(function(d){if(!d.ok)return;theme(d);var dt=new Date(),def="Zajęcia "+dt.getDate()+"."+("0"+(dt.getMonth()+1)).slice(-2)+"."+dt.getFullYear();
+   show(brand("Prowadzący")+'<h1 class="big">Pytania z sali</h1><p class="sub">Utwórz sesję na zajęcia. Studenci dołączają kodem lub QR, zadają pytania anonimowo i głosują na pytania innych; najczęściej wybierane widzisz na górze listy. Wszystkie pytania zostają w arkuszu.</p>'
+    +'<div class="panel" style="margin-top:22px;max-width:720px"><h2>Nowa sesja</h2><input class="inp" id="nn" maxlength="80" value="'+esc(def)+'" style="background:var(--bg)"><label class="swl"><span class="sw"><input type="checkbox" id="nmod"'+(d.mod?' checked':'')+'><span></span></span><span>Moderacja<small>pytania pojawiają się po twojej akceptacji</small></span></label><label class="swl"><span class="sw"><input type="checkbox" id="nsig"'+(d.sig?' checked':'')+'><span></span></span><span>Podpisy<small>uczestnik może się podpisać (domyślnie pytania są anonimowe)</small></span></label><p style="margin:16px 0 0"><button class="btn" id="new">Utwórz sesję</button></p></div>'
+    +'<h2 style="margin-top:28px">Sesje</h2><div class="slist">'+(d.sessions.length?d.sessions.map(function(s){var c=new Date(s.created);return'<a class="srow" href="#host/'+esc(s.code)+'"><div><div class="nm">'+esc(s.name)+'</div><div class="mt">'+esc(s.code)+' · '+(s.created?c.toLocaleDateString("pl-PL"):'')+' · '+s.n+' '+plP(s.n)+'</div></div><span class="badge'+(s.ended?'':' okb')+'">'+(s.ended?'zakończona':'otwarta')+'</span></a>'}).join(""):'<div class="empty">Nie ma jeszcze żadnej sesji.</div>')+'</div>');
+   $("new").onclick=function(){this.disabled=true;api({cmd:"create",name:$("nn").value,mod:$("nmod").checked,sig:$("nsig").checked}).then(function(r){if(!r.ok){toast(r.error||"Błąd",1);home();return}location.hash="host/"+r.code}).catch(function(){toast("Brak połączenia z serwerem.",1);home()})}
+  }).catch(function(){show(brand("Prowadzący")+'<div class="msg bad">Brak połączenia z serwerem.</div>')})}
+ function poll(){if(busy)return;busy=true;api({cmd:"state",s:code}).then(function(d){busy=false;if(!d.ok){if(d.error==="nosession")show(brand("Prowadzący")+'<h1 class="big">Nie ma sesji '+esc(code)+'</h1><p style="margin-top:20px"><a class="btn" href="#host">Wszystkie sesje</a></p>');return}theme(d);OFF=d.now-Date.now();st=d;draw()}).catch(function(){busy=false})}
+ function item(q,opts){var p=q.st==="pend",h=st.hl&&st.hl.id===q.id;
+  var acts=p?'<button class="ib" data-a="approve" data-id="'+esc(q.id)+'">Zatwierdź</button><button class="ib del" data-a="hide" data-id="'+esc(q.id)+'">Odrzuć</button>'
+   :q.st==="hid"?'<button class="ib" data-a="show" data-id="'+esc(q.id)+'">Przywróć</button>'
+   :'<button class="ib'+(h?' on':'')+'" data-a="hl" data-id="'+esc(q.id)+'" title="Wyróżnij na ekranie i u uczestników">★ '+(h?'Wyróżnione':'Pokaż')+'</button><button class="ib'+(q.st==="ans"?' on':'')+'" data-a="ans" data-id="'+esc(q.id)+'" title="Oznacz jako odpowiedziane">✓</button><button class="ib del" data-a="hide" data-id="'+esc(q.id)+'" title="Ukryj (zostaje w arkuszu)">Ukryj</button>';
+  return'<div class="qi'+(q.st==="ans"?' ans':'')+(h?' hlq':'')+'"><div class="qv"><span class="ar">▲</span>'+q.v+'</div><div><div class="qt">'+esc(q.txt)+'</div><div class="qm"><span>'+(q.sig?esc(q.sig):'Anonimowo')+' · '+ago(q.t)+'</span>'+(q.st==="ans"?'<span class="badge okb">✓ Odpowiedziane</span>':'')+(q.st==="hid"?'<span class="badge">ukryte</span>':'')+'</div></div>'+(opts&&opts.noact?'':'<div class="qa">'+acts+'</div>')+'</div>'}
+ function draw(){if(!st)return;var d=st;
+  var s=JSON.stringify([d.all,d.hl,d.open,d.mod,d.sig,d.ended,d.name,tab,pres,d.people,Math.floor(Date.now()/60000)]);if(s===sig)return;sig=s;
+  setTitle(d.name);document.body.className="host"+(pres?" pres":"");
+  var all=d.all,pend=all.filter(function(q){return q.st==="pend"}),open=all.filter(function(q){return q.st==="pub"}),ans=all.filter(function(q){return q.st==="ans"}),hid=all.filter(function(q){return q.st==="hid"});
+  var votes=all.reduce(function(a,q){return a+(q.st==="hid"?0:q.v)},0),h="";
+  var hl=d.hl?'<div class="hlbig"><div class="eyebrow" style="margin:0">Teraz omawiane</div><div class="tx">'+esc(d.hl.txt)+'</div><div class="qm">▲ '+d.hl.v+' '+plG(d.hl.v)+(d.hl.sig?' · '+esc(d.hl.sig):'')+'</div></div>':'';
+  if(pres){var top=sorted(open,"top").filter(function(q){return!d.hl||q.id!==d.hl.id}).slice(0,6);
+   h='<div class="minqr" id="qr"></div><div class="stage"><p class="eyebrow">'+esc(d.name)+'</p><p class="sub" style="margin:-4px 0 14px;font-size:16px">Dołącz: <b style="color:var(--text)">'+esc(joinUrl(code).replace(/^https?:\/\//,""))+'</b></p>'+hl+'<h2 style="margin:6px 0 4px">'+(top.length?'Najczęściej wybierane pytania':'Czekamy na pytania')+'</h2><div class="list">'+top.map(function(q){return item(q,{noact:1})}).join("")+'</div>'+(top.length?'':'<p class="sub">Zeskanuj kod QR i zadaj pytanie. Możesz też głosować na pytania innych.</p>')+'</div>';
+  }else{
+   var L=tab==="ans"?sorted(ans,"new"):tab==="hid"?sorted(hid,"new"):sorted(open,tab);
+   h=brand("Prowadzący · sesja "+code)+'<div class="hgrid"><div>'
+    +'<div class="panel" style="text-align:center"><p class="eyebrow">Zeskanuj i zadaj pytanie</p><div class="qr" id="qr"></div><div class="gcode">'+esc(code)+'</div><div class="glink">'+esc(joinUrl(code))+'</div><p style="margin:12px 0 0"><button class="btn ghost sm" id="cp">Kopiuj link</button></p></div>'
+    +'<div class="panel"><h2>'+esc(d.name)+'</h2>'+(d.ended?'<p class="bad" style="margin:0">Sesja zakończona.</p>':'')+'<label class="swl"><span class="sw"><input type="checkbox" id="sopen"'+(d.open?' checked':'')+(d.ended?' disabled':'')+'><span></span></span><span>Przyjmowanie pytań<small>wyłączone: uczestnicy mogą tylko głosować</small></span></label><label class="swl"><span class="sw"><input type="checkbox" id="smod"'+(d.mod?' checked':'')+'><span></span></span><span>Moderacja<small>nowe pytania czekają na akceptację</small></span></label><label class="swl"><span class="sw"><input type="checkbox" id="ssig"'+(d.sig?' checked':'')+'><span></span></span><span>Podpisy<small>pole „Podpis (opcjonalnie)” u uczestników</small></span></label></div>'
+    +'<div class="panel stats"><div><b>'+(open.length+ans.length)+'</b><span>pytań</span></div><div><b>'+votes+'</b><span>głosów</span></div><div><b>'+d.people+'</b><span>aktywnych osób</span></div></div>'
+    +'</div><div>'+hl
+    +(pend.length?'<div class="panel pendp"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Do akceptacji: '+pend.length+'</h2>'+(pend.length>1?'<button class="btn sm" data-a="approveall">Zatwierdź wszystkie</button>':'')+'</div><div class="list">'+sorted(pend,"new").reverse().map(function(q){return item(q)}).join("")+'</div></div>':'')
+    +'<div class="tabs">'+[["top","Popularne",open.length],["new","Najnowsze",open.length],["ans","Odpowiedziane",ans.length],["hid","Ukryte",hid.length]].map(function(t){return'<button class="tab'+(tab===t[0]?' on':'')+'" data-a="tab" data-t="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>'}).join("")+'</div>'
+    +'<div class="list">'+(L.length?L.map(function(q){return item(q)}).join(""):'<div class="empty">'+(tab==="hid"?'Brak ukrytych pytań.':tab==="ans"?'Brak odpowiedzianych pytań.':'Nie ma jeszcze pytań.')+'</div>')+'</div></div></div>';
+  }
+  h+='<div class="hbar"><span class="sp">Sesja '+esc(code)+(d.open?'':' · <b>pytania wstrzymane</b>')+'</span><button class="btn ghost" id="bpres">'+(pres?'Tryb prowadzenia':'Tryb prezentacji')+'</button>'+(d.ended?'<button class="btn" id="breo">Otwórz ponownie</button>':'<button class="btn ghost" id="bopen">'+(d.open?'Wstrzymaj pytania':'Wznów pytania')+'</button>')+'<a class="btn ghost" href="#host">Wszystkie sesje</a>'+(d.ended?'':'<button class="btn ghost" id="bend">Zakończ sesję</button>')+'</div>';
+  show(h);
+  var q=$("qr");if(q){qr(q,joinUrl(code),pres?120:220);if(pres)q.insertAdjacentHTML("beforeend",'<div>'+esc(code)+'</div>')}
+  var cp=$("cp");if(cp)cp.onclick=function(){var t=joinUrl(code);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast("Link skopiowany.")}).catch(function(){prompt("Skopiuj link:",t)})};
+  [["sopen","open"],["smod","mod"],["ssig","sig"]].forEach(function(x){var e=$(x[0]);if(e)e.onchange=function(){var o={cmd:"set"};o[x[1]]=e.checked;cmd(o)}});
+  $("bpres").onclick=function(){pres=!pres;ls("pres",pres?"1":"");sig="";draw()};
+  var bo=$("bopen");if(bo)bo.onclick=function(){cmd({cmd:"set",open:!d.open})};
+  var be=$("bend");if(be)be.onclick=function(){if(confirm("Zakończyć sesję "+code+"? Uczestnicy zobaczą komunikat o końcu sesji; pytania zostają w arkuszu."))cmd({cmd:"end"})};
+  var bre=$("breo");if(bre)bre.onclick=function(){cmd({cmd:"reopen"})}}
+ app.onclick=function(e){var b=e.target.closest("[data-a]");if(!b||!st)return;var a=b.getAttribute("data-a");
+  if(a==="tab"){tab=b.getAttribute("data-t");sig="";draw();return}
+  if(a==="approveall"){cmd({cmd:"approveall"});return}
+  cmd({cmd:"q",id:b.getAttribute("data-id"),act:a})};
+ function cmd(o){o.s=code;document.body.classList.add("busy");
+  return api(o).then(function(d){document.body.classList.remove("busy");if(!d.ok){if(d.error!=="pin")toast(d.error||"Błąd",1);sig="";poll();return}OFF=d.now-Date.now();st=d;sig="";draw()}).catch(function(){document.body.classList.remove("busy");toast("Brak połączenia z serwerem.",1);sig="";draw()})}
+ every(3000,function(){if(code&&pin&&!document.hidden)poll()});every(30000,function(){sig="";draw()});
+ if(pin)start();else pinLogin("Prowadzący",function(p){pin=p;start()});
+}
+
+/* ---------- Start ---------- */
+function route(){
+ tickers.forEach(clearInterval);tickers=[];document.body.className="";app.onclick=null;
+ var h=location.hash.replace("#","");
+ if(!SCRIPT_URL){show(brand()+'<h1 class="big">Aplikacja nie jest jeszcze podłączona</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku pytania/index.html).</div>');return}
+ if(h==="host"||h.indexOf("host/")===0){hostPage(code4(h.split("/")[1]||""));return}
+ var m=location.search.match(/[?&]s=([^&]+)/);
+ participant(m?code4(decodeURIComponent(m[1])):"");
+}
+if(SCRIPT_URL)get("action=config").then(theme).catch(function(){});
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+// Q Pytania: pytania z sali z głosowaniem (w stylu Slido) z rodziny Q. Osobny serwer Apps Script i osobny
+// arkusz (np. „Q Pytania – zajęcia”), żeby wdrożenia i limity nie dotykały quizu.
+// Karty arkusza: Sterowanie, Sesje, Pytania. Źródłem prawdy jest arkusz (każde pytanie to wiersz, gotowy
+// do analizy), a CacheService trzyma złożony stan sesji do szybkiego odczytu przy odpytywaniu.
+
+var SET = 'Sterowanie', SES = 'Sesje', QS = 'Pytania';
+var SHEAD = ['Kod', 'Nazwa', 'Utworzona', 'Przyjmuje pytania', 'Moderacja', 'Podpisy', 'Wyróżnione (Id)', 'Zakończona'];
+var QHEAD = ['Czas', 'Sesja', 'Id', 'Pytanie', 'Podpis', 'Status', 'Głosy', 'Autor (skrót urządzenia)', 'Głosujący (skróty urządzeń)'];
+var ST = { pub: 'Opublikowane', pend: 'Do akceptacji', ans: 'Odpowiedziane', hid: 'Ukryte', del: 'Wycofane' };
+var PALS = ['Morska', 'Jasna', 'Grafit i limonka', 'Bordo i złoto', 'Zielony las', 'Fiolet', 'Granat i czerwień'];
+var MAXQ = 250, MAXOWN = 15, CTTL = 21600;
+var SETDEF = [
+  { label: 'Nazwa', def: 'Q Pytania' },
+  { label: 'PIN prowadzącego', def: '', hidden: true },
+  { label: 'Paleta kolorów', def: 'Morska', opts: PALS },
+  { label: 'Maksymalna długość pytania (znaki)', def: 300 },
+  { label: 'Odstęp między pytaniami jednej osoby (s)', def: 20 },
+  { label: 'Nowe sesje: moderacja', def: 'Nie', opts: ['Tak', 'Nie'] },
+  { label: 'Nowe sesje: podpisy', def: 'Nie', opts: ['Tak', 'Nie'] }
+];
+
+function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function clean_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/[ \t ]+/g, ' ').replace(/\s*\n\s*/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, n); }
+function one_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
+function hash_(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+// Skrót urządzenia: zapisany w arkuszu zamiast tokenu, więc z arkusza nie da się odtworzyć tożsamości
+function who_(tok) { return hash_('qp|' + tok) + hash_(tok + '|qp'); }
+function yes_(v) { return String(v).trim().toUpperCase() === 'TAK'; }
+function tn_(b) { return b ? 'TAK' : 'NIE'; }
+function withLock_(fn) { var l = LockService.getScriptLock(); l.waitLock(15000); try { return fn(); } finally { l.releaseLock(); } }
+function code_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6); }
+
+// ---------- arkusz ----------
+function ensure_() {
+  if (sh_(SET) && sh_(SES) && sh_(QS)) return;
+  withLock_(function () {
+    var ss = SpreadsheetApp.getActive(), s;
+    if (!sh_(SET)) {
+      s = ss.insertSheet(SET);
+      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
+      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.setFrozenRows(1);
+    }
+    if (!sh_(SES)) { s = ss.insertSheet(SES); s.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]); s.setFrozenRows(1); }
+    if (!sh_(QS)) { s = ss.insertSheet(QS); s.getRange(1, 1, 1, QHEAD.length).setValues([QHEAD]); s.setFrozenRows(1); }
+  });
+}
+function cfg_() {
+  ensure_();
+  var s = sh_(SET), last = Math.max(2, s.getLastRow()), c = {};
+  s.getRange(2, 1, last - 1, 2).getValues().forEach(function (r) { if (r[0] !== '') c[String(r[0]).trim()] = r[1]; });
+  function v(l) { for (var i = 0; i < SETDEF.length; i++) if (SETDEF[i].label === l) return c.hasOwnProperty(l) && c[l] !== '' ? c[l] : SETDEF[i].def; return ''; }
+  return {
+    title: String(v('Nazwa')),
+    pin: String(c['PIN prowadzącego'] === undefined ? '' : c['PIN prowadzącego']).trim(),
+    palette: String(v('Paleta kolorów')),
+    maxLen: Math.max(60, Math.min(1000, Number(v('Maksymalna długość pytania (znaki)')) || 300)),
+    gap: Math.max(0, Math.min(600, Number(v('Odstęp między pytaniami jednej osoby (s)')) || 0)),
+    mod: String(v('Nowe sesje: moderacja')) === 'Tak',
+    sig: String(v('Nowe sesje: podpisy')) === 'Tak'
+  };
+}
+
+// ---------- sesje ----------
+// Stan sesji: {code,name,created,open,mod,sig,hl,ended,row,n,ver, qs:[{id,r,t,txt,sig,st,a,vs:[]}]}
+function stFromSheet_(v) { for (var k in ST) if (ST[k] === String(v).trim()) return k; return 'pub'; }
+function build_(code) {
+  ensure_();
+  var s = sh_(SES), last = s.getLastRow(), S = null;
+  if (last >= 2) s.getRange(2, 1, last - 1, SHEAD.length).getValues().forEach(function (r, i) {
+    if (code_(r[0]) === code) S = { code: code, name: one_(r[1], 80), created: r[2] instanceof Date ? r[2].getTime() : Date.now(), open: yes_(r[3]), mod: yes_(r[4]), sig: yes_(r[5]), hl: String(r[6] || ''), ended: yes_(r[7]), row: i + 2 };
+  });
+  if (!S) return null;
+  S.qs = []; S.n = 0; S.ver = Date.now();
+  var q = sh_(QS), ql = q.getLastRow();
+  if (ql >= 2) q.getRange(2, 1, ql - 1, QHEAD.length).getValues().forEach(function (r, i) {
+    if (code_(r[1]) !== code) return;
+    var id = String(r[2]), num = Number(id.split('-')[1]) || 0;
+    S.n = Math.max(S.n, num);
+    S.qs.push({ id: id, r: i + 2, t: r[0] instanceof Date ? r[0].getTime() : 0, txt: String(r[3]), sig: String(r[4] || ''), st: stFromSheet_(r[5]), a: String(r[7] || ''), vs: String(r[8] || '').split(',').filter(String) });
+  });
+  return S;
+}
+function load_(code) {
+  code = code_(code); if (!code) return null;
+  var v = CacheService.getScriptCache().get('s_' + code);
+  if (v) return JSON.parse(v);
+  var S = build_(code); if (S) cache_(S);
+  return S;
+}
+function cache_(S) {
+  try { CacheService.getScriptCache().put('s_' + S.code, JSON.stringify(S), CTTL); }
+  catch (e) { CacheService.getScriptCache().remove('s_' + S.code); }   // za duży stan: odczyt z arkusza
+}
+function touch_(S) { S.ver = Math.max(Date.now(), (S.ver || 0) + 1); cache_(S); }
+function writeS_(S) { sh_(SES).getRange(S.row, 1, 1, SHEAD.length).setValues([[S.code, S.name, new Date(S.created), tn_(S.open), tn_(S.mod), tn_(S.sig), S.hl || '', tn_(S.ended)]]); }
+function qrow_(q, code) { return [new Date(q.t), code, q.id, q.txt, q.sig, ST[q.st], q.vs.length, q.a, q.vs.join(',')]; }
+// Zapis wiersza pytania; jeśli ktoś przestawił wiersze w arkuszu, wiersz jest odszukiwany po Id
+function writeQ_(S, q) {
+  var s = sh_(QS);
+  if (String(s.getRange(q.r, 3).getValue()) !== q.id) {
+    var last = s.getLastRow(), ids = last >= 2 ? s.getRange(2, 3, last - 1, 1).getValues() : [];
+    q.r = 0; ids.forEach(function (x, i) { if (String(x[0]) === q.id) q.r = i + 2; });
+    if (!q.r) { s.appendRow(qrow_(q, S.code)); q.r = s.getLastRow(); return; }
+  }
+  s.getRange(q.r, 1, 1, QHEAD.length).setValues([qrow_(q, S.code)]);
+}
+function findQ_(S, id) { for (var i = 0; i < S.qs.length; i++) if (S.qs[i].id === id) return S.qs[i]; return null; }
+function newCode_() {
+  var A = 'ABCDEFGHJKLMNPRSTUVWXYZ', have = {}, s = sh_(SES), last = s.getLastRow();
+  if (last >= 2) s.getRange(2, 1, last - 1, 1).getValues().forEach(function (r) { have[code_(r[0])] = 1; });
+  for (var t = 0; t < 80; t++) { var c = ''; for (var i = 0; i < 4; i++) c += A.charAt(Math.floor(Math.random() * A.length)); if (!have[c]) return c; }
+  throw new Error('Nie udało się wylosować kodu sesji.');
+}
+
+// ---------- widoki ----------
+function qpub_(q, me) { return { id: q.id, txt: q.txt, sig: q.sig, v: q.vs.length, ans: q.st === 'ans' ? 1 : 0, t: q.t, mine: me && q.vs.indexOf(me) >= 0 ? 1 : 0, own: me && q.a === me ? 1 : 0 }; }
+function pub_(S, c, tok) {
+  var me = tok ? who_(tok) : '', hl = S.hl ? findQ_(S, S.hl) : null;
+  return {
+    ok: 1, code: S.code, name: S.name, title: c.title, palette: c.palette, open: S.open ? 1 : 0, mod: S.mod ? 1 : 0, sig: S.sig ? 1 : 0, maxLen: c.maxLen,
+    ver: S.ver, now: Date.now(),
+    hl: hl && (hl.st === 'pub' || hl.st === 'ans') ? qpub_(hl, me) : null,
+    qs: S.qs.filter(function (q) { return q.st === 'pub' || q.st === 'ans'; }).map(function (q) { return qpub_(q, me); }),
+    pend: me ? S.qs.filter(function (q) { return q.st === 'pend' && q.a === me; }).map(function (q) { return { id: q.id, txt: q.txt }; }) : []
+  };
+}
+function host_view_(S, c) {
+  var people = {};
+  S.qs.forEach(function (q) { if (q.a) people[q.a] = 1; q.vs.forEach(function (v) { people[v] = 1; }); });
+  var o = pub_(S, c, '');
+  o.ended = S.ended ? 1 : 0;
+  o.all = S.qs.filter(function (q) { return q.st !== 'del'; }).map(function (q) { var x = qpub_(q, ''); x.st = q.st; return x; });
+  o.hl = S.hl && findQ_(S, S.hl) ? qpub_(findQ_(S, S.hl), '') : null;
+  o.people = Object.keys(people).length;
+  o.authors = Object.keys(S.qs.reduce(function (m, q) { if (q.a && q.st !== 'del') m[q.a] = 1; return m; }, {})).length;
+  return o;
+}
+
+// ---------- HTTP ----------
+function doGet(e) {
+  var p = e.parameter || {}, a = p.action || '', c = cfg_();
+  if (a === 'config') return json_({ ok: 1, title: c.title, palette: c.palette });
+  if (a === 'state') {
+    var S = load_(p.s);
+    if (!S) return json_({ ok: 0, error: 'nosession', title: c.title, palette: c.palette });
+    if (S.ended) return json_({ ok: 0, error: 'ended', name: S.name, title: c.title, palette: c.palette });
+    if (p.v && String(p.v) === String(S.ver) && p.tok) return json_({ ok: 1, same: 1, ver: S.ver });
+    return json_(pub_(S, c, String(p.tok || '')));
+  }
+  return json_({ ok: 0, error: 'unknown action' });
+}
+
+function doPost(e) {
+  var d = JSON.parse(e.postData.contents), c = cfg_();
+  try {
+    if (d.type === 'ask') return json_(ask_(d, c));
+    if (d.type === 'vote') return json_(vote_(d, c));
+    if (d.type === 'withdraw') return json_(withdraw_(d, c));
+    if (d.type === 'host') return json_(host_(d, c));
+  } catch (err) { return json_({ ok: 0, error: String(err && err.message || err) }); }
+  return json_({ ok: 0, error: 'unknown type' });
+}
+
+function live_(d) {
+  var S = load_(d.s);
+  if (!S) return { err: { ok: 0, error: 'nosession' } };
+  if (S.ended) return { err: { ok: 0, error: 'ended' } };
+  return { S: S };
+}
+
+function ask_(d, c) {
+  var tok = String(d.tok || '').slice(0, 64), txt = clean_(d.txt, c.maxLen), cid = String(d.cid || '').slice(0, 40);
+  if (!tok) return { ok: 0, error: 'Brak identyfikatora urządzenia. Odśwież stronę.' };
+  if (txt.length < 3) return { ok: 0, error: 'Wpisz treść pytania.' };
+  var cache = CacheService.getScriptCache();
+  return withLock_(function () {
+    var L = live_(d); if (L.err) return L.err; var S = L.S, me = who_(tok);
+    if (cid && cache.get('cid_' + cid)) { var o0 = pub_(S, c, tok); o0.dup = 1; return o0; }   // ponowienie po zerwanym połączeniu
+    if (!S.open) return { ok: 0, closed: 1, error: 'Prowadzący wstrzymał przyjmowanie pytań. Nadal możesz głosować.' };
+    if (S.qs.length >= MAXQ) return { ok: 0, error: 'Osiągnięto limit pytań w tej sesji.' };
+    var own = S.qs.filter(function (q) { return q.a === me && q.st !== 'del'; });
+    if (own.length >= MAXOWN) return { ok: 0, error: 'Zadano już ' + MAXOWN + ' pytań z tego urządzenia.' };
+    var low = txt.toLowerCase();
+    if (S.qs.some(function (q) { return q.st !== 'del' && q.st !== 'hid' && q.txt.toLowerCase() === low; })) return { ok: 0, error: 'Takie pytanie już jest na liście. Zagłosuj na nie.' };
+    var lastT = own.reduce(function (m, q) { return Math.max(m, q.t); }, 0), wait = Math.ceil(c.gap - (Date.now() - lastT) / 1000);
+    if (wait > 0) return { ok: 0, error: 'Kolejne pytanie możesz wysłać za ' + wait + ' s.' };
+    S.n = (S.n || S.qs.length) + 1;
+    var q = { id: S.code + '-' + S.n, r: 0, t: Date.now(), txt: txt, sig: S.sig ? one_(d.sig, 30) : '', st: S.mod ? 'pend' : 'pub', a: me, vs: [] };
+    var sh = sh_(QS); sh.appendRow(qrow_(q, S.code)); q.r = sh.getLastRow();
+    S.qs.push(q); touch_(S);
+    if (cid) cache.put('cid_' + cid, '1', 3600);
+    var o = pub_(S, c, tok); o.sent = q.st; return o;
+  });
+}
+
+function vote_(d, c) {
+  var tok = String(d.tok || '').slice(0, 64); if (!tok) return { ok: 0, error: 'Brak identyfikatora urządzenia.' };
+  return withLock_(function () {
+    var L = live_(d); if (L.err) return L.err; var S = L.S, me = who_(tok), q = findQ_(S, String(d.id || ''));
+    if (!q || q.st !== 'pub') return { ok: 0, late: 1, error: q && q.st === 'ans' ? 'Na to pytanie już odpowiedziano.' : 'Tego pytania nie ma już na liście.' };
+    if (q.a === me) return { ok: 0, error: 'Nie można głosować na własne pytanie.' };
+    var k = q.vs.indexOf(me), on = d.on === undefined ? k < 0 : !!d.on;
+    if (on && k < 0) q.vs.push(me); else if (!on && k >= 0) q.vs.splice(k, 1); else return pub_(S, c, tok);
+    writeQ_(S, q); touch_(S);
+    return pub_(S, c, tok);
+  });
+}
+
+function withdraw_(d, c) {
+  var tok = String(d.tok || '').slice(0, 64);
+  return withLock_(function () {
+    var L = live_(d); if (L.err) return L.err; var S = L.S, q = findQ_(S, String(d.id || ''));
+    if (!q || q.a !== who_(tok)) return { ok: 0, error: 'Nie znaleziono twojego pytania.' };
+    if (q.st !== 'pub' && q.st !== 'pend') return { ok: 0, error: 'Tego pytania nie można już wycofać.' };
+    q.st = 'del'; if (S.hl === q.id) { S.hl = ''; writeS_(S); }
+    writeQ_(S, q); touch_(S);
+    return pub_(S, c, tok);
+  });
+}
+
+// ---------- prowadzący ----------
+function pinOk_(d, c) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  if (!c.pin) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(d.pin || '').trim() !== c.pin) { cache.put('pin_fail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+function list_(c) {
+  ensure_();
+  var s = sh_(SES), last = s.getLastRow(), out = [], cnt = {}, q = sh_(QS), ql = q.getLastRow();
+  if (ql >= 2) q.getRange(2, 2, ql - 1, 5).getValues().forEach(function (r) { var k = code_(r[0]); if (String(r[4]) === ST.del) return; cnt[k] = (cnt[k] || 0) + 1; });
+  if (last >= 2) s.getRange(2, 1, last - 1, SHEAD.length).getValues().forEach(function (r) {
+    var k = code_(r[0]); if (!k) return;
+    out.push({ code: k, name: one_(r[1], 80), created: r[2] instanceof Date ? r[2].getTime() : 0, open: yes_(r[3]) ? 1 : 0, ended: yes_(r[7]) ? 1 : 0, n: cnt[k] || 0 });
+  });
+  out.reverse();
+  return { ok: 1, title: c.title, palette: c.palette, sessions: out.slice(0, 60), mod: c.mod ? 1 : 0, sig: c.sig ? 1 : 0 };
+}
+function host_(d, c) {
+  var bad = pinOk_(d, c); if (bad) return bad;
+  var cmd = d.cmd;
+  if (cmd === 'check') return { ok: 1 };
+  if (cmd === 'list') return list_(c);
+  if (cmd === 'create') return withLock_(function () {
+    ensure_();
+    var code = newCode_(), name = one_(d.name, 80) || ('Sesja ' + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm'));
+    var S = { code: code, name: name, created: Date.now(), open: true, mod: d.mod === undefined ? c.mod : !!d.mod, sig: d.sig === undefined ? c.sig : !!d.sig, hl: '', ended: false, n: 0, qs: [] };
+    S.row = sh_(SES).getLastRow() + 1; writeS_(S); touch_(S);
+    return host_view_(S, c);
+  });
+  if (cmd === 'state') {
+    var S0 = load_(d.s); if (!S0) return { ok: 0, error: 'nosession' };
+    return host_view_(S0, c);
+  }
+  return withLock_(function () {
+    var S = load_(d.s); if (!S) return { ok: 0, error: 'nosession' };
+    if (cmd === 'set') {
+      if (d.open !== undefined) S.open = !!d.open;
+      if (d.mod !== undefined) S.mod = !!d.mod;
+      if (d.sig !== undefined) S.sig = !!d.sig;
+      if (d.name !== undefined && one_(d.name, 80)) S.name = one_(d.name, 80);
+      writeS_(S);
+    } else if (cmd === 'q') {
+      var q = findQ_(S, String(d.id || '')); if (!q || q.st === 'del') return { ok: 0, error: 'Pytanie zostało wycofane przez autora.' };
+      var a = d.act, sdirty = false;
+      if (a === 'hl') { S.hl = S.hl === q.id ? '' : q.id; if (q.st === 'pend' || q.st === 'hid') q.st = 'pub'; sdirty = true; }
+      else if (a === 'ans') { q.st = q.st === 'ans' ? 'pub' : 'ans'; if (q.st === 'ans' && S.hl === q.id) { S.hl = ''; sdirty = true; } }
+      else if (a === 'approve') q.st = 'pub';
+      else if (a === 'hide') { q.st = 'hid'; if (S.hl === q.id) { S.hl = ''; sdirty = true; } }
+      else if (a === 'show') q.st = 'pub';
+      else return { ok: 0, error: 'Nieznana operacja' };
+      writeQ_(S, q); if (sdirty) writeS_(S);
+    } else if (cmd === 'approveall') {
+      S.qs.forEach(function (q) { if (q.st === 'pend') { q.st = 'pub'; writeQ_(S, q); } });
+    } else if (cmd === 'end') { S.ended = true; S.open = false; S.hl = ''; writeS_(S); }
+    else if (cmd === 'reopen') { S.ended = false; S.open = true; writeS_(S); }
+    else return { ok: 0, error: 'Nieznane polecenie' };
+    touch_(S);
+    return host_view_(S, c);
+  });
+}
+
+// ---------- menu arkusza ----------
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Q Pytania')
+    .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
+    .addItem('Odśwież kartę Podsumowanie', 'summary')
+    .addItem('Wczytaj ponownie zmiany z arkusza', 'reloadAll')
+    .addToUi();
+}
+function setup() {
+  ensure_();
+  var ui = SpreadsheetApp.getUi(), r = ui.prompt('PIN prowadzącego (cyfry lub litery; potrzebny do tworzenia sesji i moderacji):');
+  if (r.getSelectedButton() !== ui.Button.OK || !one_(r.getResponseText(), 20)) return;
+  var pin = one_(r.getResponseText(), 20), s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
+  rows.forEach(function (x, i) { if (String(x[0]).trim() === 'PIN prowadzącego') at = i + 2; });
+  if (at < 0) s.appendRow(['PIN prowadzącego', pin]); else s.getRange(at, 2).setValue(pin);
+  ui.alert('Gotowe. Arkusz ma karty Sterowanie, Sesje i Pytania, PIN jest zapisany.');
+}
+// Ręczne zmiany w kartach Sesje i Pytania trafiają do aplikacji po wyczyszczeniu pamięci podręcznej
+function reloadAll() {
+  var s = sh_(SES), last = s ? s.getLastRow() : 0;
+  if (last >= 2) CacheService.getScriptCache().removeAll(s.getRange(2, 1, last - 1, 1).getValues().map(function (r) { return 's_' + code_(r[0]); }));
+  SpreadsheetApp.getUi().alert('Aplikacja wczyta stan sesji ponownie z arkusza.');
+}
+// Podsumowanie: sesja, liczba pytań, odpowiedzianych, głosów, autorów i pięć najwyżej ocenionych pytań
+function summary() {
+  ensure_();
+  var ses = sh_(SES), q = sh_(QS), sl = ses.getLastRow(), ql = q.getLastRow(), by = {};
+  if (ql >= 2) q.getRange(2, 1, ql - 1, QHEAD.length).getValues().forEach(function (r) {
+    var k = code_(r[1]); if (!k || String(r[5]) === ST.del) return;
+    var b = by[k] || (by[k] = { n: 0, ans: 0, votes: 0, auth: {}, qs: [] });
+    b.n++; if (String(r[5]) === ST.ans) b.ans++; b.votes += Number(r[6]) || 0; if (r[7]) b.auth[r[7]] = 1;
+    if (String(r[5]) !== ST.hid) b.qs.push([Number(r[6]) || 0, String(r[3])]);
+  });
+  var out = [['Kod', 'Nazwa', 'Utworzona', 'Pytania', 'Odpowiedziane', 'Głosy', 'Autorzy pytań', 'Najwyżej ocenione pytania (głosy)']];
+  if (sl >= 2) ses.getRange(2, 1, sl - 1, 3).getValues().forEach(function (r) {
+    var k = code_(r[0]); if (!k) return; var b = by[k] || { n: 0, ans: 0, votes: 0, auth: {}, qs: [] };
+    b.qs.sort(function (x, y) { return y[0] - x[0]; });
+    out.push([k, r[1], r[2], b.n, b.ans, b.votes, Object.keys(b.auth).length, b.qs.slice(0, 5).map(function (x) { return '(' + x[0] + ') ' + x[1]; }).join('\n')]);
+  });
+  var s = sh_('Podsumowanie') || SpreadsheetApp.getActive().insertSheet('Podsumowanie');
+  s.clear(); s.getRange(1, 1, out.length, out[0].length).setValues(out); s.setFrozenRows(1);
+}

@@ -26,3 +26,10 @@ python3 tests/e2e_impo.py http://localhost:8788 [katalog_na_zrzuty]          # Q
 GS=fiszki/apps_script.gs FIX=tests/fiszki_fixture.json node tests/server.js 8789   # http://localhost:8789/fiszki/  (#admin; PIN 1213)
 python3 tests/e2e_fiszki.py http://localhost:8789 [katalog_na_zrzuty]             # KATEX=<katalog katex/dist> renderuje wzory bez CDN
 ```
+
+## Q Pytania
+
+```
+GS=pytania/apps_script.gs FIX=tests/pytania_fixture.json node tests/server.js 8790   # http://localhost:8790/pytania/  (#host; PIN 1213)
+python3 tests/e2e_pytania.py http://localhost:8790 [katalog_na_zrzuty]
+```

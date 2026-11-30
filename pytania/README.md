@@ -1,0 +1,33 @@
+# Q Pytania
+
+Pytania z sali z głosowaniem (w stylu Slido) z rodziny Q. Osobny adres (`/pytania/`), osobny projekt Apps Script i osobny arkusz, więc wdrożenia nie dotykają quizu.
+
+Adresy: `pytania/` (uczestnik, link z kodem `?s=ABCD`), `pytania/#host` (prowadzący: lista sesji, nowa sesja), `pytania/#host/ABCD` (prowadzenie sesji i tryb prezentacji na rzutnik).
+
+## Uruchomienie (jednorazowo)
+
+1. Utwórz nowy arkusz Google, np. „Q Pytania – zajęcia”.
+2. Rozszerzenia → Apps Script, wklej całość `pytania/apps_script.gs`, zapisz.
+3. Wróć do arkusza i odśwież stronę; w menu „Q Pytania” wybierz „Przygotuj arkusz i ustaw PIN…”. Powstaną karty Sterowanie, Sesje i Pytania.
+4. Apps Script → Wdróż → Nowe wdrożenie → Aplikacja internetowa; wykonuj jako: ja; dostęp: każdy.
+5. Adres wdrożenia wpisz w `pytania/index.html` w `var SCRIPT_URL=""`.
+
+## Jak działa
+
+Uczestnik wchodzi kodem lub QR, bez logowania i pseudonimu. Zadaje pytanie (domyślnie anonimowo; z włączonymi podpisami może się podpisać) i głosuje „▲” na pytania innych; głos można cofnąć, na własne pytanie głosować nie można. Lista ma zakładki Popularne, Najnowsze i Odpowiedziane.
+
+Prowadzący widzi listę z liczbą głosów i dla każdego pytania ma: ★ Pokaż (wyróżnienie na ekranie i u uczestników), ✓ Odpowiedziane, Ukryj (pytanie znika z listy, zostaje w arkuszu). Przełączniki sesji: przyjmowanie pytań (wyłączone: można tylko głosować), moderacja (nowe pytania czekają na akceptację, widzi je tylko autor), podpisy. Tryb prezentacji pokazuje na rzutniku wyróżnione pytanie, sześć najczęściej wybieranych i mały kod QR.
+
+Ochrona przed nadużyciami: odstęp między pytaniami jednej osoby (Sterowanie), najwyżej 15 pytań z urządzenia i 250 w sesji, odrzucanie identycznych pytań (z prośbą o zagłosowanie na istniejące).
+
+## Arkusz
+
+**Sterowanie**: nazwa, PIN, paleta kolorów, maksymalna długość pytania, odstęp między pytaniami, domyślna moderacja i podpisy dla nowych sesji.
+
+**Sesje**: Kod | Nazwa | Utworzona | Przyjmuje pytania | Moderacja | Podpisy | Wyróżnione (Id) | Zakończona.
+
+**Pytania**: Czas | Sesja | Id | Pytanie | Podpis | Status (Opublikowane, Do akceptacji, Odpowiedziane, Ukryte, Wycofane) | Głosy | Autor | Głosujący.
+Autor i głosujący są zapisani jako skróty urządzeń, nie tokeny: pozwalają policzyć osoby, ale nie ustalić, kto pytał.
+
+Menu „Odśwież kartę Podsumowanie” tworzy tabelę sesji z liczbą pytań, odpowiedzianych, głosów, autorów i pięcioma najwyżej ocenionymi pytaniami.
+Ręczne poprawki w kartach Sesje i Pytania trafiają do aplikacji po użyciu menu „Wczytaj ponownie zmiany z arkusza” (stan sesji jest trzymany w pamięci podręcznej do szybkiego odczytu).
