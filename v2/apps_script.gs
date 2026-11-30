@@ -592,6 +592,10 @@ function onOpen() {
     .addItem('Zapisz bieżącą grę na żywo w historii', 'saveCurrentGame')
     .addItem('Zakończ sezon Grand Prix i zarchiwizuj', 'archiveGp')
     .addItem('Usuń gracza / zwolnij pseudonim…', 'releaseName')
+    .addSeparator()
+    .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+    .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+    .addItem('Kopia zapasowa: wyłącz', 'backupOff')
     .addToUi();
 }
 // Jednorazowo uruchom w edytorze (Uruchom), aby nadać zgody na Dysk i adresy zewnętrzne (iTunes).
@@ -829,6 +833,7 @@ function admin_(d, c) {
       else if (op === 'pactive') r = admPActive_(d);
       else if (op === 'pdelete') r = admPShift_(d, 'delete');
       else if (op === 'pmove') r = admPShift_(d, 'move');
+      else if (op === 'pticket') r = admPTicket_(d);
       else return { ok: 0, error: 'Nieznana operacja' };
       if (!r.ok) return r;
     } finally { lock.releaseLock(); }
@@ -1224,6 +1229,25 @@ function admPExport_(d) {
   return { ok: 1, url: url, xlsx: 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=xlsx', title: title };
 }
 
+// Szablon „Bilet wyjścia”: stały zestaw krótkich pytań na koniec zajęć. Ta sama treść tematów w każdej sesji
+// pozwala w historii porównywać wyniki z kolejnych zajęć (trend pewności i tempa).
+var PTICKET = 'Bilet wyjścia';
+var PTICKET_TOPICS = [
+  ['Głosowanie', 'Jak pewnie czujesz się z dzisiejszym materiałem?', '1 – zupełnie niejasne', '2', '3', '4', '5 – wszystko jasne'],
+  ['Głosowanie', 'Tempo zajęć', 'Za wolne', 'W sam raz', 'Za szybkie'],
+  ['Opinia', 'Co było dziś najmniej jasne?']
+];
+function admPTicket_(d) {
+  var s = pSheet_(), have = s.getLastRow() >= 2 && s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().some(function (r) { return String(r[0]).trim() === PTICKET; });
+  if (!have) {
+    if (pActive_()) return { ok: 0, error: 'Trwa sesja głosowania. Szablon można dodać przed startem albo po zakończeniu sesji.' };
+    var rows = PTICKET_TOPICS.map(function (t) { var v = [PTICKET, t[0], t[1]].concat(t.slice(2)); while (v.length < PCOLS - 1) v.push(''); v.push('TAK'); return v; });
+    s.getRange(s.getLastRow() + 1, 1, rows.length, PCOLS).setValues(rows);
+  }
+  if (d.activate) { var r = admSet_([{ label: 'Zestaw głosowań i opinii', value: PTICKET }]); if (!r.ok) return r; }
+  return { ok: 1 };
+}
+
 // --- panel: tematy głosowań i opinii ---
 function admPTopics_() {
   var s = pSheet_(), out = [];
@@ -1283,3 +1307,28 @@ function admPShift_(d, kind) {
   rg.setValues(b);
   return { ok: 1 };
 }
+
+// ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
+// Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Kopie).
+// Zostaje BK_KEEP najnowszych kopii tego arkusza; starsze trafiają do kosza Dysku (można je stamtąd odzyskać).
+var BK_KEEP = 8;
+function backupNow() {
+  var ss = SpreadsheetApp.getActive(), me = DriveApp.getFileById(ss.getId()), ps = me.getParents();
+  var dir = ps.hasNext() ? ps.next() : DriveApp.getRootFolder(), it = dir.getFoldersByName('Kopie');
+  var bk = it.hasNext() ? it.next() : dir.createFolder('Kopie'), pre = ss.getName() + ' – kopia ';
+  me.makeCopy(pre + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm'), bk);
+  var all = [], f = bk.getFiles();
+  while (f.hasNext()) { var x = f.next(); if (x.getName().indexOf(pre) === 0) all.push(x); }
+  all.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });
+  all.slice(BK_KEEP).forEach(function (x) { x.setTrashed(true); });
+  return bk.getUrl();
+}
+function backupNowUi() { var u = backupNow(); SpreadsheetApp.getUi().alert('Kopia zapisana w folderze „Kopie”:\n' + u); }
+function backupOn() {
+  backupStop_();
+  ScriptApp.newTrigger('backupNow').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  var u = backupNow();
+  SpreadsheetApp.getUi().alert('Cotygodniowa kopia włączona: w każdą niedzielę ok. 3:00, zostaje ' + BK_KEEP + ' najnowszych kopii.\nPierwsza kopia jest już w folderze „Kopie”:\n' + u);
+}
+function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
+function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }

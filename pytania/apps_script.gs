@@ -260,6 +260,7 @@ function host_(d, c) {
     return host_view_(S, c);
   });
   if (cmd === 'delete') return withLock_(function () { return del_(d, c); });
+  if (cmd === 'export') return d.to === 'sheet' ? exportSheet_(d, c) : { ok: 1, sessions: exportData_(d.s) };
   if (cmd === 'state') {
     var S0 = load_(d.s); if (!S0) return { ok: 0, error: 'nosession' };
     return host_view_(S0, c);
@@ -292,6 +293,37 @@ function host_(d, c) {
   });
 }
 
+// ---------- eksport: dane sesji (jednej albo wszystkich: s = '*') ----------
+function exportData_(code) {
+  ensure_();
+  var all = code === '*', want = code_(code), ses = [], by = {}, s = sh_(SES), last = s.getLastRow(), q = sh_(QS), ql = q.getLastRow();
+  if (last >= 2) s.getRange(2, 1, last - 1, SHEAD.length).getValues().forEach(function (r) {
+    var k = code_(r[0]); if (!k || (!all && k !== want)) return;
+    by[k] = { code: k, name: one_(r[1], 80), created: r[2] instanceof Date ? r[2].getTime() : 0, ended: yes_(r[7]) ? 1 : 0, qs: [] }; ses.push(by[k]);
+  });
+  if (ql >= 2) q.getRange(2, 1, ql - 1, QHEAD.length).getValues().forEach(function (r) {
+    var x = by[code_(r[1])]; if (!x || String(r[5]) === ST.del) return;
+    x.qs.push({ id: String(r[2]), t: r[0] instanceof Date ? r[0].getTime() : 0, txt: String(r[3]).replace(/^'/, ''), sig: String(r[4] || ''), st: String(r[5]), v: Number(r[6]) || 0 });
+  });
+  ses.forEach(function (x) { x.qs.sort(function (a, b) { return b.v - a.v || a.t - b.t; }); });
+  return ses.sort(function (a, b) { return b.created - a.created; });
+}
+function exportSheet_(d, c) {
+  var ses = exportData_(d.s); if (!ses.length) return { ok: 0, error: 'Nie znaleziono sesji.' };
+  var tz = Session.getScriptTimeZone(), f = function (t) { return t ? new Date(t) : ''; };
+  var title = 'QUOZ Pytania – ' + (ses.length === 1 ? ses[0].name : 'wszystkie sesje (' + Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd') + ')');
+  var ss = SpreadsheetApp.create(title), a = [['Sesja', 'Kod', 'Data sesji', 'Pytanie', 'Głosy', 'Status', 'Podpis', 'Czas']], b = [['Sesja', 'Kod', 'Data', 'Pytania', 'Odpowiedziane', 'Ukryte', 'Głosy']];
+  ses.forEach(function (x) {
+    x.qs.forEach(function (q) { a.push([x.name, x.code, f(x.created), q.txt, q.v, q.st, q.sig, f(q.t)]); });
+    b.push([x.name, x.code, f(x.created), x.qs.length, x.qs.filter(function (q) { return q.st === ST.ans; }).length, x.qs.filter(function (q) { return q.st === ST.hid; }).length, x.qs.reduce(function (m, q) { return m + q.v; }, 0)]);
+  });
+  var s1 = ss.getSheets()[0]; s1.setName('Pytania'); s1.getRange(1, 1, a.length, a[0].length).setValues(a); s1.setFrozenRows(1);
+  var s2 = ss.insertSheet('Sesje'); s2.getRange(1, 1, b.length, b[0].length).setValues(b); s2.setFrozenRows(1);
+  try { s1.setColumnWidth(4, 520); } catch (e) {}
+  try { var ps = DriveApp.getFileById(SpreadsheetApp.getActive().getId()).getParents(); if (ps.hasNext()) DriveApp.getFileById(ss.getId()).moveTo(ps.next()); } catch (e) {}
+  return { ok: 1, url: ss.getUrl(), xlsx: 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=xlsx', title: title };
+}
+
 // Usunięcie zakończonej sesji: wiersz w karcie Sesje i wszystkie jej pytania (nieodwracalne)
 function del_(d, c) {
   var code = code_(d.s), S = build_(code);
@@ -311,6 +343,10 @@ function onOpen() {
     .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
     .addItem('Odśwież kartę Podsumowanie', 'summary')
     .addItem('Wczytaj ponownie zmiany z arkusza', 'reloadAll')
+    .addSeparator()
+    .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+    .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+    .addItem('Kopia zapasowa: wyłącz', 'backupOff')
     .addToUi();
 }
 function setup() {
@@ -347,3 +383,28 @@ function summary() {
   var s = sh_('Podsumowanie') || SpreadsheetApp.getActive().insertSheet('Podsumowanie');
   s.clear(); s.getRange(1, 1, out.length, out[0].length).setValues(out); s.setFrozenRows(1);
 }
+
+// ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
+// Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Kopie).
+// Zostaje BK_KEEP najnowszych kopii tego arkusza; starsze trafiają do kosza Dysku (można je stamtąd odzyskać).
+var BK_KEEP = 8;
+function backupNow() {
+  var ss = SpreadsheetApp.getActive(), me = DriveApp.getFileById(ss.getId()), ps = me.getParents();
+  var dir = ps.hasNext() ? ps.next() : DriveApp.getRootFolder(), it = dir.getFoldersByName('Kopie');
+  var bk = it.hasNext() ? it.next() : dir.createFolder('Kopie'), pre = ss.getName() + ' – kopia ';
+  me.makeCopy(pre + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm'), bk);
+  var all = [], f = bk.getFiles();
+  while (f.hasNext()) { var x = f.next(); if (x.getName().indexOf(pre) === 0) all.push(x); }
+  all.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });
+  all.slice(BK_KEEP).forEach(function (x) { x.setTrashed(true); });
+  return bk.getUrl();
+}
+function backupNowUi() { var u = backupNow(); SpreadsheetApp.getUi().alert('Kopia zapisana w folderze „Kopie”:\n' + u); }
+function backupOn() {
+  backupStop_();
+  ScriptApp.newTrigger('backupNow').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  var u = backupNow();
+  SpreadsheetApp.getUi().alert('Cotygodniowa kopia włączona: w każdą niedzielę ok. 3:00, zostaje ' + BK_KEEP + ' najnowszych kopii.\nPierwsza kopia jest już w folderze „Kopie”:\n' + u);
+}
+function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
+function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }

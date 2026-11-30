@@ -428,6 +428,10 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Q Fiszki')
     .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
     .addItem('Odśwież kartę Statystyki', 'writeStats')
+    .addSeparator()
+    .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+    .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+    .addItem('Kopia zapasowa: wyłącz', 'backupOff')
     .addToUi();
 }
 function setup() {
@@ -461,3 +465,28 @@ function starter_() {
     [D, 'Wrońskian dwóch rozwiązań $y_1, y_2$ równania $y\'\' + p(t)y\' + q(t)y = 0$', '$$W(t) = W(t_0)\\exp\\Big(-\\int_{t_0}^{t} p(s)\\,ds\\Big)$$ (wzór Abela–Liouville\'a)', '', 'TAK', '']
   ];
 }
+
+// ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
+// Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Kopie).
+// Zostaje BK_KEEP najnowszych kopii tego arkusza; starsze trafiają do kosza Dysku (można je stamtąd odzyskać).
+var BK_KEEP = 8;
+function backupNow() {
+  var ss = SpreadsheetApp.getActive(), me = DriveApp.getFileById(ss.getId()), ps = me.getParents();
+  var dir = ps.hasNext() ? ps.next() : DriveApp.getRootFolder(), it = dir.getFoldersByName('Kopie');
+  var bk = it.hasNext() ? it.next() : dir.createFolder('Kopie'), pre = ss.getName() + ' – kopia ';
+  me.makeCopy(pre + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm'), bk);
+  var all = [], f = bk.getFiles();
+  while (f.hasNext()) { var x = f.next(); if (x.getName().indexOf(pre) === 0) all.push(x); }
+  all.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });
+  all.slice(BK_KEEP).forEach(function (x) { x.setTrashed(true); });
+  return bk.getUrl();
+}
+function backupNowUi() { var u = backupNow(); SpreadsheetApp.getUi().alert('Kopia zapisana w folderze „Kopie”:\n' + u); }
+function backupOn() {
+  backupStop_();
+  ScriptApp.newTrigger('backupNow').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  var u = backupNow();
+  SpreadsheetApp.getUi().alert('Cotygodniowa kopia włączona: w każdą niedzielę ok. 3:00, zostaje ' + BK_KEEP + ' najnowszych kopii.\nPierwsza kopia jest już w folderze „Kopie”:\n' + u);
+}
+function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
+function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }

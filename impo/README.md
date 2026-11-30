@@ -17,3 +17,7 @@ Adresy: `impo/` (gracz, link z kodem `?g=ABCD`), `impo/#host` (ekran prowadzące
 Karta **Hasła**: Kategoria | Hasło | Podobne hasła (dla impostora, oddzielone średnikiem) | Aktywne (TAK/NIE).
 Gdy hasło nie ma podobnych, impostor dostaje inne hasło z tej samej kategorii.
 Karta **Historia rund** zapisuje każde rozdanie.
+
+## Kopia zapasowa
+
+Menu arkusza → „Kopia zapasowa: włącz co tydzień” (jednorazowo; Google poprosi o zgodę na Dysk i wyzwalacze). W każdą niedzielę ok. 3:00 kopia całego arkusza trafia do podfolderu „Kopie” w folderze arkusza (np. Q/Kopie); zostaje 8 najnowszych kopii, starsze idą do kosza Dysku. „Zrób teraz” wykonuje kopię od razu, „wyłącz” usuwa wyzwalacz. Kopia działa z menu arkusza, więc nie wymaga nowego wdrożenia aplikacji internetowej.

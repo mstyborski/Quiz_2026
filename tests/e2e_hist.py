@@ -36,6 +36,18 @@ check("spis tematów zapisany przy starcie obu sesji", len(h) == 5 and h[1][0] =
 d = adm({"op": "phist"})
 check("API: dwie sesje, najnowsza pierwsza, rozkład głosów", d["ok"] and len(d["sessions"]) == 2 and d["sessions"][0]["sid"] == s2 and d["sessions"][0]["topics"][0]["counts"] == [1, 3, 1] and d["sessions"][1]["topics"][0]["counts"] == [3, 1, 0])
 
+# szablon „Bilet wyjścia”: dodanie, ustawienie jako aktywny zestaw, sesja i średnia w historii
+r = adm({"op": "pticket", "activate": True})
+tk = [t for t in r.get("topics", []) if t["v"][0] == "Bilet wyjścia"]
+zs = [o for o in r.get("settings", []) if o.get("label") == "Zestaw głosowań i opinii"]
+check("bilet wyjścia: 3 tematy i aktywny zestaw", r["ok"] and len(tk) == 3 and zs and zs[0]["value"] == "Bilet wyjścia")
+r2 = adm({"op": "pticket", "activate": True})
+check("bilet wyjścia: ponowne kliknięcie nie dubluje tematów", len([t for t in r2["topics"] if t["v"][0] == "Bilet wyjścia"]) == 3)
+host("pstart"); st = api("/exec?action=pstate&full=1")
+check("sesja biletu obejmuje tylko jego 3 tematy", st["n"] == 3)
+for k, ch in enumerate([4, 3, 1]): post({"type": "pvote", "sid": st["sid"], "i": 0, "tok": "b%d" % k, "choice": ch})
+host("pend")
+
 with sync_playwright() as p:
     br = p.chromium.launch(); errs = []
     ctx = br.new_context(viewport={"width": 1366, "height": 900}, accept_downloads=True)
@@ -46,7 +58,9 @@ with sync_playwright() as p:
     ctx.add_init_script("localStorage.setItem('pin','1213')")
     pg = ctx.new_page(); pg.on("pageerror", lambda e: errs.append(str(e))); pg.on("dialog", lambda dl: dl.accept("RR2 – wykład 7") if dl.type == "prompt" else dl.accept())
     pg.goto(B + "/v2/#historia"); pg.wait_for_selector(".hs")
-    check("lista sesji: 2", pg.locator(".hs").count() == 2)
+    check("lista sesji: 3", pg.locator(".hs").count() == 3)
+    check("średnia dla skali 1–5 (5+4+2)/3 = 3,7", "średnia: 3,7" in pg.inner_text("body"))
+    pg.click(".hs >> nth=1"); time.sleep(0.3)
     body = pg.inner_text("body")
     check("rozkład: liczba i procent (3, 60%)", "Tempo wykładu" in body and "3 (60%)" in body and "głosujących: 5" in body)
     check("porównanie z inną sesją (75% / 25% / 0%)", "Ten sam temat w innych sesjach" in body and "75% / 25% / 0%" in body)
@@ -56,7 +70,7 @@ with sync_playwright() as p:
     shot(pg, "historia")
     pg.click("#hren"); pg.wait_for_selector("text=RR2 – wykład 7")
     check("zmiana nazwy sesji zapisana w arkuszu", all(r[2] == "RR2 – wykład 7" for r in api("/__sheet?n=Historia%20g%C5%82osowa%C5%84")[3:5]))
-    pg.click(".hs >> nth=1"); time.sleep(0.3)
+    pg.click(".hs >> nth=2"); time.sleep(0.3)
     check("przełączenie na starszą sesję", "Macierz Jordana" in pg.inner_text("body"))
     pg.click("#gone"); pg.wait_for_selector("#hov")
     cr = api("/__created")
@@ -71,7 +85,7 @@ with sync_playwright() as p:
         try:
             import openpyxl
             wb = openpyxl.load_workbook(path); ws = wb["Głosowania"]
-            check("XLSX: arkusze i wiersze danych", wb.sheetnames[:2] == ["Głosowania", "Opinie"] and ws.max_row == 7 and wb["Opinie"].max_row == 6)
+            check("XLSX: arkusze i wiersze danych", wb.sheetnames[:2] == ["Głosowania", "Opinie"] and ws.max_row == 15 and wb["Opinie"].max_row == 6)
         except ImportError: pass
     check("brak błędów JS", not errs)
     if errs: print(errs)

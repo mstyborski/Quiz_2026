@@ -34,3 +34,7 @@ Odstępy pudełek 1–5 ustawia się w Sterowaniu (domyślnie 1, 2, 4, 8, 16 dni
 Karta oceniona „Nie wiem” wraca jeszcze w tej samej sesji, ale do postępów liczy się tylko pierwsza ocena. Opanowana = pudełko 4–5.
 Przycisk „Ucz się teraz” daje naukę dowolną w każdej chwili: cała talia w losowej kolejności. Tu tylko „Nie wiem” zmienia plan (pudełko 1), a „Wiem” i „Prawie” nie przesuwają karty ani terminu, żeby nauka tuż po powtórce nie zawyżała opanowania; odpowiedzi liczą się do statystyk.
 Odpowiedzi czekają w kolejce w przeglądarce i są wysyłane paczkami, więc brak zasięgu niczego nie gubi.
+
+## Kopia zapasowa
+
+Menu arkusza → „Kopia zapasowa: włącz co tydzień” (jednorazowo; Google poprosi o zgodę na Dysk i wyzwalacze). W każdą niedzielę ok. 3:00 kopia całego arkusza trafia do podfolderu „Kopie” w folderze arkusza (np. Q/Kopie); zostaje 8 najnowszych kopii, starsze idą do kosza Dysku. „Zrób teraz” wykonuje kopię od razu, „wyłącz” usuwa wyzwalacz. Kopia działa z menu arkusza, więc nie wymaga nowego wdrożenia aplikacji internetowej.

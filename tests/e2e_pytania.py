@@ -13,9 +13,11 @@ results = []
 def check(name, cond):
     results.append((name, bool(cond))); print(("OK  " if cond else "BŁĄD") + " " + name)
 QRJS = os.environ.get("QRJS", "")
+XLSXJS = os.environ.get("XLSXJS", "")
 def block_cdn(ctx):
     def h(r):
         if QRJS and "qrcode" in r.request.url: r.fulfill(path=QRJS, content_type="text/javascript")
+        elif XLSXJS and "xlsx" in r.request.url: r.fulfill(path=XLSXJS, content_type="text/javascript")
         else: r.abort()
     ctx.route(re.compile(r"^https?://(?!localhost|127\.0\.0\.1)"), h)
 def shot(pg, name):
@@ -25,7 +27,7 @@ def rows(): return [r for r in api("/__sheet?n=Pytania")[1:] if r and r[2]]
 api("/__reset")
 with sync_playwright() as p:
     br = p.chromium.launch(); errs = []
-    hctx = br.new_context(viewport={"width": 1366, "height": 860}); block_cdn(hctx)
+    hctx = br.new_context(viewport={"width": 1366, "height": 860}, accept_downloads=True); block_cdn(hctx)
     host = hctx.new_page(); host.on("pageerror", lambda e: errs.append(str(e))); host.on("dialog", lambda d: d.accept())
     host.goto(B + "/pytania/#host"); host.fill("#apin", "1213"); host.click("#ago")
     host.wait_for_selector("#nn"); host.fill("#nn", "RR2 wykład 7"); host.click("#new")
@@ -123,6 +125,18 @@ with sync_playwright() as p:
     host.click("a[href='#host']"); host.wait_for_selector(".srow")
     check("lista sesji: zakończona, liczba pytań", "zakończona" in host.inner_text(".slist") and "pyta" in host.inner_text(".slist"))
     shot(host, "sesje")
+    # eksport: arkusz Google (mock) i plik XLSX
+    host.click("#gall"); host.wait_for_selector("#gov")
+    cr = api("/__created"); sh = cr[-1]["sheets"] if cr else {}
+    check("eksport do arkusza Google: Pytania (bez wycofanych) i Sesje", "Pytania" in sh and len(sh["Pytania"]) == 4 and sh["Pytania"][1][4] == 2 and len(sh["Sesje"]) == 2)
+    host.click("#gcl")
+    if XLSXJS:
+        with host.expect_download() as dl: host.click('[data-xl="%s"]' % code)
+        f = dl.value; f.save_as("/tmp/pyt.xlsx")
+        try:
+            import openpyxl; wb = openpyxl.load_workbook("/tmp/pyt.xlsx")
+            check("XLSX sesji: arkusze Pytania i Sesje, 3 pytania", wb.sheetnames == ["Pytania", "Sesje"] and wb["Pytania"].max_row == 4 and wb["Pytania"]["E2"].value == 2)
+        except ImportError: check("XLSX pobrany", f.suggested_filename.endswith(".xlsx"))
     # druga sesja (otwarta) i usunięcie zakończonej
     host.fill("#nn", "Druga sesja"); host.click("#new"); host.wait_for_function("location.hash.indexOf('host/')===1 && location.hash.split('/')[1]!=='%s'" % code)
     code2 = host.evaluate("location.hash.split('/')[1]"); host.wait_for_selector(".gcode")

@@ -29,5 +29,11 @@ Ochrona przed nadużyciami: odstęp między pytaniami jednej osoby (Sterowanie),
 **Pytania**: Czas | Sesja | Id | Pytanie | Podpis | Status (Opublikowane, Do akceptacji, Odpowiedziane, Ukryte, Wycofane) | Głosy | Autor | Głosujący.
 Autor i głosujący są zapisani jako skróty urządzeń, nie tokeny: pozwalają policzyć osoby, ale nie ustalić, kto pytał.
 
+Eksport: na liście sesji „XLSX” przy sesji, „Wszystkie do XLSX” i „Wszystkie do arkusza Google” (nowy arkusz w tym samym folderze co arkusz Q Pytania, z linkiem do pobrania jako XLSX); w widoku sesji „Pobierz XLSX”. Arkusz Pytania (sesja, pytanie, głosy, status, podpis, czas; bez wycofanych, posortowane wg głosów) i Sesje (podsumowanie). Warto pobrać dane przed usunięciem sesji.
+
 Menu „Odśwież kartę Podsumowanie” tworzy tabelę sesji z liczbą pytań, odpowiedzianych, głosów, autorów i pięcioma najwyżej ocenionymi pytaniami.
 Ręczne poprawki w kartach Sesje i Pytania trafiają do aplikacji po użyciu menu „Wczytaj ponownie zmiany z arkusza” (stan sesji jest trzymany w pamięci podręcznej do szybkiego odczytu).
+
+## Kopia zapasowa
+
+Menu arkusza → „Kopia zapasowa: włącz co tydzień” (jednorazowo; Google poprosi o zgodę na Dysk i wyzwalacze). W każdą niedzielę ok. 3:00 kopia całego arkusza trafia do podfolderu „Kopie” w folderze arkusza (np. Q/Kopie); zostaje 8 najnowszych kopii, starsze idą do kosza Dysku. „Zrób teraz” wykonuje kopię od razu, „wyłącz” usuwa wyzwalacz. Kopia działa z menu arkusza, więc nie wymaga nowego wdrożenia aplikacji internetowej.
