@@ -22,7 +22,8 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 3. Wróć do arkusza i odśwież stronę; w menu „Q Test” wybierz „Przygotuj arkusz i ustaw PIN…”. Brakujące karty (Sterowanie, Pytania, Uczestnicy, Próby, Odpowiedzi) powstaną same.
 4. Apps Script → Wdróż → Nowe wdrożenie → Aplikacja internetowa; wykonuj jako: ja; dostęp: każdy.
 5. Adres wdrożenia wpisz w `test/index.html` w `var SCRIPT_URL=""`.
-6. Menu „Q Test” → „Sprawdź pytania” pokazuje liczbę pozycji, łączny czas i maksimum punktów.
+6. Plik → Ustawienia → Strefa czasowa: ustaw strefę arkusza na (GMT+01:00) Warszawa; tak samo w Apps Script → Ustawienia projektu. Godziny wpisywane ręcznie w Sterowaniu arkusz odczytuje w swojej strefie.
+7. Menu „Q Test” → „Sprawdź pytania” pokazuje liczbę pozycji, łączny czas i maksimum punktów.
 
 ## Arkusz
 

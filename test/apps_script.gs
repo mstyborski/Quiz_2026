@@ -331,11 +331,12 @@ function host_(d, c) {
   if (!pinOk_(d, c)) return { ok: 0, error: 'pin' };
   var cmd = String(d.cmd || '');
   if (cmd === 'open') {                     // otwórz teraz na podaną liczbę minut (tylko start testu; trwające próby kończą się normalnie)
-    var m = Math.min(Math.max(Number(d.min) || 15, 1), 600), now = new Date();
-    setCfg_('Test otwarty od', fmt_(now)); setCfg_('Test otwarty do', fmt_(new Date(now.getTime() + m * 60000)));
+    // Zapis jako data (chwila w czasie), nie tekst: tekst arkusz odczytałby w swojej strefie czasowej, która może różnić się od strefy skryptu.
+    var m = Math.min(Math.max(Number(d.min) || 15, 1), 600), now = Date.now();
+    setCfg_('Test otwarty od', new Date(now - 60000)); setCfg_('Test otwarty do', new Date(now + m * 60000));
   } else if (cmd === 'close') {
-    setCfg_('Test otwarty do', fmt_(new Date(Date.now() - 60000)));
-    if (!cfg_().from) setCfg_('Test otwarty od', fmt_(new Date(Date.now() - 120000)));
+    setCfg_('Test otwarty do', new Date(Date.now() - 1000));
+    var f0 = cfg_().from; if (!f0 || f0.getTime() > Date.now()) setCfg_('Test otwarty od', new Date(Date.now() - 120000));
   } else if (cmd === 'code') {
     setCfg_('Kod dostępu (puste = bez kodu)', d.off ? '' : newCode_());
   } else if (cmd === 'session') {           // nowy termin: nowe próby, poprzednie zostają w arkuszu
