@@ -132,17 +132,28 @@ function forecast(){let got=0,exp=0,n=0;const ref=TASKS.filter(t=>CKE(t)&&t.latw
  return {pct:max?Math.round(tot/max*100):0,n,ready:n>=3&&max>0,conf:n<8?'wstępna':n<20?'umiarkowana':'dobra'}}
 function streak(){const set=new Set(S.days);let d=new Date(),c=0,miss=0,free=0;if(!set.has(today()))d.setDate(d.getDate()-1);
  for(let i=0;i<400;i++){const k=ymd(d);if(set.has(k)){c++;miss=0}else{free++;if(free>Math.floor(c/7)+1||miss)break;miss=1}d.setDate(d.getDate()-1)}return c}
+function daysAgo(d){return d?Math.round((new Date(today())-new Date(d))/864e5):999}
+const SIG=t=>t.wym_szczegolowe.slice().sort().join('|'),FAM=t=>t.blizniak_od||t.id;
 function weight(t){const a=lastScore(t.id);let w=a?(1.2-(a.p/t.pkt)):2;const ms=t.wym_szczegolowe.map(reqMastery).filter(x=>x!==null);if(ms.length)w+=1-Math.min(...ms);
- if(S.feel[t.id]&&S.feel[t.id].f!=='ok')w+=.6;return Math.max(.05,w)}
-function pick(n,opt={}){let pool=TASKS.filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[];
- while(out.length<n&&pool.length){const ws=pool.map(opt.uniform?()=>1:weight),sum=ws.reduce((a,b)=>a+b,0);let r=Math.random()*sum,i=0;while((r-=ws[i])>0)i++;out.push(pool[i]);pool.splice(i,1)}return out}
+ if(S.feel[t.id]&&S.feel[t.id].f!=='ok')w+=.6;
+// bez powtórek: niedawno rozwiązane zadania schodzą na dalszy plan (najmocniej te zrobione bezbłędnie)
+ if(a){const g=daysAgo(a.d);w*=g<7?(a.p===t.pkt?.08:.35):g<21?(a.p===t.pkt?.3:.7):1}
+ return Math.max(.02,w)}
+function pick(n,opt={}){let pool=TASKS.filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[],pen={};
+// w jednej serii nie losujemy dwóch zadań z tej samej rodziny (oryginał–bliźniak) ani z identycznym zestawem wymagań
+ while(out.length<n&&pool.length){const ws=pool.map(t=>(opt.uniform?1:weight(t))*(pen[FAM(t)]?0:1)*(pen[SIG(t)]?.25:1)),sum=ws.reduce((a,b)=>a+b,0);if(!sum)break;let r=Math.random()*sum,i=0;while((r-=ws[i])>0)i++;const t=pool[i];out.push(t);pen[FAM(t)]=1;pen[SIG(t)]=1;pool.splice(i,1)}return out}
+// podobne zadanie z innego arkusza: wspólne wymagania, najlepiej jeszcze nierozwiązane i nie z bieżącej serii
+function similar(t,excl){const W=new Set(t.wym_szczegolowe);let best=null,bs=0;
+ TASKS.forEach(c=>{if(c.id===t.id||FAM(c)===FAM(t)||excl.has(c.id))return;const sh=c.wym_szczegolowe.filter(x=>W.has(x)).length;if(!sh)return;
+  const un=new Set([...W,...c.wym_szczegolowe]).size;let sc=sh/un+(c.arkusz!==t.arkusz?.5:0)+(CKE(c)?.15:0)+(c.typ===t.typ?.1:0);const a=lastScore(c.id);if(a)sc-=daysAgo(a.d)<21?1:.4;
+  sc+=Math.random()*.05;if(sc>bs){bs=sc;best=c}});return bs>0.3?best:null}
 function ensurePool(){if(ADMIN)return;if(!S.pool||!S.pool.ids||!S.pool.ids.length||S.pool.lesson!==S.lesson){S.pool={lesson:S.lesson,ids:pick(S.poolN).map(t=>t.id),since:today()};push({k:'pool',ids:S.pool.ids,lesson:S.lesson})}}
 function poolDone(){if(!S.pool)return 0;return S.pool.ids.filter(id=>(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).length}
 // ---------- render pomocnicze ----------
 function md(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return marked.parse(s).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
 function mdi(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return marked.parseInline(s).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
 function rend(el){renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
-const norm=s=>s.replace(/\s/g,'').replace(/</g,'[').replace(/>/g,']').replace('.',',');
+const norm=s=>s.replace(/\s/g,'').replace(/[−–]/g,'-').toUpperCase().replace(/</g,'[').replace(/>/g,']').replace('.',',');
 const M=document.getElementById('main');
 function applySettings(){const s=S.settings;document.documentElement.dataset.theme=s.theme;document.body.classList.toggle('font-a',s.font);document.body.classList.toggle('big',s.big);document.body.classList.toggle('space',s.space);document.body.classList.toggle('calm',s.calm)}
 let view='start';
@@ -211,15 +222,16 @@ function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
  if(t.typ==='pf'){const sel={};c.querySelectorAll('.pf .b').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[d.dataset.i]=b.textContent}));
   c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;const a=t.stwierdzenia.map((_,i)=>sel[i]||'?').join(''),ok=a===t.poprawna;let x='',dg=null;t.stwierdzenia.forEach((_,i)=>{if(a[i]!==t.poprawna[i]&&t.bledy_pf&&t.bledy_pf[i+1]){dg=t.bledy_pf[i+1];x+='<br><span class="diag">Stwierdzenie '+(i+1)+':</span> '+mdi(dg)}});
   done(ok?1:0,ok?'Dobrze! (punkt tylko za obie poprawne oceny)':'Poprawnie: <b>'+t.poprawna.split('').join(', ')+'</b>.'+x,dg)}}
- if(t.typ==='uzupelnij'||t.typ==='krotka')c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;let g=0,x='',dg=null;t.luki.forEach((l,i)=>{const v=norm(c.querySelector(`input[data-i="${i}"]`).value);const ok=l.akceptowane.map(norm).includes(v);if(ok)g++;x+=`<br>${i+1}. ${ok?'✓':'✗ poprawnie: <b>'+l.odpowiedz+'</b>'}`;const bl=t.bledy_luk&&t.bledy_luk[i+1];if(!ok&&bl&&bl[v]){dg=bl[v];x+=' – <span class="diag">prawdopodobny błąd:</span> '+mdi(dg)}});
+ if(t.typ==='uzupelnij'||t.typ==='krotka')c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;let g=0,x='',dg=null;const used=new Set();t.luki.forEach((l,i)=>{const v=norm(c.querySelector(`input[data-i="${i}"]`).value);const ok=l.akceptowane.map(norm).includes(v)&&!(t.rozne&&used.has(v));used.add(v);if(ok)g++;x+=`<br>${i+1}. ${ok?'✓':'✗ poprawnie: <b>'+l.odpowiedz+'</b>'}`;const bl=t.bledy_luk&&t.bledy_luk[i+1];if(!ok&&bl&&bl[v]){dg=bl[v];x+=' – <span class="diag">prawdopodobny błąd:</span> '+mdi(dg)}});
   done(Math.min(g,t.pkt),`Wynik: ${Math.min(g,t.pkt)} / ${t.pkt} pkt`+x,dg)};
  if(t.typ==='otwarte'){c.querySelector('.sh').onclick=()=>c.querySelector('.sch').style.display='block';c.querySelectorAll('input[name=sc]').forEach(r=>r.onchange=()=>{if(c.dataset.done)return;c.dataset.done=1;const p=+r.value;done(p,`Samoocena: ${p} / ${t.pkt} pkt`+(t.odpowiedz?'<br>Wynik końcowy: '+mdi(t.odpowiedz):''),null)})}}
-function feel(t,p,diag){const A=document.getElementById('after');const st={f:p===t.pkt?'ok':'doubt',r:[],note:'',diag,ts:Date.now(),p,pkt:t.pkt};
+function feel(t,p,diag){const A=document.getElementById('after');const SIM=ADMIN?null:similar(t,new Set(SES.list.map(x=>x.id)));const st={f:p===t.pkt?'ok':'doubt',r:[],note:'',diag,ts:Date.now(),p,pkt:t.pkt};
  A.innerHTML=`<details><summary>Rozwiązanie</summary>${md(t.rozwiazanie)}</details><div class="feel"><b>Jak się z tym czujesz?</b><div><button class="chip" data-f="ok">✓ Rozumiem</button><button class="chip" data-f="doubt">Mam wątpliwość</button><button class="chip" data-f="talk">Chcę to omówić</button></div><div id="why" style="display:none;margin-top:8px"><div class="mut">Co dokładnie? (możesz zaznaczyć kilka)</div>${REASONS.map(([k,v])=>`<button class="chip" data-r="${k}">${v}</button>`).join('')}<div style="margin-top:8px"><input id="note" placeholder="Opcjonalnie: w którym miejscu? (np. „nie wiem, skąd 1/2”)" style="width:100%;box-sizing:border-box;padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"></div></div></div>
- <div class="row" style="margin-top:12px"><button class="btn" id="nx">${SES.i+1<SES.list.length?'Następne zadanie →':'Zakończ sesję'}</button><button class="btn sec" id="stop">Wystarczy na teraz</button></div>`;rend(A);
+ ${SIM?`<div class="mut" style="margin-top:12px">${p===t.pkt?'Sprawdź się na podobnym zadaniu z innego arkusza:':'Poćwicz tę samą umiejętność na innym zadaniu:'}</div><button class="btn sec" id="sim" style="margin-top:6px">↻ ${lbl(SIM,1)}</button>`:''}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${SES.i+1<SES.list.length?'Następne zadanie →':'Zakończ sesję'}</button><button class="btn sec" id="stop">Wystarczy na teraz</button></div>`;rend(A);
  A.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.f=b.dataset.f;document.getElementById('why').style.display=st.f==='ok'?'none':'block'});
  A.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');st.r=[...A.querySelectorAll('[data-r].on')].map(x=>x.dataset.r)});
  const commit=()=>{st.note=document.getElementById('note').value.trim();if(A.querySelector('[data-f].on')){S.feel[t.id]=st;push({k:'feel',id:t.id,f:st.f,r:st.r,note:st.note,p:st.p,pkt:st.pkt,diag:st.diag})}};
+ const sb=document.getElementById('sim');if(sb)sb.onclick=()=>{commit();SES.list.splice(SES.i+1,0,SIM);SES.i++;showTask()};
  document.getElementById('nx').onclick=()=>{commit();SES.i++;SES.i<SES.list.length?maybeInter(showTask):finish()};document.getElementById('stop').onclick=()=>{commit();if(SES.i+1<SES.list.length){S.early++;push({k:'early'})}finish()}}
 function pickQuote(tags){const pool=QUOTES.filter(q=>!tags||tags.includes(q.tag));const list=pool.length?pool:QUOTES;const q=list[(S.inter*7+Math.floor(Math.random()*list.length))%list.length];S.inter++;save();return q}
 function factHTML(tags){const pool=FACTS.filter(f=>(!f.poziom||!S||f.poziom===S.level)&&(!tags||tags.includes(f.tag)));const list=pool.length?pool:FACTS;if(!list.length)return '';const f=list[(S.inter*5+Math.floor(Math.random()*list.length))%list.length];S.inter++;save();
@@ -339,7 +351,7 @@ function start(st){const pend=queue();S=fromServer(st);
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
  save();applySettings();go('start');flush()}
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
- fetch('data/content.json?v=5').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+ fetch('data/content.json?v=6').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
   if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
   if(location.hash==='#admin'){const p=ls('pin');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
   if(!CODE){login();return}
