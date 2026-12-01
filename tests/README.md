@@ -47,3 +47,10 @@ XLSXJS=<ścieżka do xlsx.full.min.js> python3 tests/e2e_hist.py http://localhos
 GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791   # http://localhost:8791/matura/?k=ABC234  (#admin; PIN 1213)
 MARKED=<ścieżka do marked.min.js> KATEX=<katalog katex/dist> python3 tests/e2e_matura.py http://localhost:8791 [katalog_na_zrzuty]   # bez MARKED tylko testy API
 ```
+
+## Q Test
+
+```
+GS=test/apps_script.gs FIX=tests/test_fixture.json node tests/server.js 8792   # http://localhost:8792/test/  (#host; PIN 1213)
+KATEX=<katalog katex/dist> python3 tests/e2e_test.py http://localhost:8792 [katalog_na_zrzuty]   # test limitu czasu uruchamia drugi mock na porcie 8793
+```
