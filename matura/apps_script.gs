@@ -32,7 +32,8 @@ function stamp_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.
 // Kod ucznia: 6 znaków bez mylących liter i cyfr (0/O, 1/I/L), zapisywany jako XXX-XXX
 function newCode_() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = ''; for (var i = 0; i < 6; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o.slice(0, 3) + '-' + o.slice(3); }
 function ckey_(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-function tid_(s) { return /^P[PR]-\d{4}-\d{2}-\d+(\.\d+)?$/.test(String(s)) ? String(s) : ''; }
+// Identyfikator zadania: arkusz CKE (PP-2026-05-12.1), zbiór CKE (ZB-PP-12) lub zadanie bliźniacze z sufiksem -B (PP-2026-05-12.1-B)
+function tid_(s) { return /^(P[PR]-\d{4}-\d{2}|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/.test(String(s)) ? String(s) : ''; }
 
 // ---------- arkusz ----------
 function ensure_() {

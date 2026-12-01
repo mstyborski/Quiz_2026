@@ -17,7 +17,7 @@ Adresy: `matura/` (uczeń: kod od prowadzącego, raz na urządzeniu; link `matur
 
 Zadania, podpowiedzi, baza wiedzy prowadzącego, cytaty i karty metod nauki leżą w `matura/data/content.json` (publiczne, w repozytorium). Arkusz przechowuje wyłącznie dane uczniów. Obecnie: matura PP z 5 maja 2026 r. (37 pozycji, 50 pkt) z kluczami i schematami punktowania CKE, współczynnikami łatwości ze sprawozdania CKE, diagnozą błędnych odpowiedzi i dwustopniową drabinką podpowiedzi.
 
-Indeks bazy CKE (`indeks` w content.json, 378 pozycji): arkusze 2026 (PP marzec/maj/czerwiec/sierpień, PR maj/czerwiec), 2023 (PP i PR maj), diagnostyczne i próbne CKE 2022 oraz zbiory zadań CKE 2022 – z wymaganiami, punktacją, kluczem i schematem oceniania; panel prowadzącego podpowiada z nich zadania bliźniacze do każdego wymagania. Zakładka „O maturze” i przerywniki „Czy wiesz, że…” korzystają ze sprawozdania CKE 2026 i raportu CKE EM23. Pliki PDF: Q/Q Matura/Źródła CKE, arkusz zbiorczy: Q/Q Matura/„Q Matura – baza zadań”.
+Indeks bazy CKE (`indeks` w content.json, 378 pozycji): arkusze 2026 (PP marzec/maj/czerwiec/sierpień, PR maj/czerwiec), 2023 (PP i PR maj), diagnostyczne i próbne CKE 2022 oraz zbiory zadań CKE 2022 – z wymaganiami, punktacją, kluczem i schematem oceniania; panel prowadzącego podpowiada z nich zadania bliźniacze do każdego wymagania. Zakładka „O maturze” i przerywniki „Czy wiesz, że…” korzystają ze sprawozdania CKE 2026 i raportu CKE EM23. Zadania bliźniacze (37, do arkusza PP maj 2026) mają identyfikator z sufiksem `-B`, pole `blizniak_od` i dyskretny znak ◇ przy numerze; nie liczą się do prognozy wyniku jako zadania CKE, ale zasilają opanowanie wymagań. Pliki PDF: Q/Q Matura/Źródła CKE, arkusz zbiorczy: Q/Q Matura/„Q Matura – baza zadań”.
 
 ## Arkusz
 

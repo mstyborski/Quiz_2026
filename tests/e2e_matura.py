@@ -39,11 +39,12 @@ st = api({'type': 'login', 'code': 'ABC234'})['state']
 ok(len(st['attempts']) == 2 and st['attempts']['PP-2026-05-1'][0]['h'] == 1, 'stan ucznia: próby z podpowiedziami')
 ok(st['pool']['ids'] == ['PP-2026-05-1', 'PP-2026-05-2'] and st['skips'][0]['typ'] == 'otwarte' and st['early'] == 1, 'stan ucznia: pula, pominięcia, przerwane sesje')
 ok(api({'type': 'sync', 'code': 'XYZ789', 'items': items}).get('relogin') == 1, 'zablokowany uczeń nie zapisuje')
+ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'attempt', 'uid': 'b1', 'id': 'PP-2026-05-12.1-B', 'p': 2, 'pkt': 2}]})['saved'] == 1, 'próba zadania bliźniaczego zapisana')
 
 ok(api({'type': 'admin', 'pin': '0000', 'op': 'load'})['error'] == 'pin', 'zły PIN prowadzącego')
 A = api({'type': 'admin', 'pin': '1213', 'op': 'load'})
 ola = [s for s in A['students'] if s['code'] == 'ABC-234'][0]
-ok(ola['attempts'] == 2 and ola['open'] == 1, 'lista uczniów: liczba prób i otwartych zgłoszeń')
+ok(ola['attempts'] == 3 and ola['open'] == 1, 'lista uczniów: liczba prób i otwartych zgłoszeń')
 n = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Nowy Uczeń', 'level': 'PR', 'mode': 'konsultacje'})
 ok(n['ok'] and len(n['code']) == 7 and n['code'][3] == '-', 'nowy uczeń dostaje kod XXX-XXX')
 ok(api({'type': 'login', 'code': n['code']})['state']['mode'] == 'konsultacje', 'nowy uczeń loguje się od razu, tryb konsultacji')
