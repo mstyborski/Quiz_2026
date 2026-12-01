@@ -4,9 +4,12 @@
 // Treść zadań (arkusze CKE, podpowiedzi, baza wiedzy) leży w repozytorium (matura/data/content.json), a serwer
 // przechowuje wyłącznie dane uczniów: próby, samoocenę, pominięcia, pulę tygodnia i ustawienia.
 // Logowanie: osobisty kod ucznia nadany przez prowadzącego (karta Uczniowie). Logowanie Google przygotowane, domyślnie wyłączone.
+// Prowadzący: właściciel (PIN z karty Sterowanie, login pusty) oraz nauczyciele z karty Nauczyciele (login + PIN).
+// Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
-var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia';
-var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi'];
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele';
+var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
+var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)'];
 var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
 var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
@@ -37,7 +40,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/.t
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV)) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -46,9 +49,11 @@ function ensure_() {
       s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
       s.setFrozenRows(1);
     }
-    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD]].forEach(function (x) {
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues([x[1]]); s.setFrozenRows(1); }
     });
+    // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
+    if (!sh_(USERS).getRange(1, UHEAD.length).getValue()) sh_(USERS).getRange(1, UHEAD.length).setValue(UHEAD[UHEAD.length - 1]);
   });
 }
 function cfg_() {
@@ -79,7 +84,7 @@ function users_() {
     var st = {}; try { st = JSON.parse(r[11] || '{}'); } catch (e) { st = {}; }
     out.push({ row: i + 2, code: String(r[0]).trim(), key: ckey_(r[0]), name: clean_(r[1], 60), level: String(r[2]).toUpperCase() === 'PR' ? 'PR' : 'PP',
       mode: String(r[3]).toLowerCase().indexOf('konsult') === 0 ? 'konsultacje' : 'kurs', on: String(r[4]).toUpperCase() !== 'NIE',
-      email: clean_(r[5], 120), created: r[6], last: r[7], lesson: day_(r[8]), pool: String(r[9] || '').split(/[;,\s]+/).filter(tid_), since: day_(r[10]), settings: st, note: String(r[12] || '') });
+      email: clean_(r[5], 120), created: r[6], last: r[7], lesson: day_(r[8]), pool: String(r[9] || '').split(/[;,\s]+/).filter(tid_), since: day_(r[10]), settings: st, note: String(r[12] || ''), teacher: String(r[13] || '').trim().toLowerCase() });
   });
   return out;
 }
@@ -101,6 +106,7 @@ function rows_(name, head, key) {
     .filter(function (r) { return !key || ckey_(r[0]) === key; });
 }
 function state_(u, c) {
+  c = tcfg_(u.teacher, c);
   var attempts = {}, feel = {}, skips = [], early = 0, days = {};
   rows_(ATT, AHEAD, u.key).forEach(function (r) {
     var id = tid_(r[1]); if (!id) return;
@@ -167,37 +173,94 @@ function sync_(d, c) {
 }
 
 // ---------- prowadzący ----------
-function pinOk_(d, c) {
-  var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
-  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
-  if (!c.pin) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
-  if (String(d.pin || '').trim() !== c.pin) { cache.put('pin_fail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
-  return null;
+function teachers_() {
+  var s = sh_(TCH), last = s.getLastRow(), out = [];
+  if (last < 2) return out;
+  s.getRange(2, 1, last - 1, THEAD.length).getValues().forEach(function (r, i) {
+    var login = String(r[0] || '').trim().toLowerCase(); if (!login) return;
+    out.push({ row: i + 2, login: login, name: clean_(r[1], 60), pin: String(r[2]).replace(/^'/, '').trim(), on: String(r[3]).toUpperCase() !== 'NIE', email: clean_(r[4], 120),
+      created: stamp_(r[5]), last: stamp_(r[6]), lesson: day_(r[7]), poolN: Number(r[8]) || 0, note: String(r[9] || '') });
+  });
+  return out;
 }
-function roster_(c) {
-  var us = users_(), att = rows_(ATT, AHEAD), fl = rows_(FEEL, FHEAD), n = {}, f = {};
+// ustawienia domyślne nauczyciela (data lekcji, liczba zadań w puli) zastępują ustawienia właściciela
+function tcfg_(login, c) {
+  if (!login) return c;
+  var t = teachers_().filter(function (x) { return x.login === login; })[0]; if (!t) return c;
+  var o = {}; for (var k in c) o[k] = c[k];
+  if (t.lesson) o.lesson = t.lesson; if (t.poolN) o.poolN = Math.max(3, Math.min(20, t.poolN));
+  return o;
+}
+function who_(d, c) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
+  if (fails >= 10) return { error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  var login = String(d.login || '').trim().toLowerCase(), pin = String(d.pin || '').trim();
+  if (!login) {
+    if (!c.pin) return { error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+    if (pin === c.pin) return { role: 'owner', login: '', name: 'właściciel' };
+  } else {
+    var t = teachers_().filter(function (x) { return x.login === login; })[0];
+    if (t && t.on && t.pin && pin === t.pin) { sh_(TCH).getRange(t.row, 7).setValue(new Date()); return { role: 'teacher', login: t.login, name: t.name }; }
+    if (t && !t.on && pin === t.pin) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matura.' };
+  }
+  cache.put('pin_fail', String(fails + 1), 600); return { error: 'pin' };
+}
+function mine_(me, u) { return me.role === 'owner' || u.teacher === me.login; }
+function roster_(c, me) {
+  var us = users_().filter(function (u) { return mine_(me, u); }), att = rows_(ATT, AHEAD), fl = rows_(FEEL, FHEAD), n = {}, f = {};
   att.forEach(function (r) { var k = ckey_(r[0]); n[k] = (n[k] || 0) + 1; });
   fl.forEach(function (r) { var k = ckey_(r[0]); if (r[3] !== FEELS.ok && String(r[9]).toUpperCase() !== 'TAK') f[k] = (f[k] || 0) + 1; });
-  return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || c.lesson, note: u.note }; });
+  return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || tcfg_(u.teacher, c).lesson, note: u.note, teacher: u.teacher }; });
+}
+function tlist_() { return teachers_().map(function (t) { return { login: t.login, name: t.name, on: t.on, email: t.email, created: t.created, last: t.last }; }); }
+function newPin_() { var p = ''; for (var i = 0; i < 6; i++) p += Math.floor(Math.random() * 10); return p; }
+function slug_(s) {
+  var m = { 'ą': 'a', 'ć': 'c', 'ę': 'e', 'ł': 'l', 'ń': 'n', 'ó': 'o', 'ś': 's', 'ź': 'z', 'ż': 'z' };
+  var w = String(s).toLowerCase().replace(/[ąćęłńóśźż]/g, function (x) { return m[x]; }).replace(/[^a-z ]/g, '').trim().split(/\s+/);
+  return (w.length > 1 ? w[0].charAt(0) + w[w.length - 1] : w[0] || 'nauczyciel').slice(0, 20);
+}
+// Statystyki dla właściciela: surowe sumy (zadanie × nauczyciel, tydzień × nauczyciel, powody zgłoszeń).
+// Przypisanie zadań do działów i wykresy liczy przeglądarka – serwer nie zna treści zadań.
+function stats_(c) {
+  var us = users_(), byKey = {}, T = {}, now = new Date(), wk = function (d) { var x = new Date(d + 'T12:00:00'); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return Utilities.formatDate(x, Session.getScriptTimeZone(), 'yyyy-MM-dd'); };
+  us.forEach(function (u) { byKey[u.key] = u; var t = u.teacher || ''; T[t] = T[t] || { students: 0, active7: 0, attempts: 0, a7: 0, a30: 0, got: 0, max: 0, hints: 0, open: 0, levels: { PP: 0, PR: 0 } }; T[t].students++; T[t].levels[u.level]++; });
+  var tasks = {}, weeks = {}, last = {}, d7 = Utilities.formatDate(new Date(now.getTime() - 7 * 864e5), Session.getScriptTimeZone(), 'yyyy-MM-dd'), d30 = Utilities.formatDate(new Date(now.getTime() - 30 * 864e5), Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  rows_(ATT, AHEAD).forEach(function (r) {
+    var u = byKey[ckey_(r[0])], id = tid_(r[1]); if (!u || !id) return;
+    var t = u.teacher || '', d = day_(r[2]), p = Number(r[4]) || 0, m = Math.max(1, Number(r[5]) || 1), g = T[t];
+    g.attempts++; g.got += p; g.max += m; if (Number(r[7]) > 0) g.hints++;
+    if (d >= d7) { g.a7++; last[u.key] = 1; } if (d >= d30) g.a30++;
+    var k = id + '|' + t; tasks[k] = tasks[k] || [0, 0, 0]; tasks[k][0]++; tasks[k][1] += p; tasks[k][2] += m;
+    var w = wk(d) + '|' + t; weeks[w] = (weeks[w] || 0) + 1;
+  });
+  Object.keys(last).forEach(function (k) { T[byKey[k].teacher || ''].active7++; });
+  var reasons = {};
+  rows_(FEEL, FHEAD).forEach(function (r) {
+    var u = byKey[ckey_(r[0])]; if (!u || r[3] === FEELS.ok) return; var t = u.teacher || '';
+    if (String(r[9]).toUpperCase() !== 'TAK') T[t].open++;
+    String(r[4] || '').split(';').map(function (x) { return x.trim(); }).filter(String).forEach(function (x) { var k = x + '|' + t; reasons[k] = (reasons[k] || 0) + 1; });
+  });
+  return { teachers: T, tasks: tasks, weeks: weeks, reasons: reasons, names: tlist_(), today: today_() };
 }
 function admin_(d, c) {
-  var bad = pinOk_(d, c); if (bad) return bad;
-  var op = d.op;
-  if (op === 'load') return { ok: 1, title: c.title, lesson: c.lesson, poolN: c.poolN, students: roster_(c) };
+  var me = who_(d, c); if (me.error) return { ok: 0, error: me.error };
+  var op = d.op, owner = me.role === 'owner';
+  if (op === 'load') { var cc = tcfg_(me.login, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: roster_(c, me), me: me, teachers: owner ? tlist_() : [] }; }
   if (op === 'student') {
     var u = users_().filter(function (x) { return x.key === ckey_(d.code); })[0];
-    return u ? { ok: 1, today: today_(), state: state_(u, c) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    return u && mine_(me, u) ? { ok: 1, today: today_(), state: state_(u, c) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
   }
+  if (op === 'stats') return owner ? { ok: 1, stats: stats_(c) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
   return withLock_(function () {
     if (op === 'add') {
       var name = clean_(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
       var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
       var code; do { code = newCode_(); } while (keys[ckey_(code)]);
-      sh_(USERS).appendRow([code, name, d.level === 'PR' ? 'PR' : 'PP', d.mode === 'konsultacje' ? 'konsultacje' : 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '']);
-      return { ok: 1, code: code, students: roster_(c) };
+      sh_(USERS).appendRow([code, name, d.level === 'PR' ? 'PR' : 'PP', d.mode === 'konsultacje' ? 'konsultacje' : 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', me.role === 'owner' ? clean_(d.teacher, 40).toLowerCase() : me.login]);
+      return { ok: 1, code: code, students: roster_(c, me) };
     }
     if (op === 'set') {
-      var u2 = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!u2) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+      var u2 = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!u2 || !mine_(me, u2)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
       var s = sh_(USERS);
       if (d.name !== undefined) s.getRange(u2.row, 2).setValue(clean_(d.name, 60));
       if (d.level !== undefined) s.getRange(u2.row, 3).setValue(d.level === 'PR' ? 'PR' : 'PP');
@@ -206,14 +269,37 @@ function admin_(d, c) {
       if (d.lesson !== undefined) s.getRange(u2.row, 9).setValue(day_(d.lesson));
       if (d.pool !== undefined) s.getRange(u2.row, 10, 1, 2).setValues([[(d.pool || []).map(tid_).filter(String).slice(0, 20).join('; '), today_()]]);
       if (d.note !== undefined) s.getRange(u2.row, 13).setValue(String(d.note).slice(0, 1000));
-      return { ok: 1, students: roster_(c) };
+      if (d.teacher !== undefined && owner) s.getRange(u2.row, 14).setValue(clean_(d.teacher, 40).toLowerCase());
+      return { ok: 1, students: roster_(c, me) };
     }
     if (op === 'defaults') {
+      if (!owner) {
+        var t = teachers_().filter(function (x) { return x.login === me.login; })[0];
+        if (d.lesson !== undefined) sh_(TCH).getRange(t.row, 8).setValue(day_(d.lesson));
+        if (d.poolN !== undefined) sh_(TCH).getRange(t.row, 9).setValue(Math.max(3, Math.min(20, Number(d.poolN) || 8)));
+        var ct = tcfg_(me.login, c); return { ok: 1, lesson: ct.lesson, poolN: ct.poolN, students: roster_(c, me) };
+      }
       if (d.lesson !== undefined) setCfg_('Data najbliższej lekcji (domyślna)', day_(d.lesson));
       if (d.poolN !== undefined) setCfg_('Liczba zadań w puli tygodnia', Math.max(3, Math.min(20, Number(d.poolN) || 8)));
-      var c2 = cfg_(); return { ok: 1, lesson: c2.lesson, poolN: c2.poolN, students: roster_(c2) };
+      var c2 = cfg_(); return { ok: 1, lesson: c2.lesson, poolN: c2.poolN, students: roster_(c2, me) };
+    }
+    if (op === 'addTeacher' && owner) {
+      var nm = clean_(d.name, 60); if (nm.length < 3) return { ok: 0, error: 'Podaj imię i nazwisko nauczyciela.' };
+      var have = {}; teachers_().forEach(function (x) { have[x.login] = 1; });
+      var base = slug_(nm), lg = base, i = 2; while (have[lg]) lg = base + (i++);
+      var pin = newPin_();
+      sh_(TCH).appendRow([lg, nm, "'" + pin, 'TAK', clean_(d.email, 120), new Date(), '', '', '', '']);
+      return { ok: 1, login: lg, pin: pin, teachers: tlist_() };
+    }
+    if (op === 'setTeacher' && owner) {
+      var tt = teachers_().filter(function (x) { return x.login === String(d.tlogin || '').toLowerCase(); })[0]; if (!tt) return { ok: 0, error: 'Nie ma takiego nauczyciela.' };
+      var res = { ok: 1 };
+      if (d.on !== undefined) sh_(TCH).getRange(tt.row, 4).setValue(d.on ? 'TAK' : 'NIE');
+      if (d.newPin) { res.pin = newPin_(); sh_(TCH).getRange(tt.row, 3).setValue("'" + res.pin); }
+      res.teachers = tlist_(); return res;
     }
     if (op === 'discussed') {
+      var ud = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!ud || !mine_(me, ud)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
       var key = ckey_(d.code), ids = (d.ids || []).map(tid_), fs = sh_(FEEL), k = 0;
       rows_(FEEL, FHEAD, key).forEach(function (r) { if (ids.indexOf(tid_(r[1])) >= 0) { fs.getRange(r.row, 10).setValue('TAK'); k++; } });
       return { ok: 1, marked: k };
@@ -242,6 +328,7 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Q Matura')
     .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
     .addItem('Dodaj ucznia…', 'addStudentUi')
+    .addItem('Dodaj nauczyciela…', 'addTeacherUi')
     .addSeparator()
     .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
     .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
@@ -262,10 +349,18 @@ function addStudentUi() {
   var res = withLock_(function () {
     var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
     var code; do { code = newCode_(); } while (keys[ckey_(code)]);
-    sh_(USERS).appendRow([code, clean_(r.getResponseText(), 60), 'PP', 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '']);
+    sh_(USERS).appendRow([code, clean_(r.getResponseText(), 60), 'PP', 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', '']);
     return code;
   });
   ui.alert('Kod ucznia: ' + res + '\nUczeń wpisuje go raz na stronie Q Matura (albo otwiera link matura/?k=' + ckey_(res) + ').');
+}
+
+function addTeacherUi() {
+  ensure_();
+  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Imię i nazwisko nauczyciela:');
+  if (r.getSelectedButton() !== ui.Button.OK || clean_(r.getResponseText(), 60).length < 3) return;
+  var res = admin_({ op: 'addTeacher', name: r.getResponseText(), pin: cfg_().pin }, cfg_());
+  ui.alert(res.ok ? 'Login: ' + res.login + '\nPIN: ' + res.pin + '\nNauczyciel wchodzi na stronę Q Matura z dopiskiem #admin.' : res.error);
 }
 
 // Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Q Matura/Kopie).

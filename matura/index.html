@@ -76,6 +76,16 @@ details{margin-top:8px} table{border-collapse:collapse} td,th{border:1px solid v
 .sw input{width:22px;height:22px}
 .swatch{width:46px;height:30px;border-radius:8px;border:2px solid var(--line);cursor:pointer;display:inline-block;margin-right:6px}
 .swatch.on{outline:3px solid var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:60;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;padding:12px}
+.modal .box{background:var(--card);color:var(--ink);border-radius:16px;max-width:760px;width:100%;padding:16px;margin:auto 0}
+.crop{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#fff;margin:8px 0}
+.crop img{position:absolute;left:0;top:0;width:100%;max-width:none;display:block}
+[data-theme=noc] .crop{filter:invert(.92) hue-rotate(180deg)}
+.wzl{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 4px;font:inherit;color:inherit;cursor:pointer}
+.wzl:hover,.wzl.on{background:var(--acc2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.guide table{border-collapse:collapse;font-size:.9em;margin:8px 0} .guide td,.guide th{border:1px solid var(--line);padding:5px 7px;vertical-align:top}
+.heat td{text-align:center;padding:5px;border:1px solid var(--line);font-size:.85em}
 </style></head>
 <body>
 <nav id="nav"></nav>
@@ -87,6 +97,7 @@ details{margin-top:8px} table{border-collapse:collapse} td,th{border:1px solid v
 // Q Matura (rodzina QUOZ). Uczeń: kod od prowadzącego; prowadzący: #admin + PIN. Dane uczniów w arkuszu (Apps Script),
 // treść zadań w data/content.json. Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami (brak zasięgu niczego nie gubi).
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbyFzNfZ644DbjbxnXLrgidUfa30G3rT2AM2yWwmAloMhUImGSuyw_QzQxF9CF7Z2cSa/exec";
+let WZ=null,TOPICS=[],ALOGIN=ls('login'),ME=null;
 let TASKS=[],KB={},WYM={},HINTS={},QUOTES=[],METHODS=[],byId={},ARKS=[],FACTS=[],OMAT={},IDX={kol:[],wiersze:[]},DRIVE='';
 const GEN={"I":"Sprawność rachunkowa","II":"Informacje","III":"Reprezentacje","IV":"Rozumowanie"};
 const DZ={"I":"Liczby rzeczywiste","II":"Wyrażenia algebraiczne","III":"Równania i nierówności","IV":"Układy równań","V":"Funkcje","VI":"Ciągi","VII":"Trygonometria","VIII":"Planimetria","IX":"Geometria analityczna","X":"Stereometria","XI":"Kombinatoryka","XII":"Statystyka i prawdopodobieństwo","XIII":"Optymalizacja"};
@@ -121,9 +132,11 @@ const MS={'03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesi
 function arkN(id){const a=id.split('-');return (MS[a[2]]||a[2])+' '+a[1]}
 function lbl(t,cap){return (cap?'Zad. ':'zad. ')+t.nr+(t.blizniak_od?' ◇':'')+(t.arkusz?' · '+arkN(t.arkusz):'')}
 const CKE=t=>!t.blizniak_od;
+// poziom: uczeń PP widzi zadania PP (zadania PR tylko jako „wyzwanie”), uczeń PR – oba poziomy
+const LVL=()=>(S&&S.level)||'PP',MYT=()=>TASKS.filter(t=>t.poziom!=='PR'||LVL()==='PR');
 function lastScore(id){const a=S.attempts[id];return a&&a.length?a[a.length-1]:null}
 function reqMastery(code){let g=0,m=0;TASKS.forEach(t=>{if(t.wym_szczegolowe.includes(code)){const a=lastScore(t.id);if(a){g+=a.p;m+=t.pkt}}});return m?g/m:null}
-function forecast(){let got=0,exp=0,n=0;const ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null);
+function forecast(){let got=0,exp=0,n=0;const ref=TASKS.filter(t=>CKE(t)&&t.latwosc_cke!=null&&(t.poziom||'PP')===LVL());
  TASKS.forEach(t=>{const a=lastScore(t.id);if(!a)return;if(CKE(t))n++;if(t.latwosc_cke!=null){got+=a.p;exp+=t.latwosc_cke*t.pkt}});
  const s=Math.max(.4,Math.min(1.7,(got+4)/(exp+4)));let tot=0,max=0;
 // prognoza na arkuszu referencyjnym (z łatwościami CKE); bez próby oryginału: wynik bliźniaka, a dalej średnia z łatwości (×s) i opanowania wymagań z całej bazy
@@ -139,12 +152,12 @@ function weight(t){const a=lastScore(t.id);let w=a?(1.2-(a.p/t.pkt)):2;const ms=
 // bez powtórek: niedawno rozwiązane zadania schodzą na dalszy plan (najmocniej te zrobione bezbłędnie)
  if(a){const g=daysAgo(a.d);w*=g<7?(a.p===t.pkt?.08:.35):g<21?(a.p===t.pkt?.3:.7):1}
  return Math.max(.02,w)}
-function pick(n,opt={}){let pool=TASKS.filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[],pen={};
+function pick(n,opt={}){let pool=MYT().filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[],pen={};
 // w jednej serii nie losujemy dwóch zadań z tej samej rodziny (oryginał–bliźniak) ani z identycznym zestawem wymagań
  while(out.length<n&&pool.length){const ws=pool.map(t=>(opt.uniform?1:weight(t))*(pen[FAM(t)]?0:1)*(pen[SIG(t)]?.25:1)),sum=ws.reduce((a,b)=>a+b,0);if(!sum)break;let r=Math.random()*sum,i=0;while((r-=ws[i])>0)i++;const t=pool[i];out.push(t);pen[FAM(t)]=1;pen[SIG(t)]=1;pool.splice(i,1)}return out}
 // podobne zadanie z innego arkusza: wspólne wymagania, najlepiej jeszcze nierozwiązane i nie z bieżącej serii
 function similar(t,excl){const W=new Set(t.wym_szczegolowe);let best=null,bs=0;
- TASKS.forEach(c=>{if(c.id===t.id||FAM(c)===FAM(t)||excl.has(c.id))return;const sh=c.wym_szczegolowe.filter(x=>W.has(x)).length;if(!sh)return;
+ MYT().forEach(c=>{if(c.id===t.id||FAM(c)===FAM(t)||excl.has(c.id))return;const sh=c.wym_szczegolowe.filter(x=>W.has(x)).length;if(!sh)return;
   const un=new Set([...W,...c.wym_szczegolowe]).size;let sc=sh/un+(c.arkusz!==t.arkusz?.5:0)+(CKE(c)?.15:0)+(c.typ===t.typ?.1:0);const a=lastScore(c.id);if(a)sc-=daysAgo(a.d)<21?1:.4;
   sc+=Math.random()*.05;if(sc>bs){bs=sc;best=c}});return bs>0.3?best:null}
 function ensurePool(){if(ADMIN)return;if(!S.pool||!S.pool.ids||!S.pool.ids.length||S.pool.lesson!==S.lesson){S.pool={lesson:S.lesson,ids:pick(S.poolN).map(t=>t.id),since:today()};push({k:'pool',ids:S.pool.ids,lesson:S.lesson})}}
@@ -157,10 +170,10 @@ const norm=s=>s.replace(/\s/g,'').replace(/[−–]/g,'-').toUpperCase().replace
 const M=document.getElementById('main');
 function applySettings(){const s=S.settings;document.documentElement.dataset.theme=s.theme;document.body.classList.toggle('font-a',s.font);document.body.classList.toggle('big',s.big);document.body.classList.toggle('space',s.space);document.body.classList.toggle('calm',s.calm)}
 let view='start';
-function nav(){const items=ADMIN?[['lista','Uczniowie']].concat(S?[['naucz',S.name]]:[]):[['start','Start'],['cwicz','Ćwicz'],['mapa','Mapa'],['omat','O maturze'],['ust','Ustawienia']];
+function nav(){const items=ADMIN?[['lista','Uczniowie']].concat(ME&&ME.role==='owner'?[['naucz_t','Nauczyciele'],['stat','Statystyki']]:[]).concat([['guide','Przewodnik']]).concat(S?[['naucz',S.name]]:[]):[['start','Start'],['cwicz','Ćwicz'],['wzory','Wzory'],['mapa','Mapa'],['omat','O maturze'],['ust','Ustawienia']];
  document.getElementById('nav').innerHTML=items.map(([k,v])=>`<button class="${view===k?'on':''}" data-v="${k}">${v}</button>`).join('')+`<span id="sync" style="margin-left:auto;color:#fff;opacity:.75;font-size:12px;align-self:center;white-space:nowrap"></span>`;sync(true);
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
-function go(v){view=v;nav();({start:vStart,cwicz:vCwicz,mapa:vMapa,omat:vOmat,ust:vUst,naucz:vNaucz,lista:vLista})[v]();window.scrollTo(0,0)}
+function go(v){view=v;nav();({start:vStart,cwicz:vCwicz,wzory:vWzory,mapa:vMapa,omat:vOmat,ust:vUst,naucz:vNaucz,lista:vLista,naucz_t:vTeachers,stat:vStats,guide:vGuide})[v]();window.scrollTo(0,0)}
 function ringSVG(pct,size=170){const r=size/2-12,C=2*Math.PI*r;let ticks='';LEVELS.forEach(L=>{const a=L.p/100*2*Math.PI;const x1=size/2+(r-9)*Math.cos(a),y1=size/2+(r-9)*Math.sin(a),x2=size/2+(r+9)*Math.cos(a),y2=size/2+(r+9)*Math.sin(a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2" opacity=".55"/>`});
  const lv=LEVELS.filter(L=>pct>=L.p).pop();const col=lv?`var(--${lv.k})`:'rgba(255,255,255,.9)';
  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="14"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/>${ticks}</svg>`}
@@ -182,17 +195,58 @@ function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const
  M.innerHTML=h;rend(M);
  const bp=document.getElementById('bPool');if(bp)bp.onclick=()=>session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Pula tygodnia');
  M.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>session(pick(+b.dataset.q,{offline:document.getElementById('off').checked}),'Szybka sesja'))}
-function vCwicz(){let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Słabe strony (5)</button>${ARKS.filter(a=>!S||!S.level||a.poziom===S.level).map(a=>`<button class="btn sec" data-ark="${a.id}">Cały arkusz ${arkN(a.id)} (180 min)</button>`).join('')}</div></div><div class="card"><h2>Wybierz dział</h2><div class="map">`;
- Object.entries(DZ).forEach(([k,v])=>{const ts=TASKS.filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===k));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
+function vCwicz(){const prOK=LVL()==='PR',ark=ARKS.filter(a=>a.poziom==='PP'||prOK);
+ let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Słabe strony (5)</button>${ark.map(a=>`<button class="btn sec" data-ark="${a.id}">Cały arkusz ${a.poziom==='PR'?'PR ':''}${arkN(a.id)} (180 min)</button>`).join('')}</div></div>
+ <div class="card"><h2>Czego chcesz poćwiczyć?</h2><input id="tq" placeholder="np. twierdzenie sinusów, logarytmy, ciąg geometryczny, okrąg…" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"><div id="tl" class="chips"></div><div id="tw" class="mut" style="margin-top:8px"></div></div>`;
+ if(!prOK)h+=`<div class="card"><h2>Zmierz się z poziomem rozszerzonym</h2><p class="mut">Dla chętnych: zadanie z matury rozszerzonej. Nie wpływa na Twoją prognozę z poziomu podstawowego.</p><button class="btn sec" id="prc">Wyzwanie PR – 1 zadanie</button></div>`;
+ h+=`<div class="card"><h2>Wybierz dział</h2><div class="map">`;
+ Object.entries(DZ).forEach(([k,v])=>{const ts=MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===k));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
  M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Słabe strony');M.querySelectorAll('[data-ark]').forEach(b=>b.onclick=()=>session(TASKS.filter(t=>CKE(t)&&t.arkusz===b.dataset.ark),'Arkusz '+arkN(b.dataset.ark)));
- M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(TASKS.filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===b.dataset.dz)),DZ[b.dataset.dz]))}
+ M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(pick(10,{ids:MYT().filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===b.dataset.dz)).map(t=>t.id)}),DZ[b.dataset.dz]));
+ const pc=document.getElementById('prc');if(pc)pc.onclick=()=>session(pick(1,{ids:TASKS.filter(t=>t.poziom==='PR'&&CKE(t)).map(t=>t.id)}),'Wyzwanie PR');
+ const q=document.getElementById('tq'),draw=()=>{const v=q.value.trim().toLowerCase();const L=topicList(v);document.getElementById('tl').innerHTML=L.slice(0,v?30:40).map(o=>`<button class="chip" data-tp="${o.id}">${o.n} <span class="mut">(${o.ids.length})</span></button>`).join('')||'<span class="mut">Nic nie znalazłem – spróbuj innego słowa albo wybierz dział poniżej.</span>';
+  const w=v?WZ&&wzFind(v).slice(0,3):null;document.getElementById('tw').innerHTML=w&&w.length?`📘 We wzorach: ${w.map(x=>`<a href="#" data-wz="${x.id}">${x.t}</a>`).join(' · ')}`:'';
+  M.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>startTopic(b.dataset.tp));M.querySelectorAll('[data-wz]').forEach(a=>a.onclick=e=>{e.preventDefault();wzory({id:a.dataset.wz})})};
+ q.oninput=draw;draw()}
+// ---------- tematy: wąskie zestawy zadań ----------
+function topicTasks(tp){const re=tp.k?new RegExp(tp.k,'i'):null;return MYT().filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))||(re&&re.test(t.tresc+' '+(t.wstep||''))))}
+function topicList(v){const out=[];TOPICS.forEach(tp=>{const ids=topicTasks(tp).map(t=>t.id);if(!ids.length)return;if(v&&!(tp.n+' '+(tp.s||'')+' '+tp.c.map(c=>WYM[c]||'').join(' ')).toLowerCase().includes(v))return;out.push({id:tp.id,n:tp.n,ids})});
+ if(v){Object.keys(WYM).forEach(c=>{if(!WYM[c].toLowerCase().includes(v)||out.some(o=>TOPICS.find(t=>t.id===o.id).c.includes(c)))return;const ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);if(ids.length)out.push({id:'w:'+c,n:c+' '+WYM[c].slice(0,60)+(WYM[c].length>60?'…':''),ids})})}return out}
+function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2);ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);name=c}else{const tp=TOPICS.find(t=>t.id===id);if(!tp)return go('cwicz');ids=topicTasks(tp).map(t=>t.id);name=tp.n}
+ if(!ids.length)return go('cwicz');session(pick(Math.min(8,ids.length),{ids}),name)}
+// ---------- Wybrane wzory (broszura CKE) ----------
+function wzFind(v){v=v.toLowerCase();return WZ.hasla.filter(h=>(h.t+' '+(h.kw||'')+' '+WZ.dzialy.find(d=>d.nr===h.dz).nazwa).toLowerCase().includes(v))}
+function wzCrop(seg,full){const R=1638/1158,x0=full?0:.085,x1=full?1:.925,f=x1-x0;return seg.map(([p,a,b])=>`<div class="crop" style="padding-top:${((b-a)*R/f*100).toFixed(2)}%"><img loading="lazy" alt="Wybrane wzory, strona ${p}" src="wzory/s${String(p).padStart(2,'0')}.webp" style="width:${(100/f).toFixed(2)}%;margin-left:-${(x0/f*100).toFixed(2)}%;margin-top:-${(a*R/f*100).toFixed(2)}%"></div>`).join('')}
+function wzory(o={}){if(!WZ)return;let sel=o.id||null,q=o.q||'';const dz=new Set(o.codes?o.codes.flatMap(c=>WZ.wym[c.replace(/^SP-/,'').split('.')[0]]||[]):[]);
+ const el=document.createElement('div');el.className='modal';document.body.appendChild(el);const close=()=>el.remove();el.onclick=e=>{if(e.target===el)close()};
+ const draw=()=>{const L=(q?wzFind(q):WZ.hasla).filter(h=>!dz.size||q||dz.has(h.dz)).filter(h=>!h.pr||LVL()==='PR'||q);const H=sel&&WZ.hasla.find(h=>h.id===sel);
+  let b=`<div class="row" style="justify-content:space-between"><h2 style="margin:0">📘 Wybrane wzory matematyczne</h2><button class="btn sec" id="wx">Zamknij</button></div>`;
+  if(H){const d=WZ.dzialy.find(x=>x.nr===H.dz),pages=[...new Set(H.seg.map(x=>x[0]))];
+   b+=`<p><b>${H.t}</b><br><span class="mut">Dział ${d.nr}. ${d.nazwa} · ${pages.length>1?'strony '+pages.join('–'):'strona '+pages[0]} broszury</span>${H.pr?' <span class="chip">zakres rozszerzony</span>':''}</p>${wzCrop(H.seg)}
+   <div class="fb g">Na maturze dostaniesz tę samą broszurę. Otwórz papierową wersję: <b>dział ${d.nr}. ${d.nazwa}</b>, <b>${pages.length>1?'strony '+pages.join('–'):'strona '+pages[0]}</b>. Szukanie wzoru w oryginale to umiejętność, którą warto ćwiczyć przed egzaminem – im lepiej znasz układ broszury, tym mniej czasu tracisz na egzaminie.</div>
+   <div class="row" style="margin-top:8px"><button class="btn sec" id="wb">← Lista haseł</button><button class="btn sec" id="wp">Cała strona ${pages[0]}</button></div><div id="wfull"></div>`}
+  else{b+=`<input id="wq" value="${q.replace(/"/g,'&quot;')}" placeholder="Czego szukasz? np. delta, pole trójkąta, ciąg geometryczny" style="width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1.5px solid var(--line);font:inherit;margin:10px 0;background:var(--card);color:var(--ink)">
+   ${dz.size&&!q?`<p class="mut">Hasła z działów pasujących do tego zadania. <a href="#" id="wall">Pokaż całą broszurę</a></p>`:''}
+   <div>${WZ.dzialy.filter(d=>L.some(h=>h.dz===d.nr)).map(d=>`<div style="margin-top:10px"><b>${d.nr}. ${d.nazwa}</b> <span class="mut">(od s. ${d.strona})</span>${L.filter(h=>h.dz===d.nr).map(h=>`<button class="wzl" data-h="${h.id}">${h.t}${h.pr?' <span class="mut">· PR</span>':''} <span class="mut" style="float:right">s. ${h.seg[0][0]}</span></button>`).join('')}</div>`).join('')||'<p class="mut">Brak takiego hasła. Spróbuj innego słowa.</p>'}</div>
+   <p class="mut" style="margin-top:12px">Źródło: ${WZ.zrodlo}.</p>`}
+  el.innerHTML=`<div class="box">${b}</div>`;el.querySelector('#wx').onclick=close;
+  el.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>{sel=x.dataset.h;draw()});const wb=el.querySelector('#wb');if(wb)wb.onclick=()=>{sel=null;draw()};
+  const wp=el.querySelector('#wp');if(wp)wp.onclick=()=>{const p=H.seg[0][0];el.querySelector('#wfull').innerHTML=wzCrop([[p,0,1]],1)};
+  const wa=el.querySelector('#wall');if(wa)wa.onclick=e=>{e.preventDefault();dz.clear();draw()};
+  const wq=el.querySelector('#wq');if(wq){wq.oninput=()=>{q=wq.value.trim();const pos=wq.selectionStart;draw();const n=el.querySelector('#wq');n.focus();n.setSelectionRange(pos,pos)}}};
+ draw()}
+function vWzory(){M.innerHTML=`<div class="card"><h2>Wybrane wzory matematyczne</h2><p>Broszura CKE, którą dostaniesz na maturze. Wpisz, czego szukasz – zobaczysz fragment w takiej postaci jak w oryginale oraz dział i stronę, pod którymi znajdziesz go w papierowej wersji.</p><button class="btn" id="wo">Otwórz wyszukiwarkę wzorów</button></div>
+ <div class="card"><h2>Spis działów</h2>${WZ?WZ.dzialy.map(d=>`<div class="sw"><span>${d.nr}. ${d.nazwa}</span><span class="mut">s. ${d.strona}</span></div>`).join(''):'Wczytuję…'}</div>`;document.getElementById('wo').onclick=()=>wzory()}
 function vMapa(){let h=`<div class="card"><h2>Mapa umiejętności</h2><div class="mut">Każde pole to wymaganie z podstawy programowej. Kolor i podpis pokazują opanowanie (nie tylko kolor: ✓ opanowane, ~ w drodze, ! do pracy, · jeszcze nie ćwiczone).</div></div><div class="map">`;
  Object.entries(DZ).forEach(([k,v])=>{const codes=Object.keys(KB).filter(c=>c.split('.')[0]===k);if(!codes.length)return;const ms=codes.map(reqMastery);const done=ms.filter(x=>x!==null);const avg=done.length?done.reduce((a,b)=>a+b,0)/done.length:0;
   h+=`<div class="tile"><b>${v}</b><span class="mut">${done.length}/${codes.length} ćwiczone</span><div class="bar"><i style="width:${Math.round(avg*100)}%"></i></div><div class="cells">${codes.map((c,i)=>{const m=ms[i];const cl=m===null?'m0':m<.5?'m1':m<.85?'m2':'m3';const sy=m===null?'·':m<.5?'!':m<.85?'~':'✓';return `<span class="cell ${cl}" title="${WYM[c]||''}">${sy} ${c}</span>`}).join('')}</div></div>`});
  M.innerHTML=h+'</div>'}
-function vUst(){const s=S.settings;const themes=[['morze','Morski spokój','#1f7a8c'],['piasek','Ciepły piasek','#9a5b2e'],['daltonizm','Bezpieczne dla daltonistów','#0072b2'],['kontrast','Wysoki kontrast','#000'],['noc','Tryb nocny','#12191b']];
+function vUst(){vUst_();const lo=document.getElementById('lout');if(lo)lo.onclick=studentOut}
+function studentOut(){const n=queue().length;if(n){flush();if(!confirm('Na tym urządzeniu czeka jeszcze '+n+' niewysłanych wyników (brak połączenia?). Po wylogowaniu przepadną. Wylogować mimo to?'))return}
+ ls('q_'+CODE,null);ls('cache_'+CODE,null);logout('Wylogowano. Do zobaczenia!')}
+function vUst_(){const s=S.settings;const themes=[['morze','Morski spokój','#1f7a8c'],['piasek','Ciepły piasek','#9a5b2e'],['daltonizm','Bezpieczne dla daltonistów','#0072b2'],['kontrast','Wysoki kontrast','#000'],['noc','Tryb nocny','#12191b']];
  const sw=(k,l,d)=>`<label class="sw"><span>${l}${d?`<br><span class="mut">${d}</span>`:''}</span><input type="checkbox" data-s="${k}" ${s[k]?'checked':''}></label>`;
- M.innerHTML=`<div class="card"><h2>Wygląd</h2><div>${themes.map(([k,l,c])=>`<span class="swatch ${s.theme===k?'on':''}" data-t="${k}" title="${l}" style="background:${c}"></span>`).join('')}</div><div class="mut" style="margin-top:6px">Motyw: <b>${themes.find(t=>t[0]===s.theme)[1]}</b>. Kolory rysunków zmieniają się razem z motywem.</div></div>
+ M.innerHTML=`<div class="card"><h2>Konto</h2><p>Zalogowano jako <b>${S.name}</b> (kod <code>${S.code}</code>).</p><button class="btn sec" id="lout">Wyloguj się z tego urządzenia</button><p class="mut">Po wylogowaniu wpiszesz kod ponownie. Twoje postępy są zapisane na serwerze.</p></div><div class="card"><h2>Wygląd</h2><div>${themes.map(([k,l,c])=>`<span class="swatch ${s.theme===k?'on':''}" data-t="${k}" title="${l}" style="background:${c}"></span>`).join('')}</div><div class="mut" style="margin-top:6px">Motyw: <b>${themes.find(t=>t[0]===s.theme)[1]}</b>. Kolory rysunków zmieniają się razem z motywem.</div></div>
  <div class="card"><h2>Dostępność i komfort</h2>${sw('font','Czytelna czcionka','Atkinson Hyperlegible – wyraźnie różne kształty liter i cyfr')}${sw('big','Większy tekst')}${sw('space','Większe odstępy między wierszami i literami','pomocne przy dysleksji')}${sw('calm','Bez animacji','wyłącza efekty ruchu, konfetti i przejścia')}${sw('focus','Tryb skupienia','w trakcie zadania ukrywa licznik dni, serie i postęp')}${sw('countdown','Pokazuj odliczanie do matury','wyłącz, jeśli odliczanie budzi stres')}${sw('inter','Przerywniki: cytaty i sprawdzone metody nauki','co trzy zadania i na koniec sesji')}</div>
  <div class="card"><h2>Profil</h2><div class="sw"><span>Uczeń</span><b>${S.name}</b></div><div class="sw"><span>Poziom</span><b>${S.level==='PR'?'rozszerzony':'podstawowy'}</b></div>
  <div class="sw"><span>Tryb pracy</span><b>${S.mode==='kurs'?'kurs z pulą tygodnia':'tylko konsultacje'}</b></div><div class="mut">Poziom i tryb ustawia prowadzący.</div>
@@ -213,7 +267,7 @@ function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
  if(t.typ==='pf')h+=t.stwierdzenia.map((s,i)=>`<div class="pf"><div>${mdi(s)}</div><div class="b" data-i="${i}"><button>P</button><button>F</button></div></div>`).join('')+'<div style="margin-top:8px"><button class="btn chk">Sprawdź</button></div>';
  if(t.typ==='uzupelnij'||t.typ==='krotka')h+=t.luki.map((l,i)=>`<div class="luka">${mdi(l.etykieta)} <input data-i="${i}" inputmode="text"> .</div>`).join('')+'<button class="btn chk">Sprawdź</button>';
  if(t.typ==='otwarte')h+=`<div class="mut" style="margin-top:8px">To zadanie wymaga kartki. Gdy skończysz, oceń się według schematu CKE.</div><button class="btn sh" style="margin-top:8px">Oceń swoje rozwiązanie</button><div class="sch" style="display:none"><p>Zaznacz najwyższy spełniony poziom:</p>${t.schemat.map(s=>`<label><input type="radio" name="sc" value="${s.pkt}"> <b>${s.pkt} pkt</b> – ${mdi(s.kryterium)}</label>`).join('')}<label><input type="radio" name="sc" value="0"> <b>0 pkt</b> – żadne z powyższych</label>${t.uwagi?'<p class="mut"><i>Uwagi CKE:</i> '+t.uwagi.map(mdi).join(' ')+'</p>':''}</div>`;
- const H=t.hint||(CKE(t)?HINTS[t.nr]:null);h+=`<div id="hints" class="row" style="margin-top:12px">${H?'<button class="btn sec" id="hb">💡 Podpowiedź 1: kierunek</button>':''}<button class="btn sec" id="skip">Pomiń</button></div><div id="hx"></div><div id="fb"></div><div id="after"></div></div>`;M.innerHTML=h;rend(M);const c=document.getElementById('tc'),fb=document.getElementById('fb');const t0=Date.now();let hl=0;
+ const H=t.hint||(CKE(t)?HINTS[t.nr]:null);h+=`<div id="hints" class="row" style="margin-top:12px">${H?'<button class="btn sec" id="hb">💡 Podpowiedź 1: kierunek</button>':''}<button class="btn sec" id="wzb">📘 Wzory</button><button class="btn sec" id="skip">Pomiń</button></div><div id="hx"></div><div id="fb"></div><div id="after"></div></div>`;M.innerHTML=h;rend(M);document.getElementById('wzb').onclick=()=>wzory({codes:t.wym_szczegolowe});const c=document.getElementById('tc'),fb=document.getElementById('fb');const t0=Date.now();let hl=0;
  const hb=document.getElementById('hb');if(hb)hb.onclick=()=>{hl++;const hx=document.getElementById('hx');hx.innerHTML+=`<div class="wst" style="margin-top:8px"><b>Podpowiedź ${hl}:</b> ${mdi(H[hl-1])}</div>`;rend(hx);if(hl>=2)hb.remove();else hb.textContent='💡 Podpowiedź 2: pierwszy krok'};
  document.getElementById('skip').onclick=()=>{S.skips.push({id:t.id,d:today(),typ:t.typ});push({k:'skip',id:t.id,typ:t.typ});SES.i++;SES.i<SES.list.length?maybeInter(showTask):finish()};
  const done=(p,html,diag)=>{const hs=document.getElementById('hints');if(hs)hs.remove();const L=Math.round((t.latwosc_cke==null?1:t.latwosc_cke)*100);if(L<50)html+=p===t.pkt?`<br><b>Brawo!</b> To zadanie rozwiązało w 2026 r. tylko ${L}% maturzystów – właśnie wyprzedziłeś większość rocznika.`:`<br><span class="mut">Spokojnie: to jedno z trudniejszych zadań, rozwiązało je tylko ${L}% maturzystów. Tu najwięcej zyskasz.</span>`;fb.className='fb '+(p===t.pkt?'g':'r');fb.innerHTML=html+(hl?`<br><span class="mut">Użyte podpowiedzi: ${hl}</span>`:'');rend(fb);record(t,p,{dt:Math.round((Date.now()-t0)/1000),h:hl,diag});SES.last=p===t.pkt?'ok':'bad';feel(t,p,diag)};
@@ -318,25 +372,69 @@ function vOmat(){const O=OMAT,st=O.stat2026||{};const tile=(v,l)=>`<div class="t
  h+=`<div class="card"><div class="mut">Źródła: ${(O.zrodla||[]).join('; ')}.</div></div>`;
  M.innerHTML=h}
 // ---------- prowadzący: lista uczniów ----------
-let ROSTER=null;
-function adm(o){o.type='admin';o.pin=ADMIN;return postJ(o).then(d=>{if(d&&d.error==='pin'){ls('pin',null);ADMIN=null;adminLogin('Błędny PIN.');return {ok:0}}if(d&&!d.ok&&d.error)alert(d.error);return d})}
+let ROSTER=null,TF=null;
+function adm(o){o.type='admin';o.pin=ADMIN;o.login=ALOGIN;return postJ(o).then(d=>{if(d&&d.error==='pin'){ls('pin',null);ADMIN=null;adminLogin('Błędny login albo PIN.');return {ok:0}}if(d&&d.me)ME=d.me;if(d&&!d.ok&&d.error)alert(d.error);return d})}
 function baseCard(){const K=IDX.kol,ii=k=>K.indexOf(k),by={};IDX.wiersze.forEach(w=>{const k=w[ii('poziom')]+' · '+w[ii('zrodlo')];const b=by[k]||(by[k]={n:0,p:0,a:0});b.n++;b.p+=w[ii('pkt')];b.a+=w[ii('w_aplikacji')]});
  return `<div class="card"><h2>Baza zadań CKE</h2><div class="mut">Zadania z kluczem, wymaganiami i schematem punktowania; ✓ = pełna treść interaktywna w aplikacji. ${IDX.uwaga||''}</div><div style="overflow-x:auto"><table style="width:100%;margin-top:8px;font-size:.9em"><tr><th>Źródło</th><th>Pozycje</th><th>Punkty</th><th>W aplikacji</th></tr>${Object.entries(by).map(([k,b])=>`<tr><td>${k}</td><td>${b.n}</td><td>${b.p}</td><td>${b.a?b.a+' ✓':'–'}</td></tr>`).join('')}</table></div>${DRIVE?`<p><a href="${DRIVE}" target="_blank" rel="noopener">Arkusze i zasady oceniania na Dysku (Q/Q Matura/Źródła CKE)</a></p>`:''}</div>`}
 function vLista(){S=null;nav();if(!ROSTER){M.innerHTML='<div class="card">Wczytuję…</div>';adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;vLista()}});return}
- const R=ROSTER;let h=`<div class="card"><h2>${R.title||'Q Matura'} · uczniowie</h2><div class="mut">Kliknij ucznia, aby zobaczyć raport przed spotkaniem.</div>`;
- h+=R.students.length?'<div style="overflow-x:auto"><table style="width:100%;margin-top:8px;font-size:.92em"><tr><th>Uczeń</th><th>Kod</th><th>Poziom</th><th>Tryb</th><th>Próby</th><th>Zgłoszenia</th><th>Ostatnio</th><th>Dostęp</th></tr>'+R.students.map(u=>`<tr><td><a href="#" data-c="${u.code}">${u.name}</a></td><td><code>${u.code}</code></td><td>${u.level}</td><td>${u.mode}</td><td>${u.attempts}</td><td>${u.open?'<b>'+u.open+'</b>':'0'}</td><td>${u.last||'–'}</td><td><button class="chip ${u.on?'on':''}" data-on="${u.code}">${u.on?'aktywny':'wyłączony'}</button></td></tr>`).join('')+'</table></div>':'<p class="mut">Brak uczniów – dodaj pierwszego poniżej.</p>';
- h+=`</div>${baseCard()}<div class="card"><h2>Dodaj ucznia</h2><div class="row"><input id="nn" placeholder="Imię i nazwisko" style="flex:1;min-width:180px;padding:9px;border-radius:9px;border:1.5px solid var(--line);font:inherit"><select id="nl" style="padding:9px;border-radius:9px"><option>PP</option><option>PR</option></select><select id="nm2" style="padding:9px;border-radius:9px"><option value="kurs">kurs z pulą</option><option value="konsultacje">konsultacje</option></select><button class="btn" id="add">Dodaj</button></div><div id="nc"></div></div>
+ const R=ROSTER,own=ME&&ME.role==='owner',TS=R.teachers||[];const tsel=(v,a)=>`<select ${a} style="padding:6px;border-radius:8px"><option value="" ${!v?'selected':''}>właściciel</option>${TS.map(t=>`<option value="${t.login}" ${v===t.login?'selected':''}>${t.name}</option>`).join('')}</select>`;
+ let h=`<div class="card"><h2>${R.title||'Q Matura'} · uczniowie</h2><div class="mut">${ME&&ME.role==='teacher'?'Zalogowano jako <b>'+ME.name+'</b>. ':''}Kliknij ucznia, aby zobaczyć raport przed spotkaniem.</div>${own&&TS.length?`<div style="margin-top:8px">Pokaż: <select id="tf" style="padding:6px;border-radius:8px"><option value="*">wszystkich</option><option value="" ${TF===''?'selected':''}>moich (właściciel)</option>${TS.map(t=>`<option value="${t.login}" ${TF===t.login?'selected':''}>${t.name}</option>`).join('')}</select></div>`:''}`;
+ h+=R.students.length?'<div style="overflow-x:auto"><table style="width:100%;margin-top:8px;font-size:.92em"><tr><th>Uczeń</th><th>Kod</th><th>Poziom</th><th>Tryb</th><th>Próby</th><th>Zgłoszenia</th><th>Ostatnio</th><th>Dostęp</th>'+(own?'<th>Nauczyciel</th>':'')+'</tr>'+R.students.filter(u=>!own||TF==null||u.teacher===TF).map(u=>`<tr><td><a href="#" data-c="${u.code}">${u.name}</a></td><td><code>${u.code}</code></td><td>${u.level}</td><td>${u.mode}</td><td>${u.attempts}</td><td>${u.open?'<b>'+u.open+'</b>':'0'}</td><td>${u.last||'–'}</td><td><button class="chip ${u.on?'on':''}" data-on="${u.code}">${u.on?'aktywny':'wyłączony'}</button></td>${own?`<td>${tsel(u.teacher,'data-tu="'+u.code+'"')}</td>`:''}</tr>`).join('')+'</table></div>':'<p class="mut">Brak uczniów – dodaj pierwszego poniżej.</p>';
+ h+=`</div>${baseCard()}${topicLinks()}<div class="card"><h2>Dodaj ucznia</h2><div class="row"><input id="nn" placeholder="Imię i nazwisko" style="flex:1;min-width:180px;padding:9px;border-radius:9px;border:1.5px solid var(--line);font:inherit"><select id="nl" style="padding:9px;border-radius:9px"><option>PP</option><option>PR</option></select><select id="nm2" style="padding:9px;border-radius:9px"><option value="kurs">kurs z pulą</option><option value="konsultacje">konsultacje</option></select>${own&&TS.length?tsel('','id="nt"'):''}<button class="btn" id="add">Dodaj</button></div><div id="nc"></div></div>
  <div class="card"><h2>Ustawienia domyślne</h2><div class="sw"><span>Data najbliższej lekcji (dla uczniów bez własnej daty)</span><input type="date" id="dl" value="${R.lesson||''}"></div><div class="sw"><span>Liczba zadań w puli tygodnia</span><input type="number" id="dn" min="3" max="20" value="${R.poolN}" style="width:70px;padding:6px"></div><button class="btn sec" id="dsv">Zapisz</button></div>
  <div class="row"><button class="btn sec" id="out">Wyloguj prowadzącego</button></div>`;
  M.innerHTML=h;
  M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});
+ const tf=document.getElementById('tf');if(tf)tf.onchange=()=>{TF=tf.value==='*'?null:tf.value;vLista()};
+ M.querySelectorAll('[data-tu]').forEach(x=>x.onchange=()=>adm({op:'set',code:x.dataset.tu,teacher:x.value}).then(d=>{if(d.ok){R.students=d.students;vLista()}}));
  M.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const u=R.students.find(x=>x.code===b.dataset.on);adm({op:'set',code:u.code,on:!u.on}).then(d=>{if(d.ok){R.students=d.students;vLista()}})});
- document.getElementById('add').onclick=()=>{adm({op:'add',name:document.getElementById('nn').value,level:document.getElementById('nl').value,mode:document.getElementById('nm2').value}).then(d=>{if(d.ok){R.students=d.students;vLista();const link=location.href.split('#')[0].split('?')[0]+'?k='+d.code.replace('-','');document.getElementById('nc').innerHTML=`<div class="fb g">Kod ucznia: <b>${d.code}</b><br>Link do wysłania: <code>${link}</code></div>`}})};
+ document.getElementById('add').onclick=()=>{adm({op:'add',name:document.getElementById('nn').value,level:document.getElementById('nl').value,mode:document.getElementById('nm2').value,teacher:(document.getElementById('nt')||{}).value||''}).then(d=>{if(d.ok){R.students=d.students;vLista();const link=location.href.split('#')[0].split('?')[0]+'?k='+d.code.replace('-','');document.getElementById('nc').innerHTML=`<div class="fb g">Kod ucznia: <b>${d.code}</b><br>Link do wysłania: <code>${link}</code></div>`}})};
  document.getElementById('dsv').onclick=()=>adm({op:'defaults',lesson:document.getElementById('dl').value,poolN:document.getElementById('dn').value}).then(d=>{if(d.ok){Object.assign(R,d);vLista()}});
- document.getElementById('out').onclick=()=>{ls('pin',null);ADMIN=null;ROSTER=null;adminLogin()}}
+ document.getElementById('out').onclick=adminOut}
 function openStudent(code){M.innerHTML='<div class="card">Wczytuję raport…</div>';adm({op:'student',code}).then(d=>{if(d.ok){S=fromServer(d.state);view='naucz';nav();vNaucz();window.scrollTo(0,0)}})}
-function adminLogin(msg){ADMIN=null;document.getElementById('nav').innerHTML='';M.innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>Q Matura · prowadzący</h2>${msg?`<div class="fb r">${msg}</div>`:''}<input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:10px 0"><button class="btn" id="go">Wejdź</button></div>`;
- const f=()=>{ADMIN=document.getElementById('pin').value.trim();adm({op:'load'}).then(d=>{if(d.ok){ls('pin',ADMIN);ROSTER=d;go('lista')}})};document.getElementById('go').onclick=f;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')f()}}
+function adminLogin(msg){ADMIN=null;ME=null;document.getElementById('nav').innerHTML='';const inp='width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:6px 0';
+ M.innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>Q Matura · prowadzący</h2>${msg?`<div class="fb r">${msg}</div>`:''}<input id="lg" value="${ALOGIN}" autocapitalize="none" autocomplete="username" placeholder="Login (właściciel: zostaw puste)" style="${inp}"><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" style="${inp}"><button class="btn" id="go" style="margin-top:6px">Wejdź</button><p class="mut">Login i PIN dostajesz od właściciela Q Matura.</p></div>`;
+ const f=()=>{ADMIN=document.getElementById('pin').value.trim();ALOGIN=document.getElementById('lg').value.trim().toLowerCase();adm({op:'load'}).then(d=>{if(d.ok){ls('pin',ADMIN);ls('login',ALOGIN);ROSTER=d;go('lista')}})};document.getElementById('go').onclick=f;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')f()}}
+function topicLinks(){const base=location.href.split('#')[0].split('?')[0];return `<div class="card"><details><summary><b>Linki do tematów</b> – wyślij uczniowi, by ćwiczył konkretny rodzaj zadań</summary><p class="mut">Link otwiera zestaw do 8 zadań z danego tematu (uczeń musi być zalogowany na urządzeniu; kod wpisuje raz).</p>${TOPICS.map(tp=>{const n=TASKS.filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))).length;return n?`<div class="sw"><span>${tp.n} <span class="mut">(${n})</span></span><code style="font-size:.8em;user-select:all">${base}#temat=${tp.id}</code></div>`:''}).join('')}</details></div>`}
+function adminOut(){ls('pin',null);ls('login',null);ADMIN=null;ALOGIN='';ME=null;ROSTER=null;S=null;adminLogin()}
+// ---------- prowadzący: nauczyciele (właściciel) ----------
+function vTeachers(){S=null;nav();if(!ROSTER)return go('lista');const T=ROSTER.teachers||[];const inp='padding:9px;border-radius:9px;border:1.5px solid var(--line);font:inherit';
+ let h=`<div class="card"><h2>Nauczyciele</h2><p class="mut">Każdy nauczyciel loguje się na stronie z dopiskiem <code>#admin</code> swoim loginem i PIN-em i widzi tylko swoich uczniów. Ty widzisz wszystkich i statystyki zbiorcze.</p>`;
+ h+=T.length?`<div style="overflow-x:auto"><table style="width:100%;font-size:.92em"><tr><th>Nauczyciel</th><th>Login</th><th>Uczniowie</th><th>Ostatnie logowanie</th><th>Konto</th><th></th></tr>${T.map(t=>`<tr><td>${t.name}</td><td><code>${t.login}</code></td><td>${(ROSTER.students||[]).filter(u=>u.teacher===t.login).length}</td><td>${t.last||'–'}</td><td><button class="chip ${t.on?'on':''}" data-ton="${t.login}">${t.on?'aktywne':'wyłączone'}</button></td><td><button class="chip" data-pin="${t.login}">Nowy PIN</button></td></tr>`).join('')}</table></div>`:'<p class="mut">Nie ma jeszcze kont nauczycieli.</p>';
+ h+=`</div><div class="card"><h2>Załóż konto nauczyciela</h2><div class="row"><input id="tn" placeholder="Imię i nazwisko" style="${inp};flex:1;min-width:180px"><input id="te" placeholder="E-mail (opcjonalnie)" style="${inp};flex:1;min-width:160px"><button class="btn" id="tadd">Załóż konto</button></div><div id="tres"></div></div>`;
+ M.innerHTML=h;const link=location.href.split('#')[0].split('?')[0]+'#admin';
+ const show=d=>{document.getElementById('tres').innerHTML=`<div class="fb g">Login: <b>${d.login}</b> · PIN: <b>${d.pin}</b><br>Strona: <code>${link}</code><br><span class="mut">PIN pokazuję tylko teraz – przekaż go nauczycielowi.</span></div>`};
+ document.getElementById('tadd').onclick=()=>adm({op:'addTeacher',name:document.getElementById('tn').value,email:document.getElementById('te').value}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();show(d)}});
+ M.querySelectorAll('[data-ton]').forEach(b=>b.onclick=()=>{const t=T.find(x=>x.login===b.dataset.ton);adm({op:'setTeacher',tlogin:t.login,on:!t.on}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers()}})});
+ M.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>adm({op:'setTeacher',tlogin:b.dataset.pin,newPin:1}).then(d=>{if(d.ok){ROSTER.teachers=d.teachers;vTeachers();show({login:b.dataset.pin,pin:d.pin})}}))}
+// ---------- statystyki zbiorcze (właściciel) ----------
+function bars(rows,opt={}){// rows: [{l, v:[..], tip}] – słupki poziome, skumulowane
+ const max=Math.max(1,...rows.map(r=>r.v.reduce((a,b)=>a+b,0))),W=opt.w||520,bh=18,gap=8,lw=opt.lw||150,H=rows.length*(bh+gap)+10;const pal=opt.pal||['var(--acc)','var(--lv2)','var(--lv3)','var(--lv4)','var(--lv1)','var(--warn)'];
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:${W}px;height:auto" role="img">${rows.map((r,i)=>{let x=lw;const y=5+i*(bh+gap);return `<text x="${lw-8}" y="${y+13}" text-anchor="end" font-size="12" fill="currentColor">${r.l}</text>`+r.v.map((v,j)=>{const w=v/max*(W-lw-50);const o=`<rect x="${x}" y="${y}" width="${w}" height="${bh}" fill="${pal[j%pal.length]}" rx="3"><title>${(opt.names||[])[j]||''} ${v}</title></rect>`;x+=w;return o}).join('')+`<text x="${x+6}" y="${y+13}" font-size="12" fill="currentColor">${opt.fmt?opt.fmt(r):r.v.reduce((a,b)=>a+b,0)}</text>`}).join('')}</svg>`}
+function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki…</div>';adm({op:'stats'}).then(d=>{if(!d.ok)return;const st=d.stats,T=st.teachers,names={'':'Właściciel'};st.names.forEach(n=>names[n.login]=n.name);
+ const keys=Object.keys(T).sort((a,b)=>T[b].students-T[a].students),pct=(g,m)=>m?Math.round(g/m*100):0,sum=f=>keys.reduce((a,k)=>a+f(T[k]),0);
+ const tile=(v,l)=>`<div class="tile" style="text-align:center"><b style="font-size:1.5em">${v}</b><span class="mut">${l}</span></div>`;
+ let h=`<div class="card"><h2>Statystyki zbiorcze</h2><div class="map">${tile(sum(t=>t.students),'uczniów')}${tile(sum(t=>t.active7),'aktywnych (7 dni)')}${tile(sum(t=>t.a7),'zadań w 7 dni')}${tile(pct(sum(t=>t.got),sum(t=>t.max))+'%','średni wynik')}${tile(keys.length,'grup (nauczycieli)')}</div></div>`;
+ h+=`<div class="card"><h2>Grupy nauczycieli</h2><div style="overflow-x:auto"><table style="width:100%;font-size:.9em"><tr><th>Nauczyciel</th><th>Uczniowie (PP/PR)</th><th>Aktywni 7 dni</th><th>Zadania 7 / 30 dni</th><th>Wszystkie próby</th><th>Średni wynik</th><th>Z podpowiedzią</th><th>Otwarte zgłoszenia</th></tr>${keys.map(k=>{const t=T[k];return `<tr><td>${names[k]||k}</td><td>${t.students} (${t.levels.PP}/${t.levels.PR})</td><td>${t.active7}</td><td>${t.a7} / ${t.a30}</td><td>${t.attempts}</td><td>${pct(t.got,t.max)}%</td><td>${pct(t.hints,t.attempts)}%</td><td>${t.open}</td></tr>`}).join('')}</table></div></div>`;
+ // aktywność tygodniowa (ostatnie 12 tygodni), słupki skumulowane wg nauczyciela
+ const wk=[];{const x=new Date(st.today+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));for(let i=11;i>=0;i--){const y=new Date(x);y.setDate(y.getDate()-7*i);wk.push(ymd(y))}}
+ h+=`<div class="card"><h2>Aktywność tygodniowa</h2><p class="mut">Liczba rozwiązanych zadań w kolejnych tygodniach (od poniedziałku); kolory – grupy nauczycieli.</p>${bars(wk.map(w=>({l:w.slice(5).split('-').reverse().join('.'),v:keys.map(k=>st.weeks[w+'|'+k]||0)})),{names:keys.map(k=>names[k]||k),lw:60})}<div class="chips">${keys.map((k,j)=>`<span class="chip" style="border-left:12px solid ${['var(--acc)','var(--lv2)','var(--lv3)','var(--lv4)','var(--lv1)','var(--warn)'][j%6]}">${names[k]||k}</span>`).join('')}</div></div>`;
+ // opanowanie działów: % punktów, dział × grupa
+ const agg={};Object.entries(st.tasks).forEach(([kk,v])=>{const [id,tl]=kk.split('|'),t=byId[id];if(!t)return;new Set(t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'').split('.')[0])).forEach(dz=>{const a=(agg[dz]=agg[dz]||{});const b=(a[tl]=a[tl]||[0,0,0]);b[0]+=v[0];b[1]+=v[1];b[2]+=v[2]})});
+ const col=p=>p==null?'transparent':p<40?'var(--nob)':p<60?'#fbf3dd':p<80?'var(--acc2)':'var(--okb)';
+ h+=`<div class="card"><h2>Opanowanie działów</h2><p class="mut">Odsetek zdobytych punktów we wszystkich próbach (w nawiasie liczba prób). Kolor: czerwony poniżej 40%, żółty 40–60%, niebieski 60–80%, zielony powyżej 80%.</p><div style="overflow-x:auto"><table class="heat" style="border-collapse:collapse;width:100%"><tr><th></th>${keys.map(k=>`<th>${names[k]||k}</th>`).join('')}<th>Razem</th></tr>${Object.keys(DZ).filter(z=>agg[z]).map(z=>{const a=agg[z];let G=0,Mx=0,N=0;return `<tr><td style="text-align:left">${DZ[z]}</td>${keys.map(k=>{const b=a[k];if(!b)return '<td>–</td>';G+=b[1];Mx+=b[2];N+=b[0];const p=pct(b[1],b[2]);return `<td style="background:${col(p)}">${p}% <span class="mut">(${b[0]})</span></td>`}).join('')}<td style="background:${col(pct(G,Mx))}"><b>${pct(G,Mx)}%</b> <span class="mut">(${N})</span></td></tr>`}).join('')}</table></div></div>`;
+ // najtrudniejsze zadania
+ const tk={};Object.entries(st.tasks).forEach(([kk,v])=>{const id=kk.split('|')[0];const b=(tk[id]=tk[id]||[0,0,0]);b[0]+=v[0];b[1]+=v[1];b[2]+=v[2]});
+ const hard=Object.entries(tk).filter(([id,v])=>v[0]>=3&&byId[id]).map(([id,v])=>({id,p:pct(v[1],v[2]),n:v[0]})).sort((a,b)=>a.p-b.p).slice(0,10);
+ h+=`<div class="card"><h2>Najtrudniejsze zadania</h2><p class="mut">Co najmniej 3 próby; odsetek zdobytych punktów (w nawiasie łatwość CKE z 2026 r., jeśli jest).</p>${hard.length?bars(hard.map(x=>({l:lbl(byId[x.id],1),v:[x.p],x})),{lw:190,fmt:r=>r.v[0]+'% · '+r.x.n+' prób'+(byId[r.x.id].latwosc_cke!=null?' (CKE '+Math.round(byId[r.x.id].latwosc_cke*100)+'%)':'')}):'<p class="mut">Za mało prób.</p>'}</div>`;
+ // powody zgłoszeń
+ const R=REASONS.map(([k,v])=>({l:v.length>28?v.slice(0,27)+'…':v,v:keys.map(t=>st.reasons[k+'|'+t]||0)}));
+ h+=`<div class="card"><h2>Czego uczniowie potrzebują</h2><p class="mut">Powody zgłoszeń „mam wątpliwość” i „chcę omówić”, wg grup – podpowiedź, nad czym pracować w całym zespole.</p>${R.some(r=>r.v.some(Boolean))?bars(R,{names:keys.map(k=>names[k]||k),lw:200}):'<p class="mut">Brak zgłoszeń z powodami.</p>'}</div>`;
+ M.innerHTML=h})}
+// ---------- przewodnik nanodydaktyki ----------
+let GUIDE='';
+function vGuide(){S=null;nav();if(!GUIDE){M.innerHTML='<div class="card">Wczytuję przewodnik…</div>';fetch('data/przewodnik.md?v=1').then(r=>r.text()).then(t=>{GUIDE=t;vGuide()}).catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać przewodnika.</div>'});return}
+ M.innerHTML=`<div class="card guide">${md(GUIDE).replace(/<input [^>]*disabled[^>]*>/g,'☐')}</div>`;rend(M)}
 // ---------- logowanie ucznia ----------
 function login(msg){document.getElementById('nav').innerHTML='';const k=new URLSearchParams(location.search).get('k')||'';
  M.innerHTML=`<div class="card hero" style="max-width:420px;margin:30px auto"><h2 style="font-size:1.6em">Q Matura</h2><p class="mut">Matematyka do matury – po trochu, codziennie, bez stresu.</p></div>
@@ -349,16 +447,17 @@ function start(st){const pend=queue();S=fromServer(st);
  // zdarzenia jeszcze niewysłane (np. bez zasięgu) dokładamy do stanu z serwera
  pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
- save();applySettings();go('start');flush()}
+ save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else go('start');flush()}
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
- fetch('data/content.json?v=6').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+ fetch('data/wzory.json?v=1').then(r=>r.json()).then(w=>{WZ=w;if(view==='wzory')vWzory()}).catch(()=>{});
+ fetch('data/content.json?v=7').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];TOPICS=c.tematy||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
   if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
-  if(location.hash==='#admin'){const p=ls('pin');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
+  if(location.hash==='#admin'){const p=ls('pin');ALOGIN=ls('login');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
   if(!CODE){login();return}
   let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null')}catch(e){}
   postJ({type:'login',code:CODE}).then(d=>{if(d.ok)start(d.state);else logout(d.error)}).catch(()=>{if(cached){S=fromServer(cached);S.attempts=cached.attempts;applySettings();go('start')}else login('Brak połączenia z serwerem.')})})
  .catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać zadań. Sprawdź połączenie i odśwież stronę.</div>'})}
 window.addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
-window.addEventListener('hashchange',()=>location.reload());
+window.addEventListener('hashchange',()=>{if(location.hash==='#admin'||location.hash.startsWith('#temat='))location.reload()});
 boot();
 </script></body></html>
