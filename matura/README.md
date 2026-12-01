@@ -1,0 +1,40 @@
+# Q Matura
+
+Przygotowanie do matury z matematyki z rodziny QUOZ. Osobny adres (`/matura/`), osobny projekt Apps Script i osobny arkusz w folderze **Q/Q Matura** (dane osobowe uczniów, więc udostępnianie niezależne od reszty Q).
+
+Adresy: `matura/` (uczeń: kod od prowadzącego, raz na urządzeniu; link `matura/?k=KOD` wpisuje kod sam), `matura/#admin` (prowadzący: PIN, lista uczniów, raport przed spotkaniem).
+
+## Uruchomienie (jednorazowo)
+
+1. W folderze Q/Q Matura utwórz nowy arkusz Google, np. „Q Matura – uczniowie”.
+2. Rozszerzenia → Apps Script, wklej całość `matura/apps_script.gs`, zapisz.
+3. Wróć do arkusza i odśwież stronę; w menu „Q Matura” wybierz „Przygotuj arkusz i ustaw PIN…”. Powstaną karty Sterowanie, Uczniowie, Próby, Zgłoszenia i Zdarzenia.
+4. Apps Script → Wdróż → Nowe wdrożenie → Aplikacja internetowa; wykonuj jako: ja; dostęp: każdy.
+5. Adres wdrożenia wpisz w `matura/index.html` w `var SCRIPT_URL=""`.
+6. Uczniów dodajesz w panelu `#admin` (albo z menu arkusza „Dodaj ucznia…”); każdy dostaje kod w postaci XXX-XXX i link do wysłania.
+
+## Treść
+
+Zadania, podpowiedzi, baza wiedzy prowadzącego, cytaty i karty metod nauki leżą w `matura/data/content.json` (publiczne, w repozytorium). Arkusz przechowuje wyłącznie dane uczniów. Obecnie: matura PP z 5 maja 2026 r. (37 pozycji, 50 pkt) z kluczami i schematami punktowania CKE, współczynnikami łatwości ze sprawozdania CKE, diagnozą błędnych odpowiedzi i dwustopniową drabinką podpowiedzi.
+
+## Arkusz
+
+**Sterowanie**: Nazwa, PIN prowadzącego, domyślna data najbliższej lekcji, liczba zadań w puli tygodnia, logowanie Google (przygotowane, domyślnie wyłączone).
+
+**Uczniowie**: Kod | Imię i nazwisko | Poziom (PP/PR) | Tryb (kurs / konsultacje) | Aktywny (NIE = blokada od razu) | E-mail Google (na później) | daty | własna data lekcji | pula tygodnia | ustawienia ucznia (motyw, dostępność) | Uwagi. Reset dostępu: zmień kod w kolumnie Kod (historia ucznia jest przypisana do kodu, więc zmień go też w pozostałych kartach albo dodaj ucznia od nowa).
+
+**Próby**: wiersz na każde rozwiązanie: punkty, czas rozwiązywania (s), liczba podpowiedzi, wykryty typ błędu.
+
+**Zgłoszenia**: samoocena ucznia przy zadaniu (Rozumiem / Mam wątpliwość / Chcę omówić), powody, notatka, kolumna Omówione (prowadzący oznacza w panelu). Nowsza samoocena tego samego zadania zastępuje starszą.
+
+**Zdarzenia**: pominięte zadania i sesje przerwane przed końcem (sygnał unikania).
+
+Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami z identyfikatorami, więc brak zasięgu niczego nie gubi, a ponowne wysłanie niczego nie dubluje.
+
+## Panel prowadzącego
+
+Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały nanodydaktyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Opis metody: dokument „Nanodydaktyka w Q Matura – przewodnik prowadzącego”.
+
+## Kopia zapasowa
+
+Jak w pozostałych modułach: menu arkusza → „Kopia zapasowa: włącz co tydzień”. Kopie trafiają do podfolderu „Kopie” obok arkusza (Q/Q Matura/Kopie).

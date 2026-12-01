@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16535f">
+<title>Q Matura</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#1f7a8c;--acc2:#e9f4f6;--ok:#2e8b57;--okb:#e6f4ec;--no:#c0392b;--nob:#fbeaea;--warn:#b7791f;--line:#d6e2e4;--fig:#1f7a8c;--hero:#16535f;--lv1:#5aa9b8;--lv2:#2f8f6f;--lv3:#d49a2a;--lv4:#b5487a;--fs:16px;--lh:1.5;--ls:0}
+[data-theme=piasek]{--bg:#f7f3ec;--acc:#9a5b2e;--acc2:#f6ece2;--fig:#9a5b2e;--hero:#6b4223;--line:#e7dccd;--lv1:#c9a46a;--lv2:#6f8f3a;--lv3:#c46b2f;--lv4:#7c4a8a}
+[data-theme=daltonizm]{--acc:#0072b2;--acc2:#e6f1f8;--fig:#0072b2;--hero:#00466e;--ok:#0072b2;--okb:#e6f1f8;--no:#d55e00;--nob:#fcefe6;--lv1:#56b4e9;--lv2:#009e73;--lv3:#e69f00;--lv4:#cc79a7}
+[data-theme=kontrast]{--bg:#fff;--ink:#000;--mut:#222;--acc:#003d99;--acc2:#e8eefc;--fig:#000;--hero:#000;--line:#000;--ok:#005a00;--okb:#e5f5e5;--no:#9e0000;--nob:#fde8e8;--lv1:#003d99;--lv2:#005a00;--lv3:#7a4b00;--lv4:#6b007a}
+[data-theme=noc]{--bg:#12191b;--card:#1b2427;--ink:#e6eeef;--mut:#9fb0b3;--acc:#5cc3d6;--acc2:#1f3338;--fig:#7fd3e2;--hero:#0d2a30;--line:#2c3b3f;--ok:#5ccf8f;--okb:#17332a;--no:#ff8a7a;--nob:#3a1f1c;--lv1:#5cc3d6;--lv2:#5ccf8f;--lv3:#f2c14e;--lv4:#e78fb3}
+body.font-a{font-family:"Atkinson Hyperlegible",Arial,sans-serif} body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls)}
+body.big{--fs:19px} body.space{--lh:1.85;--ls:.03em}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.calm *{animation:none!important;transition:none!important}
+nav{display:flex;gap:4px;background:var(--hero);padding:8px;position:sticky;top:0;z-index:20;overflow-x:auto}
+nav button{background:transparent;color:#fff;border:0;padding:8px 12px;border-radius:10px;font:inherit;font-size:14px;cursor:pointer;opacity:.8;white-space:nowrap}
+nav button.on{background:rgba(255,255,255,.18);opacity:1;font-weight:700}
+main{max-width:820px;margin:0 auto;padding:14px}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.07);border:1px solid var(--line)}
+h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
+.mut{color:var(--mut);font-size:.88em}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}
+.btn.sec{background:var(--acc2);color:var(--acc);border:1.5px solid var(--acc)}
+.btn.big{padding:14px 18px;font-size:1.05em;flex:1;min-width:140px;text-align:left}
+.btn small{display:block;opacity:.85;font-size:.78em}
+.hero{background:linear-gradient(135deg,var(--hero),var(--acc));color:#fff;border:0}
+.hero .mut{color:rgba(255,255,255,.85)}
+.ring{position:relative;width:170px;height:170px;flex:none}
+.ring svg{transform:rotate(-90deg)} .ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .v{font-size:2.1em;font-weight:800;line-height:1}
+.lvls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.lvl{border-radius:999px;padding:4px 10px;font-size:.8em;border:1.5px solid var(--line);color:var(--mut)}
+.lvl.got{color:#fff;border-color:transparent} .hero .lvl:not(.got){color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.45)}
+.bar{height:12px;background:var(--acc2);border-radius:99px;overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
+.bar .tk{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink);opacity:.35}
+.chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer;background:var(--card);font:inherit;font-size:.9em;color:var(--ink)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tag{font-size:.72em;background:var(--acc2);color:var(--acc);border-radius:10px;padding:2px 8px;margin-left:4px;white-space:nowrap}
+.fig{text-align:center;margin:8px 0;overflow-x:auto;color:var(--fig)} .fig svg{max-width:100%;height:auto}
+[data-theme=noc] .fig svg rect[fill="white"]{fill:transparent} [data-theme=noc] .fig svg text{fill:var(--ink)} [data-theme=noc] .fig svg line[stroke="#bbb"],[data-theme=noc] .fig svg line[stroke="#999"]{stroke:#3c4b4f} [data-theme=noc] .fig svg [stroke="#222"]{stroke:var(--ink)} [data-theme=noc] .fig svg [fill="#222"]{fill:var(--ink)}
+.wst{background:var(--acc2);border-left:3px solid var(--acc);padding:8px 12px;margin-bottom:10px;border-radius:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+button.o{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;text-align:left;cursor:pointer;font:inherit}
+.ok{background:var(--okb)!important;border-color:var(--ok)!important} .no{background:var(--nob)!important;border-color:var(--no)!important}
+.pf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0;gap:10px}
+.pf .b button{width:40px;height:36px;margin-left:4px;border-radius:9px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.pf .b button.sel{background:var(--acc);color:#fff}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95em}
+.fb.g{background:var(--okb)} .fb.r{background:var(--nob)} .diag{font-weight:700;color:var(--no)}
+.luka{margin:8px 0} .luka input{width:120px;padding:7px 9px;border:1.5px solid var(--line);border-radius:9px;font:inherit;background:var(--card);color:var(--ink)}
+.sch label{display:block;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer;font-size:.93em}
+details{margin-top:8px} table{border-collapse:collapse} td,th{border:1px solid var(--line);padding:4px 10px}
+.feel{margin-top:14px;padding:12px;border-radius:12px;background:var(--acc2)}
+.prog{display:flex;gap:4px;margin:6px 0 2px} .prog i{flex:1;height:6px;border-radius:4px;background:var(--line)} .prog i.d{background:var(--acc)}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tile{border-radius:12px;padding:10px;border:1.5px solid var(--line);background:var(--card)}
+.tile b{display:block;font-size:.9em} .tile .bar{height:8px;margin-top:6px}
+.cells{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px} .cell{font-size:.7em;padding:2px 6px;border-radius:6px;border:1px solid var(--line)}
+.cell.m0{background:transparent} .cell.m1{background:var(--nob)} .cell.m2{background:#fff3d6;color:#5a4300} .cell.m3{background:var(--okb)}
+.celebrate{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50}
+.celebrate .box{background:var(--card);border-radius:20px;padding:26px;max-width:340px;text-align:center;animation:pop .5s}
+.medal{width:96px;height:96px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:2.2em;font-weight:800;color:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.6),0 6px 20px rgba(0,0,0,.25)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:60;animation:fall 2.4s linear forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.8}}
+.flag{border-left:4px solid var(--warn);padding:6px 10px;margin:6px 0;background:var(--acc2);border-radius:8px}
+.kb{border:1.5px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.focus .nofocus{display:none!important}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);gap:10px}
+.sw input{width:22px;height:22px}
+.swatch{width:46px;height:30px;border-radius:8px;border:2px solid var(--line);cursor:pointer;display:inline-block;margin-right:6px}
+.swatch.on{outline:3px solid var(--ink)}
+</style></head>
+<body>
+<nav id="nav"></nav>
+<main id="main"></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+// Q Matura (rodzina QUOZ). Uczeń: kod od prowadzącego; prowadzący: #admin + PIN. Dane uczniów w arkuszu (Apps Script),
+// treść zadań w data/content.json. Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami (brak zasięgu niczego nie gubi).
+var SCRIPT_URL="";
+let TASKS=[],KB={},WYM={},HINTS={},QUOTES=[],METHODS=[],byId={};
+const GEN={"I":"Sprawność rachunkowa","II":"Informacje","III":"Reprezentacje","IV":"Rozumowanie"};
+const DZ={"I":"Liczby rzeczywiste","II":"Wyrażenia algebraiczne","III":"Równania i nierówności","IV":"Układy równań","V":"Funkcje","VI":"Ciągi","VII":"Trygonometria","VIII":"Planimetria","IX":"Geometria analityczna","X":"Stereometria","XI":"Kombinatoryka","XII":"Statystyka i prawdopodobieństwo","XIII":"Optymalizacja"};
+const LEVELS=[{p:30,n:"Próg zdania",k:"lv1"},{p:50,n:"Solidna podstawa",k:"lv2"},{p:70,n:"Mocny wynik",k:"lv3"},{p:90,n:"Mistrzostwo",k:"lv4"}];
+const REASONS=[["koncepcja","Nie rozumiem idei / pojęcia"],["start","Nie wiem, jak zacząć"],["szczegol","Gubię się w szczególe lub rachunku"],["pewnosc","Rozwiązałem, ale nie mam pewności"],["metoda","Chcę zobaczyć inną metodę"]];
+const EXAM=new Date('2027-05-05T09:00:00');
+const OFFLINE=new Set(['wybor','pf','krotka','uzupelnij']);
+// ---------- stan ----------
+const SDEF={theme:'morze',font:false,big:false,space:false,calm:false,focus:false,countdown:true,inter:true,level:0,ni:0};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem('qm_'+k)||'';if(v===null)localStorage.removeItem('qm_'+k);else localStorage.setItem('qm_'+k,v)}catch(e){return ''}}
+let S=null,ADMIN=null,CODE=ls('code');
+function fromServer(st){const set=Object.assign({},SDEF,st.settings||{});let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}
+ return {name:st.name,code:st.code,last:st.last,level:st.level,mode:st.mode,attempts:st.attempts||{},feel:st.feel||{},skips:st.skips||[],early:st.early||0,days:st.days||[],
+  lesson:st.lesson||nextLessonDefault(),poolN:st.poolN||8,pool:st.pool,settings:Object.assign(set,loc),get inter(){return this.settings.ni||0},set inter(v){this.settings.ni=v}}}
+function save(){if(!S||ADMIN)return;try{ls('cache_'+S.code,JSON.stringify(S));ls('set',JSON.stringify(S.settings))}catch(e){}}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
+function queue(){try{return JSON.parse(ls('q_'+CODE)||'[]')}catch(e){return []}}
+function push(it){if(ADMIN)return;it.uid=uid();it.d=it.d||today();const q=queue();q.push(it);ls('q_'+CODE,JSON.stringify(q.slice(-500)));save();clearTimeout(push.t);push.t=setTimeout(flush,1200)}
+let flushing=false;
+function flush(){if(flushing||!SCRIPT_URL||!CODE)return;const q=queue();if(!q.length)return;flushing=true;const batch=q.slice(0,150);
+ postJ({type:'sync',code:CODE,items:batch}).then(d=>{if(d&&d.ok){const done=new Set(batch.map(x=>x.uid));ls('q_'+CODE,JSON.stringify(queue().filter(x=>!done.has(x.uid))));sync(true)}else if(d&&d.relogin){logout(d.error)}else sync(false)})
+ .catch(()=>sync(false)).then(()=>{flushing=false;if(queue().length&&navigator.onLine!==false)setTimeout(flush,4000)})}
+function sync(ok){const el=document.getElementById('sync');if(el)el.textContent=queue().length?'⟳ '+queue().length+' do wysłania':(ok?'✓ zapisane':'')}
+function syncSettings(){save();push({k:'settings',v:S.settings})}
+function postJ(o){return fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})}
+const dni=n=>n===1?'1 dzień':n+' dni';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function nextLessonDefault(){const d=new Date();d.setDate(d.getDate()+((7+4-d.getDay())%7||7));return ymd(d)}
+// ---------- modele ----------
+function lastScore(id){const a=S.attempts[id];return a&&a.length?a[a.length-1]:null}
+function reqMastery(code){let g=0,m=0;TASKS.forEach(t=>{if(t.wym_szczegolowe.includes(code)){const a=lastScore(t.id);if(a){g+=a.p;m+=t.pkt}}});return m?g/m:null}
+function forecast(){let got=0,exp=0,n=0;TASKS.forEach(t=>{const a=lastScore(t.id);if(a){got+=a.p;exp+=t.latwosc_cke*t.pkt;n++}});
+ const s=Math.max(.4,Math.min(1.7,(got+4)/(exp+4)));let tot=0;
+ TASKS.forEach(t=>{const a=lastScore(t.id);tot+=a?a.p:Math.min(1,t.latwosc_cke*s)*t.pkt});
+ return {pct:Math.round(tot/50*100),n,ready:n>=3,conf:n<8?'wstępna':n<20?'umiarkowana':'dobra'}}
+function streak(){const set=new Set(S.days);let d=new Date(),c=0,miss=0,free=0;if(!set.has(today()))d.setDate(d.getDate()-1);
+ for(let i=0;i<400;i++){const k=ymd(d);if(set.has(k)){c++;miss=0}else{free++;if(free>Math.floor(c/7)+1||miss)break;miss=1}d.setDate(d.getDate()-1)}return c}
+function weight(t){const a=lastScore(t.id);let w=a?(1.2-(a.p/t.pkt)):2;const ms=t.wym_szczegolowe.map(reqMastery).filter(x=>x!==null);if(ms.length)w+=1-Math.min(...ms);
+ if(S.feel[t.id]&&S.feel[t.id].f!=='ok')w+=.6;return Math.max(.05,w)}
+function pick(n,opt={}){let pool=TASKS.filter(t=>!opt.offline||OFFLINE.has(t.typ));if(opt.ids)pool=opt.ids.map(i=>byId[i]);const out=[];
+ while(out.length<n&&pool.length){const ws=pool.map(opt.uniform?()=>1:weight),sum=ws.reduce((a,b)=>a+b,0);let r=Math.random()*sum,i=0;while((r-=ws[i])>0)i++;out.push(pool[i]);pool.splice(i,1)}return out}
+function ensurePool(){if(ADMIN)return;if(!S.pool||!S.pool.ids||!S.pool.ids.length||S.pool.lesson!==S.lesson){S.pool={lesson:S.lesson,ids:pick(S.poolN).map(t=>t.id),since:today()};push({k:'pool',ids:S.pool.ids,lesson:S.lesson})}}
+function poolDone(){if(!S.pool)return 0;return S.pool.ids.filter(id=>(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).length}
+// ---------- render pomocnicze ----------
+function md(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return marked.parse(s).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
+function mdi(s){const k=[];s=s.replace(/\$\$[\s\S]+?\$\$|\$[^$]+?\$/g,m=>{k.push(m);return '@@'+(k.length-1)+'@@'});return marked.parseInline(s).replace(/@@(\d+)@@/g,(_,i)=>k[i])}
+function rend(el){renderMathInElement(el,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false})}
+const norm=s=>s.replace(/\s/g,'').replace(/</g,'[').replace(/>/g,']').replace('.',',');
+const M=document.getElementById('main');
+function applySettings(){const s=S.settings;document.documentElement.dataset.theme=s.theme;document.body.classList.toggle('font-a',s.font);document.body.classList.toggle('big',s.big);document.body.classList.toggle('space',s.space);document.body.classList.toggle('calm',s.calm)}
+let view='start';
+function nav(){const items=ADMIN?[['lista','Uczniowie']].concat(S?[['naucz',S.name]]:[]):[['start','Start'],['cwicz','Ćwicz'],['mapa','Mapa'],['ust','Ustawienia']];
+ document.getElementById('nav').innerHTML=items.map(([k,v])=>`<button class="${view===k?'on':''}" data-v="${k}">${v}</button>`).join('')+`<span id="sync" style="margin-left:auto;color:#fff;opacity:.75;font-size:12px;align-self:center;white-space:nowrap"></span>`;sync(true);
+ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
+function go(v){view=v;nav();({start:vStart,cwicz:vCwicz,mapa:vMapa,ust:vUst,naucz:vNaucz,lista:vLista})[v]();window.scrollTo(0,0)}
+function ringSVG(pct,size=170){const r=size/2-12,C=2*Math.PI*r;let ticks='';LEVELS.forEach(L=>{const a=L.p/100*2*Math.PI;const x1=size/2+(r-9)*Math.cos(a),y1=size/2+(r-9)*Math.sin(a),x2=size/2+(r+9)*Math.cos(a),y2=size/2+(r+9)*Math.sin(a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2" opacity=".55"/>`});
+ const lv=LEVELS.filter(L=>pct>=L.p).pop();const col=lv?`var(--${lv.k})`:'rgba(255,255,255,.9)';
+ return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="14"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/>${ticks}</svg>`}
+function days(){return Math.max(0,Math.ceil((EXAM-new Date())/864e5))}
+// ---------- widoki ----------
+function vStart(){ensurePool();const f=forecast(),st=streak(),s=S.settings;const lv=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;const nxt=LEVELS[lv];
+ const pd=poolDone(),pn=S.pool.ids.length;const due=new Date((S.pool?S.pool.lesson:S.lesson)+'T12:00');const left=Math.max(0,Math.ceil((due-new Date())/864e5));
+ let h=`<div class="card hero"><div class="row"><div class="ring" style="color:#fff">${ringSVG(f.ready?f.pct:0)}<div class="c">${f.ready?`<span class="v">${f.pct}%</span><span style="font-size:.75em">prognoza PP</span>`:`<span class="v">?</span><span style="font-size:.75em;padding:0 22px">zrób jeszcze ${3-f.n} ${3-f.n===1?'zadanie':'zadania'}, a pokażę prognozę</span>`}</div></div>
+ <div style="flex:1;min-width:200px"><h2>Cześć, ${S.name}!</h2>${s.countdown?`<div class="mut">Do matury z matematyki: <b>${days()} dni</b> (5 maja 2027, 9:00)</div>`:''}
+ <div class="lvls">${LEVELS.map((L,i)=>`<span class="lvl ${i<lv?'got':''}" style="${i<lv?`background:var(--${L.k})`:''}">${L.p}% · ${L.n}</span>`).join('')}</div>
+ <div class="mut" style="margin-top:8px">${!f.ready?'Prognoza pojawi się po trzech zadaniach.':nxt?`Do poziomu <b>„${nxt.n}”</b> brakuje ok. <b>${Math.max(1,Math.ceil((nxt.p-f.pct)/2))} pkt</b> na arkuszu.`:'Wszystkie poziomy zdobyte – utrzymaj formę!'} Pewność prognozy: ${f.conf}.</div></div></div></div>`;
+ if(S.mode==='kurs')h+=`<div class="card"><h2>Pula tygodnia</h2><div class="mut">Do lekcji ${due.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'})} · zostało ${left} dni</div>
+ <div class="prog">${S.pool.ids.map(id=>`<i class="${(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)?'d':''}"></i>`).join('')}</div><div class="mut">${pd} z ${pn} zadań${pd===pn?' – pula zamknięta! 🎉':''}</div>
+ <div class="row" style="margin-top:10px"><button class="btn" id="bPool">${pd?'Kontynuuj pulę':'Zacznij pulę'}</button><span class="mut">🔥 Seria: <b>${dni(st)}</b> (jeden dzień przerwy w tygodniu nie przerywa serii)</span></div></div>`;
+ else h+=`<div class="card"><h2>Tryb konsultacji</h2><div class="mut">Ćwiczysz w swoim tempie. Zadania oznaczone „do omówienia” trafią na listę przed spotkaniem.</div><div style="margin-top:8px">Do omówienia: <b>${Object.values(S.feel).filter(x=>x.f==='talk').length}</b> · wątpliwości: <b>${Object.values(S.feel).filter(x=>x.f==='doubt').length}</b></div></div>`;
+ h+=`<div class="card"><h2>Masz chwilę?</h2><div class="mut">Np. w pociągu. Zadania dobieram tam, gdzie najwięcej zyskasz.</div>
+ <div class="row" style="margin-top:10px"><button class="btn big" data-q="1">1 zadanie<small>ok. 3 min</small></button><button class="btn big" data-q="3">3 zadania<small>ok. 10 min</small></button><button class="btn big sec" data-q="5">5 zadań<small>ok. 15–20 min</small></button></div>
+ <label class="sw" style="border:0"><span>Bez kartki (tylko zadania do zrobienia w telefonie)</span><input type="checkbox" id="off" checked></label></div>`;
+ M.innerHTML=h;rend(M);
+ const bp=document.getElementById('bPool');if(bp)bp.onclick=()=>session(S.pool.ids.filter(id=>!(S.attempts[id]||[]).some(a=>a.d>=S.pool.since)).map(i=>byId[i]),'Pula tygodnia');
+ M.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>session(pick(+b.dataset.q,{offline:document.getElementById('off').checked}),'Szybka sesja'))}
+function vCwicz(){let h=`<div class="card"><h2>Ćwicz</h2><div class="row"><button class="btn" id="w">Słabe strony (5)</button><button class="btn sec" id="all">Cały arkusz maj 2026 (180 min)</button></div></div><div class="card"><h2>Wybierz dział</h2><div class="map">`;
+ Object.entries(DZ).forEach(([k,v])=>{const ts=TASKS.filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===k));if(ts.length)h+=`<button class="tile" data-dz="${k}" style="cursor:pointer;text-align:left;font:inherit;color:inherit"><b>${v}</b><span class="mut">${ts.length} zad.</span></button>`});
+ M.innerHTML=h+'</div></div>';document.getElementById('w').onclick=()=>session(pick(5),'Słabe strony');document.getElementById('all').onclick=()=>session(TASKS.slice(),'Arkusz maj 2026');
+ M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>session(TASKS.filter(t=>t.wym_szczegolowe.some(c=>c.split('.')[0]===b.dataset.dz)),DZ[b.dataset.dz]))}
+function vMapa(){let h=`<div class="card"><h2>Mapa umiejętności</h2><div class="mut">Każde pole to wymaganie z podstawy programowej. Kolor i podpis pokazują opanowanie (nie tylko kolor: ✓ opanowane, ~ w drodze, ! do pracy, · jeszcze nie ćwiczone).</div></div><div class="map">`;
+ Object.entries(DZ).forEach(([k,v])=>{const codes=Object.keys(KB).filter(c=>c.split('.')[0]===k);if(!codes.length)return;const ms=codes.map(reqMastery);const done=ms.filter(x=>x!==null);const avg=done.length?done.reduce((a,b)=>a+b,0)/done.length:0;
+  h+=`<div class="tile"><b>${v}</b><span class="mut">${done.length}/${codes.length} ćwiczone</span><div class="bar"><i style="width:${Math.round(avg*100)}%"></i></div><div class="cells">${codes.map((c,i)=>{const m=ms[i];const cl=m===null?'m0':m<.5?'m1':m<.85?'m2':'m3';const sy=m===null?'·':m<.5?'!':m<.85?'~':'✓';return `<span class="cell ${cl}" title="${WYM[c]||''}">${sy} ${c}</span>`}).join('')}</div></div>`});
+ M.innerHTML=h+'</div>'}
+function vUst(){const s=S.settings;const themes=[['morze','Morski spokój','#1f7a8c'],['piasek','Ciepły piasek','#9a5b2e'],['daltonizm','Bezpieczne dla daltonistów','#0072b2'],['kontrast','Wysoki kontrast','#000'],['noc','Tryb nocny','#12191b']];
+ const sw=(k,l,d)=>`<label class="sw"><span>${l}${d?`<br><span class="mut">${d}</span>`:''}</span><input type="checkbox" data-s="${k}" ${s[k]?'checked':''}></label>`;
+ M.innerHTML=`<div class="card"><h2>Wygląd</h2><div>${themes.map(([k,l,c])=>`<span class="swatch ${s.theme===k?'on':''}" data-t="${k}" title="${l}" style="background:${c}"></span>`).join('')}</div><div class="mut" style="margin-top:6px">Motyw: <b>${themes.find(t=>t[0]===s.theme)[1]}</b>. Kolory rysunków zmieniają się razem z motywem.</div></div>
+ <div class="card"><h2>Dostępność i komfort</h2>${sw('font','Czytelna czcionka','Atkinson Hyperlegible – wyraźnie różne kształty liter i cyfr')}${sw('big','Większy tekst')}${sw('space','Większe odstępy między wierszami i literami','pomocne przy dysleksji')}${sw('calm','Bez animacji','wyłącza efekty ruchu, konfetti i przejścia')}${sw('focus','Tryb skupienia','w trakcie zadania ukrywa licznik dni, serie i postęp')}${sw('countdown','Pokazuj odliczanie do matury','wyłącz, jeśli odliczanie budzi stres')}${sw('inter','Przerywniki: cytaty i sprawdzone metody nauki','co trzy zadania i na koniec sesji')}</div>
+ <div class="card"><h2>Profil</h2><div class="sw"><span>Uczeń</span><b>${S.name}</b></div><div class="sw"><span>Poziom</span><b>${S.level==='PR'?'rozszerzony':'podstawowy'}</b></div>
+ <div class="sw"><span>Tryb pracy</span><b>${S.mode==='kurs'?'kurs z pulą tygodnia':'tylko konsultacje'}</b></div><div class="mut">Poziom i tryb ustawia prowadzący.</div>
+ <div class="sw"><span>Wyloguj z tego urządzenia</span><button class="btn sec" id="rst">Wyloguj</button></div></div>`;
+ M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.t;syncSettings();applySettings();vUst()});
+ M.querySelectorAll('[data-s]').forEach(b=>b.onchange=()=>{s[b.dataset.s]=b.checked;syncSettings();applySettings()});
+ document.getElementById('rst').onclick=()=>logout();}
+// ---------- sesja ----------
+let SES=null;
+function session(list,title){if(!list.length){go('start');return}SES={list,i:0,title,got:0,max:0,before:forecast().ready?forecast().pct:'–'};document.body.classList.toggle('focus',S.settings.focus);showTask()}
+function record(t,p,x={}){const a={p,d:today(),ts:Date.now(),dt:x.dt||null,h:x.h||0,diag:x.diag||null};(S.attempts[t.id]=S.attempts[t.id]||[]).push(a);push(Object.assign({k:'attempt',id:t.id,pkt:t.pkt},a));if(!S.days.includes(today()))S.days.push(today());SES.got+=p;SES.max+=t.pkt;save()}
+function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
+ let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${SES.title}</b><span class="mut">${SES.i+1} / ${n}</span></div><div class="prog nofocus">${SES.list.map((_,i)=>`<i class="${i<SES.i?'d':''}"></i>`).join('')}</div></div>
+ <div class="card" id="tc"><div class="row" style="justify-content:space-between"><b>Zadanie ${t.nr} <span class="mut">(0–${t.pkt} pkt)</span></b><span>${t.wym_szczegolowe.map(w=>`<span class="tag" title="${WYM[w]||''}">${w}</span>`).join('')}</span></div>
+ <div class="mut nofocus">Rozwiązało ${Math.round(t.latwosc_cke*100)}% maturzystów w 2026 r.</div>`;
+ if(t.wstep)h+=`<div class="wst">${md(t.wstep)}</div>`;if(t.rysunek)h+=`<div class="fig">${t.rysunek}</div>`;h+=md(t.tresc);
+ if(t.typ==='wybor')h+='<div class="opts">'+Object.entries(t.opcje).map(([k,v])=>`<button class="o" data-k="${k}"><b>${k}.</b> ${v}</button>`).join('')+'</div>';
+ if(t.typ==='pf')h+=t.stwierdzenia.map((s,i)=>`<div class="pf"><div>${mdi(s)}</div><div class="b" data-i="${i}"><button>P</button><button>F</button></div></div>`).join('')+'<div style="margin-top:8px"><button class="btn chk">Sprawdź</button></div>';
+ if(t.typ==='uzupelnij'||t.typ==='krotka')h+=t.luki.map((l,i)=>`<div class="luka">${mdi(l.etykieta)} <input data-i="${i}" inputmode="text"> .</div>`).join('')+'<button class="btn chk">Sprawdź</button>';
+ if(t.typ==='otwarte')h+=`<div class="mut" style="margin-top:8px">To zadanie wymaga kartki. Gdy skończysz, oceń się według schematu CKE.</div><button class="btn sh" style="margin-top:8px">Oceń swoje rozwiązanie</button><div class="sch" style="display:none"><p>Zaznacz najwyższy spełniony poziom:</p>${t.schemat.map(s=>`<label><input type="radio" name="sc" value="${s.pkt}"> <b>${s.pkt} pkt</b> – ${mdi(s.kryterium)}</label>`).join('')}<label><input type="radio" name="sc" value="0"> <b>0 pkt</b> – żadne z powyższych</label>${t.uwagi?'<p class="mut"><i>Uwagi CKE:</i> '+t.uwagi.map(mdi).join(' ')+'</p>':''}</div>`;
+ const H=HINTS[t.nr];h+=`<div id="hints" class="row" style="margin-top:12px">${H?'<button class="btn sec" id="hb">💡 Podpowiedź 1: kierunek</button>':''}<button class="btn sec" id="skip">Pomiń</button></div><div id="hx"></div><div id="fb"></div><div id="after"></div></div>`;M.innerHTML=h;rend(M);const c=document.getElementById('tc'),fb=document.getElementById('fb');const t0=Date.now();let hl=0;
+ const hb=document.getElementById('hb');if(hb)hb.onclick=()=>{hl++;const hx=document.getElementById('hx');hx.innerHTML+=`<div class="wst" style="margin-top:8px"><b>Podpowiedź ${hl}:</b> ${mdi(H[hl-1])}</div>`;rend(hx);if(hl>=2)hb.remove();else hb.textContent='💡 Podpowiedź 2: pierwszy krok'};
+ document.getElementById('skip').onclick=()=>{S.skips.push({id:t.id,d:today(),typ:t.typ});push({k:'skip',id:t.id,typ:t.typ});SES.i++;SES.i<SES.list.length?maybeInter(showTask):finish()};
+ const done=(p,html,diag)=>{const hs=document.getElementById('hints');if(hs)hs.remove();fb.className='fb '+(p===t.pkt?'g':'r');fb.innerHTML=html+(hl?`<br><span class="mut">Użyte podpowiedzi: ${hl}</span>`:'');rend(fb);record(t,p,{dt:Math.round((Date.now()-t0)/1000),h:hl,diag});SES.last=p===t.pkt?'ok':'bad';feel(t,p,diag)};
+ if(t.typ==='wybor')c.querySelectorAll('button.o').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;const k=b.dataset.k,ok=k===t.poprawna;c.querySelectorAll('button.o').forEach(x=>{if(x.dataset.k===t.poprawna)x.classList.add('ok')});if(!ok)b.classList.add('no');
+  const dg=t.bledy&&t.bledy[k];done(ok?1:0,ok?'Dobrze!':`Poprawna odpowiedź: <b>${t.poprawna}</b>.`+(dg?`<br><span class="diag">Prawdopodobny błąd:</span> ${mdi(dg)}`:''),ok?null:dg)});
+ if(t.typ==='pf'){const sel={};c.querySelectorAll('.pf .b').forEach(d=>d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[d.dataset.i]=b.textContent}));
+  c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;const a=t.stwierdzenia.map((_,i)=>sel[i]||'?').join(''),ok=a===t.poprawna;let x='',dg=null;t.stwierdzenia.forEach((_,i)=>{if(a[i]!==t.poprawna[i]&&t.bledy_pf&&t.bledy_pf[i+1]){dg=t.bledy_pf[i+1];x+='<br><span class="diag">Stwierdzenie '+(i+1)+':</span> '+mdi(dg)}});
+  done(ok?1:0,ok?'Dobrze! (punkt tylko za obie poprawne oceny)':'Poprawnie: <b>'+t.poprawna.split('').join(', ')+'</b>.'+x,dg)}}
+ if(t.typ==='uzupelnij'||t.typ==='krotka')c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;let g=0,x='',dg=null;t.luki.forEach((l,i)=>{const v=norm(c.querySelector(`input[data-i="${i}"]`).value);const ok=l.akceptowane.map(norm).includes(v);if(ok)g++;x+=`<br>${i+1}. ${ok?'✓':'✗ poprawnie: <b>'+l.odpowiedz+'</b>'}`;const bl=t.bledy_luk&&t.bledy_luk[i+1];if(!ok&&bl&&bl[v]){dg=bl[v];x+=' – <span class="diag">prawdopodobny błąd:</span> '+mdi(dg)}});
+  done(Math.min(g,t.pkt),`Wynik: ${Math.min(g,t.pkt)} / ${t.pkt} pkt`+x,dg)};
+ if(t.typ==='otwarte'){c.querySelector('.sh').onclick=()=>c.querySelector('.sch').style.display='block';c.querySelectorAll('input[name=sc]').forEach(r=>r.onchange=()=>{if(c.dataset.done)return;c.dataset.done=1;const p=+r.value;done(p,`Samoocena: ${p} / ${t.pkt} pkt`+(t.odpowiedz?'<br>Wynik końcowy: '+mdi(t.odpowiedz):''),null)})}}
+function feel(t,p,diag){const A=document.getElementById('after');const st={f:p===t.pkt?'ok':'doubt',r:[],note:'',diag,ts:Date.now(),p,pkt:t.pkt};
+ A.innerHTML=`<details><summary>Rozwiązanie</summary>${md(t.rozwiazanie)}</details><div class="feel"><b>Jak się z tym czujesz?</b><div><button class="chip" data-f="ok">✓ Rozumiem</button><button class="chip" data-f="doubt">Mam wątpliwość</button><button class="chip" data-f="talk">Chcę to omówić</button></div><div id="why" style="display:none;margin-top:8px"><div class="mut">Co dokładnie? (możesz zaznaczyć kilka)</div>${REASONS.map(([k,v])=>`<button class="chip" data-r="${k}">${v}</button>`).join('')}<div style="margin-top:8px"><input id="note" placeholder="Opcjonalnie: w którym miejscu? (np. „nie wiem, skąd 1/2”)" style="width:100%;box-sizing:border-box;padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"></div></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="nx">${SES.i+1<SES.list.length?'Następne zadanie →':'Zakończ sesję'}</button><button class="btn sec" id="stop">Wystarczy na teraz</button></div>`;rend(A);
+ A.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{A.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.f=b.dataset.f;document.getElementById('why').style.display=st.f==='ok'?'none':'block'});
+ A.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{b.classList.toggle('on');st.r=[...A.querySelectorAll('[data-r].on')].map(x=>x.dataset.r)});
+ const commit=()=>{st.note=document.getElementById('note').value.trim();if(A.querySelector('[data-f].on')){S.feel[t.id]=st;push({k:'feel',id:t.id,f:st.f,r:st.r,note:st.note,p:st.p,pkt:st.pkt,diag:st.diag})}};
+ document.getElementById('nx').onclick=()=>{commit();SES.i++;SES.i<SES.list.length?maybeInter(showTask):finish()};document.getElementById('stop').onclick=()=>{commit();if(SES.i+1<SES.list.length){S.early++;push({k:'early'})}finish()}}
+function pickQuote(tags){const pool=QUOTES.filter(q=>!tags||tags.includes(q.tag));const list=pool.length?pool:QUOTES;const q=list[(S.inter*7+Math.floor(Math.random()*list.length))%list.length];S.inter++;save();return q}
+function interHTML(kind){if(kind==='m'){const m=METHODS[S.inter%METHODS.length];S.inter++;save();return `<div class="card" style="border-left:5px solid var(--lv2)"><div class="mut">Metoda, która działa</div><h2>${m.n}</h2><p>${m.o}</p><p><b>Spróbuj:</b> ${m.u}</p><div class="mut">Źródło: ${m.z}</div></div>`}
+ const q=pickQuote(kind);return `<div class="card" style="border-left:5px solid var(--lv3)"><div style="font-size:1.25em;line-height:1.4;font-style:italic">„${q.t}”</div><div style="margin-top:8px"><b>${q.a}</b> <span class="mut">· ${q.d} · ${q.s}${q.p==='przypisywane'?' (atrybucja niepewna)':''}</span></div><p style="margin-bottom:0">${q.k}</p></div>`}
+function maybeInter(next){if(!S.settings.inter||SES.i%3!==0){next();return}const kind=SES.i%6===0?'m':(SES.last==='bad'?['porazka','wytrwalosc']:['metoda','rozumienie','start']);M.innerHTML=`<div class="mut" style="margin:8px 2px">Krótki przerywnik</div>${interHTML(kind)}<button class="btn" id="go">Dalej →</button>`;document.getElementById('go').onclick=next;window.scrollTo(0,0)}
+function finish(){document.body.classList.remove('focus');const f=forecast();const lvNow=f.ready?LEVELS.filter(L=>f.pct>=L.p).length:0;
+ M.innerHTML=`<div class="card hero"><h2>Sesja zakończona</h2><div style="font-size:1.6em;font-weight:800">${SES.got} / ${SES.max} pkt</div><div class="mut">${f.ready?`Prognoza: ${SES.before}% → <b>${f.pct}%</b>`:'Prognoza pojawi się po trzech zadaniach'} · seria: ${dni(streak())}</div></div>${S.settings.inter?interHTML(SES.got<SES.max/2?['porazka','wytrwalosc','stres']:['wytrwalosc','rozumienie','metoda']):''}<div class="row"><button class="btn" id="hm">Wróć na start</button><button class="btn sec" id="one">Jeszcze 1 zadanie</button></div>`;
+ document.getElementById('hm').onclick=()=>go('start');document.getElementById('one').onclick=()=>session(pick(1,{offline:true}),'Szybka sesja');
+ if(lvNow>(S.settings.level||0)){const L=LEVELS[lvNow-1];celebrate(L);S.settings.level=lvNow;syncSettings()}else save()}
+function celebrate(L){const d=document.createElement('div');d.className='celebrate';d.innerHTML=`<div class="box"><div class="medal" style="background:var(--${L.k})">${L.p}%</div><h2>Nowy poziom: ${L.n}!</h2><p class="mut">Twoja prognoza przekroczyła ${L.p}% punktów na arkuszu PP. ${L.p===30?'To próg zdania matury – teraz budujemy zapas.':'Każdy kolejny procent to realna przewaga w rekrutacji.'}</p><button class="btn">Super!</button></div>`;
+ document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();
+ if(!S.settings.calm&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const cs=['--lv1','--lv2','--lv3','--lv4','--acc'];for(let i=0;i<70;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=`var(${cs[i%5]})`;c.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),3400)}}}
+
+// ---------- sygnały nanodydaktyczne ----------
+function norm_t(t){return t.typ==='otwarte'?240*t.pkt:t.typ==='uzupelnij'?60+90*t.pkt:t.typ==='krotka'?150:120}
+function signals(){const out=[];const L=[];TASKS.forEach(t=>(S.attempts[t.id]||[]).forEach((a,i,arr)=>L.push({t,a,i,arr})));
+ const lab=x=>`zad. ${x.t.nr}`;
+ // 1. kalibracja
+ const cal={wie:[],luka_n:[],niedo:[],luka_u:[]};TASKS.forEach(t=>{const a=lastScore(t.id);if(!a)return;const f=S.feel[t.id];const full=a.p===t.pkt;
+  if(!f){if(!full)cal.luka_n.push(t)}else if(f.f==='ok'){(full?cal.wie:cal.luka_n).push(t)}else{(full?cal.niedo:cal.luka_u).push(t)}});
+ if(cal.luka_n.length)out.push({k:'luka_n',ico:'⚠️',n:'Luka nieuświadomiona',it:cal.luka_n.map(t=>'zad. '+t.nr),i:'Uczeń traci punkty, a nie zgłasza problemu („rozumiem” albo brak sygnału). Nie wie, czego nie wie – to najgroźniejszy typ luki przed egzaminem.',v:'Poproś o głośne rozwiązanie tego zadania bez komentarza z Twojej strony; błąd zwykle wychodzi w 2–3 minuty. Potem zadanie bliźniacze.'});
+ if(cal.niedo.length)out.push({k:'niedo',ico:'🌱',n:'Niedoszacowanie siebie',it:cal.niedo.map(t=>'zad. '+t.nr),i:'Rozwiązanie poprawne, a uczeń zgłasza wątpliwość. To nie brak wiedzy, tylko brak pewności – na maturze kończy się zmienianiem dobrych odpowiedzi i stratą czasu.',v:'Nie tłumacz zadania od nowa. Poproś, by uczeń uzasadnił swoje kroki, i potwierdź, które argumenty są wystarczające. Celem jest kryterium „skąd wiem, że dobrze”.'});
+ if(cal.luka_u.length)out.push({k:'luka_u',ico:'🧭',n:'Luka uświadomiona',it:cal.luka_u.map(t=>'zad. '+t.nr),i:'Uczeń wie, że nie umie, i sam to zgłosił. Najlepszy punkt startu do pracy – motywacja jest, potrzebny jest klucz.',v:'Zacznij od powodu wskazanego przez ucznia (pojęcie / start / szczegół) – agenda poniżej.'});
+ // 2. tempo
+ const fastW=[],slowOk=[],slowW=[];TASKS.forEach(t=>{const a=lastScore(t.id);if(!a||!a.dt)return;const r=a.dt/norm_t(t);const full=a.p===t.pkt;if(r<.25&&!full)fastW.push(t);else if(r>2&&full)slowOk.push(t);else if(r>2&&!full)slowW.push(t)});
+ if(fastW.length)out.push({k:'fast',ico:'⚡',n:'Szybko i błędnie',it:fastW.map(t=>'zad. '+t.nr),i:'Odpowiedź w ułamku typowego czasu i błędna: zgadywanie, pobieżne czytanie treści albo „rozpoznanie” fałszywego schematu.',v:'Ćwiczenie: przed odpowiedzią uczeń zapisuje jednym zdaniem, o co pytają. Warto sprawdzić, czy błędy dotyczą czytania treści (np. „odsetki” vs „kapitał”).'});
+ if(slowOk.length)out.push({k:'slow',ico:'🐢',n:'Poprawnie, ale bardzo wolno',it:slowOk.map(t=>'zad. '+t.nr),i:'Wiedza jest, ale nieautomatyczna. Na egzaminie zabraknie na nią czasu i spokoju.',v:'Krótkie, częste powtórki tego typu zadań (2–3 dziennie przez tydzień) zamiast nowych zagadnień.'});
+ if(slowW.length)out.push({k:'slowW',ico:'🧱',n:'Długo i błędnie',it:slowW.map(t=>'zad. '+t.nr),i:'Uczeń walczył z zadaniem i nie przebił się. Zwykle brak jednego ogniwa – pojęcia lub pierwszego kroku.',v:'Sprawdź, czy użył podpowiedzi; jeśli nie – naucz korzystania z drabinki zamiast siłowania się.'});
+ // 3. drabinka podpowiedzi
+ const h1=[],h2=[],hFail=[];TASKS.forEach(t=>{const a=lastScore(t.id);if(!a||!a.h)return;const full=a.p===t.pkt;if(!full)hFail.push(t);else if(a.h===1)h1.push(t);else h2.push(t)});
+ if(h1.length)out.push({k:'h1',ico:'💡',n:'Wystarczył kierunek',it:h1.map(t=>'zad. '+t.nr),i:'Wiedza jest, ale nie uruchamia się sama na widok treści – brakuje rozpoznania, „o czym jest” zadanie.',v:'Ćwicz klasyfikację: pokazuj treści i pytaj tylko „z jakiego działu i jaką metodą?”, bez rozwiązywania.'});
+ if(h2.length)out.push({k:'h2',ico:'🚪',n:'Potrzebny pierwszy krok',it:h2.map(t=>'zad. '+t.nr),i:'Uczeń wie, o co chodzi, ale nie umie zacząć. Typowe przy zadaniach otwartych i tekstowych.',v:'Repertuar „pierwszych ruchów”: oznacz niewiadome, narysuj, zapisz dane wzorem, przypadek szczególny (Pólya).'});
+ if(hFail.length)out.push({k:'hf',ico:'🔑',n:'Podpowiedzi nie pomogły',it:hFail.map(t=>'zad. '+t.nr),i:'Nawet z pierwszym krokiem uczeń nie dokończył – luka w pojęciu albo w fundamencie (wymaganie wcześniejsze).',v:'Cofnij się do wymagań-fundamentów z karty przygotowania; zacznij od zadania o jeden poziom prostszego.'});
+ // 4. powtarzalny błąd
+ const dc={};L.forEach(x=>{if(x.a.diag){(dc[x.a.diag]=dc[x.a.diag]||[]).push(lab(x))}});const rep=Object.entries(dc).filter(([,v])=>v.length>=2);
+ if(rep.length)out.push({k:'rep',ico:'🔁',n:'Ten sam błąd się powtarza',it:rep.map(([d,v])=>mdi(d)+' ('+v.join(', ')+')'),i:'Błąd systematyczny, nie pomyłka: uczeń ma utrwalone błędne przekonanie (misconception). Samo pokazanie poprawnego rozwiązania zwykle nie wystarcza.',v:'Konflikt poznawczy: daj zadanie, w którym błędna reguła prowadzi do jawnej sprzeczności, i poproś o wyjaśnienie, skąd się wzięła.'});
+ // 5. retencja
+ const ret=TASKS.filter(t=>{const a=S.attempts[t.id]||[];return a.length>1&&a.slice(0,-1).some(x=>x.p===t.pkt)&&a[a.length-1].p<t.pkt});
+ if(ret.length)out.push({k:'ret',ico:'⏳',n:'Umiał, zapomniał',it:ret.map(t=>'zad. '+t.nr),i:'Wcześniej poprawnie, teraz błędnie: wiedza nie została utrwalona – nauczona „na raz”.',v:'Wprowadź to wymaganie do powtórek rozłożonych w czasie (za 2, 5 i 12 dni).'});
+ // 6. transfer
+ const tr=[];Object.keys(KB).forEach(c=>{const ts=TASKS.filter(t=>t.wym_szczegolowe.includes(c));const cl=ts.filter(t=>t.typ!=='otwarte'&&lastScore(t.id)&&lastScore(t.id).p===t.pkt);const op=ts.filter(t=>t.typ==='otwarte'&&lastScore(t.id)&&lastScore(t.id).p<t.pkt);if(cl.length&&op.length)tr.push(c+': zamknięte '+cl.map(t=>t.nr).join(',')+' ✓ / otwarte '+op.map(t=>t.nr).join(',')+' ✗')});
+ if(tr.length)out.push({k:'tr',ico:'🌉',n:'Rozpoznaje, ale nie konstruuje',it:tr,i:'W zadaniach zamkniętych w tym wymaganiu jest dobrze, w otwartych źle. Wiedza „rozpoznawcza”, bez umiejętności zbudowania rozumowania.',v:'Poproś o pełne pisemne uzasadnienie zadania zamkniętego, które uczeń rozwiązał poprawnie – most między rozpoznaniem a konstrukcją.'});
+ // 7. unikanie
+ const so=S.skips.filter(x=>x.typ==='otwarte').length;if(S.skips.length>=2||S.early>=2)out.push({k:'av',ico:'🚧',n:'Unikanie',it:[`pominięte zadania: ${S.skips.length} (w tym otwarte: ${so})`,`sesje przerwane przed końcem: ${S.early}`],i:'Pomijanie, zwłaszcza zadań otwartych, i przerywanie sesji zwykle sygnalizuje lęk przed porażką lub przeciążenie – rzadziej lenistwo.',v:'Zmniejsz porcję (1 zadanie zamiast puli), zacznij od zadania, które uczeń na pewno rozwiąże; porozmawiaj o tym, co czuje przy zadaniach otwartych.'});
+ return out}
+// ---------- panel nauczyciela ----------
+function vNaucz(){ensurePool();const fl=Object.entries(S.feel).filter(([,v])=>v.f!=='ok'&&!v.done);const pd=poolDone();
+ const byReq={};fl.forEach(([id,v])=>byId[id].wym_szczegolowe.forEach(c=>{(byReq[c]=byReq[c]||[]).push([id,v])}));
+ const prio=v=>(v.f==='talk'?3:1)+(v.r.includes('koncepcja')?3:0)+(v.r.includes('start')?2:0)+(v.p<v.pkt?1:0);
+ const reqs=Object.entries(byReq).sort((a,b)=>b[1].reduce((s,x)=>s+prio(x[1]),0)-a[1].reduce((s,x)=>s+prio(x[1]),0));
+ const wrong=TASKS.filter(t=>{const a=lastScore(t.id);return a&&a.p<t.pkt});
+ const RN=Object.fromEntries(REASONS);
+ let h=`<div class="card"><h2>Przed spotkaniem: ${S.name}</h2><div class="mut">Tryb: ${S.mode==='kurs'?'kurs z pulą tygodnia':'tylko konsultacje'} · prognoza ${forecast().pct}% · seria ${dni(streak())}${S.mode==='kurs'&&S.pool?` · pula: ${pd}/${S.pool.ids.length}`:''} · zgłoszenia: ${fl.length}</div>
+ <div class="mut">Kod: ${S.code} · ostatnia aktywność: ${S.last||'–'}</div><div class="row" style="margin-top:8px"><button class="btn sec" id="cp">Kopiuj agendę</button><button class="btn sec" id="disc">Oznacz zgłoszenia jako omówione</button><button class="btn sec" id="rl">Odśwież</button></div></div>`;
+ const sg=signals();h+=`<div class="card"><h2>Sygnały nanodydaktyczne</h2><div class="mut">Wzorce odczytane z wyników, czasu, podpowiedzi, samooceny i pominięć. Każdy sygnał ma interpretację i propozycję interwencji.</div>${sg.length?sg.map(x=>`<details class="kb"><summary><b>${x.ico} ${x.n}</b> <span class="mut">(${x.it.length})</span></summary><div class="mut" style="margin:6px 0">${x.it.join(' · ')}</div><div><b>Co to może znaczyć:</b> ${x.i}</div><div style="margin-top:4px"><b>Co zrobić:</b> ${x.v}</div></details>`).join(''):'<div class="mut">Za mało danych – sygnały pojawią się po kilku zadaniach.</div>'}</div>`;
+ h+=`<div class="card"><h2>Agenda (wg priorytetu)</h2>${reqs.length?'':'<div class="mut">Brak zgłoszeń. Uczeń nie oznaczył żadnego zadania do omówienia.</div>'}`;
+ reqs.forEach(([c,items],i)=>{const kb=KB[c];const traps=new Set();TASKS.filter(t=>t.wym_szczegolowe.includes(c)).forEach(t=>{Object.values(t.bledy||{}).forEach(b=>traps.add(b));Object.values(t.bledy_pf||{}).forEach(b=>traps.add(b));Object.values(t.bledy_luk||{}).forEach(o=>Object.values(o).forEach(b=>traps.add(b)))});
+  h+=`<h3>${i+1}. ${c} – ${WYM[c]||''}</h3>${items.map(([id,v])=>`<div class="flag"><b>Zad. ${byId[id].nr}</b> · ${v.f==='talk'?'chce omówić':'ma wątpliwość'} · ${v.p}/${v.pkt} pkt${v.r.length?' · '+v.r.map(r=>RN[r]).join('; '):''}${v.note?`<br>„${v.note}”`:''}${v.diag?`<br><span class="diag">Wykryty błąd:</span> ${mdi(v.diag)}`:''}</div>`).join('')}
+  ${kb?`<div class="kb"><b>Przygotowanie merytoryczne</b><br><b>Sedno:</b> ${mdi(kb[0])}<br><b>Pytanie diagnostyczne:</b> ${mdi(kb[1])}${kb[2].length?`<br><b>Sprawdź też fundamenty:</b> ${kb[2].map(x=>x+(WYM[x]?' ('+WYM[x].slice(0,60)+'…)':'')).join(', ')}`:''}${traps.size?`<br><b>Typowe pułapki w bazie:</b><ul>${[...traps].map(b=>'<li>'+mdi(b)+'</li>').join('')}</ul>`:''}</div>`:''}`});
+ h+='</div>';
+ h+=`<div class="card"><h2>Błędy bez zgłoszenia</h2><div class="mut">Zadania z utratą punktów, których uczeń nie oznaczył – możliwe nieuświadomione luki.</div>${wrong.filter(t=>!S.feel[t.id]||S.feel[t.id].f==='ok').map(t=>`<div>Zad. ${t.nr} (${lastScore(t.id).p}/${t.pkt}) · ${t.wym_szczegolowe.join(', ')}</div>`).join('')||'<div class="mut">Brak.</div>'}</div>`;
+ h+=`<div class="card"><h2>Ustawienia puli tygodnia</h2><div class="sw"><span>Liczba zadań w puli</span><input type="number" id="pn" min="3" max="20" value="${S.poolN}" style="width:70px;padding:6px"></div><div class="sw"><span>Data najbliższej lekcji tego ucznia</span><input type="date" id="ld" value="${S.lesson}"></div>${S.pool?`<div class="mut">Obecna pula (${poolDone()}/${S.pool.ids.length} zrobione): ${S.pool.ids.map(i=>byId[i]?'zad. '+byId[i].nr:i).join(', ')}</div>`:''}<button class="btn" id="np">Wylosuj nową pulę</button><div class="mut" style="margin-top:6px">Pula jest dobierana pod słabe strony ucznia i nieprzerobione zadania.</div></div>`;
+ M.innerHTML=h;rend(M);
+ document.getElementById('np').onclick=()=>{const n=+document.getElementById('pn').value||8,l=document.getElementById('ld').value||S.lesson;S.poolN=n;const ids=pick(n).map(t=>t.id);
+  adm({op:'set',code:S.code,lesson:l,pool:ids}).then(d=>{if(d.ok)openStudent(S.code)})};
+ document.getElementById('disc').onclick=()=>{adm({op:'discussed',code:S.code,ids:fl.map(x=>x[0])}).then(d=>{if(d.ok)openStudent(S.code)})};
+ document.getElementById('rl').onclick=()=>openStudent(S.code);
+ document.getElementById('cp').onclick=()=>{const txt=reqs.map(([c,it],i)=>`${i+1}. ${c} ${WYM[c]||''}\n`+it.map(([id,v])=>`   - zad. ${byId[id].nr}: ${v.f==='talk'?'do omówienia':'wątpliwość'}${v.r.length?' ('+v.r.map(r=>RN[r]).join('; ')+')':''}${v.note?' – „'+v.note+'”':''}`).join('\n')).join('\n');try{navigator.clipboard.writeText(txt)}catch(e){}};
+}
+// ---------- prowadzący: lista uczniów ----------
+let ROSTER=null;
+function adm(o){o.type='admin';o.pin=ADMIN;return postJ(o).then(d=>{if(d&&d.error==='pin'){ls('pin',null);ADMIN=null;adminLogin('Błędny PIN.');return {ok:0}}if(d&&!d.ok&&d.error)alert(d.error);return d})}
+function vLista(){S=null;nav();if(!ROSTER){M.innerHTML='<div class="card">Wczytuję…</div>';adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;vLista()}});return}
+ const R=ROSTER;let h=`<div class="card"><h2>${R.title||'Q Matura'} · uczniowie</h2><div class="mut">Kliknij ucznia, aby zobaczyć raport przed spotkaniem.</div>`;
+ h+=R.students.length?'<div style="overflow-x:auto"><table style="width:100%;margin-top:8px;font-size:.92em"><tr><th>Uczeń</th><th>Kod</th><th>Poziom</th><th>Tryb</th><th>Próby</th><th>Zgłoszenia</th><th>Ostatnio</th><th>Dostęp</th></tr>'+R.students.map(u=>`<tr><td><a href="#" data-c="${u.code}">${u.name}</a></td><td><code>${u.code}</code></td><td>${u.level}</td><td>${u.mode}</td><td>${u.attempts}</td><td>${u.open?'<b>'+u.open+'</b>':'0'}</td><td>${u.last||'–'}</td><td><button class="chip ${u.on?'on':''}" data-on="${u.code}">${u.on?'aktywny':'wyłączony'}</button></td></tr>`).join('')+'</table></div>':'<p class="mut">Brak uczniów – dodaj pierwszego poniżej.</p>';
+ h+=`</div><div class="card"><h2>Dodaj ucznia</h2><div class="row"><input id="nn" placeholder="Imię i nazwisko" style="flex:1;min-width:180px;padding:9px;border-radius:9px;border:1.5px solid var(--line);font:inherit"><select id="nl" style="padding:9px;border-radius:9px"><option>PP</option><option>PR</option></select><select id="nm2" style="padding:9px;border-radius:9px"><option value="kurs">kurs z pulą</option><option value="konsultacje">konsultacje</option></select><button class="btn" id="add">Dodaj</button></div><div id="nc"></div></div>
+ <div class="card"><h2>Ustawienia domyślne</h2><div class="sw"><span>Data najbliższej lekcji (dla uczniów bez własnej daty)</span><input type="date" id="dl" value="${R.lesson||''}"></div><div class="sw"><span>Liczba zadań w puli tygodnia</span><input type="number" id="dn" min="3" max="20" value="${R.poolN}" style="width:70px;padding:6px"></div><button class="btn sec" id="dsv">Zapisz</button></div>
+ <div class="row"><button class="btn sec" id="out">Wyloguj prowadzącego</button></div>`;
+ M.innerHTML=h;
+ M.querySelectorAll('[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();openStudent(a.dataset.c)});
+ M.querySelectorAll('[data-on]').forEach(b=>b.onclick=()=>{const u=R.students.find(x=>x.code===b.dataset.on);adm({op:'set',code:u.code,on:!u.on}).then(d=>{if(d.ok){R.students=d.students;vLista()}})});
+ document.getElementById('add').onclick=()=>{adm({op:'add',name:document.getElementById('nn').value,level:document.getElementById('nl').value,mode:document.getElementById('nm2').value}).then(d=>{if(d.ok){R.students=d.students;vLista();const link=location.href.split('#')[0].split('?')[0]+'?k='+d.code.replace('-','');document.getElementById('nc').innerHTML=`<div class="fb g">Kod ucznia: <b>${d.code}</b><br>Link do wysłania: <code>${link}</code></div>`}})};
+ document.getElementById('dsv').onclick=()=>adm({op:'defaults',lesson:document.getElementById('dl').value,poolN:document.getElementById('dn').value}).then(d=>{if(d.ok){Object.assign(R,d);vLista()}});
+ document.getElementById('out').onclick=()=>{ls('pin',null);ADMIN=null;ROSTER=null;adminLogin()}}
+function openStudent(code){M.innerHTML='<div class="card">Wczytuję raport…</div>';adm({op:'student',code}).then(d=>{if(d.ok){S=fromServer(d.state);view='naucz';nav();vNaucz();window.scrollTo(0,0)}})}
+function adminLogin(msg){ADMIN=null;document.getElementById('nav').innerHTML='';M.innerHTML=`<div class="card" style="max-width:380px;margin:40px auto"><h2>Q Matura · prowadzący</h2>${msg?`<div class="fb r">${msg}</div>`:''}<input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="width:100%;box-sizing:border-box;padding:10px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:10px 0"><button class="btn" id="go">Wejdź</button></div>`;
+ const f=()=>{ADMIN=document.getElementById('pin').value.trim();adm({op:'load'}).then(d=>{if(d.ok){ls('pin',ADMIN);ROSTER=d;go('lista')}})};document.getElementById('go').onclick=f;document.getElementById('pin').onkeydown=e=>{if(e.key==='Enter')f()}}
+// ---------- logowanie ucznia ----------
+function login(msg){document.getElementById('nav').innerHTML='';const k=new URLSearchParams(location.search).get('k')||'';
+ M.innerHTML=`<div class="card hero" style="max-width:420px;margin:30px auto"><h2 style="font-size:1.6em">Q Matura</h2><p class="mut">Matematyka do matury – po trochu, codziennie, bez stresu.</p></div>
+ <div class="card" style="max-width:420px;margin:0 auto">${msg?`<div class="fb r">${msg}</div>`:''}<label>Twój kod od prowadzącego<input id="code" value="${k}" autocapitalize="characters" autocomplete="off" placeholder="np. ABC-123" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1.5px solid var(--line);font:inherit;font-size:1.2em;letter-spacing:.1em;margin:8px 0"></label><button class="btn" id="go" style="width:100%">Zaczynam</button><p class="mut">Kod wpisujesz tylko raz na tym urządzeniu.</p></div>`;
+ const f=()=>{const c=document.getElementById('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<6){login('Kod ma 6 znaków.');return}
+  document.getElementById('go').textContent='Sprawdzam…';postJ({type:'login',code:c}).then(d=>{if(d.ok){CODE=c;ls('code',c);history.replaceState(null,'',location.pathname);start(d.state)}else login(d.error)}).catch(()=>login('Brak połączenia z serwerem. Spróbuj ponownie.'))};
+ document.getElementById('go').onclick=f;document.getElementById('code').onkeydown=e=>{if(e.key==='Enter')f()}}
+function logout(msg){ls('code',null);CODE='';S=null;login(msg)}
+function start(st){const pend=queue();S=fromServer(st);
+ // zdarzenia jeszcze niewysłane (np. bez zasięgu) dokładamy do stanu z serwera
+ pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
+ pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
+ save();applySettings();go('start');flush()}
+function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
+ fetch('data/content.json?v=1').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+  if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
+  if(location.hash==='#admin'){const p=ls('pin');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
+  if(!CODE){login();return}
+  let cached=null;try{cached=JSON.parse(ls('cache_'+CODE)||'null')}catch(e){}
+  postJ({type:'login',code:CODE}).then(d=>{if(d.ok)start(d.state);else logout(d.error)}).catch(()=>{if(cached){S=fromServer(cached);S.attempts=cached.attempts;applySettings();go('start')}else login('Brak połączenia z serwerem.')})})
+ .catch(()=>{M.innerHTML='<div class="card">Nie udało się wczytać zadań. Sprawdź połączenie i odśwież stronę.</div>'})}
+window.addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+window.addEventListener('hashchange',()=>location.reload());
+boot();
+</script></body></html>

@@ -40,3 +40,10 @@ python3 tests/e2e_pytania.py http://localhost:8790 [katalog_na_zrzuty]
 node tests/server.js 8787
 XLSXJS=<ścieżka do xlsx.full.min.js> python3 tests/e2e_hist.py http://localhost:8787 [katalog_na_zrzuty]   # bez XLSXJS pomija test pliku XLSX
 ```
+
+## Q Matura
+
+```
+GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791   # http://localhost:8791/matura/?k=ABC234  (#admin; PIN 1213)
+MARKED=<ścieżka do marked.min.js> KATEX=<katalog katex/dist> python3 tests/e2e_matura.py http://localhost:8791 [katalog_na_zrzuty]   # bez MARKED tylko testy API
+```

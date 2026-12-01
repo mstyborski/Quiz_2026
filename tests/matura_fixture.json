@@ -1,0 +1,126 @@
+{
+ "sheets": {
+  "Sterowanie": {
+   "data": [
+    [
+     "Ustawienie",
+     "Wartość"
+    ],
+    [
+     "Nazwa",
+     "Q Matura"
+    ],
+    [
+     "PIN prowadzącego",
+     "1213"
+    ],
+    [
+     "Data najbliższej lekcji (domyślna)",
+     "2026-12-10"
+    ],
+    [
+     "Liczba zadań w puli tygodnia",
+     6
+    ],
+    [
+     "Logowanie Google",
+     "Wyłączone"
+    ]
+   ]
+  },
+  "Uczniowie": {
+   "data": [
+    [
+     "Kod",
+     "Imię i nazwisko",
+     "Poziom",
+     "Tryb",
+     "Aktywny",
+     "E-mail Google (na później)",
+     "Utworzono",
+     "Ostatnia aktywność",
+     "Data lekcji (puste = domyślna)",
+     "Pula (nie edytuj)",
+     "Pula od",
+     "Ustawienia (nie edytuj)",
+     "Uwagi"
+    ],
+    [
+     "ABC-234",
+     "Ola Testowa",
+     "PP",
+     "kurs",
+     "TAK",
+     "",
+     "2026-12-01",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ],
+    [
+     "XYZ-789",
+     "Jan Zablokowany",
+     "PP",
+     "kurs",
+     "NIE",
+     "",
+     "2026-12-01",
+     "",
+     "",
+     "",
+     "",
+     "",
+     ""
+    ]
+   ]
+  },
+  "Próby": {
+   "data": [
+    [
+     "Kod",
+     "Zadanie",
+     "Data",
+     "Znacznik czasu",
+     "Punkty",
+     "Maks.",
+     "Czas rozwiązywania (s)",
+     "Podpowiedzi",
+     "Wykryty błąd",
+     "Id (nie zmieniaj)"
+    ]
+   ]
+  },
+  "Zgłoszenia": {
+   "data": [
+    [
+     "Kod",
+     "Zadanie",
+     "Data",
+     "Odczucie",
+     "Powody",
+     "Notatka ucznia",
+     "Punkty",
+     "Maks.",
+     "Wykryty błąd",
+     "Omówione",
+     "Id (nie zmieniaj)"
+    ]
+   ]
+  },
+  "Zdarzenia": {
+   "data": [
+    [
+     "Kod",
+     "Rodzaj",
+     "Zadanie",
+     "Data",
+     "Typ zadania",
+     "Id (nie zmieniaj)"
+    ]
+   ]
+  }
+ }
+}

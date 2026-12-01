@@ -1,0 +1,292 @@
+// Q Matura: przygotowanie do matury z matematyki z rodziny Q (QUOZ). Osobny serwer Apps Script i osobny arkusz
+// (folder Q/Q Matura na Dysku – dane osobowe uczniów, udostępnianie niezależne od reszty Q).
+// Karty arkusza: Sterowanie, Uczniowie, Próby, Zgłoszenia, Zdarzenia.
+// Treść zadań (arkusze CKE, podpowiedzi, baza wiedzy) leży w repozytorium (matura/data/content.json), a serwer
+// przechowuje wyłącznie dane uczniów: próby, samoocenę, pominięcia, pulę tygodnia i ustawienia.
+// Logowanie: osobisty kod ucznia nadany przez prowadzącego (karta Uczniowie). Logowanie Google przygotowane, domyślnie wyłączone.
+
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia';
+var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi'];
+var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)'];
+var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
+var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
+var SETDEF = [
+  { label: 'Nazwa', def: 'Q Matura' },
+  { label: 'PIN prowadzącego', def: '' },
+  { label: 'Data najbliższej lekcji (domyślna)', def: '' },
+  { label: 'Liczba zadań w puli tygodnia', def: 8 },
+  { label: 'Logowanie Google', def: 'Wyłączone' }
+];
+var FEELS = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić' };
+
+function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+function clean_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n); }
+function withLock_(fn) { var l = LockService.getScriptLock(); l.waitLock(10000); try { return fn(); } finally { l.releaseLock(); } }
+function today_() { return Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'); }
+function day_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd');
+  var s = String(v || '').replace(/^'/, ''); return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : '';
+}
+function stamp_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd HH:mm') : String(v || ''); }
+// Kod ucznia: 6 znaków bez mylących liter i cyfr (0/O, 1/I/L), zapisywany jako XXX-XXX
+function newCode_() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = ''; for (var i = 0; i < 6; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o.slice(0, 3) + '-' + o.slice(3); }
+function ckey_(s) { return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function tid_(s) { return /^P[PR]-\d{4}-\d{2}-\d+(\.\d+)?$/.test(String(s)) ? String(s) : ''; }
+
+// ---------- arkusz ----------
+function ensure_() {
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV)) return;
+  withLock_(function () {
+    var ss = SpreadsheetApp.getActive(), s;
+    if (!sh_(SET)) {
+      s = ss.insertSheet(SET);
+      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
+      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.setFrozenRows(1);
+    }
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD]].forEach(function (x) {
+      if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues([x[1]]); s.setFrozenRows(1); }
+    });
+  });
+}
+function cfg_() {
+  ensure_();
+  var s = sh_(SET), last = Math.max(2, s.getLastRow()), c = {};
+  s.getRange(2, 1, last - 1, 2).getValues().forEach(function (r) { if (r[0] !== '') c[String(r[0]).trim()] = r[1]; });
+  function v(l) { for (var i = 0; i < SETDEF.length; i++) if (SETDEF[i].label === l) return c.hasOwnProperty(l) && c[l] !== '' ? c[l] : SETDEF[i].def; return ''; }
+  return {
+    title: String(v('Nazwa')),
+    pin: String(c['PIN prowadzącego'] === undefined ? '' : c['PIN prowadzącego']).trim(),
+    lesson: day_(v('Data najbliższej lekcji (domyślna)')),
+    poolN: Math.max(3, Math.min(20, Number(v('Liczba zadań w puli tygodnia')) || 8)),
+    google: String(v('Logowanie Google')) === 'Włączone'
+  };
+}
+function setCfg_(label, value) {
+  var s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
+  rows.forEach(function (x, i) { if (String(x[0]).trim() === label) at = i + 2; });
+  if (at < 0) s.appendRow([label, value]); else s.getRange(at, 2).setValue(value);
+}
+
+// ---------- uczniowie ----------
+function users_() {
+  var s = sh_(USERS), last = s.getLastRow(), out = [];
+  if (last < 2) return out;
+  s.getRange(2, 1, last - 1, UHEAD.length).getValues().forEach(function (r, i) {
+    if (!ckey_(r[0])) return;
+    var st = {}; try { st = JSON.parse(r[11] || '{}'); } catch (e) { st = {}; }
+    out.push({ row: i + 2, code: String(r[0]).trim(), key: ckey_(r[0]), name: clean_(r[1], 60), level: String(r[2]).toUpperCase() === 'PR' ? 'PR' : 'PP',
+      mode: String(r[3]).toLowerCase().indexOf('konsult') === 0 ? 'konsultacje' : 'kurs', on: String(r[4]).toUpperCase() !== 'NIE',
+      email: clean_(r[5], 120), created: r[6], last: r[7], lesson: day_(r[8]), pool: String(r[9] || '').split(/[;,\s]+/).filter(tid_), since: day_(r[10]), settings: st, note: String(r[12] || '') });
+  });
+  return out;
+}
+function auth_(d) {
+  var key = ckey_(d.code), cache = CacheService.getScriptCache(), fails = Number(cache.get('code_fail') || 0);
+  if (key.length < 6) return { error: 'Wpisz swój kod (6 znaków, np. ABC-123).' };
+  if (fails >= 30) return { error: 'Zbyt wiele błędnych kodów. Spróbuj za 10 minut.' };
+  var u = users_().filter(function (x) { return x.key === key; })[0];
+  if (!u) { cache.put('code_fail', String(fails + 1), 600); return { error: 'Nie znam tego kodu. Sprawdź go albo zapytaj prowadzącego.' }; }
+  if (!u.on) return { error: 'Twój dostęp jest wyłączony. Skontaktuj się z prowadzącym.' };
+  return u;
+}
+
+// ---------- stan ucznia ----------
+function rows_(name, head, key) {
+  var s = sh_(name), last = s.getLastRow();
+  if (last < 2) return [];
+  return s.getRange(2, 1, last - 1, head.length).getValues().map(function (r, i) { r.row = i + 2; return r; })
+    .filter(function (r) { return !key || ckey_(r[0]) === key; });
+}
+function state_(u, c) {
+  var attempts = {}, feel = {}, skips = [], early = 0, days = {};
+  rows_(ATT, AHEAD, u.key).forEach(function (r) {
+    var id = tid_(r[1]); if (!id) return;
+    var d = day_(r[2]); days[d] = 1;
+    (attempts[id] = attempts[id] || []).push({ p: Number(r[4]) || 0, d: d, ts: Number(r[3]) || 0, dt: Number(r[6]) || null, h: Number(r[7]) || 0, diag: String(r[8] || '') || null });
+  });
+  Object.keys(attempts).forEach(function (k) { attempts[k].sort(function (a, b) { return a.ts - b.ts; }); });
+  rows_(FEEL, FHEAD, u.key).forEach(function (r) {
+    var id = tid_(r[1]); if (!id) return;
+    var f = Object.keys(FEELS).filter(function (k) { return FEELS[k] === r[3]; })[0] || 'doubt';
+    feel[id] = { f: f, r: String(r[4] || '').split(';').map(function (x) { return x.trim(); }).filter(String), note: String(r[5] || ''), p: Number(r[6]) || 0, pkt: Number(r[7]) || 1,
+      diag: String(r[8] || '') || null, done: String(r[9]).toUpperCase() === 'TAK', d: day_(r[2]) };
+  });
+  rows_(EV, EHEAD, u.key).forEach(function (r) {
+    if (r[1] === 'pominięcie') skips.push({ id: tid_(r[2]), d: day_(r[3]), typ: String(r[4]) }); else if (r[1] === 'przerwana sesja') early++;
+  });
+  return { name: u.name, code: u.code, level: u.level, mode: u.mode, attempts: attempts, feel: feel, skips: skips, early: early, days: Object.keys(days).filter(String),
+    lesson: u.lesson || c.lesson, poolN: c.poolN, pool: u.pool.length ? { ids: u.pool, since: u.since, lesson: u.lesson || c.lesson } : null, settings: u.settings, last: stamp_(u.last) };
+}
+
+function login_(d, c) {
+  var u = auth_(d); if (u.error) return { ok: 0, error: u.error };
+  return { ok: 1, today: today_(), state: state_(u, c) };
+}
+
+// Zapis zdarzeń z kolejki przeglądarki. Każde ma własny identyfikator (uid), więc ponowne wysłanie paczki po
+// zerwanym połączeniu niczego nie dubluje. Rodzaje: attempt, feel, skip, early, pool, settings.
+function sync_(d, c) {
+  var u = auth_(d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
+  var items = (d.items || []).slice(0, 300);
+  return withLock_(function () {
+    var seen = {}, now = new Date(), today = today_(), saved = 0, A = [], F = [], E = [];
+    [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD]].forEach(function (x) { rows_(x[0], x[1], u.key).forEach(function (r) { seen[String(r[x[1].length - 1])] = 1; }); });
+    var fs = sh_(FEEL), frows = rows_(FEEL, FHEAD, u.key);
+    var cache = CacheService.getScriptCache(); // pula i ustawienia nie mają własnego wiersza: ich identyfikatory pamięta pamięć podręczna
+    items.forEach(function (it) { if ((it.k === 'pool' || it.k === 'settings') && cache.get('uid_' + clean_(it.uid, 40))) seen[clean_(it.uid, 40)] = 1; });
+    items.forEach(function (it) {
+      var uid = clean_(it.uid, 40), id = tid_(it.id), day = day_(it.d) || today;
+      if (!uid || seen[uid]) return;
+      if (it.k === 'attempt' && id) {
+        A.push([u.code, id, day, Number(it.ts) || now.getTime(), Math.max(0, Number(it.p) || 0), Math.max(1, Number(it.pkt) || 1), Number(it.dt) || '', Math.max(0, Math.min(3, Number(it.h) || 0)), clean_(it.diag, 300), uid]);
+      } else if (it.k === 'feel' && id && FEELS[it.f]) {
+        var row = [u.code, id, day, FEELS[it.f], (it.r || []).map(function (x) { return clean_(x, 20); }).join('; '), clean_(it.note, 300), Number(it.p) || 0, Math.max(1, Number(it.pkt) || 1), clean_(it.diag, 300), 'NIE', uid];
+        var old = frows.filter(function (r) { return tid_(r[1]) === id; })[0];
+        if (old) fs.getRange(old.row, 1, 1, FHEAD.length).setValues([row]); else F.push(row);
+      } else if ((it.k === 'skip' && id) || it.k === 'early') {
+        E.push([u.code, it.k === 'skip' ? 'pominięcie' : 'przerwana sesja', id, day, clean_(it.typ, 20), uid]);
+      } else if (it.k === 'pool') {
+        cache.put('uid_' + uid, '1', 21600);
+        var ids = (it.ids || []).map(tid_).filter(String).slice(0, 20);
+        if (ids.length) sh_(USERS).getRange(u.row, 9, 1, 3).setValues([[day_(it.lesson) || u.lesson || '', ids.join('; '), day]]);
+      } else if (it.k === 'settings') {
+        cache.put('uid_' + uid, '1', 21600);
+        sh_(USERS).getRange(u.row, 12).setValue(JSON.stringify(it.v || {}).slice(0, 2000));
+      } else return;
+      seen[uid] = 1; saved++;
+    });
+    [[ATT, A, AHEAD], [FEEL, F, FHEAD], [EV, E, EHEAD]].forEach(function (x) {
+      if (x[1].length) { var s = sh_(x[0]); s.getRange(s.getLastRow() + 1, 1, x[1].length, x[2].length).setValues(x[1]); }
+    });
+    if (saved) sh_(USERS).getRange(u.row, 8).setValue(now);
+    return { ok: 1, saved: saved };
+  });
+}
+
+// ---------- prowadzący ----------
+function pinOk_(d, c) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('pin_fail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  if (!c.pin) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(d.pin || '').trim() !== c.pin) { cache.put('pin_fail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+function roster_(c) {
+  var us = users_(), att = rows_(ATT, AHEAD), fl = rows_(FEEL, FHEAD), n = {}, f = {};
+  att.forEach(function (r) { var k = ckey_(r[0]); n[k] = (n[k] || 0) + 1; });
+  fl.forEach(function (r) { var k = ckey_(r[0]); if (r[3] !== FEELS.ok && String(r[9]).toUpperCase() !== 'TAK') f[k] = (f[k] || 0) + 1; });
+  return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || c.lesson, note: u.note }; });
+}
+function admin_(d, c) {
+  var bad = pinOk_(d, c); if (bad) return bad;
+  var op = d.op;
+  if (op === 'load') return { ok: 1, title: c.title, lesson: c.lesson, poolN: c.poolN, students: roster_(c) };
+  if (op === 'student') {
+    var u = users_().filter(function (x) { return x.key === ckey_(d.code); })[0];
+    return u ? { ok: 1, today: today_(), state: state_(u, c) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+  }
+  return withLock_(function () {
+    if (op === 'add') {
+      var name = clean_(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
+      var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
+      var code; do { code = newCode_(); } while (keys[ckey_(code)]);
+      sh_(USERS).appendRow([code, name, d.level === 'PR' ? 'PR' : 'PP', d.mode === 'konsultacje' ? 'konsultacje' : 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '']);
+      return { ok: 1, code: code, students: roster_(c) };
+    }
+    if (op === 'set') {
+      var u2 = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!u2) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+      var s = sh_(USERS);
+      if (d.name !== undefined) s.getRange(u2.row, 2).setValue(clean_(d.name, 60));
+      if (d.level !== undefined) s.getRange(u2.row, 3).setValue(d.level === 'PR' ? 'PR' : 'PP');
+      if (d.mode !== undefined) s.getRange(u2.row, 4).setValue(d.mode === 'konsultacje' ? 'konsultacje' : 'kurs');
+      if (d.on !== undefined) s.getRange(u2.row, 5).setValue(d.on ? 'TAK' : 'NIE');
+      if (d.lesson !== undefined) s.getRange(u2.row, 9).setValue(day_(d.lesson));
+      if (d.pool !== undefined) s.getRange(u2.row, 10, 1, 2).setValues([[(d.pool || []).map(tid_).filter(String).slice(0, 20).join('; '), today_()]]);
+      if (d.note !== undefined) s.getRange(u2.row, 13).setValue(String(d.note).slice(0, 1000));
+      return { ok: 1, students: roster_(c) };
+    }
+    if (op === 'defaults') {
+      if (d.lesson !== undefined) setCfg_('Data najbliższej lekcji (domyślna)', day_(d.lesson));
+      if (d.poolN !== undefined) setCfg_('Liczba zadań w puli tygodnia', Math.max(3, Math.min(20, Number(d.poolN) || 8)));
+      var c2 = cfg_(); return { ok: 1, lesson: c2.lesson, poolN: c2.poolN, students: roster_(c2) };
+    }
+    if (op === 'discussed') {
+      var key = ckey_(d.code), ids = (d.ids || []).map(tid_), fs = sh_(FEEL), k = 0;
+      rows_(FEEL, FHEAD, key).forEach(function (r) { if (ids.indexOf(tid_(r[1])) >= 0) { fs.getRange(r.row, 10).setValue('TAK'); k++; } });
+      return { ok: 1, marked: k };
+    }
+    return { ok: 0, error: 'Nieznana operacja' };
+  });
+}
+
+function doGet(e) {
+  var p = e.parameter || {}, c = cfg_();
+  if (p.action === 'config') return json_({ ok: 1, title: c.title, google: c.google });
+  return json_({ ok: 0, error: 'unknown action' });
+}
+function doPost(e) {
+  try {
+    var d = JSON.parse(e.postData.contents), c = cfg_();
+    if (d.type === 'login') return json_(login_(d, c));
+    if (d.type === 'sync') return json_(sync_(d, c));
+    if (d.type === 'admin') return json_(admin_(d, c));
+  } catch (err) { return json_({ ok: 0, error: String(err && err.message || err) }); }
+  return json_({ ok: 0, error: 'unknown type' });
+}
+
+// ---------- menu arkusza ----------
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Q Matura')
+    .addItem('Przygotuj arkusz i ustaw PIN…', 'setup')
+    .addItem('Dodaj ucznia…', 'addStudentUi')
+    .addSeparator()
+    .addItem('Kopia zapasowa: zrób teraz', 'backupNowUi')
+    .addItem('Kopia zapasowa: włącz co tydzień', 'backupOn')
+    .addItem('Kopia zapasowa: wyłącz', 'backupOff')
+    .addToUi();
+}
+function setup() {
+  ensure_();
+  var ui = SpreadsheetApp.getUi(), r = ui.prompt('PIN prowadzącego (do panelu #admin):');
+  if (r.getSelectedButton() !== ui.Button.OK || !clean_(r.getResponseText(), 20)) return;
+  setCfg_('PIN prowadzącego', clean_(r.getResponseText(), 20));
+  ui.alert('Gotowe. Arkusz ma karty Sterowanie, Uczniowie, Próby, Zgłoszenia i Zdarzenia, PIN jest zapisany.');
+}
+function addStudentUi() {
+  ensure_();
+  var ui = SpreadsheetApp.getUi(), r = ui.prompt('Imię i nazwisko ucznia:');
+  if (r.getSelectedButton() !== ui.Button.OK || clean_(r.getResponseText(), 60).length < 2) return;
+  var res = withLock_(function () {
+    var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
+    var code; do { code = newCode_(); } while (keys[ckey_(code)]);
+    sh_(USERS).appendRow([code, clean_(r.getResponseText(), 60), 'PP', 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '']);
+    return code;
+  });
+  ui.alert('Kod ucznia: ' + res + '\nUczeń wpisuje go raz na stronie Q Matura (albo otwiera link matura/?k=' + ckey_(res) + ').');
+}
+
+// Kopia całego arkusza trafia do podfolderu „Kopie” w folderze, w którym leży arkusz (np. Q/Q Matura/Kopie).
+// Zostaje BK_KEEP najnowszych kopii tego arkusza; starsze trafiają do kosza Dysku (można je stamtąd odzyskać).
+var BK_KEEP = 8;
+function backupNow() {
+  var ss = SpreadsheetApp.getActive(), me = DriveApp.getFileById(ss.getId()), ps = me.getParents();
+  var dir = ps.hasNext() ? ps.next() : DriveApp.getRootFolder(), it = dir.getFoldersByName('Kopie');
+  var bk = it.hasNext() ? it.next() : dir.createFolder('Kopie'), pre = ss.getName() + ' – kopia ';
+  me.makeCopy(pre + Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd HH.mm'), bk);
+  var all = [], f = bk.getFiles();
+  while (f.hasNext()) { var x = f.next(); if (x.getName().indexOf(pre) === 0) all.push(x); }
+  all.sort(function (a, b) { return b.getDateCreated().getTime() - a.getDateCreated().getTime(); });
+  all.slice(BK_KEEP).forEach(function (x) { x.setTrashed(true); });
+  return bk.getUrl();
+}
+function backupNowUi() { var u = backupNow(); SpreadsheetApp.getUi().alert('Kopia zapisana w folderze „Kopie”:\n' + u); }
+function backupOn() {
+  backupStop_();
+  ScriptApp.newTrigger('backupNow').timeBased().onWeekDay(ScriptApp.WeekDay.SUNDAY).atHour(3).create();
+  var u = backupNow();
+  SpreadsheetApp.getUi().alert('Cotygodniowa kopia włączona: w każdą niedzielę ok. 3:00, zostaje ' + BK_KEEP + ' najnowszych kopii.\nPierwsza kopia jest już w folderze „Kopie”:\n' + u);
+}
+function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
+function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
