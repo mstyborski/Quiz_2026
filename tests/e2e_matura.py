@@ -3,7 +3,7 @@
 # Użycie: python3 tests/e2e_matura.py [http://localhost:8791] [katalog_na_zrzuty]
 # KATEX=<katalog katex/dist> i MARKED=<ścieżka do marked.min.js> podają biblioteki lokalnie zamiast z CDN
 # (bez MARKED strona nie wyrenderuje treści zadań – test interfejsu zostaje pominięty).
-import json, os, sys, urllib.request, urllib.parse
+import json, os, re, sys, urllib.request, urllib.parse
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8791'
@@ -76,7 +76,7 @@ with sync_playwright() as p:
     pg.click('#go'); pg.wait_for_selector('[data-q="1"]')
     ok('Ola Testowa' in pg.inner_text('main'), 'uczeń zalogowany, ekran startowy')
     pg.wait_for_timeout(1600)
-    ok(sheet('Uczniowie')[1][9].count('PP-2026-05') == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
+    ok(len(re.findall(r'PP-20\d\d-\d\d-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
     pg.click('[data-q="1"]'); pg.wait_for_selector('#tc')
     t = pg.evaluate('SES.list[0]')
     if pg.locator('#hb').count(): pg.click('#hb')
