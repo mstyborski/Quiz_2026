@@ -335,7 +335,7 @@ function start(st){const pend=queue();S=fromServer(st);
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
  save();applySettings();go('start');flush()}
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
- fetch('data/content.json?v=3').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+ fetch('data/content.json?v=4').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
   if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
   if(location.hash==='#admin'){const p=ls('pin');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
   if(!CODE){login();return}
