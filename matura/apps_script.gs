@@ -20,7 +20,9 @@ var SETDEF = [
   { label: 'Liczba zadań w puli tygodnia', def: 8 },
   { label: 'Logowanie Google', def: 'Wyłączone' }
 ];
-var FEELS = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić' };
+var FEELS = { ok: 'Rozumiem', doubt: 'Mam wątpliwość', talk: 'Chcę omówić', slip: 'Rozumiem, pomyłka' };
+// samoocena, która nie jest prośbą o omówienie
+function quiet_(v) { return v === FEELS.ok || v === FEELS.slip; }
 
 function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -209,7 +211,7 @@ function mine_(me, u) { return me.role === 'owner' || u.teacher === me.login; }
 function roster_(c, me) {
   var us = users_().filter(function (u) { return mine_(me, u); }), att = rows_(ATT, AHEAD), fl = rows_(FEEL, FHEAD), n = {}, f = {};
   att.forEach(function (r) { var k = ckey_(r[0]); n[k] = (n[k] || 0) + 1; });
-  fl.forEach(function (r) { var k = ckey_(r[0]); if (r[3] !== FEELS.ok && String(r[9]).toUpperCase() !== 'TAK') f[k] = (f[k] || 0) + 1; });
+  fl.forEach(function (r) { var k = ckey_(r[0]); if (!quiet_(r[3]) && String(r[9]).toUpperCase() !== 'TAK') f[k] = (f[k] || 0) + 1; });
   return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || tcfg_(u.teacher, c).lesson, note: u.note, teacher: u.teacher }; });
 }
 function tlist_() { return teachers_().map(function (t) { return { login: t.login, name: t.name, on: t.on, email: t.email, created: t.created, last: t.last }; }); }
@@ -237,6 +239,7 @@ function stats_(c) {
   var reasons = {};
   rows_(FEEL, FHEAD).forEach(function (r) {
     var u = byKey[ckey_(r[0])]; if (!u || r[3] === FEELS.ok) return; var t = u.teacher || '';
+    if (r[3] === FEELS.slip) { T[t].slips = (T[t].slips || 0) + 1; return; }
     if (String(r[9]).toUpperCase() !== 'TAK') T[t].open++;
     String(r[4] || '').split(';').map(function (x) { return x.trim(); }).filter(String).forEach(function (x) { var k = x + '|' + t; reasons[k] = (reasons[k] || 0) + 1; });
   });

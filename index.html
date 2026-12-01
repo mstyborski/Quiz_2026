@@ -118,5 +118,6 @@ footer{margin-top:40px;color:var(--muted);font-size:14px}
 document.getElementById("join").onsubmit=function(e){e.preventDefault();var i=document.getElementById("gc"),c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);location.href="impo/"+(c.length>=4?"?g="+c:"")};
 document.getElementById("joinq").onsubmit=function(e){e.preventDefault();var c=document.getElementById("qc").value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);location.href="pytania/"+(c.length>=4?"?s="+c:"")};
 </script>
+<script src="haptyka.js" defer></script>
 </body>
 </html>

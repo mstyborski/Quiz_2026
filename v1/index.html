@@ -98,5 +98,6 @@ function fin(){send();show('<p class="eyebrow">Koniec quizu</p><h1 class="big">'
 function qrPage(){document.body.className="host";show('<p class="eyebrow">Quiz żeglarski · Podsumowanie Sezonu 2026</p><h1 class="big">Zeskanuj i zagraj</h1><div class="lobby"><div><div class="qr" id="qr"></div></div><div><p class="sub">Aparat telefonu otwiera quiz bez logowania. Wpisz pseudonim i odpowiadaj na pytania.</p><p class="sub">'+esc(pageUrl())+'</p></div></div>');if(window.QRCode)new QRCode(document.getElementById("qr"),{text:pageUrl(),width:380,height:380,correctLevel:QRCode.CorrectLevel.M})}
 if(location.hash==="#qr")qrPage();else intro();
 </script>
+<script src="../haptyka.js" defer></script>
 </body>
 </html>
