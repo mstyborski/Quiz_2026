@@ -117,18 +117,3 @@ Progi i interpretacje są robocze. Metoda powstanie z porównania tego, co pokaz
 - [ ] Rozważyć krótkie pytanie o pewność *przed* odpowiedzią (skala 1–3) – dałoby czystszy pomiar kalibracji kosztem jednego kliknięcia.
 
 Otwarte pytanie: czy uczniowie w trybie konsultacji zgłaszają trudności częściej niż uczniowie z pulą tygodnia, i czy to zmienia wartość sygnału „luka nieuświadomiona”.
-
-## Źródła
-
-- Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., Glaser, R. (1989). Self-explanations: How students study and use examples in learning to solve problems. *Cognitive Science*, 13(2).
-- Cepeda, N. J. i in. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3).
-- Gollwitzer, P. M., Sheeran, P. (2006). Implementation intentions and goal achievement: A meta-analysis. *Advances in Experimental Social Psychology*, 38.
-- Jamieson, J. P., Mendes, W. B., Blackstock, E., Schmader, T. (2010). Turning the knots in your stomach into bows. *Journal of Experimental Social Psychology*, 46(1).
-- Pólya, G. (1945). *How to Solve It* (pol. *Jak to rozwiązać?*).
-- Ramirez, G., Beilock, S. L. (2011). Writing about testing worries boosts exam performance in the classroom. *Science*, 331.
-- Roediger, H. L., Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3).
-- Rohrer, D., Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*, 35.
-- Walker, M. P., Stickgold, R. (2006). Sleep, memory, and plasticity. *Annual Review of Psychology*, 57.
-- CKE: zasady oceniania i sprawozdanie z egzaminu maturalnego z matematyki 2026 (źródło wymagań, klucza, łatwości zadań).
-
-Bibliografia podana z wiedzy własnej, bez weryfikacji w bazach – przed publikacją warto sprawdzić numery tomów.
