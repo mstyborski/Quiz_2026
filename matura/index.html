@@ -337,6 +337,10 @@ const POM=[
  {id:'liniowa',e:'📈',n:'Funkcja liniowa',d:'Suwaki a i b: nachylenie, przesunięcie, miejsce zerowe',c:['V.5','V.6','IX.1','IX.2'],k:'liniow',s:['V','III','IX']},
  {id:'kwadratowa',e:'⛰️',n:'Funkcja kwadratowa',d:'Postać kanoniczna: jak p i q przesuwają wierzchołek',c:['V.7','V.8','V.9','V.10','V.11','III.R5'],k:'kwadratow|parabol',s:['V','III']},
  {id:'wektor',e:'↗️',n:'Przesuwanie o wektor',d:'Wykresy f(x − p) + q dla kilku funkcji',c:['V.12','IX.R3'],k:'przesun|wektor',s:['V','IX']},
+ {id:'okrag',e:'⭕',n:'Równanie okręgu',d:'Środek, promień, postać ogólna, punkt względem okręgu',c:['IX.4','IX.R4'],k:'równani\\w* okręgu|okrąg o równaniu',s:['IX','VIII']},
+ {id:'okregi',e:'◎',n:'Położenie dwóch okręgów',d:'Styczne, przecinające się, rozłączne – porównanie z r₁ ± r₂',c:[],k:'okręgi|dwa okręgi|okręgów',s:['IX','VIII']},
+ {id:'symetrie',e:'🪞',n:'Symetrie',d:'Osiowa i środkowa: figury i wykresy funkcji',c:['IX.5'],k:'symetri',s:['V','VIII','IX']},
+ {id:'newton',e:'🧮',n:'Dwumian Newtona',d:'Wzory skróconego mnożenia jako przypadki (a + b)ⁿ',c:['II.R5','XI.R2'],k:'Newton|\\(a ?[+−-] ?b\\)\\^\\{?[23]',s:['II','XI']},
  {id:'kartezjusz',e:'🧭',n:'Układ kartezjański',d:'Współrzędne punktu, ćwiartki, Kartezjusz',c:['IX'],k:'układzie współrzędnych',s:['V','IX']},
  {id:'pascal',e:'🔺',n:'Trójkąt Pascala',d:'Symbol Newtona w trójkącie, Pascal',c:['XI','II.R5'],k:'Newton|binom',s:['II','XI','XII']}];
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');

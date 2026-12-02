@@ -52,6 +52,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .bio{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:start}
 .bio .em{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--hero),var(--acc));display:flex;align-items:center;justify-content:center;color:#fff;font:700 26px/1 Georgia,serif}
 .bio p{margin:0 0 8px}
+.wym{font-size:.85em;color:var(--mut);font-style:normal;white-space:nowrap}
 .tl{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
 .tl span{background:var(--acc2);border-radius:8px;padding:4px 8px;font-size:.85em}
 .tl b{color:var(--acc)}
@@ -92,7 +93,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['pascal','Trójkąt Pascala'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor']];
+const TOOLS=[['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -149,10 +150,10 @@ function tPascal(){const S={n:5,k:3,mode:'suma',built:99};
   <div class="chips" id="modes">${[['suma','Skąd się bierze?'],['sym','Symetria'],['wiersz','Suma wiersza'],['dwumian','(a + b)ⁿ'],['sier','Sierpiński']].map(([k,v])=>`<button class="chip" data-m="${k}">${v}</button>`).join('')}</div>
   <div id="info"></div></div>
  <div class="card bio"><div class="em">BP</div><div><h2>Kim był Blaise Pascal?</h2>
-  <p><b>Blaise Pascal (1623–1662)</b> – francuski matematyk, fizyk, filozof i pisarz, cudowne dziecko XVII-wiecznej nauki.</p>
+  <p><b>Blaise Pascal</b> <span class="wym" title="wymowa">[czyt. blez paskál]</span> <b>(1623–1662)</b> – francuski matematyk, fizyk, filozof i pisarz, cudowne dziecko XVII-wiecznej nauki.</p>
   <div class="tl"><span><b>16 lat</b> – twierdzenie o sześciokącie wpisanym w stożkową</span><span><b>19 lat</b> – pascalina, jedna z pierwszych maszyn liczących (pomoc dla ojca, poborcy podatkowego)</span><span><b>1654</b> – listy do Fermata: narodziny rachunku prawdopodobieństwa</span><span><b>Pa</b> – jego nazwisko nosi jednostka ciśnienia</span></div>
-  <p style="margin-top:10px">Jako filozof zasłynął <i>Myślami</i> (<i>Pensées</i>) i „zakładem Pascala”; to on nazwał człowieka „trzciną myślącą”.</p>
-  <p class="mut">Sam trójkąt jest dużo starszy: znali go matematycy perscy (al-Karadżi, Omar Chajjam) i chińscy – w Chinach to <i>trójkąt Yang Hui</i> (1261). Pascal zbadał go systematycznie w <i>Traktacie o trójkącie arytmetycznym</i> (1654) i wykorzystał w rachunku prawdopodobieństwa – stąd europejska nazwa. „Symbol Newtona” zawdzięcza imię dwumianowi Newtona, a zapis w nawiasie wprowadził Andreas von Ettingshausen w 1826 r.</p></div></div></div></div>`;
+  <p style="margin-top:10px">Jako filozof zasłynął <i>Myślami</i> (<i>Pensées</i> <span class="wym" title="wymowa">[czyt. pãsé]</span>) i „zakładem Pascala”; to on nazwał człowieka „trzciną myślącą”.</p>
+  <p class="mut">Sam trójkąt jest dużo starszy: znali go matematycy perscy (al-Karadżi, Omar Chajjam) i chińscy – w Chinach to <i>trójkąt Yang Hui</i> <span class="wym" title="wymowa">[czyt. jang huej]</span> (1261). Pascal zbadał go systematycznie w <i>Traktacie o trójkącie arytmetycznym</i> (1654) i wykorzystał w rachunku prawdopodobieństwa – stąd europejska nazwa. „Symbol Newtona” zawdzięcza imię dwumianowi Newtona, a zapis w nawiasie wprowadził Andreas von Ettingshausen <span class="wym" title="wymowa">[czyt. ándreas fon étingshauzen]</span> w 1826 r.</p></div></div></div></div>`;
  const R=()=>S.mode==='sier'?15:10;
  function draw(){const rows=R(),r=rows>10?14:17,dx=rows>10?31:38,dy=rows>10?27:34,W=(rows+1)*dx+56,H=(rows+1)*dy+r+8,cx=W/2+22;
   const cls=(n,k)=>{const c=[];if(n>S.built)c.push('hid');if(S.mode==='sier'){if(C(n,k)%2)c.push('odd');return c.join(' ')}
@@ -186,10 +187,10 @@ function tKartezjusz(){const P=plane({x0:-6,x1:6,y0:-6,y1:6,W:480});const S={p:[
  <div class="lay"><div class="card"><div id="pl"></div></div><div><div class="card"><div id="info"></div>
   <div class="chips"><button class="btn" id="gm">🎯 Znajdź punkt</button><label class="chip"><input type="checkbox" id="sn" checked> tylko punkty kratowe</label></div><div id="gmi"></div></div>
  <div class="card bio"><div class="em">RD</div><div><h2>René Descartes – Kartezjusz</h2>
-  <p><b>René Descartes (1596–1650)</b>, po łacinie <i>Renatus Cartesius</i> – stąd przymiotnik „kartezjański”. Francuski filozof, matematyk i fizyk, nazywany ojcem filozofii nowożytnej.</p>
-  <p>Zasłynął zdaniem <b>„Myślę, więc jestem”</b> (<i>Cogito, ergo sum</i>): postanowił wątpić we wszystko, co da się podać w wątpliwość, i odkrył, że nie może wątpić w to, że sam myśli. Od tej jednej pewności zaczął budować całą wiedzę.</p>
+  <p><b>René Descartes</b> <span class="wym" title="wymowa">[czyt. rené dekárt]</span> <b>(1596–1650)</b>, po łacinie <i>Renatus Cartesius</i> <span class="wym" title="wymowa">[czyt. renátus kartéziús]</span> – stąd przymiotnik „kartezjański”. Francuski filozof, matematyk i fizyk, nazywany ojcem filozofii nowożytnej.</p>
+  <p>Zasłynął zdaniem <b>„Myślę, więc jestem”</b> (<i>Cogito, ergo sum</i> <span class="wym" title="wymowa">[czyt. kógito érgo sum]</span>): postanowił wątpić we wszystko, co da się podać w wątpliwość, i odkrył, że nie może wątpić w to, że sam myśli. Od tej jednej pewności zaczął budować całą wiedzę.</p>
   <div class="tl"><span><b>1637</b> – <i>Rozprawa o metodzie</i> z dodatkiem <i>Geometria</i></span><span><b>x, y, z</b> – to on oznaczył tak niewiadome, a dane literami a, b, c</span><span><b>x², x³</b> – upowszechnił zapis potęg</span></div>
-  <p style="margin-top:10px">W <i>Geometrii</i> połączył algebrę z geometrią: punkt to para liczb, a krzywa to równanie. Tak narodziła się <b>geometria analityczna</b> – bez niej nie byłoby wykresów funkcji ani równań prostej i okręgu. Podobne idee niezależnie rozwijał Pierre de Fermat.</p>
+  <p style="margin-top:10px">W <i>Geometrii</i> połączył algebrę z geometrią: punkt to para liczb, a krzywa to równanie. Tak narodziła się <b>geometria analityczna</b> – bez niej nie byłoby wykresów funkcji ani równań prostej i okręgu. Podobne idee niezależnie rozwijał Pierre de Fermat <span class="wym" title="wymowa">[czyt. pjer de fermá]</span>.</p>
   <p class="mut">Anegdota (najpewniej legenda): leżąc w łóżku, Kartezjusz obserwował muchę na suficie i zrozumiał, że jej położenie wystarczy opisać odległościami od dwóch ścian. Ciekawe też, że u niego osie nie musiały być prostopadłe – dzisiejszy układ utrwalił się później. Zmarł w Sztokholmie, dokąd zaprosiła go królowa Krystyna.</p></div></div></div></div>`;
  const quadOf=([x,y])=>x>0&&y>0?'I':x<0&&y>0?'II':x<0&&y<0?'III':x>0&&y<0?'IV':null;
  function draw(){const [x,y]=S.p,q=quadOf(S.p);let g='';
@@ -299,8 +300,166 @@ function tWektor(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={fn:'kw'
  document.getElementById('an').onclick=()=>{clearT();if(CALM()){S.t=1;draw();return}const t0=performance.now(),T=1600;const step=now=>{const f=Math.min(1,(now-t0)/T);S.t=f<.5?2*f*f:1-(-2*f+2)**2/2;draw();if(f<1)timers.push(requestAnimationFrame(step))};timers.push(requestAnimationFrame(step))};
  draw()}
 
+// =================== WZAJEMNE POŁOŻENIE OKRĘGÓW ===================
+function tOkregi(){const P=plane({x0:-12,x1:12,y0:-8,y1:8,W:500});const S={r1:3,r2:2,d:4};
+ const INFO={rz:{n:'rozłączne zewnętrznie',pts:'0',tg:'4',w:'|O₁O₂| &gt; r₁ + r₂'},sz:{n:'styczne zewnętrznie',pts:'1',tg:'3',w:'|O₁O₂| = r₁ + r₂'},p:{n:'przecinające się',pts:'2',tg:'2',w:'|r₁ − r₂| &lt; |O₁O₂| &lt; r₁ + r₂'},
+  sw:{n:'styczne wewnętrznie',pts:'1',tg:'1',w:'|O₁O₂| = |r₁ − r₂|'},rw:{n:'rozłączne wewnętrznie',pts:'0',tg:'0',w:'|O₁O₂| &lt; |r₁ − r₂|'},ws:{n:'współśrodkowe',pts:'0',tg:'0',w:'|O₁O₂| = 0 i r₁ ≠ r₂ (szczególny przypadek okręgów rozłącznych wewnętrznie)'},pok:{n:'pokrywające się',pts:'nieskończenie wiele',tg:'nieskończenie wiele',w:'|O₁O₂| = 0 i r₁ = r₂'}};
+ M.innerHTML=`<div class="card"><h1>Wzajemne położenie dwóch okręgów</h1><div class="mut">O położeniu decyduje porównanie odległości środków |O₁O₂| z sumą i różnicą promieni. Zmieniaj promienie i odległość albo wybierz przypadek.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div><div id="bar" style="margin-top:8px"></div></div><div class="card">${ctl('r1','r₁',0.5,6,0.25,S.r1,'ca')}${ctl('r2','r₂',0.5,6,0.25,S.r2,'cp')}${ctl('d','|O₁O₂|',0,12,0.25,S.d,'cq')}
+  <div class="chips" id="cs">${[['rz','rozłączne zewn.'],['sz','styczne zewn.'],['p','przecinające się'],['sw','styczne wewn.'],['rw','rozłączne wewn.'],['ws','współśrodkowe']].map(([k,v])=>`<button class="chip" data-c="${k}">${v}</button>`).join('')}</div><div id="info"></div></div></div>`;
+ function kind(){const{r1,r2,d}=S,e=1e-9,sum=r1+r2,dif=Math.abs(r1-r2);if(d<e)return r1===r2?'pok':'ws';if(d>sum+e)return 'rz';if(Math.abs(d-sum)<e)return 'sz';if(d>dif+e)return 'p';if(Math.abs(d-dif)<e)return 'sw';return 'rw'}
+ function draw(){const{r1,r2,d}=S,k=kind(),O1=[-d/2,0],O2=[d/2,0],sum=r1+r2,dif=Math.abs(r1-r2);let g='';
+  const circ=(o,r,c)=>`<circle cx="${P.X(o[0])}" cy="${P.Y(o[1])}" r="${r*P.u}" style="fill:${c};fill-opacity:.08;stroke:${c};stroke-width:3"/>`;
+  g+=circ(O1,r1,'var(--acc)')+circ(O2,r2,'var(--lv4)');
+  if(d>0)g+=P.seg(O1,O2,'dsh')+P.txt([0,-Math.max(r1,r2)],`|O₁O₂| = ${F(d)}`,0,26,'middle','style="fill:#b0761a;font-weight:700"');
+  const rad=(o,r,deg,c,l)=>{const p=[o[0]+r*Math.cos(deg*Math.PI/180),o[1]+r*Math.sin(deg*Math.PI/180)];return `<line x1="${P.X(o[0])}" y1="${P.Y(o[1])}" x2="${P.X(p[0])}" y2="${P.Y(p[1])}" style="stroke:${c};stroke-width:2"/>`+P.txt([(o[0]+p[0])/2,(o[1]+p[1])/2],l,deg>90?-6:6,-4,deg>90?'end':'start',`style="fill:${c};font-weight:700"`)};
+  g+=rad(O1,r1,125,'var(--acc)','r₁')+rad(O2,r2,55,'var(--lv4)','r₂');
+  if(k==='p'){const xx=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-xx*xx));[[O1[0]+xx,h],[O1[0]+xx,-h]].forEach(p=>g+=P.dot(p,'var(--ink)',5.5))}
+  if(k==='sz')g+=P.dot([O1[0]+r1,0],'var(--ink)',6);
+  if(k==='sw')g+=P.dot([r1>r2?O1[0]+r1:O1[0]-r1,0],'var(--ink)',6);
+  g+=P.dot(O1,'var(--acc)',4.5)+P.dot(O2,'var(--lv4)',4.5)+P.txt(O1,'O₁',-6,16,'end')+P.txt(O2,'O₂',6,16);
+  document.getElementById('pl').innerHTML=P.svg(g);
+  // pasek porównania: gdzie wypada |O₁O₂| względem |r₁ − r₂| i r₁ + r₂
+  const W=460,mx=Math.max(sum,d)*1.15+0.5,X=v=>14+v/mx*(W-28);let b=`<svg viewBox="0 0 ${W} 74" style="width:100%;display:block">`;
+  [[0,dif,'#efc3d6'],[dif,sum,'#cfe6ea'],[sum,mx,'#f6d58b']].forEach(([a,c,col])=>{if(c>a)b+=`<rect x="${X(a)}" y="22" width="${X(c)-X(a)}" height="16" style="fill:${col}"/>`});
+  b+=`<line x1="${X(0)}" y1="30" x2="${X(mx)}" y2="30" style="stroke:var(--ink);stroke-width:1"/>`;
+  [[dif,'|r₁ − r₂| = '+F(dif)],[sum,'r₁ + r₂ = '+F(sum)]].forEach(([v,t],i)=>{b+=`<line x1="${X(v)}" y1="18" x2="${X(v)}" y2="42" style="stroke:var(--ink);stroke-width:2"/><text class="tk" x="${X(v)}" y="${i?12:56}" text-anchor="middle">${t}</text>`});
+  b+=`<path d="M${X(d)} 46 l-7 12 h14z" style="fill:#b0761a"/><text class="tk" x="${X(d)}" y="70" text-anchor="middle" style="fill:#b0761a;font-weight:700">|O₁O₂|</text>`;
+  b+=`<text class="tk" x="${X(dif/2)}" y="34" text-anchor="middle" style="font-size:9px">${dif>mx*.12?'wewn.':''}</text><text class="tk" x="${X((dif+sum)/2)}" y="34" text-anchor="middle" style="font-size:9px">przecinają się</text><text class="tk" x="${X((sum+mx)/2)}" y="34" text-anchor="middle" style="font-size:9px">rozłączne zewn.</text></svg>`;
+  document.getElementById('bar').innerHTML=b;
+  const I=INFO[k];document.querySelectorAll('#cs .chip').forEach(c=>c.classList.toggle('on',c.dataset.c===k||(k==='pok'&&false)));
+  document.getElementById('info').innerHTML=`<div class="okm" style="font-size:1.1em">Okręgi <b>${I.n}</b></div>
+  <ul class="props"><li>Warunek: <b>${I.w}</b></li><li>|O₁O₂| = ${F(d)}, r₁ + r₂ = ${F(sum)}, |r₁ − r₂| = ${F(dif)}</li><li>Punkty wspólne: <b>${I.pts}</b> · wspólne styczne: <b>${I.tg}</b></li></ul>
+  <div class="note">Na maturze okręgi są zwykle dane równaniami. Odczytaj środki i promienie z postaci (x − a)² + (y − b)² = r², oblicz |O₁O₂| = √((a₂ − a₁)² + (b₂ − b₁)²) i porównaj z r₁ + r₂ oraz |r₁ − r₂|.</div>`}
+ bindCtl(M,S,draw);
+ document.querySelectorAll('#cs .chip').forEach(c=>c.onclick=()=>{const k=c.dataset.c;let{r1,r2}=S;
+  if((k==='sw'||k==='rw'||k==='ws')&&Math.abs(r1-r2)<1){r2=Math.max(0.5,r1-2);if(Math.abs(r1-r2)<1){r1=r2+2}}
+  const sum=r1+r2,dif=Math.abs(r1-r2),q=v=>Math.round(v*4)/4;
+  const d={rz:Math.min(12,sum+2),sz:sum,p:q((dif+sum)/2),sw:dif,rw:q(dif/2),ws:0}[k];
+  if(k==='rz'&&sum+2>12){r1=Math.min(r1,4);r2=Math.min(r2,4)}
+  setCtl('r1',r1,S);setCtl('r2',r2,S);setCtl('d',k==='rz'?Math.min(12,r1+r2+2):k==='sz'?r1+r2:d,S);draw()});
+ draw()}
+
+// =================== SYMETRIE ===================
+const SYM={ox:{n:'osiowa względem osi Ox',f:(x,y)=>[x,-y],r:'(x, y) → (x, −y)'},oy:{n:'osiowa względem osi Oy',f:(x,y)=>[-x,y],r:'(x, y) → (−x, y)'},yx:{n:'osiowa względem prostej y = x',f:(x,y)=>[y,x],r:'(x, y) → (y, x)'},
+ o:{n:'środkowa względem początku układu O',f:(x,y)=>[-x,-y],r:'(x, y) → (−x, −y)'},s:{n:'środkowa względem punktu S = (a, b)',f:null,r:'(x, y) → (2a − x, 2b − y)'}};
+const SFUN={sq:{t:'√x',f:x=>x<0?NaN:Math.sqrt(x),ox:'−√x',oy:'√(−x)',o:'−√(−x)'},ex:{t:'2ˣ',f:x=>2**x,ox:'−2ˣ',oy:'2⁻ˣ = (½)ˣ',o:'−2⁻ˣ'},kw:{t:'(x − 2)² − 1',f:x=>(x-2)**2-1,ox:'−(x − 2)² + 1',oy:'(x + 2)² − 1',o:'−(x + 2)² + 1'}};
+function tSymetrie(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={mode:'fig',t:'oy',a:1,b:1,v:[[1,1],[5,2],[2,5]],sel:0,fn:'sq'};
+ M.innerHTML=`<div class="card"><h1>Symetria osiowa i środkowa</h1><div class="mut">Wybierz rodzaj symetrii. W trybie „Figura” kliknij płaszczyznę, aby przenieść zaznaczony wierzchołek trójkąta.</div>
+  <div class="chips" id="md"><button class="chip" data-m="fig">Figura</button><button class="chip" data-m="wyk">Wykres funkcji</button></div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" id="ty"></div><div id="ctl"></div><div id="info"></div></div></div>`;
+ const img=(x,y)=>S.t==='s'?[2*S.a-x,2*S.b-y]:SYM[S.t].f(x,y);
+ function draw(){if(S.mode==='wyk'&&!['ox','oy','o'].includes(S.t))S.t='oy';let g='';const L=['A','B','C'];
+  document.getElementById('ty').innerHTML=Object.entries(SYM).filter(([k])=>S.mode==='fig'||['ox','oy','o'].includes(k)).map(([k,o])=>`<button class="chip ${S.t===k?'on':''}" data-t="${k}">${{ox:'oś Ox',oy:'oś Oy',yx:'prosta y = x',o:'punkt O',s:'punkt S'}[k]}</button>`).join('');
+  document.querySelectorAll('#md .chip').forEach(c=>c.classList.toggle('on',c.dataset.m===S.mode));
+  // oś albo środek symetrii
+  const AX='style="stroke:var(--lv4);stroke-width:3;stroke-dasharray:9 6;opacity:.85"';
+  if(S.t==='ox')g+=P.seg([P.x0,0],[P.x1,0],'',AX);if(S.t==='oy')g+=P.seg([0,P.y0],[0,P.y1],'',AX);if(S.t==='yx')g+=P.seg([P.x0,P.y0],[P.x1,P.y1],'',AX)+P.txt([6.2,6.2],'y = x',8,10,'start','style="fill:var(--lv4)"');
+  const ctr=S.t==='o'?[0,0]:S.t==='s'?[S.a,S.b]:null;
+  if(S.mode==='fig'){const V=S.v,W_=V.map(p=>img(...p)),pts=a=>a.map(p=>P.X(p[0])+','+P.Y(p[1])).join(' ');
+   V.forEach((p,i)=>g+=P.seg(p,W_[i],'dsh'));
+   g+=`<polygon points="${pts(V)}" style="fill:var(--acc);fill-opacity:.18;stroke:var(--acc);stroke-width:2.5"/><polygon points="${pts(W_)}" style="fill:var(--lv4);fill-opacity:.15;stroke:var(--lv4);stroke-width:2.5"/>`;
+   V.forEach((p,i)=>g+=P.dot(p,'var(--acc)',i===S.sel?7:5)+P.txt(p,L[i],8,-8));W_.forEach((p,i)=>g+=P.dot(p,'var(--lv4)',5)+P.txt(p,L[i]+'′',8,-8,'start','style="fill:var(--lv4)"'));
+   if(ctr)g+=P.dot(ctr,'#b0761a',6)+P.txt(ctr,S.t==='o'?'O':'S',-8,18,'end','style="fill:#b0761a;font-weight:700"')}
+  else{const o=SFUN[S.fn],h={ox:x=>-o.f(x),oy:x=>o.f(-x),o:x=>-o.f(-x)}[S.t];g+=P.fn(o.f,'c1')+P.fn(h,'c2');if(ctr)g+=P.dot(ctr,'#b0761a',6)}
+  document.getElementById('pl').innerHTML=P.svg(g);const sv=document.querySelector('#pl svg');
+  sv.onclick=e=>{if(S.mode!=='fig')return;const p=svgPoint(sv,e,P).map(Math.round);if(!P.inside(p))return;S.v[S.sel]=p;draw()};
+  let c='';if(S.mode==='fig')c+=`<div class="chips">Przenoszony wierzchołek: ${L.map((l,i)=>`<button class="chip ${S.sel===i?'on':''}" data-v="${i}">${l}</button>`).join('')}</div>`;
+  if(S.t==='s'&&S.mode==='fig')c+=ctl('a','a',-5,5,0.5,S.a,'cq')+ctl('b','b',-5,5,0.5,S.b,'cq');
+  if(S.mode==='wyk')c+=`<div class="chips">${Object.entries(SFUN).map(([k,o])=>`<button class="chip ${S.fn===k?'on':''}" data-f="${k}">f(x) = ${o.t}</button>`).join('')}</div>`;
+  const ce=document.getElementById('ctl');ce.innerHTML=c;bindCtl(ce,S,draw);
+  ce.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.v;draw()});ce.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;draw()});
+  document.querySelectorAll('#ty .chip').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;draw()});
+  const sy=SYM[S.t];let h=`<div class="fx" style="font-size:1.1em">Symetria ${sy.n}</div>`;
+  if(S.mode==='fig'){const V=S.v,W_=V.map(p=>img(...p)),ori=a=>Math.sign((a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[1][1]-a[0][1])*(a[2][0]-a[0][0]));
+   const oname=s=>s>0?'przeciwnie do ruchu wskazówek zegara':s<0?'zgodnie z ruchem wskazówek zegara':'(punkty współliniowe)';
+   h+=`<div class="note"><b>Reguła:</b> ${S.t==='s'?`(x, y) → (2·${F(S.a)} − x, 2·${F(S.b)} − y)`:sy.r}</div>
+   <ul class="props">${V.map((p,i)=>`<li>${L[i]} = (${F(p[0])}, ${F(p[1])}) → <b class="cp">${L[i]}′ = (${F(W_[i][0])}, ${F(W_[i][1])})</b></li>`).join('')}
+   <li>${ctr?`${S.t==='o'?'O':'S'} jest środkiem każdego odcinka AA′, BB′, CC′.`:'Oś symetrii jest symetralną każdego odcinka AA′, BB′, CC′.'}</li>
+   <li>Obieg ABC: ${oname(ori(V))}; obieg A′B′C′: ${oname(ori(W_))}. ${ctr?'Symetria środkowa <b>zachowuje</b> orientację (to obrót o 180°).':'Symetria osiowa <b>odwraca</b> orientację – jak odbicie w lustrze.'}</li></ul>`}
+  else{const o=SFUN[S.fn];h+=`<div class="fx">f(x) = ${o.t} &nbsp;→&nbsp; <b class="cp">g(x) = ${o[S.t]}</b></div>
+   <div class="note">${{ox:'Względem osi Ox: y = −f(x) – zmieniamy znak wartości.',oy:'Względem osi Oy: y = f(−x) – zmieniamy znak argumentu.',o:'Względem punktu O: y = −f(−x) – zmieniamy oba znaki.'}[S.t]}</div>
+   <p class="mut">Przykład: punkt (1, f(1)) wykresu f przechodzi na ${{ox:'(1, −f(1))',oy:'(−1, f(1))',o:'(−1, −f(1))'}[S.t]}.</p>`}
+  document.getElementById('info').innerHTML=h}
+ document.querySelectorAll('#md .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw()});
+ draw()}
+
+// =================== RÓWNANIE OKRĘGU ===================
+function tOkrag(){const P=plane({x0:-9,x1:9,y0:-9,y1:9,W:480});const S={a:2,b:-1,r:3,pt:null};
+ M.innerHTML=`<div class="card"><h1>Równanie okręgu</h1><div class="fx" style="margin:4px 0">(x − <b class="cp">a</b>)² + (y − <b class="cq">b</b>)² = <b class="ca">r</b>² &nbsp;– okrąg o środku S = (<b class="cp">a</b>, <b class="cq">b</b>) i promieniu <b class="ca">r</b></div><div class="mut">Kliknij płaszczyznę, aby sprawdzić położenie punktu względem okręgu.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('a','a',-6,6,0.5,S.a,'cp')}${ctl('b','b',-6,6,0.5,S.b,'cq')}${ctl('r','r',0.5,6,0.5,S.r,'ca')}<div id="info"></div>
+  <div class="note" style="margin-top:12px"><b>Z postaci ogólnej:</b> x² + y² + <input id="gA" size="3" value="-4"> x + <input id="gB" size="3" value="2"> y + <input id="gC" size="3" value="-4"> = 0 <button class="btn sec" id="gO" style="padding:4px 10px">Sprawdź</button><div id="gR" style="margin-top:6px"></div></div></div></div>`;
+ const sg=v=>v<0?'+ '+F(-v):'− '+F(v);
+ function draw(){const{a,b,r}=S;let g='';
+  g+=`<circle cx="${P.X(a)}" cy="${P.Y(b)}" r="${r*P.u}" style="fill:var(--acc);fill-opacity:.07;stroke:var(--acc);stroke-width:3.2"/>`;
+  g+=P.seg([a,0],[a,b],'dsh')+P.seg([0,b],[a,b],'dsh');
+  const q=[a+r*Math.cos(Math.PI/6),b+r*Math.sin(Math.PI/6)];g+=`<line x1="${P.X(a)}" y1="${P.Y(b)}" x2="${P.X(q[0])}" y2="${P.Y(q[1])}" style="stroke:var(--acc);stroke-width:2.4"/>`+P.txt([(a+q[0])/2,(b+q[1])/2],'r = '+F(r),0,-8,'middle','style="fill:var(--acc);font-weight:700"');
+  const ax=[];if(r*r-b*b>=0){const s=Math.sqrt(r*r-b*b);[a-s,a+s].filter((v,i,A)=>A.indexOf(v)===i).forEach(x=>ax.push([x,0]))}if(r*r-a*a>=0){const s=Math.sqrt(r*r-a*a);[b-s,b+s].filter((v,i,A)=>A.indexOf(v)===i).forEach(y=>ax.push([0,y]))}
+  ax.forEach(p=>g+=P.dot(p,'var(--ink)',4,true));
+  g+=P.dot([a,b],'var(--lv4)',6)+P.txt([a,b],`S = (${F(a)}, ${F(b)})`,-8,18,'end','style="fill:var(--lv4);font-weight:700"');
+  let pi='';if(S.pt){const[x,y]=S.pt,v=(x-a)**2+(y-b)**2,dd=Math.sqrt(v),pos=Math.abs(v-r*r)<1e-9?'leży <b>na okręgu</b>':v<r*r?'leży <b>wewnątrz</b> okręgu':'leży <b>na zewnątrz</b> okręgu';
+   g+=P.seg([a,b],S.pt,'dsh')+P.dot(S.pt,'#b0761a',6)+P.txt(S.pt,`P = (${F(x)}, ${F(y)})`,8,-8,'start','style="fill:#b0761a;font-weight:700"');
+   pi=`<div class="${Math.abs(v-r*r)<1e-9?'okm':'note'}">Punkt P = (${F(x)}, ${F(y)}) ${pos}: (${F(x)} ${sg(a)})² + (${F(y)} ${sg(b)})² = ${F(v)} ${Math.abs(v-r*r)<1e-9?'=':v<r*r?'&lt;':'&gt;'} r² = ${F(r*r)}; |SP| ≈ ${F(Math.round(dd*100)/100)}.</div>`}
+  document.getElementById('pl').innerHTML=P.svg(g);const sv=document.querySelector('#pl svg');sv.style.cursor='crosshair';
+  sv.onclick=e=>{const p=svgPoint(sv,e,P).map(v=>Math.round(v*2)/2);if(!P.inside(p))return;S.pt=p;draw()};
+  const xa=a?`(x ${sg(a)})²`:'x²',yb=b?`(y ${sg(b)})²`:'y²',c=a*a+b*b-r*r;
+  let gen='x² + y²';if(a)gen+=` ${-2*a<0?'−':'+'} ${F(Math.abs(2*a))}x`;if(b)gen+=` ${-2*b<0?'−':'+'} ${F(Math.abs(2*b))}y`;if(c)gen+=` ${c<0?'−':'+'} ${F(Math.abs(c))}`;gen+=' = 0';
+  document.getElementById('info').innerHTML=`<div class="fx">${xa.replace(/^\(x (.) (.+?)\)²$/,(m,s1,v)=>`(x ${s1} <b class="cp">${v}</b>)²`)} + ${yb.replace(/^\(y (.) (.+?)\)²$/,(m,s1,v)=>`(y ${s1} <b class="cq">${v}</b>)²`)} = <b class="ca">${F(r*r)}</b></div>
+  <div class="mut" style="margin:-6px 0 8px">postać ogólna: ${gen}</div>
+  <ul class="props"><li>Środek S = (${F(a)}, ${F(b)}), promień r = ${F(r)}, więc po prawej stronie stoi r² = ${F(r*r)}.</li>
+   <li>Punkty wspólne z osiami: ${ax.length?ax.map(p=>`(${F(Math.round(p[0]*100)/100)}, ${F(Math.round(p[1]*100)/100)})`).join(', '):'brak'}${ax.some(p=>Math.abs(p[0]*100-Math.round(p[0]*100))>1e-6||Math.abs(p[1]*100-Math.round(p[1]*100))>1e-6)?' (w przybliżeniu)':''}.</li></ul>
+  ${a<0||b<0?`<div class="note warn"><b>Uwaga na znaki:</b> współrzędna ujemna daje plus we wzorze, np. ${a<0?`a = ${F(a)} → (x + ${F(-a)})²`:`b = ${F(b)} → (y + ${F(-b)})²`}.</div>`:''}${pi}`}
+ bindCtl(M,S,draw);
+ document.getElementById('gO').onclick=()=>{const A=+document.getElementById('gA').value.replace(',','.').replace('−','-'),B=+document.getElementById('gB').value.replace(',','.').replace('−','-'),Cc=+document.getElementById('gC').value.replace(',','.').replace('−','-');
+  if([A,B,Cc].some(isNaN))return;const a=-A/2,b=-B/2,r2=a*a+b*b-Cc,o=document.getElementById('gR');
+  if(r2<=0){o.innerHTML=`<div class="nom">a² + b² − c = ${F(r2)} ${r2<0?'&lt; 0 – to równanie nie opisuje żadnego punktu.':'= 0 – to równanie opisuje jeden punkt ('+F(a)+', '+F(b)+'), a nie okrąg.'}</div>`;return}
+  const r=Math.sqrt(r2);o.innerHTML=`<div class="okm">a = −(${F(A)})/2 = ${F(a)}, b = −(${F(B)})/2 = ${F(b)}, r² = a² + b² − c = ${F(r2)}, r = ${Number.isInteger(Math.round(r*1e6)/1e6)?F(r):'√'+F(r2)+' ≈ '+F(Math.round(r*100)/100)}.</div>`;
+  if(Math.abs(a)<=6&&Math.abs(b)<=6&&r<=6&&Math.abs(a*2-Math.round(a*2))<1e-9&&Math.abs(b*2-Math.round(b*2))<1e-9&&Math.abs(r*2-Math.round(r*2))<1e-9){setCtl('a',a,S);setCtl('b',b,S);setCtl('r',r,S);draw()}};
+ draw()}
+
+// =================== DWUMIAN NEWTONA ===================
+function tNewton(){const S={n:3,sg:1,a:3,b:2};
+ M.innerHTML=`<div class="card"><h1>Dwumian Newtona</h1><div class="fx" style="margin:4px 0">(a + b)ⁿ = ${bnH('n',0)}aⁿ + ${bnH('n',1)}aⁿ⁻¹b + ${bnH('n',2)}aⁿ⁻²b² + … + ${bnH('n','n')}bⁿ</div><div class="mut">Współczynniki to wiersz n trójkąta Pascala. Wzory skróconego mnożenia to szczególne przypadki tego wzoru.</div></div>
+ <div class="lay"><div class="card">${ctl('n','n',0,8,1,S.n,'ca')}<div class="chips" id="wz">${[['2,1','(a + b)²'],['2,-1','(a − b)²'],['3,1','(a + b)³'],['3,-1','(a − b)³']].map(([k,v])=>`<button class="chip" data-w="${k}">${v}</button>`).join('')}<label class="chip"><input type="checkbox" id="mn"> minus: (a − b)ⁿ</label></div><div id="ex"></div><div id="row"></div></div>
+ <div><div class="card"><h2>(a + b)² na rysunku</h2>${ctl('ga','a',1,5,0.5,S.a,'ca')}${ctl('gb','b',1,5,0.5,S.b,'cp')}<div id="sq"></div></div>
+ <div class="card bio"><div class="em">IN</div><div><h2>Kim był Isaac Newton?</h2>
+  <p><b>Isaac Newton</b> <span class="wym" title="wymowa">[czyt. ájzak niútn]</span> <b>(1643–1727)</b> – angielski fizyk, matematyk, astronom i filozof przyrody, profesor w Cambridge, później prezes Towarzystwa Królewskiego i zarządca mennicy.</p>
+  <div class="tl"><span><b>ok. 1665</b> – uogólnił wzór dwumianowy na wykładniki ułamkowe i ujemne</span><span><b>1687</b> – <i>Matematyczne zasady filozofii przyrody</i>: trzy zasady dynamiki i prawo powszechnego ciążenia</span><span><b>rachunek różniczkowy</b> – stworzył go niezależnie od Leibniza <span class="wym">[czyt. lájbnica]</span></span><span><b>optyka</b> – rozszczepił światło białe w pryzmacie</span></div>
+  <p style="margin-top:10px">Słowo „filozofia” w tytule jego dzieła nie jest przypadkiem: fizykę nazywano wtedy filozofią przyrody. O sobie pisał, że widział dalej, bo „stał na ramionach olbrzymów”.</p>
+  <p class="mut">Anegdotę o jabłku, które naprowadziło go na prawo ciążenia, opowiadał sam Newton pod koniec życia – zapewne mocno ją upraszczając. Pochowano go w Opactwie Westminsterskim.</p></div></div></div></div>`;
+ const pw=(v,p)=>p===0?'':v+(p>1?sup(p):'');
+ function draw(){const{n,sg}=S,bb=sg<0?'(−b)':'b';
+  const term=k=>{const c=C(n,k),A=pw('a',n-k),B=pw('b',k),neg=sg<0&&k%2;return {neg,s:(c===1&&(A||B)?'':`<b class="ca">${c}</b>`)+A+B}};
+  const T=[...Array(n+1)].map((_,k)=>term(k));let ex=T.map((t,k)=>(k===0?(t.neg?'−':''):(t.neg?' − ':' + '))+t.s).join('');
+  const lhs=`(a ${sg<0?'−':'+'} b)${sup(n)}`;
+  let h=`<div class="fx">${lhs} = ${n===0?'1':ex}</div>`;
+  if(sg<0&&n>0)h+=`<div class="note">(a − b)${sup(n)} = (a + (−b))${sup(n)}: wyrazy z <b>nieparzystą</b> potęgą b zmieniają znak, bo (−b)¹ = −b, (−b)² = b², (−b)³ = −b³…</div>`;
+  if(n>=1&&n<=4)h+=`<div class="mut">Rozpisanie: ${[...Array(n+1)].map((_,k)=>`${bnH(n,k)}·${pw('a',n-k)||'1'}·${k?(sg<0?'(−b)'+(k>1?sup(k):''):pw('b',k)):'1'}`).join(' + ')}</div>`;
+  const known={'2,1':'To znany wzór skróconego mnożenia: kwadrat sumy.','2,-1':'To znany wzór skróconego mnożenia: kwadrat różnicy.','3,1':'To wzór na sześcian sumy.','3,-1':'To wzór na sześcian różnicy.'}[n+','+sg];
+  if(known)h+=`<div class="okm">${known} Współczynniki ${[...Array(n+1)].map((_,k)=>C(n,k)).join(', ')} to wiersz ${n} trójkąta Pascala.</div>`;
+  h+=`<div class="note warn">Wzór a² − b² = (a − b)(a + b) <b>nie jest</b> przypadkiem dwumianu Newtona – to iloczyn sumy i różnicy.</div>`;
+  document.getElementById('ex').innerHTML=h;
+  document.getElementById('row').innerHTML=`<p class="mut" style="margin:10px 0 4px">Trójkąt Pascala – wiersz ${n}:</p><div style="text-align:center;line-height:2">${[...Array(n+1)].map((_,i)=>`<div>${[...Array(i+1)].map((_,k)=>`<span style="display:inline-block;min-width:2.2em;border-radius:8px;${i===n?'background:var(--acc);color:#fff;font-weight:700':'color:var(--mut)'}">${C(i,k)}</span>`).join('')}</div>`).join('')}</div>
+   <p class="mut" style="margin-top:8px">Ciekawostka: dla a = 10, b = 1 dwumian daje 11${sup(Math.min(n,4))} = ${11**Math.min(n,4)} – cyfry to wiersz ${Math.min(n,4)} trójkąta (działa do n = 4, potem cyfry „przenoszą się”). Dla a = b = 1: suma wiersza = 2${sup(n)} = ${2**n}.</p>`;
+  document.querySelectorAll('#wz [data-w]').forEach(b=>b.classList.toggle('on',b.dataset.w===n+','+sg));document.getElementById('mn').checked=sg<0;
+  // kwadrat (a+b)²
+  const{a,b}=S,u=Math.min(46,260/(a+b)),A_=a*u,B_=b*u,o=12,tot=A_+B_;
+  document.getElementById('sq').innerHTML=`<svg viewBox="0 0 ${tot+o*2+30} ${tot+o*2+24}" style="width:100%;max-width:340px;display:block;margin:auto">
+   <rect x="${o}" y="${o}" width="${A_}" height="${A_}" style="fill:var(--acc);fill-opacity:.35;stroke:var(--ink)"/><rect x="${o+A_}" y="${o}" width="${B_}" height="${A_}" style="fill:#f6d58b;stroke:var(--ink)"/>
+   <rect x="${o}" y="${o+A_}" width="${A_}" height="${B_}" style="fill:#f6d58b;stroke:var(--ink)"/><rect x="${o+A_}" y="${o+A_}" width="${B_}" height="${B_}" style="fill:var(--lv4);fill-opacity:.35;stroke:var(--ink)"/>
+   <text class="lbl" x="${o+A_/2}" y="${o+A_/2+5}" text-anchor="middle">a²</text><text class="lbl" x="${o+A_+B_/2}" y="${o+A_/2+5}" text-anchor="middle">ab</text><text class="lbl" x="${o+A_/2}" y="${o+A_+B_/2+5}" text-anchor="middle">ab</text><text class="lbl" x="${o+A_+B_/2}" y="${o+A_+B_/2+5}" text-anchor="middle">b²</text>
+   <text class="tk" x="${o+A_/2}" y="${o+tot+16}" text-anchor="middle">a = ${F(a)}</text><text class="tk" x="${o+A_+B_/2}" y="${o+tot+16}" text-anchor="middle">b = ${F(b)}</text></svg>
+   <p style="text-align:center;margin:6px 0 0">(${F(a)} + ${F(b)})² = ${F(a*a)} + 2·${F(a*b)} + ${F(b*b)} = <b>${F((a+b)**2)}</b></p><p class="mut" style="text-align:center;margin:2px 0 0">Kwadrat o boku a + b składa się z kwadratów a² i b² oraz <b>dwóch</b> prostokątów ab – stąd 2ab.</p>`}
+ bindCtl(M,S,draw);
+ // suwaki rysunku nazywają się ga/gb – przepisujemy je na a/b
+ const sync=()=>{S.a=S.ga??S.a;S.b=S.gb??S.b};const old=draw;draw=()=>{sync();old()};
+ M.querySelectorAll('#ga,#gb').forEach(r=>{const f=r.oninput;r.oninput=()=>{f();sync();old()}});
+ document.querySelectorAll('#wz [data-w]').forEach(b=>b.onclick=()=>{const[n,sg]=b.dataset.w.split(',').map(Number);S.n=n;S.sg=sg;setCtl('n',n,S);old()});
+ document.getElementById('mn').onchange=e=>{S.sg=e.target.checked?-1:1;old()};
+ old()}
+
 // ---------- nawigacja ----------
-const VIEWS={pascal:tPascal,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor};
+const VIEWS={pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0)}
