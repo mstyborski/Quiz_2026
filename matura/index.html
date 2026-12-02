@@ -342,7 +342,7 @@ function vCwicz(){const prOK=LVL()==='PR',ark=ARKS.filter(a=>a.poziom==='PP'||pr
   M.querySelectorAll('[data-tp]').forEach(b=>b.onclick=()=>startTopic(b.dataset.tp));M.querySelectorAll('[data-wz]').forEach(a=>a.onclick=e=>{e.preventDefault();wzory({id:a.dataset.wz})})};
  q.oninput=draw;draw()}
 // ---------- tematy: wąskie zestawy zadań ----------
-function topicTasks(tp){const re=tp.k?new RegExp(tp.k,'i'):null;return MYT().filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))||(re&&re.test(t.tresc+' '+(t.wstep||''))))}
+function topicTasks(tp){return MYT().filter(t=>t.wym_szczegolowe.some(c=>tp.c.includes(c))||(t.tp||[]).includes(tp.id))}   // t.tp: tematy dopasowane po treści przy budowie bazy
 function topicList(v){const out=[];TOPICS.forEach(tp=>{const ids=topicTasks(tp).map(t=>t.id);if(!ids.length)return;if(v&&!(tp.n+' '+(tp.s||'')+' '+tp.c.map(c=>WYM[c]||'').join(' ')).toLowerCase().includes(v))return;out.push({id:tp.id,n:tp.n,ids})});
  if(v){Object.keys(WYM).forEach(c=>{if(!WYM[c].toLowerCase().includes(v)||out.some(o=>TOPICS.find(t=>t.id===o.id).c.includes(c)))return;const ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);if(ids.length)out.push({id:'w:'+c,n:c+' '+WYM[c].slice(0,60)+(WYM[c].length>60?'…':''),ids})})}return out}
 function startTopic(id){let ids,name;if(id.startsWith('w:')){const c=id.slice(2);ids=MYT().filter(t=>t.wym_szczegolowe.includes(c)).map(t=>t.id);name=c}else{const tp=TOPICS.find(t=>t.id===id);if(!tp)return go('cwicz');ids=topicTasks(tp).map(t=>t.id);name=tp.n}
@@ -393,9 +393,12 @@ function vUst_(){const s=S.settings;const themes=[['morze','Morski spokój','#1f
  document.getElementById('rst').onclick=()=>logout();}
 // ---------- sesja ----------
 let SES=null;
-function session(list,title){if(!list.length){go('start');return}SES={list,i:0,title,got:0,max:0,before:forecast().ready?forecast().pct:'–'};document.body.classList.toggle('focus',S.settings.focus);showTask()}
+function session(list,title){if(!list.length){go('start');return}
+ if(list.some(t=>!t._full)){loadingCard();need(list.map(t=>t.id)).then(()=>session(list,title)).catch(()=>loadErr(()=>session(list,title)));return}
+ SES={list,i:0,title,got:0,max:0,before:forecast().ready?forecast().pct:'–'};document.body.classList.toggle('focus',S.settings.focus);showTask()}
 function record(t,p,x={}){const a={p,d:today(),ts:Date.now(),dt:x.dt||null,h:x.h||0,diag:x.diag||null};(S.attempts[t.id]=S.attempts[t.id]||[]).push(a);push(Object.assign({k:'attempt',id:t.id,pkt:t.pkt},a));if(!S.days.includes(today()))S.days.push(today());SES.got+=p;SES.max+=t.pkt;save()}
 function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
+ if(!t._full){loadingCard();need([t.id]).then(showTask).catch(()=>loadErr(showTask));return}   // np. podobne zadanie z innego arkusza
  let h=`<div class="card"><div class="row" style="justify-content:space-between"><b>${SES.title}</b><span class="mut">${SES.i+1} / ${n}</span></div><div class="prog nofocus">${SES.list.map((_,i)=>`<i class="${i<SES.i?'d':''}"></i>`).join('')}</div></div>
  <div class="card" id="tc"><div class="row" style="justify-content:space-between"><b>Zadanie ${t.nr}${t.arkusz?' <span class="mut">· '+arkN(t.arkusz)+'</span>':''}${t.blizniak_od?' <span class="mut" title="Zadanie bliźniacze Q Matura (wzorowane na arkuszu CKE)">◇</span>':''} <span class="mut">(0–${t.pkt} pkt)</span></b><span>${t.wym_szczegolowe.map(w=>`<span class="tag" title="${WYM[w]||''}">${w}</span>`).join('')}</span></div>
  ${t.latwosc_cke!=null?`<div class="mut nofocus">Rozwiązało ${Math.round(t.latwosc_cke*100)}% maturzystów w 2026 r.</div>`:''}`;
@@ -416,7 +419,7 @@ function showTask(){const t=SES.list[SES.i];const n=SES.list.length;
  if(t.typ==='uzupelnij'||t.typ==='krotka')c.querySelector('.chk').onclick=()=>{if(c.dataset.done)return;c.dataset.done=1;let g=0,x='',dg=null;const used=new Set();t.luki.forEach((l,i)=>{const v=norm(c.querySelector(`input[data-i="${i}"]`).value);const ok=l.akceptowane.map(norm).includes(v)&&!(t.rozne&&used.has(v));used.add(v);if(ok)g++;x+=`<br>${i+1}. ${ok?'✓':'✗ poprawnie: <b>'+l.odpowiedz+'</b>'}`;const bl=t.bledy_luk&&t.bledy_luk[i+1];if(!ok&&bl&&bl[v]){dg=bl[v];x+=' – <span class="diag">prawdopodobny błąd:</span> '+mdi(dg)}});
   done(Math.min(g,t.pkt),`Wynik: ${Math.min(g,t.pkt)} / ${t.pkt} pkt`+x,dg)};
  if(t.typ==='otwarte'){c.querySelector('.sh').onclick=()=>c.querySelector('.sch').style.display='block';c.querySelectorAll('input[name=sc]').forEach(r=>r.onchange=()=>{if(c.dataset.done)return;c.dataset.done=1;const p=+r.value;done(p,`Samoocena: ${p} / ${t.pkt} pkt`+(t.odpowiedz?'<br>Wynik końcowy: '+mdi(t.odpowiedz):''),null)})}}
-function feel(t,p,diag){const A=document.getElementById('after');const CK=ADMIN?null:ciekFor(t);if(CK){(S.settings.cs=S.settings.cs||[]).push(CK.id);syncSettings()}const SIM=ADMIN?null:similar(t,new Set(SES.list.map(x=>x.id)));const st={f:p===t.pkt?'ok':'doubt',r:[],note:'',diag,ts:Date.now(),p,pkt:t.pkt};
+function feel(t,p,diag){const A=document.getElementById('after');const CK=ADMIN?null:ciekFor(t);if(CK){(S.settings.cs=S.settings.cs||[]).push(CK.id);syncSettings()}const SIM=ADMIN?null:similar(t,new Set(SES.list.map(x=>x.id)));if(SIM&&!SIM._full)need([SIM.id]).catch(()=>{});const st={f:p===t.pkt?'ok':'doubt',r:[],note:'',diag,ts:Date.now(),p,pkt:t.pkt};
  A.innerHTML=`<details><summary>Rozwiązanie</summary>${solHTML(t)}</details><div class="feel"><b>Jak się z tym czujesz?</b><div>${p===t.pkt?'<button class="chip" data-f="ok">✓ Rozumiem</button>':'<button class="chip" data-f="slip">'+gx('Rozumiem, ale pomyliłem się')+'</button>'}<button class="chip" data-f="doubt">Mam wątpliwość</button><button class="chip" data-f="talk">Chcę to omówić</button></div><div id="why" style="display:none;margin-top:8px"><div class="mut">Co dokładnie? (możesz zaznaczyć kilka)</div>${REASONS.map(([k,v])=>`<button class="chip" data-r="${k}">${gx(v)}</button>`).join('')}<div style="margin-top:8px"><input id="note" placeholder="Opcjonalnie: w którym miejscu? (np. „nie wiem, skąd 1/2”)" style="width:100%;box-sizing:border-box;padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit;background:var(--card);color:var(--ink)"></div></div></div>
  ${CK?`<details class="rada" style="border-left:5px solid var(--lv4)"><summary>🔭 <b>Ciekawostka:</b> ${CK.t}</summary><p style="margin:6px 0 0">${CK.x}</p></details>`:''}${SIM?`<div class="mut" style="margin-top:12px">${p===t.pkt?'Sprawdź się na podobnym zadaniu z innego arkusza:':'Poćwicz tę samą umiejętność na innym zadaniu:'}</div><button class="btn sec" id="sim" style="margin-top:6px">↻ ${lbl(SIM,1)}</button>`:''}<div class="row" style="margin-top:12px"><button class="btn" id="nx">${SES.i+1<SES.list.length?'Następne zadanie →':'Zakończ sesję'}</button><button class="btn sec" id="stop">Wystarczy na teraz</button></div>`;rend(A);
  A.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{if(b.dataset.f==='slip'&&!b.classList.contains('on')){slipSheet(r=>{if(!r){const dbt=A.querySelector('[data-f="doubt"]');if(dbt)dbt.click();return}A.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.f='slip';st.r=[r];document.getElementById('why').style.display='none'});return}if(b.dataset.f==='slip')return;A.querySelectorAll('[data-f]').forEach(x=>x.classList.remove('on'));b.classList.add('on');st.f=b.dataset.f;document.getElementById('why').style.display=st.f==='ok'?'none':'block'});
@@ -483,7 +486,9 @@ function signals(){const out=[];const L=[];TASKS.forEach(t=>(S.attempts[t.id]||[
  const so=S.skips.filter(x=>x.typ==='otwarte').length;if(S.skips.length>=2||S.early>=2)out.push({k:'av',ico:'🚧',n:'Unikanie',it:[`pominięte zadania: ${S.skips.length} (w tym otwarte: ${so})`,`sesje przerwane przed końcem: ${S.early}`],i:'Pomijanie, zwłaszcza zadań otwartych, i przerywanie sesji zwykle sygnalizuje lęk przed porażką lub przeciążenie – rzadziej lenistwo.',v:'Zmniejsz porcję (1 zadanie zamiast puli), zacznij od zadania, które uczeń na pewno rozwiąże; porozmawiaj o tym, co czuje przy zadaniach otwartych.'});
  return out}
 // ---------- panel nauczyciela ----------
-function vNaucz(){ensurePool();const fl=Object.entries(S.feel).filter(([,v])=>v.f!=='ok'&&v.f!=='slip'&&!v.done);const pd=poolDone();
+function vNaucz(){ensurePool();
+ {const ids=[...Object.keys(S.feel),...TASKS.filter(t=>{const a=lastScore(t.id);return a&&a.p<t.pkt}).map(t=>t.id)].filter(id=>byId[id]&&!byId[id]._full);if(ids.length){loadingCard('Wczytywanie zadań ucznia…');need(ids).then(vNaucz).catch(()=>loadErr(vNaucz));return}}
+ const fl=Object.entries(S.feel).filter(([,v])=>v.f!=='ok'&&v.f!=='slip'&&!v.done);const pd=poolDone();
  const byReq={};fl.forEach(([id,v])=>byId[id].wym_szczegolowe.forEach(c=>{(byReq[c]=byReq[c]||[]).push([id,v])}));
  const prio=v=>(v.f==='talk'?3:1)+(v.r.includes('koncepcja')?3:0)+(v.r.includes('start')?2:0)+(v.p<v.pkt?1:0);
  const reqs=Object.entries(byReq).sort((a,b)=>b[1].reduce((s,x)=>s+prio(x[1]),0)-a[1].reduce((s,x)=>s+prio(x[1]),0));
@@ -597,9 +602,22 @@ function start(st){const pend=queue();S=fromServer(st);
  pend.forEach(it=>{if(it.k==='attempt')(S.attempts[it.id]=S.attempts[it.id]||[]).push({p:it.p,d:it.d,ts:it.ts,dt:it.dt,h:it.h,diag:it.diag});else if(it.k==='feel')S.feel[it.id]=it;else if(it.k==='skip')S.skips.push(it);else if(it.k==='early')S.early++;else if(it.k==='pool')S.pool={ids:it.ids,lesson:it.lesson,since:it.d}});
  pend.filter(x=>x.k==='attempt').forEach(x=>{if(!S.days.includes(x.d))S.days.push(x.d)});
  save();applySettings();const tm=(location.hash.match(/^#temat=(.+)$/)||[])[1];if(tm){history.replaceState(null,'',location.pathname);go('cwicz');startTopic(decodeURIComponent(tm))}else go('start');flush()}
+// ---------- baza zadań: katalog (metadane wszystkich zadań) + arkusze pobierane na żądanie ----------
+// data/katalog.json jest mały i zawsze aktualny (no-cache); pełne treści zadań leżą w data/arkusze/<ID>.json
+// i są pobierane dopiero przy rozwiązywaniu (z kontrolą wersji po skrócie pliku). Budowa: matura/narzedzia/buduj.py.
+let KAT=null;const SHEETS={};
+function loadCatalog(){return fetch('data/katalog.json',{cache:'no-cache'}).then(r=>r.json()).then(k=>{KAT=k;
+  TASKS=k.zadania.map(r=>{const t={};k.kol.forEach((c,i)=>{if(r[i]!==null&&r[i]!==undefined)t[c]=r[i]});t.wym_ogolne=t.wym_ogolne||[];t.tp=t.tp||[];return t});
+  return fetch('data/content.json?v='+k.rdzen).then(r=>r.json())})}
+function loadSheet(a){if(!SHEETS[a])SHEETS[a]=fetch('data/arkusze/'+a+'.json?v='+((KAT&&KAT.pliki[a])||'1')).then(r=>{if(!r.ok)throw new Error('http '+r.status);return r.json()})
+  .then(j=>{j.tasks.forEach(x=>{const t=byId[x.id];if(t)Object.assign(t,x,{_full:1})})}).catch(e=>{delete SHEETS[a];throw e});return SHEETS[a]}
+// need(ids): wczytuje arkusze potrzebne do pokazania tych zadań (raz; potem z pamięci)
+function need(ids){const a=[...new Set(ids.map(id=>byId[id]&&!byId[id]._full?byId[id].arkusz:null).filter(Boolean))];return Promise.all(a.map(loadSheet))}
+function loadingCard(txt){M.innerHTML='<div class="card"><p class="mut">'+(txt||'Wczytywanie zadań…')+'</p></div>'}
+function loadErr(retry){M.innerHTML='<div class="card"><h2>Nie udało się wczytać zadań</h2><p class="mut">Sprawdź połączenie z internetem.</p><button class="btn" id="rt">Spróbuj ponownie</button></div>';document.getElementById('rt').onclick=retry}
 function boot(){let loc={};try{loc=JSON.parse(ls('set')||'{}')}catch(e){}S={settings:Object.assign({},SDEF,loc)};applySettings();S=null;
  fetch('data/wzory.json?v=1').then(r=>r.json()).then(w=>{WZ=w;if(view==='wzory')vWzory()}).catch(()=>{});
- fetch('data/content.json?v=9').then(r=>r.json()).then(c=>{TASKS=c.tasks;KB=c.kb;WYM=c.wym;HINTS=c.hints;QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];TOPICS=c.tematy||[];RADY=c.rady||[];CIEK=c.ciekawostki||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
+ loadCatalog().then(c=>{KB=c.kb;WYM=c.wym;HINTS=c.hints||{};QUOTES=c.quotes;METHODS=c.methods;FACTS=c.fakty||[];OMAT=c.omaturze||{};IDX=c.indeks||IDX;DRIVE=c.zrodla_dysk||'';ARKS=c.arkusze||[];TOPICS=c.tematy||[];RADY=c.rady||[];CIEK=c.ciekawostki||[];byId=Object.fromEntries(TASKS.map(t=>[t.id,t]));
   if(!SCRIPT_URL){M.innerHTML='<div class="card"><h2>Q Matura nie jest jeszcze podłączona</h2><p class="mut">Brak adresu serwera (SCRIPT_URL w pliku matura/index.html).</p></div>';return}
   if(location.hash==='#admin'){const p=ls('pin');ALOGIN=ls('login');if(p){ADMIN=p;adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;go('lista')}})}else adminLogin();return}
   if(!CODE){login();return}

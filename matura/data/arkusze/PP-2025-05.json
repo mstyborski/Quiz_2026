@@ -1,0 +1,2550 @@
+{
+ "arkusz": {
+  "id": "PP-2025-05",
+  "nazwa": "Matura PP, maj 2025",
+  "poziom": "PP",
+  "pkt": 50,
+  "kolejnosc": 2
+ },
+ "tasks": [
+  {
+   "id": "PP-2025-05-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.3",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\left(\\sqrt{32}-\\sqrt2\\right)^2$ jest równa",
+   "opcje": {
+    "A": "$16$",
+    "B": "$18$",
+    "C": "$30$",
+    "D": "$34$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "C": "Kwadrat różnicy liczony jak różnica kwadratów: $32-2$.",
+    "D": "Kwadrat różnicy liczony jak suma kwadratów: $32+2$."
+   },
+   "hint": [
+    "Uprość najpierw $\\sqrt{32}$.",
+    "$\\sqrt{32}=4\\sqrt2$, więc w nawiasie jest $3\\sqrt2$."
+   ],
+   "rozwiazanie": "$(4\\sqrt2-\\sqrt2)^2=(3\\sqrt2)^2=18$."
+  },
+  {
+   "id": "PP-2025-05-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\dfrac{5^{12}+5^{13}+5^{14}}{5^{12}}$ jest równa",
+   "opcje": {
+    "A": "$30$",
+    "B": "$31$",
+    "C": "$5^{12}$",
+    "D": "$5^{27}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięcie składnika $1$ (z $5^{12}:5^{12}$).",
+    "D": "Dodawanie wykładników przy dodawaniu potęg."
+   },
+   "hint": [
+    "Podziel każdy składnik licznika przez $5^{12}$.",
+    "$\\frac{5^{12}}{5^{12}}+\\frac{5^{13}}{5^{12}}+\\frac{5^{14}}{5^{12}}$."
+   ],
+   "rozwiazanie": "$1+5+25=31$."
+  },
+  {
+   "id": "PP-2025-05-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\log_3 108-2\\log_3 2$ jest równa",
+   "opcje": {
+    "A": "$3$",
+    "B": "$9$",
+    "C": "$\\log_3 104$",
+    "D": "$2\\log_3 54$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Podanie $27$ jako logarytmu zamiast wykładnika: $\\log_3 27=3$, nie $9$.",
+    "C": "Odejmowanie liczb pod logarytmem zamiast dzielenia: $108-4$.",
+    "D": "Błędne wyłączenie czynnika $2$ przed logarytm."
+   },
+   "hint": [
+    "$2\\log_3 2=\\log_3 4$.",
+    "Różnica logarytmów to logarytm ilorazu: $\\log_3\\frac{108}{4}$."
+   ],
+   "rozwiazanie": "$\\log_3 27=3$."
+  },
+  {
+   "id": "PP-2025-05-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 4",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "II.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ wartość wyrażenia $(3x+2)^2-(2x-3)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$5x^2-5$",
+    "B": "$5x^2+13$",
+    "C": "$5x^2+24x-5$",
+    "D": "$5x^2+24x-13$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Pominięcie podwojonych iloczynów we wzorach skróconego mnożenia.",
+    "D": "Błąd znaku przy odejmowaniu $9$ (zamiast $4-9$ policzone $-4-9$)."
+   },
+   "hint": [
+    "Rozwiń oba kwadraty wzorami skróconego mnożenia.",
+    "$(3x+2)^2=9x^2+12x+4$, $(2x-3)^2=4x^2-12x+9$."
+   ],
+   "rozwiazanie": "$9x^2+12x+4-4x^2+12x-9=5x^2+24x-5$."
+  },
+  {
+   "id": "PP-2025-05-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 5",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej nieparzystej liczby naturalnej $n$ liczba $3n^2+2n+7$ jest podzielna przez $4$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Zapisanie $n=2l+1$ i przekształcenie do postaci $4(3l^2+4l+3)$ (albo inne pełne rozumowanie, np. rozpatrzenie przypadków $n=4l+1$ i $n=4l+3$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie $n=2l+1$ i podstawienie: $3(4l^2+4l+1)+2(2l+1)+7$, bez doprowadzenia do końca; albo rozpatrzenie tylko jednego z przypadków."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy dla wybranych $n$ daje $0$ pkt."
+   ],
+   "hint": [
+    "Liczbę nieparzystą zapisz jako $2l+1$.",
+    "Podstaw $n=2l+1$ i uporządkuj: $12l^2+16l+12$."
+   ],
+   "rozwiazanie": "$3(2l+1)^2+2(2l+1)+7=12l^2+12l+3+4l+2+7=12l^2+16l+12=4(3l^2+4l+3)$."
+  },
+  {
+   "id": "PP-2025-05-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 6",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.3",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dana jest nierówność $$3-2(1-2x)\\ge 2x-17.$$ Na którym rysunku poprawnie zaznaczono na osi liczbowej zbiór wszystkich liczb rzeczywistych spełniających tę nierówność? Wybierz właściwą odpowiedź spośród podanych.",
+   "opcje": {
+    "A": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"8\" y=\"16\" width=\"214\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"222\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"222\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "B": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"222\" y=\"16\" width=\"38\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"222\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"222\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "C": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"8\" y=\"16\" width=\"22\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"30\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">−9</text><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"30\" y=\"16\" width=\"230\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"30\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"30\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">−9</text><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>"
+   },
+   "poprawna": "D",
+   "szerokie": 1,
+   "bledy": {
+    "C": "Odwrócony kierunek nierówności przy przenoszeniu wyrazów.",
+    "A": "Błąd przy opuszczaniu nawiasu: $-2(1-2x)=-2-4x$.",
+    "B": "Błąd przy opuszczaniu nawiasu i w znaku wyniku."
+   },
+   "hint": [
+    "Opuść nawias: $-2(1-2x)=-2+4x$.",
+    "$1+4x\\ge2x-17$."
+   ],
+   "rozwiazanie": "$1+4x\\ge2x-17\\Rightarrow 2x\\ge-18\\Rightarrow x\\ge-9$."
+  },
+  {
+   "id": "PP-2025-05-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 7",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRównanie $2x(x+3)(x^2+25)=0$ w zbiorze liczb rzeczywistych ma dokładnie",
+   "opcje": {
+    "A": "dwa rozwiązania: $(-3)$ oraz $0$.",
+    "B": "dwa rozwiązania: $(-3)$ oraz $2$.",
+    "C": "trzy rozwiązania: $(-5)$, $(-3)$ oraz $0$.",
+    "D": "cztery rozwiązania: $(-5)$, $(-3)$, $0$ oraz $5$."
+   },
+   "poprawna": "A",
+   "bledy": {
+    "D": "Potraktowanie $x^2+25$ jak $x^2-25$.",
+    "B": "Uznanie współczynnika $2$ za rozwiązanie."
+   },
+   "hint": [
+    "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
+    "Czy $x^2+25$ może być równe $0$?"
+   ],
+   "rozwiazanie": "$x=0$ lub $x=-3$; $x^2+25\\gt 0$ zawsze."
+  },
+  {
+   "id": "PP-2025-05-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 8",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "8",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x\ne-2$ i $x\ne0$ wartość wyrażenia $\\dfrac{x^2+x}{x^2+4x+4}\\cdot\\dfrac{x+2}{x}$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$\\frac{x+2}{4x+4}$",
+    "B": "$\\frac{x+1}{4x+5}$",
+    "C": "$\\frac{x+1}{x+2}$",
+    "D": "$\\frac{2x}{x+2}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "B": "„Skracanie” składników sumy zamiast czynników."
+   },
+   "hint": [
+    "Rozłóż liczniki i mianowniki na czynniki.",
+    "$x^2+x=x(x+1)$, $x^2+4x+4=(x+2)^2$."
+   ],
+   "rozwiazanie": "$\\frac{x(x+1)}{(x+2)^2}\\cdot\\frac{x+2}{x}=\\frac{x+1}{x+2}$."
+  },
+  {
+   "id": "PP-2025-05-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 9",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Zarząd firmy wydzielił z budżetu kwotę $1\\,200\\,000$ zł łącznie na projekty badawcze dla dwóch zespołów: A i B. W pierwszym półroczu oba zespoły wykorzystały łącznie $146\\,700$ zł – zespół A wykorzystał $13\\%$ przyznanych mu środków, a zespół B $11\\%$ przyznanych mu środków.\n\n**Oblicz kwotę przyznaną zespołowi A.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $735\\,000$ zł."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Układ równań, np. $x+y=1\\,200\\,000$ i $0{,}13x+0{,}11y=146\\,700$, albo równanie z jedną niewiadomą, np. $0{,}02x=14\\,700$."
+    }
+   ],
+   "odpowiedz": "$735\\,000$ zł",
+   "hint": [
+    "Oznacz kwotę zespołu A przez $x$; zespół B dostał $1\\,200\\,000-x$.",
+    "$0{,}13x+0{,}11(1\\,200\\,000-x)=146\\,700$."
+   ],
+   "rozwiazanie": "$0{,}02x+132\\,000=146\\,700\\Rightarrow x=735\\,000$ zł."
+  },
+  {
+   "id": "PP-2025-05-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 10",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Rozwiąż nierówność** $$3(2x^2+1)\\lt 11x.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $x\\in\\left(\\frac13,\\frac32\\right)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie pierwiastków trójmianu $6x^2-11x+3$: $\\frac13$ i $\\frac32$."
+    }
+   ],
+   "odpowiedz": "$x\\in\\left(\\frac13,\\frac32\\right)$",
+   "hint": [
+    "Przenieś wszystko na jedną stronę.",
+    "$6x^2-11x+3\\lt 0$, $\\Delta=121-72=49$."
+   ],
+   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp7}{12}$, czyli $\\frac13$ i $\\frac32$; parabola ramionami w górę, więc $x\\in\\left(\\frac13,\\frac32\\right)$."
+  },
+  {
+   "id": "PP-2025-05-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 11",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "11",
+   "typ": "uzupelnij",
+   "pkt": 4,
+   "tresc": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} x+5 & \\text{dla } x\\in[-4,-2]\\\\ 3 & \\text{dla } x\\in(-2,2]\\\\ -3x+9 & \\text{dla } x\\in(2,4)\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.\n\nUzupełnij zdania. Wpisz odpowiednie przedziały w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 308\" width=\"308\" height=\"308\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"284\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"284\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"284\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"284\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"284\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"284\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"284\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"284\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"284\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"284\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"284\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"284\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"258\" x2=\"284\" y2=\"258\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"154\" x2=\"298\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"154\" y1=\"294\" x2=\"154\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−5</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"128\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"149\" y=\"288\" text-anchor=\"end\" font-size=\"12\">−5</text><text x=\"149\" y=\"262\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"149\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"149\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"149\" y=\"184\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"149\" y=\"132\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"149\" y=\"106\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"149\" y=\"80\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"149\" y=\"54\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"149\" y=\"28\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"149\" y=\"169\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"296\" y=\"172\" font-style=\"italic\">x</text><text x=\"162\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"50,128 102,76 206,76 258,232\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"50\" cy=\"128\" r=\"4\" fill=\"currentColor\"/><circle cx=\"258\" cy=\"232\" r=\"4\" fill=\"white\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"31.799999999999997\" y=\"39.599999999999994\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Dziedziną funkcji $f$ jest przedział",
+     "odpowiedz": "[-4,4)",
+     "akceptowane": [
+      "[-4,4)"
+     ]
+    },
+    {
+     "etykieta": "2. Zbiorem wartości funkcji $f$ jest przedział",
+     "odpowiedz": "(-3,3]",
+     "akceptowane": [
+      "(-3,3]"
+     ]
+    },
+    {
+     "etykieta": "3. Zbiorem argumentów, dla których $f$ przyjmuje wartości dodatnie, jest przedział",
+     "odpowiedz": "[-4,3)",
+     "akceptowane": [
+      "[-4,3)"
+     ]
+    },
+    {
+     "etykieta": "4. Zbiorem wszystkich rozwiązań równania $f(x)=3$ jest przedział",
+     "odpowiedz": "[-2,2]",
+     "akceptowane": [
+      "[-2,2]"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne uzupełnienie czterech zdań."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Trzech zdań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jednego zdania."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "[-4,4]": "Domknięcie dziedziny w $4$ – puste kółko oznacza, że $4$ nie należy do dziedziny."
+    },
+    "2": {
+     "[-3,3]": "Domknięcie w $-3$ – wartość $-3$ nie jest przyjmowana.",
+     "[1,3]": "Pominięcie wartości z trzeciego kawałka funkcji."
+    },
+    "4": {
+     "(-2,2]": "Pominięcie $x=-2$: $f(-2)=-2+5=3$."
+    }
+   },
+   "hint": [
+    "Dziedzina i argumenty – oś $Ox$; wartości – oś $Oy$. Uważaj na puste kółka.",
+    "Sprawdź $f(-2)$ z pierwszego wzoru."
+   ],
+   "rozwiazanie": "Dziedzina $[-4,4)$; wartości: $[1,3]\\cup\\{3\\}\\cup(-3,3)=(-3,3]$; $f(x)\\gt 0$ dla $x\\in[-4,3)$; $f(x)=3$ dla $x\\in[-2,2]$."
+  },
+  {
+   "id": "PP-2025-05-12.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 12.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wyznacz wzór funkcji $f$ w postaci kanonicznej.** Zapisz obliczenia.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(3,6)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"55.2,223.7 57.4,216.7 59.6,209.8 61.8,203.0 64.0,196.4 66.2,189.9 68.5,183.5 70.7,177.2 72.9,171.1 75.1,165.1 77.3,159.2 79.5,153.5 81.7,147.8 83.9,142.3 86.1,136.9 88.3,131.7 90.6,126.6 92.8,121.6 95.0,116.7 97.2,111.9 99.4,107.3 101.6,102.8 103.8,98.4 106.0,94.1 108.2,90.0 110.5,86.0 112.7,82.1 114.9,78.4 117.1,74.8 119.3,71.3 121.5,67.9 123.7,64.6 125.9,61.5 128.1,58.5 130.3,55.6 132.6,52.9 134.8,50.2 137.0,47.7 139.2,45.4 141.4,43.1 143.6,41.0 145.8,39.0 148.0,37.1 150.2,35.4 152.4,33.7 154.7,32.2 156.9,30.9 159.1,29.6 161.3,28.5 163.5,27.5 165.7,26.6 167.9,25.9 170.1,25.3 172.3,24.8 174.5,24.4 176.8,24.1 179.0,24.0 181.2,24.0 183.4,24.1 185.6,24.4 187.8,24.8 190.0,25.3 192.2,25.9 194.4,26.7 196.6,27.5 198.9,28.6 201.1,29.7 203.3,30.9 205.5,32.3 207.7,33.8 209.9,35.5 212.1,37.2 214.3,39.1 216.5,41.1 218.7,43.2 221.0,45.5 223.2,47.9 225.4,50.4 227.6,53.0 229.8,55.8 232.0,58.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"195.6\" y=\"96.8\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $f(x)=-\\frac13(x-3)^2+6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie $f(x)=a(x-3)^2+6$ albo równania z niewiadomą $a$, np. $3=a(0-3)^2+6$, albo obliczenie $a=-\\frac13$."
+    }
+   ],
+   "odpowiedz": "$f(x)=-\\frac13(x-3)^2+6$",
+   "hint": [
+    "Znasz wierzchołek – zapisz postać kanoniczną.",
+    "$f(x)=a(x-3)^2+6$ i $f(0)=3$."
+   ],
+   "rozwiazanie": "$9a+6=3\\Rightarrow a=-\\frac13$."
+  },
+  {
+   "id": "PP-2025-05-12.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 12.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOsią symetrii wykresu funkcji $f$ jest prosta o równaniu",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(3,6)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"55.2,223.7 57.4,216.7 59.6,209.8 61.8,203.0 64.0,196.4 66.2,189.9 68.5,183.5 70.7,177.2 72.9,171.1 75.1,165.1 77.3,159.2 79.5,153.5 81.7,147.8 83.9,142.3 86.1,136.9 88.3,131.7 90.6,126.6 92.8,121.6 95.0,116.7 97.2,111.9 99.4,107.3 101.6,102.8 103.8,98.4 106.0,94.1 108.2,90.0 110.5,86.0 112.7,82.1 114.9,78.4 117.1,74.8 119.3,71.3 121.5,67.9 123.7,64.6 125.9,61.5 128.1,58.5 130.3,55.6 132.6,52.9 134.8,50.2 137.0,47.7 139.2,45.4 141.4,43.1 143.6,41.0 145.8,39.0 148.0,37.1 150.2,35.4 152.4,33.7 154.7,32.2 156.9,30.9 159.1,29.6 161.3,28.5 163.5,27.5 165.7,26.6 167.9,25.9 170.1,25.3 172.3,24.8 174.5,24.4 176.8,24.1 179.0,24.0 181.2,24.0 183.4,24.1 185.6,24.4 187.8,24.8 190.0,25.3 192.2,25.9 194.4,26.7 196.6,27.5 198.9,28.6 201.1,29.7 203.3,30.9 205.5,32.3 207.7,33.8 209.9,35.5 212.1,37.2 214.3,39.1 216.5,41.1 218.7,43.2 221.0,45.5 223.2,47.9 225.4,50.4 227.6,53.0 229.8,55.8 232.0,58.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"195.6\" y=\"96.8\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "opcje": {
+    "A": "$x=3$",
+    "B": "$x=-3$",
+    "C": "$y=6$",
+    "D": "$y=-6$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Pomylenie osi symetrii (pionowej) z prostą poziomą przez wierzchołek.",
+    "B": "Błąd znaku przy odczycie wierzchołka z postaci $(x-3)^2$."
+   },
+   "hint": [
+    "Oś symetrii paraboli przechodzi przez wierzchołek.",
+    "Jest pionowa: $x=p$."
+   ],
+   "rozwiazanie": "$x=3$."
+  },
+  {
+   "id": "PP-2025-05-12.3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 12.3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.12",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.3",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=f(x)-3$. Liczby $x_1$ oraz $x_2$ są różnymi miejscami zerowymi funkcji $g$.\n\nUzupełnij zdanie. Wpisz odpowiednią liczbę w wykropkowanym miejscu, aby zdanie było prawdziwe.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(3,6)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"55.2,223.7 57.4,216.7 59.6,209.8 61.8,203.0 64.0,196.4 66.2,189.9 68.5,183.5 70.7,177.2 72.9,171.1 75.1,165.1 77.3,159.2 79.5,153.5 81.7,147.8 83.9,142.3 86.1,136.9 88.3,131.7 90.6,126.6 92.8,121.6 95.0,116.7 97.2,111.9 99.4,107.3 101.6,102.8 103.8,98.4 106.0,94.1 108.2,90.0 110.5,86.0 112.7,82.1 114.9,78.4 117.1,74.8 119.3,71.3 121.5,67.9 123.7,64.6 125.9,61.5 128.1,58.5 130.3,55.6 132.6,52.9 134.8,50.2 137.0,47.7 139.2,45.4 141.4,43.1 143.6,41.0 145.8,39.0 148.0,37.1 150.2,35.4 152.4,33.7 154.7,32.2 156.9,30.9 159.1,29.6 161.3,28.5 163.5,27.5 165.7,26.6 167.9,25.9 170.1,25.3 172.3,24.8 174.5,24.4 176.8,24.1 179.0,24.0 181.2,24.0 183.4,24.1 185.6,24.4 187.8,24.8 190.0,25.3 192.2,25.9 194.4,26.7 196.6,27.5 198.9,28.6 201.1,29.7 203.3,30.9 205.5,32.3 207.7,33.8 209.9,35.5 212.1,37.2 214.3,39.1 216.5,41.1 218.7,43.2 221.0,45.5 223.2,47.9 225.4,50.4 227.6,53.0 229.8,55.8 232.0,58.7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"195.6\" y=\"96.8\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "Suma $x_1+x_2$ jest równa",
+     "odpowiedz": "6",
+     "akceptowane": [
+      "6"
+     ]
+    }
+   ],
+   "hint": [
+    "Miejsca zerowe $g$ to argumenty, dla których $f(x)=3$.",
+    "Są symetryczne względem osi $x=3$."
+   ],
+   "rozwiazanie": "$x_1=0$, $x_2=6$, suma $6$ (albo: $\\frac{x_1+x_2}{2}=3$)."
+  },
+  {
+   "id": "PP-2025-05-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 13",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.5",
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja liniowa $f$ jest określona wzorem $f(x)=(3-m)x-4$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $f$ nie ma miejsca zerowego dla $m$ równego",
+   "opcje": {
+    "A": "$(-3)$",
+    "B": "$0$",
+    "C": "$3$",
+    "D": "$4$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "D": "Szukanie $m$ z wyrazu wolnego zamiast z warunku $a=0$."
+   },
+   "hint": [
+    "Funkcja liniowa nie ma miejsca zerowego, gdy jest stała i różna od zera.",
+    "$3-m=0$."
+   ],
+   "rozwiazanie": "$m=3$: $f(x)=-4$ – brak miejsc zerowych."
+  },
+  {
+   "id": "PP-2025-05-14.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 14.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "14.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTrzeci wyraz ciągu $(a_n)$ jest równy",
+   "wstep": "Ciąg $(a_n)$ jest określony następująco: $$\\begin{cases} a_1=2\\\\ a_{n+1}=2a_n+1 \\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$",
+   "opcje": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$7$",
+    "D": "$11$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "B": "Podanie drugiego wyrazu zamiast trzeciego."
+   },
+   "hint": [
+    "Licz wyraz po wyrazie.",
+    "$a_2=2\\cdot2+1$."
+   ],
+   "rozwiazanie": "$a_2=5$, $a_3=11$."
+  },
+  {
+   "id": "PP-2025-05-14.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 14.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "14.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Ciąg $(a_n)$ jest określony następująco: $$\\begin{cases} a_1=2\\\\ a_{n+1}=2a_n+1 \\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$",
+   "stwierdzenia": [
+    "Ciąg $(a_n)$ jest arytmetyczny.",
+    "Ciąg $(a_n)$ jest geometryczny."
+   ],
+   "poprawna": "FF",
+   "hint": [
+    "Wypisz kilka wyrazów: $2,5,11,\\dots$",
+    "Porównaj różnice i ilorazy kolejnych wyrazów."
+   ],
+   "rozwiazanie": "Różnice $3,6$ – nie arytmetyczny; ilorazy $\\frac52,\\frac{11}{5}$ – nie geometryczny."
+  },
+  {
+   "id": "PP-2025-05-15",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 15",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wyznacz wartość $m$, dla której trzywyrazowy ciąg $(2m+11,\\ m^2+3,\\ 5-m)$ jest arytmetyczny i malejący.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie i uzasadnienie, że jedyną taką wartością jest $m=\\frac52$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie $m=-2$ i $m=\\frac52$ (ciąg arytmetyczny) albo równanie z niewiadomą $m$ i rozwiązanie jednej z nierówności monotoniczności, albo obliczenie $r=-\\frac{27}{4}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie równania, np. $\\frac{2m+11+5-m}{2}=m^2+3$, albo rozwiązanie jednej z nierówności, np. $2m+11\\gt m^2+3$."
+    }
+   ],
+   "odpowiedz": "$m=\\frac52$",
+   "hint": [
+    "W ciągu arytmetycznym środkowy wyraz jest średnią skrajnych.",
+    "$2(m^2+3)=(2m+11)+(5-m)$; potem sprawdź, czy ciąg maleje."
+   ],
+   "rozwiazanie": "$2m^2-m-10=0\\Rightarrow m=-2$ lub $m=\\frac52$. Dla $m=-2$: $(7,7,7)$ – stały; dla $m=\\frac52$: $(16;\\ 9{,}25;\\ 2{,}5)$ – malejący."
+  },
+  {
+   "id": "PP-2025-05-16",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 16",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest ciąg geometryczny $(a_n)$, w którym $a_1=27$ oraz $a_2=9$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCzwarty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$\\frac13$",
+    "B": "$1$",
+    "C": "$3$",
+    "D": "$729$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "C": "Podanie trzeciego wyrazu.",
+    "D": "Iloraz $3$ zamiast $\\frac13$."
+   },
+   "hint": [
+    "Iloraz $q=\\frac{a_2}{a_1}$.",
+    "$a_4=a_1q^3$."
+   ],
+   "rozwiazanie": "$q=\\frac13$, $a_4=27\\cdot\\frac1{27}=1$."
+  },
+  {
+   "id": "PP-2025-05-17",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 17",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry i spełnia warunek $\\sqrt3\\operatorname{tg}\\alpha=2\\sin\\alpha$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCosinus kąta $\\alpha$ jest równy",
+   "opcje": {
+    "A": "$\\frac12$",
+    "B": "$\\frac{\\sqrt2}{2}$",
+    "C": "$\\frac{\\sqrt3}{2}$",
+    "D": "$\\frac{\\sqrt3}{3}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Odwrócenie zależności: $\\cos\\alpha=\\frac{2}{\\sqrt3}\\cdot\\dots$ – pomylenie sinusa z cosinusem kąta $60^\\circ$/$30^\\circ$."
+   },
+   "hint": [
+    "Zapisz $\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
+    "Podziel obie strony przez $\\sin\\alpha\\ne0$."
+   ],
+   "rozwiazanie": "$\\frac{\\sqrt3}{\\cos\\alpha}=2\\Rightarrow\\cos\\alpha=\\frac{\\sqrt3}{2}$."
+  },
+  {
+   "id": "PP-2025-05-18.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 18.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "18.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTangens kąta $\\alpha$ jest równy",
+   "wstep": "Dany jest trójkąt prostokątny $ABC$, w którym bok $BC$ jest przeciwprostokątną, przyprostokątna $AB$ ma długość $6$, a środkowa $CD$ ma długość $5$. Oznaczmy kąt $ADC$ przez $\\alpha$, a kąt $ABC$ przez $\\beta$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 185\" width=\"380\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,160 340,160 40,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"30\" x2=\"190.0\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M58,160 A18,18 0 0 0 40,142\" fill=\"none\" stroke=\"#222\"/><circle cx=\"47\" cy=\"153\" r=\"1.8\" fill=\"#222\"/><path d=\"M190.0,160 L168.0,160 A22,22 0 0 1 173.4,145.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><path d=\"M340,160 L310,160 A30,30 0 0 1 312.5,148.1 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"34\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"346\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"40\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"198.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"160.0\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">α</text><text x=\"296\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">β</text><text x=\"150.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\">6</text><text x=\"125.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$\\frac23$",
+    "B": "$\\frac34$",
+    "C": "$\\frac45$",
+    "D": "$\\frac43$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "B": "Odwrócony iloraz przyprostokątnych.",
+    "C": "Sinus zamiast tangensa."
+   },
+   "hint": [
+    "$D$ to środek $AB$, więc $|AD|=3$.",
+    "Z trójkąta $ADC$: $|AC|^2=25-9$."
+   ],
+   "rozwiazanie": "$|AC|=4$, $\\operatorname{tg}\\alpha=\\frac{|AC|}{|AD|}=\\frac43$."
+  },
+  {
+   "id": "PP-2025-05-18.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 18.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "18.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSinus kąta $\\beta$ jest równy",
+   "wstep": "Dany jest trójkąt prostokątny $ABC$, w którym bok $BC$ jest przeciwprostokątną, przyprostokątna $AB$ ma długość $6$, a środkowa $CD$ ma długość $5$. Oznaczmy kąt $ADC$ przez $\\alpha$, a kąt $ABC$ przez $\\beta$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 185\" width=\"380\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,160 340,160 40,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"30\" x2=\"190.0\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M58,160 A18,18 0 0 0 40,142\" fill=\"none\" stroke=\"#222\"/><circle cx=\"47\" cy=\"153\" r=\"1.8\" fill=\"#222\"/><path d=\"M190.0,160 L168.0,160 A22,22 0 0 1 173.4,145.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><path d=\"M340,160 L310,160 A30,30 0 0 1 312.5,148.1 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"34\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"346\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"40\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"198.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"160.0\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">α</text><text x=\"296\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">β</text><text x=\"150.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\">6</text><text x=\"125.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$\\frac{2}{\\sqrt{13}}$",
+    "B": "$\\frac{3}{\\sqrt{13}}$",
+    "C": "$\\frac{5}{2\\sqrt{13}}$",
+    "D": "$\\frac45$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Cosinus kąta $\\beta$ zamiast sinusa.",
+    "D": "Użycie trójkąta $ADC$ zamiast $ABC$."
+   },
+   "hint": [
+    "Potrzebujesz przeciwprostokątnej $BC$.",
+    "$|BC|^2=6^2+4^2$."
+   ],
+   "rozwiazanie": "$|BC|=2\\sqrt{13}$, $\\sin\\beta=\\frac{4}{2\\sqrt{13}}=\\frac{2}{\\sqrt{13}}$."
+  },
+  {
+   "id": "PP-2025-05-19",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 19",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkty $A$, $B$ oraz $C$ leżą na okręgu o środku $O$. Miara kąta $BCA$ jest równa $50^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta ostrego $ABO$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 290\" width=\"340\" height=\"290\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"170\" cy=\"150\" r=\"115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M160.0,35.4 L145.0,61.4 A30,30 0 0 1 167.7,64.4 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\"/><path d=\"M218.6,254.2 L206.8,228.8 A28,28 0 0 1 192.3,244.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"0.8\"/><polygon points=\"65.8,198.6 218.6,254.2 160.0,35.4\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><polyline points=\"65.8,198.6 170.0,150.0 218.6,254.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"150\" r=\"2.5\" fill=\"#222\"/><text x=\"159.9770895840193\" y=\"27.437609719449256\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"53.77460449078525\" y=\"204.60110010018042\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"226.60110010018045\" y=\"268.22539550921476\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"172\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">O</text><text x=\"161.9770895840193\" y=\"77.43760971944926\" text-anchor=\"middle\" font-size=\"13\">50°</text></svg>",
+   "opcje": {
+    "A": "$20^\\circ$",
+    "B": "$35^\\circ$",
+    "C": "$40^\\circ$",
+    "D": "$50^\\circ$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "D": "Utożsamienie kąta $ABO$ z kątem wpisanym $BCA$.",
+    "A": "Pominięcie podwojenia kąta wpisanego."
+   },
+   "hint": [
+    "Kąt $AOB$ jest środkowy, oparty na tym samym łuku co $BCA$.",
+    "Trójkąt $AOB$ jest równoramienny."
+   ],
+   "rozwiazanie": "$|\\angle AOB|=100^\\circ$, więc $|\\angle ABO|=\\frac{180^\\circ-100^\\circ}{2}=40^\\circ$."
+  },
+  {
+   "id": "PP-2025-05-20",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 20",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W trójkącie równoramiennym $ABC$: $|AC|=|BC|=4$ i $|AB|=3$. Na boku $BC$ wybrano taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOdcinek $BD$ ma długość",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 223 215\" width=\"223\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"60.0,190 173.3,190 116.6,50.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"190\" x2=\"141.4\" y2=\"111.2\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"52\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"181.26557689382466\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"116.63278844691233\" y=\"42.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"151.40963339243646\" y=\"111.25\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"78.31639422345617\" y=\"120.0\" text-anchor=\"middle\" font-size=\"15\">4</text><text x=\"116.63278844691233\" y=\"206\" text-anchor=\"middle\" font-size=\"15\">3</text></svg>",
+   "opcje": {
+    "A": "$2$",
+    "B": "$2{,}25$",
+    "C": "$2{,}5$",
+    "D": "$3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Uznanie trójkąta $BDA$ za przystający, a nie podobny.",
+    "A": "Błędne przyporządkowanie boków w proporcji."
+   },
+   "hint": [
+    "Ustal, które boki sobie odpowiadają: $A\\to B$, $B\\to D$, $C\\to A$.",
+    "$\\frac{|BD|}{|AB|}=\\frac{|AB|}{|AC|}$."
+   ],
+   "rozwiazanie": "$|BD|=\\frac{|AB|^2}{|AC|}=\\frac94=2{,}25$."
+  },
+  {
+   "id": "PP-2025-05-21",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 21",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "21",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest trójkąt $ABC$, w którym $|AB|=11$, $|BC|=12$ oraz $|\\angle ABC|=60^\\circ$ (zobacz rysunek).\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 223 195\" width=\"223\" height=\"195\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30.0,170 183.5,170 99.8,25.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><path d=\"M157.5,170 A26,26 0 0 1 170.5,147.5\" fill=\"none\" stroke=\"#222\"/><text x=\"24.0\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"189.47894655957552\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"99.76315752707977\" y=\"17.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"106.73947327978776\" y=\"186\" text-anchor=\"middle\" font-size=\"15\">11</text><text x=\"153.62105204332764\" y=\"97.5\" text-anchor=\"middle\" font-size=\"15\">12</text><text x=\"143.47894655957552\" y=\"162\" text-anchor=\"middle\" font-size=\"12\">60°</text></svg>",
+   "stwierdzenia": [
+    "Trójkąt $ABC$ jest równoramienny.",
+    "Pole trójkąta $ABC$ jest równe $33\\sqrt3$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "Z twierdzenia cosinusów $|AC|=\\sqrt{133}$ – różne od $11$ i $12$."
+   },
+   "hint": [
+    "Trzeci bok – twierdzenie cosinusów.",
+    "Pole: $\\frac12\\cdot11\\cdot12\\cdot\\sin60^\\circ$."
+   ],
+   "rozwiazanie": "$|AC|^2=121+144-132=133$; $P=33\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-05-22",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 22",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "22",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest kwadrat $ABCD$, w którym $A=(4,-1)$. Przekątne kwadratu przecinają się w punkcie $S=(1,3)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrzekątna kwadratu $ABCD$ ma długość",
+   "opcje": {
+    "A": "$5$",
+    "B": "$7$",
+    "C": "$10$",
+    "D": "$14$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Podanie połowy przekątnej $|AS|$."
+   },
+   "hint": [
+    "$S$ to środek przekątnej.",
+    "Policz $|AS|$ i pomnóż przez $2$."
+   ],
+   "rozwiazanie": "$|AS|=\\sqrt{9+16}=5$, przekątna $10$."
+  },
+  {
+   "id": "PP-2025-05-23",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 23",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "23",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Proste $k:\\ y=(m-2)x+5$ oraz $l:\\ y=-4x+(m+3)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProste $k$ oraz $l$ są równoległe, gdy liczba $m$ jest równa",
+   "opcje": {
+    "A": "$(-4)$",
+    "B": "$(-2)$",
+    "C": "$2$",
+    "D": "$5$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Porównanie wyrazów wolnych zamiast współczynników kierunkowych."
+   },
+   "hint": [
+    "Równoległe ⇔ równe współczynniki kierunkowe.",
+    "$m-2=-4$."
+   ],
+   "rozwiazanie": "$m=-2$ (wtedy $k:\\ y=-4x+5$, $l:\\ y=-4x+1$ – różne proste)."
+  },
+  {
+   "id": "PP-2025-05-24",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 24",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "24",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkt $P=(0,0)$ leży na okręgu $\\mathcal O$ o środku $S=(2,4)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOkrąg $\\mathcal O$ jest określony równaniem",
+   "opcje": {
+    "A": "$(x-2)^2+(y-4)^2=2\\sqrt5$",
+    "B": "$(x-2)^2+(y-4)^2=20$",
+    "C": "$(x+2)^2+(y+4)^2=2\\sqrt5$",
+    "D": "$(x+2)^2+(y+4)^2=20$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Promień zamiast jego kwadratu po prawej stronie.",
+    "D": "Błędne znaki współrzędnych środka."
+   },
+   "hint": [
+    "Promień to $|SP|$.",
+    "Po prawej stronie równania stoi $r^2$."
+   ],
+   "rozwiazanie": "$r^2=4+16=20$."
+  },
+  {
+   "id": "PP-2025-05-25",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 25",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "25",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Tworząca stożka ma długość $8$. Kąt rozwarcia tego stożka ma miarę $120^\\circ$.\n\n**Oblicz objętość tego stożka.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik $V=64\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $r=4\\sqrt3$ oraz $H=4$ (albo $r^2=48$ i $H=4$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $r=4\\sqrt3$ albo $H=4$, albo $r^2=48$."
+    }
+   ],
+   "odpowiedz": "$V=64\\pi$",
+   "hint": [
+    "Połowa kąta rozwarcia to $60^\\circ$ – zobacz trójkąt: wysokość, promień, tworząca.",
+    "$r=8\\sin60^\\circ$, $H=8\\cos60^\\circ$."
+   ],
+   "rozwiazanie": "$r=4\\sqrt3$, $H=4$, $V=\\frac13\\pi\\cdot48\\cdot4=64\\pi$."
+  },
+  {
+   "id": "PP-2025-05-26",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 26",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "26",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Objętość sześcianu jest równa $729$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość przekątnej tego sześcianu jest równa",
+   "opcje": {
+    "A": "$9\\sqrt3$",
+    "B": "$9\\sqrt2$",
+    "C": "$3\\sqrt3$",
+    "D": "$3\\sqrt2$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Przekątna ściany zamiast przekątnej sześcianu.",
+    "C": "Krawędź $3$ zamiast $9$ ($\\sqrt{729}$ liczone jak $\\sqrt[6]{}$)."
+   },
+   "hint": [
+    "Krawędź: $\\sqrt[3]{729}$.",
+    "Przekątna sześcianu: $a\\sqrt3$."
+   ],
+   "rozwiazanie": "$a=9$, $d=9\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-05-27",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 27",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich liczb naturalnych trzycyfrowych nieparzystych, w których zapisie dziesiętnym występuje dokładnie jeden raz cyfra $0$, jest",
+   "opcje": {
+    "A": "$45$",
+    "B": "$50$",
+    "C": "$54$",
+    "D": "$81$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Dopuszczenie $0$ na pozycji jedności (a liczba ma być nieparzysta)."
+   },
+   "hint": [
+    "Gdzie może stać zero w liczbie trzycyfrowej nieparzystej?",
+    "Tylko w środku: pierwsza cyfra $1$–$9$, ostatnia nieparzysta."
+   ],
+   "rozwiazanie": "$9\\cdot1\\cdot5=45$."
+  },
+  {
+   "id": "PP-2025-05-28",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 28",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Doświadczenie polega na dwukrotnym rzucie symetryczną sześcienną kostką do gry. Zdarzenie $A$ polega na tym, że suma wyrzuconych oczek będzie równa $11$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo zdarzenia $A$ jest równe",
+   "opcje": {
+    "A": "$\\frac1{36}$",
+    "B": "$\\frac6{36}$",
+    "C": "$\\frac{11}{36}$",
+    "D": "$\\frac2{36}$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Policzenie tylko jednej pary $(5,6)$, bez $(6,5)$."
+   },
+   "hint": [
+    "Ile jest wszystkich wyników?",
+    "Wypisz pary o sumie $11$."
+   ],
+   "rozwiazanie": "$(5,6),(6,5)$: $P=\\frac2{36}$."
+  },
+  {
+   "id": "PP-2025-05-29",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 29",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "29",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Średnia arytmetyczna siedmiu liczb: $1,2,3,4,5,x,y$, jest równa $3$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma $x+y$ jest równa",
+   "opcje": {
+    "A": "$4$",
+    "B": "$5$",
+    "C": "$6$",
+    "D": "$7$"
+   },
+   "poprawna": "C",
+   "hint": [
+    "Suma siedmiu liczb to $7\\cdot3$.",
+    "$15+x+y=21$."
+   ],
+   "rozwiazanie": "$x+y=21-15=6$."
+  },
+  {
+   "id": "PP-2025-05-30",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 30",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "30",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Na diagramie przedstawiono wyniki sprawdzianu z matematyki w klasie liczącej $24$ uczniów (na osi poziomej oceny, na pionowej liczba uczniów).\n\nUzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 280\" width=\"330\" height=\"280\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"160\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\"></text><line x1=\"50\" y1=\"230\" x2=\"290\" y2=\"230\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"235\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"50\" y1=\"204\" x2=\"290\" y2=\"204\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"209\" text-anchor=\"end\" font-size=\"13\">1</text><line x1=\"50\" y1=\"178\" x2=\"290\" y2=\"178\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"183\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"50\" y1=\"152\" x2=\"290\" y2=\"152\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"157\" text-anchor=\"end\" font-size=\"13\">3</text><line x1=\"50\" y1=\"126\" x2=\"290\" y2=\"126\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"131\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"50\" y1=\"100\" x2=\"290\" y2=\"100\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"105\" text-anchor=\"end\" font-size=\"13\">5</text><line x1=\"50\" y1=\"74\" x2=\"290\" y2=\"74\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"79\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"50\" y1=\"48\" x2=\"290\" y2=\"48\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"53\" text-anchor=\"end\" font-size=\"13\">7</text><rect x=\"50\" y=\"204\" width=\"40\" height=\"26\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"70.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"90\" y=\"152\" width=\"40\" height=\"78\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"110.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"130\" y=\"126\" width=\"40\" height=\"104\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"150.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"170\" y=\"126\" width=\"40\" height=\"104\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"190.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"210\" y=\"100\" width=\"40\" height=\"130\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"230.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">5</text><rect x=\"250\" y=\"48\" width=\"40\" height=\"182\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"270.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"170\" y=\"266\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\">ocena</text><text x=\"24\" y=\"140\" font-family=\"Arial\" font-size=\"12\" transform=\"rotate(-90 24 140)\" text-anchor=\"middle\">liczba uczniów</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Mediana ocen jest równa",
+     "odpowiedz": "4,5",
+     "akceptowane": [
+      "4,5"
+     ]
+    },
+    {
+     "etykieta": "2. Dominanta ocen jest równa",
+     "odpowiedz": "6",
+     "akceptowane": [
+      "6"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "3,5": "Mediana liczona z ocen $1$–$6$ zamiast z $24$ wyników.",
+     "4": "Wzięcie tylko $12.$ wyniku zamiast średniej $12.$ i $13.$"
+    },
+    "2": {
+     "7": "Podanie liczby uczniów zamiast oceny."
+    }
+   },
+   "hint": [
+    "Uporządkuj $24$ oceny; mediana to średnia $12.$ i $13.$",
+    "Dominanta to najczęstsza ocena."
+   ],
+   "rozwiazanie": "Skumulowane liczebności: $1,4,8,12,17,24$; $12.$ ocena $=4$, $13.$ $=5$, mediana $4{,}5$; dominanta $6$."
+  },
+  {
+   "id": "PP-2025-05-31",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, maj 2025, zad. 31",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Rozważamy wszystkie prostopadłościany $ABCDEFGH$, w których krawędź $BC$ ma długość $4$, a suma długości wszystkich krawędzi wychodzących z wierzchołka $B$ jest równa $15$ (zobacz rysunek). Niech $P(x)$ oznacza pole powierzchni całkowitej takiego prostopadłościanu w zależności od długości $x$ krawędzi $AB$.\n\n**Wyznacz wzór i dziedzinę funkcji $P$. Oblicz długość $x$ krawędzi $AB$ tego z prostopadłościanów, którego pole powierzchni całkowitej jest największe.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 260\" width=\"290\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"60\" y1=\"230\" x2=\"200\" y2=\"230\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"230\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"190\" x2=\"110\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"190\" x2=\"60\" y2=\"230\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"60\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"60\" x2=\"250\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"20\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"60\" y1=\"230\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"230\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"190\" x2=\"250\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"190\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"204\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"260\" y=\"194\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"100\" y=\"194\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text><text x=\"210\" y=\"64\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">F</text><text x=\"256\" y=\"14\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">G</text><text x=\"104\" y=\"14\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">H</text><text x=\"130.0\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">x</text><text x=\"237.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"15\">4</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$P(x)=-2x^2+22x+88$, $D=(0,11)$ oraz $x=\\frac{11}{2}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór i dziedzina albo wzór i odcięta wierzchołka $x=\\frac{11}{2}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wzór $P(x)=-2x^2+22x+88$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zależność $x+4+|BF|=15$ albo wzór pola w zależności od krawędzi."
+    }
+   ],
+   "odpowiedz": "$x=\\frac{11}{2}$",
+   "hint": [
+    "Trzecia krawędź z wierzchołka $B$: $|BF|=11-x$.",
+    "$P=2(4x+4(11-x)+x(11-x))$."
+   ],
+   "rozwiazanie": "$P(x)=2(44+11x-x^2)=-2x^2+22x+88$, $x\\in(0,11)$; maksimum w wierzchołku $x=\\frac{22}{4}=\\frac{11}{2}$."
+  },
+  {
+   "id": "PP-2025-05-1-B",
+   "blizniak_od": "PP-2025-05-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.3",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\left(\\sqrt{50}-\\sqrt2\\right)^2$ jest równa",
+   "opcje": {
+    "A": "$48$",
+    "B": "$32$",
+    "C": "$52$",
+    "D": "$16$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Kwadrat różnicy liczony jak różnica kwadratów: $50-2$.",
+    "C": "Kwadrat różnicy liczony jak suma kwadratów: $50+2$."
+   },
+   "hint": [
+    "Uprość $\\sqrt{50}$.",
+    "$\\sqrt{50}=5\\sqrt2$, więc w nawiasie jest $4\\sqrt2$."
+   ],
+   "rozwiazanie": "$(4\\sqrt2)^2=32$."
+  },
+  {
+   "id": "PP-2025-05-2-B",
+   "blizniak_od": "PP-2025-05-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\dfrac{3^{10}+3^{11}+3^{12}}{3^{10}}$ jest równa",
+   "opcje": {
+    "A": "$12$",
+    "B": "$13$",
+    "C": "$3^{10}$",
+    "D": "$3^{23}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięcie składnika $1$ (z $3^{10}:3^{10}$).",
+    "D": "Dodawanie wykładników przy dodawaniu potęg."
+   },
+   "hint": [
+    "Podziel każdy składnik licznika przez $3^{10}$.",
+    "$1+3^1+3^2$."
+   ],
+   "rozwiazanie": "$1+3+9=13$."
+  },
+  {
+   "id": "PP-2025-05-3-B",
+   "blizniak_od": "PP-2025-05-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\log_2 72-2\\log_2 3$ jest równa",
+   "opcje": {
+    "A": "$3$",
+    "B": "$8$",
+    "C": "$\\log_2 63$",
+    "D": "$2\\log_2 4$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Podanie liczby logarytmowanej $8$ zamiast wartości logarytmu.",
+    "C": "Odejmowanie liczb pod logarytmem zamiast dzielenia: $72-9$."
+   },
+   "hint": [
+    "$2\\log_2 3=\\log_2 9$.",
+    "$\\log_2\\frac{72}{9}$."
+   ],
+   "rozwiazanie": "$\\log_2 8=3$."
+  },
+  {
+   "id": "PP-2025-05-4-B",
+   "blizniak_od": "PP-2025-05-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "II.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ wartość wyrażenia $(2x+3)^2-(3x-2)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$-5x^2+5$",
+    "B": "$-5x^2+13$",
+    "C": "$-5x^2+24x+5$",
+    "D": "$-5x^2+24x+13$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Pominięcie podwojonych iloczynów.",
+    "D": "Błąd znaku przy odejmowaniu nawiasu: $9+4$ zamiast $9-4$."
+   },
+   "hint": [
+    "Rozwiń oba kwadraty.",
+    "$(2x+3)^2=4x^2+12x+9$, $(3x-2)^2=9x^2-12x+4$."
+   ],
+   "rozwiazanie": "$4x^2+12x+9-9x^2+12x-4=-5x^2+24x+5$."
+  },
+  {
+   "id": "PP-2025-05-5-B",
+   "blizniak_od": "PP-2025-05-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że dla każdej nieparzystej liczby naturalnej $n$ liczba $5n^2+2n+1$ jest podzielna przez $4$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Zapisanie $n=2l+1$ i przekształcenie do postaci $4(5l^2+6l+2)$ albo inne pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podstawienie $n=2l+1$ i rozwinięcie, bez doprowadzenia do końca."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie tezy dla wybranych $n$ daje $0$ pkt."
+   ],
+   "hint": [
+    "Liczbę nieparzystą zapisz jako $2l+1$.",
+    "Po podstawieniu otrzymasz $20l^2+24l+8$."
+   ],
+   "rozwiazanie": "$5(4l^2+4l+1)+4l+2+1=20l^2+24l+8=4(5l^2+6l+2)$."
+  },
+  {
+   "id": "PP-2025-05-6-B",
+   "blizniak_od": "PP-2025-05-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.3",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dana jest nierówność $$5-3(1-x)\\ge x-10.$$ Na którym rysunku poprawnie zaznaczono na osi liczbowej zbiór wszystkich liczb rzeczywistych spełniających tę nierówność? Wybierz właściwą odpowiedź spośród podanych.",
+   "opcje": {
+    "A": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"8\" y=\"16\" width=\"70\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"78\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"78\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">−6</text><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "B": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"78\" y=\"16\" width=\"182\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"78\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"78\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">−6</text><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "C": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"8\" y=\"16\" width=\"214\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"222\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"222\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>",
+    "D": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 52\" width=\"280\" height=\"52\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"8\" y1=\"30\" x2=\"266\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"14\" y1=\"27\" x2=\"14\" y2=\"33\" stroke=\"#222\"/><line x1=\"30\" y1=\"27\" x2=\"30\" y2=\"33\" stroke=\"#222\"/><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"33\" stroke=\"#222\"/><line x1=\"62\" y1=\"27\" x2=\"62\" y2=\"33\" stroke=\"#222\"/><line x1=\"78\" y1=\"27\" x2=\"78\" y2=\"33\" stroke=\"#222\"/><line x1=\"94\" y1=\"27\" x2=\"94\" y2=\"33\" stroke=\"#222\"/><line x1=\"110\" y1=\"27\" x2=\"110\" y2=\"33\" stroke=\"#222\"/><line x1=\"126\" y1=\"27\" x2=\"126\" y2=\"33\" stroke=\"#222\"/><line x1=\"142\" y1=\"27\" x2=\"142\" y2=\"33\" stroke=\"#222\"/><line x1=\"158\" y1=\"27\" x2=\"158\" y2=\"33\" stroke=\"#222\"/><line x1=\"174\" y1=\"27\" x2=\"174\" y2=\"33\" stroke=\"#222\"/><line x1=\"190\" y1=\"27\" x2=\"190\" y2=\"33\" stroke=\"#222\"/><line x1=\"206\" y1=\"27\" x2=\"206\" y2=\"33\" stroke=\"#222\"/><line x1=\"222\" y1=\"27\" x2=\"222\" y2=\"33\" stroke=\"#222\"/><line x1=\"238\" y1=\"27\" x2=\"238\" y2=\"33\" stroke=\"#222\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"33\" stroke=\"#222\"/><rect x=\"222\" y=\"16\" width=\"38\" height=\"14\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><circle cx=\"222\" cy=\"30\" r=\"4\" fill=\"#222\"/><text x=\"174\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">0</text><text x=\"190\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"222\" y=\"47\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"268\" y=\"47\" font-style=\"italic\" font-size=\"12\">x</text></svg>"
+   },
+   "poprawna": "B",
+   "szerokie": 1,
+   "bledy": {
+    "A": "Odwrócony kierunek nierówności.",
+    "C": "Błąd przy opuszczaniu nawiasu: $-3(1-x)=-3-3x$."
+   },
+   "hint": [
+    "Opuść nawias: $-3(1-x)=-3+3x$.",
+    "$2+3x\\ge x-10$."
+   ],
+   "rozwiazanie": "$2x\\ge-12\\Rightarrow x\\ge-6$."
+  },
+  {
+   "id": "PP-2025-05-7-B",
+   "blizniak_od": "PP-2025-05-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nRównanie $3x(x-2)(x^2+16)=0$ w zbiorze liczb rzeczywistych ma dokładnie",
+   "opcje": {
+    "A": "dwa rozwiązania: $0$ oraz $2$.",
+    "B": "dwa rozwiązania: $2$ oraz $3$.",
+    "C": "trzy rozwiązania: $(-4)$, $0$ oraz $2$.",
+    "D": "cztery rozwiązania: $(-4)$, $0$, $2$ oraz $4$."
+   },
+   "poprawna": "A",
+   "bledy": {
+    "D": "Potraktowanie $x^2+16$ jak $x^2-16$.",
+    "B": "Uznanie współczynnika $3$ za rozwiązanie."
+   },
+   "hint": [
+    "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
+    "Czy $x^2+16$ może być zerem?"
+   ],
+   "rozwiazanie": "$x=0$ lub $x=2$."
+  },
+  {
+   "id": "PP-2025-05-8-B",
+   "blizniak_od": "PP-2025-05-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "8",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x\ne0$ i $x\ne3$ wartość wyrażenia $\\dfrac{x^2-x}{x^2-6x+9}\\cdot\\dfrac{x-3}{x}$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$\\frac{x-1}{x+3}$",
+    "B": "$\\frac{x-1}{-6x+10}$",
+    "C": "$\\frac{x-1}{x-3}$",
+    "D": "$\\frac{2x}{x-3}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "B": "„Skracanie” składników sumy zamiast czynników.",
+    "A": "Błędny rozkład $x^2-6x+9=(x+3)^2$."
+   },
+   "hint": [
+    "Rozłóż na czynniki.",
+    "$x^2-x=x(x-1)$, $x^2-6x+9=(x-3)^2$."
+   ],
+   "rozwiazanie": "$\\frac{x(x-1)}{(x-3)^2}\\cdot\\frac{x-3}{x}=\\frac{x-1}{x-3}$."
+  },
+  {
+   "id": "PP-2025-05-9-B",
+   "blizniak_od": "PP-2025-05-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Fundacja przeznaczyła $900\\,000$ zł łącznie na granty dla dwóch szkół: A i B. Do końca semestru obie szkoły wydały łącznie $95\\,400$ zł – szkoła A wydała $12\\%$ przyznanej jej kwoty, a szkoła B $9\\%$ przyznanej jej kwoty.\n\n**Oblicz kwotę przyznaną szkole A.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $480\\,000$ zł."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawny układ równań albo równanie z jedną niewiadomą, np. $0{,}12x+0{,}09(900\\,000-x)=95\\,400$."
+    }
+   ],
+   "odpowiedz": "$480\\,000$ zł",
+   "hint": [
+    "Kwota szkoły B to $900\\,000-x$.",
+    "$0{,}12x+0{,}09(900\\,000-x)=95\\,400$."
+   ],
+   "rozwiazanie": "$0{,}03x+81\\,000=95\\,400\\Rightarrow x=480\\,000$ zł."
+  },
+  {
+   "id": "PP-2025-05-10-B",
+   "blizniak_od": "PP-2025-05-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Rozwiąż nierówność** $$2(3x^2+2)\\lt 11x.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $x\\in\\left(\\frac12,\\frac43\\right)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie pierwiastków trójmianu $6x^2-11x+4$: $\\frac12$ i $\\frac43$."
+    }
+   ],
+   "odpowiedz": "$x\\in\\left(\\frac12,\\frac43\\right)$",
+   "hint": [
+    "Przenieś wszystko na jedną stronę.",
+    "$6x^2-11x+4\\lt 0$, $\\Delta=25$."
+   ],
+   "rozwiazanie": "$x_{1,2}=\\frac{11\\mp5}{12}$; $x\\in\\left(\\frac12,\\frac43\\right)$."
+  },
+  {
+   "id": "PP-2025-05-11-B",
+   "blizniak_od": "PP-2025-05-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "11",
+   "typ": "uzupelnij",
+   "pkt": 4,
+   "tresc": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} x+4 & \\text{dla } x\\in[-5,-2]\\\\ 2 & \\text{dla } x\\in(-2,1]\\\\ -2x+4 & \\text{dla } x\\in(1,3)\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.\n\nUzupełnij zdania. Wpisz odpowiednie przedziały w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 308\" width=\"308\" height=\"308\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"284\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"284\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"284\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"284\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"284\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"284\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"284\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"284\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"284\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"284\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"284\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"284\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"258\" x2=\"284\" y2=\"258\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"154\" x2=\"298\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"154\" y1=\"294\" x2=\"154\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−5</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"128\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"149\" y=\"288\" text-anchor=\"end\" font-size=\"12\">−5</text><text x=\"149\" y=\"262\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"149\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"149\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"149\" y=\"184\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"149\" y=\"132\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"149\" y=\"106\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"149\" y=\"80\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"149\" y=\"54\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"149\" y=\"28\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"149\" y=\"169\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"296\" y=\"172\" font-style=\"italic\">x</text><text x=\"162\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"24,180 102,102 180,102 232,206\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"24\" cy=\"180\" r=\"4\" fill=\"currentColor\"/><circle cx=\"232\" cy=\"206\" r=\"4\" fill=\"white\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"31.799999999999997\" y=\"39.599999999999994\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Dziedziną funkcji $f$ jest przedział",
+     "odpowiedz": "[-5,3)",
+     "akceptowane": [
+      "[-5,3)"
+     ]
+    },
+    {
+     "etykieta": "2. Zbiorem wartości funkcji $f$ jest przedział",
+     "odpowiedz": "(-2,2]",
+     "akceptowane": [
+      "(-2,2]"
+     ]
+    },
+    {
+     "etykieta": "3. Zbiorem argumentów, dla których $f$ przyjmuje wartości dodatnie, jest przedział",
+     "odpowiedz": "(-4,2)",
+     "akceptowane": [
+      "(-4,2)"
+     ]
+    },
+    {
+     "etykieta": "4. Zbiorem wszystkich rozwiązań równania $f(x)=2$ jest przedział",
+     "odpowiedz": "[-2,1]",
+     "akceptowane": [
+      "[-2,1]"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne uzupełnienie czterech zdań."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Trzech zdań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jednego zdania."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "[-5,3]": "Domknięcie dziedziny w $3$ mimo pustego kółka."
+    },
+    "2": {
+     "[-2,2]": "Domknięcie w $-2$ – ta wartość nie jest przyjmowana.",
+     "[-1,2]": "Pominięcie wartości z trzeciego kawałka."
+    },
+    "3": {
+     "[-4,2)": "Włączenie $x=-4$, a $f(-4)=0$ nie jest dodatnie."
+    },
+    "4": {
+     "(-2,1]": "Pominięcie $x=-2$: $f(-2)=2$."
+    }
+   },
+   "hint": [
+    "Dziedzina – oś $Ox$, wartości – oś $Oy$; puste kółko wyklucza punkt.",
+    "Gdzie wykres przecina oś $Ox$?"
+   ],
+   "rozwiazanie": "Dziedzina $[-5,3)$; wartości $(-2,2]$; $f(x)\\gt 0$ dla $x\\in(-4,2)$; $f(x)=2$ dla $x\\in[-2,1]$."
+  },
+  {
+   "id": "PP-2025-05-12.1-B",
+   "blizniak_od": "PP-2025-05-12.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.1 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wyznacz wzór funkcji $f$ w postaci kanonicznej.** Zapisz obliczenia.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(2,5)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"60.4,218.5 62.5,210.8 64.7,203.4 66.8,196.1 69.0,189.0 71.1,182.1 73.3,175.3 75.4,168.8 77.6,162.4 79.7,156.1 81.8,150.1 84.0,144.2 86.1,138.6 88.3,133.0 90.4,127.7 92.6,122.6 94.7,117.6 96.9,112.8 99.0,108.2 101.2,103.7 103.3,99.4 105.4,95.3 107.6,91.4 109.7,87.7 111.9,84.1 114.0,80.7 116.2,77.5 118.3,74.5 120.5,71.6 122.6,69.0 124.8,66.5 126.9,64.1 129.0,62.0 131.2,60.0 133.3,58.2 135.5,56.6 137.6,55.2 139.8,53.9 141.9,52.8 144.1,51.9 146.2,51.2 148.3,50.6 150.5,50.2 152.6,50.0 154.8,50.0 156.9,50.2 159.1,50.5 161.2,51.0 163.4,51.7 165.5,52.5 167.7,53.6 169.8,54.8 171.9,56.2 174.1,57.8 176.2,59.5 178.4,61.4 180.5,63.5 182.7,65.8 184.8,68.3 187.0,70.9 189.1,73.7 191.2,76.7 193.4,79.8 195.5,83.2 197.7,86.7 199.8,90.4 202.0,94.3 204.1,98.3 206.3,102.5 208.4,106.9 210.6,111.5 212.7,116.3 214.8,121.2 217.0,126.3 219.1,131.6 221.3,137.0 223.4,142.7 225.6,148.5 227.7,154.5 229.9,160.7 232.0,167.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"206.0\" y=\"60.400000000000006\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $f(x)=-\\frac12(x-2)^2+5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie $f(x)=a(x-2)^2+5$ i równania z niewiadomą $a$."
+    }
+   ],
+   "odpowiedz": "$f(x)=-\\frac12(x-2)^2+5$",
+   "hint": [
+    "Znasz wierzchołek – zapisz postać kanoniczną.",
+    "$f(x)=a(x-2)^2+5$ i $f(0)=3$."
+   ],
+   "rozwiazanie": "$4a+5=3\\Rightarrow a=-\\frac12$."
+  },
+  {
+   "id": "PP-2025-05-12.2-B",
+   "blizniak_od": "PP-2025-05-12.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.2 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOsią symetrii wykresu funkcji $f$ jest prosta o równaniu",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(2,5)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"60.4,218.5 62.5,210.8 64.7,203.4 66.8,196.1 69.0,189.0 71.1,182.1 73.3,175.3 75.4,168.8 77.6,162.4 79.7,156.1 81.8,150.1 84.0,144.2 86.1,138.6 88.3,133.0 90.4,127.7 92.6,122.6 94.7,117.6 96.9,112.8 99.0,108.2 101.2,103.7 103.3,99.4 105.4,95.3 107.6,91.4 109.7,87.7 111.9,84.1 114.0,80.7 116.2,77.5 118.3,74.5 120.5,71.6 122.6,69.0 124.8,66.5 126.9,64.1 129.0,62.0 131.2,60.0 133.3,58.2 135.5,56.6 137.6,55.2 139.8,53.9 141.9,52.8 144.1,51.9 146.2,51.2 148.3,50.6 150.5,50.2 152.6,50.0 154.8,50.0 156.9,50.2 159.1,50.5 161.2,51.0 163.4,51.7 165.5,52.5 167.7,53.6 169.8,54.8 171.9,56.2 174.1,57.8 176.2,59.5 178.4,61.4 180.5,63.5 182.7,65.8 184.8,68.3 187.0,70.9 189.1,73.7 191.2,76.7 193.4,79.8 195.5,83.2 197.7,86.7 199.8,90.4 202.0,94.3 204.1,98.3 206.3,102.5 208.4,106.9 210.6,111.5 212.7,116.3 214.8,121.2 217.0,126.3 219.1,131.6 221.3,137.0 223.4,142.7 225.6,148.5 227.7,154.5 229.9,160.7 232.0,167.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"206.0\" y=\"60.400000000000006\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "opcje": {
+    "A": "$x=2$",
+    "B": "$x=-2$",
+    "C": "$y=5$",
+    "D": "$y=-5$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Prosta pozioma przez wierzchołek zamiast pionowej."
+   },
+   "hint": [
+    "Oś symetrii przechodzi przez wierzchołek.",
+    "Jest pionowa: $x=p$."
+   ],
+   "rozwiazanie": "$x=2$."
+  },
+  {
+   "id": "PP-2025-05-12.3-B",
+   "blizniak_od": "PP-2025-05-12.3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.3 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.12",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "12.3",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=f(x)-3$. Liczby $x_1$ oraz $x_2$ są różnymi miejscami zerowymi funkcji $g$.\n\nUzupełnij zdanie. Wpisz odpowiednią liczbę w wykropkowanym miejscu, aby zdanie było prawdziwe.",
+   "wstep": "W kartezjańskim układzie współrzędnych $(x,y)$ przedstawiono fragment paraboli, która jest wykresem funkcji kwadratowej $f$ (zobacz rysunek). Wierzchołek tej paraboli ma współrzędne $(2,5)$. Ta parabola przecina oś $Oy$ w punkcie $(0,3)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 256 256\" width=\"256\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"232\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"232\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"232\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"232\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"232\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"232\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"232\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"232\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"180\" x2=\"246\" y2=\"180\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"102\" y1=\"242\" x2=\"102\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"50\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"76\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"128\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"154\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"180\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"206\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"232\" y=\"195\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"97\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"97\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"97\" y=\"158\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"97\" y=\"132\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"97\" y=\"106\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"97\" y=\"80\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"97\" y=\"54\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"97\" y=\"28\" text-anchor=\"end\" font-size=\"12\">6</text><text x=\"97\" y=\"195\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"244\" y=\"198\" font-style=\"italic\">x</text><text x=\"110\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"60.4,218.5 62.5,210.8 64.7,203.4 66.8,196.1 69.0,189.0 71.1,182.1 73.3,175.3 75.4,168.8 77.6,162.4 79.7,156.1 81.8,150.1 84.0,144.2 86.1,138.6 88.3,133.0 90.4,127.7 92.6,122.6 94.7,117.6 96.9,112.8 99.0,108.2 101.2,103.7 103.3,99.4 105.4,95.3 107.6,91.4 109.7,87.7 111.9,84.1 114.0,80.7 116.2,77.5 118.3,74.5 120.5,71.6 122.6,69.0 124.8,66.5 126.9,64.1 129.0,62.0 131.2,60.0 133.3,58.2 135.5,56.6 137.6,55.2 139.8,53.9 141.9,52.8 144.1,51.9 146.2,51.2 148.3,50.6 150.5,50.2 152.6,50.0 154.8,50.0 156.9,50.2 159.1,50.5 161.2,51.0 163.4,51.7 165.5,52.5 167.7,53.6 169.8,54.8 171.9,56.2 174.1,57.8 176.2,59.5 178.4,61.4 180.5,63.5 182.7,65.8 184.8,68.3 187.0,70.9 189.1,73.7 191.2,76.7 193.4,79.8 195.5,83.2 197.7,86.7 199.8,90.4 202.0,94.3 204.1,98.3 206.3,102.5 208.4,106.9 210.6,111.5 212.7,116.3 214.8,121.2 217.0,126.3 219.1,131.6 221.3,137.0 223.4,142.7 225.6,148.5 227.7,154.5 229.9,160.7 232.0,167.0\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><text x=\"206.0\" y=\"60.400000000000006\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "Suma $x_1+x_2$ jest równa",
+     "odpowiedz": "4",
+     "akceptowane": [
+      "4"
+     ]
+    }
+   ],
+   "hint": [
+    "Miejsca zerowe $g$: $f(x)=3$.",
+    "Są symetryczne względem $x=2$."
+   ],
+   "rozwiazanie": "$x_1=0$, $x_2=4$, suma $4$."
+  },
+  {
+   "id": "PP-2025-05-13-B",
+   "blizniak_od": "PP-2025-05-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.5",
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja liniowa $f$ jest określona wzorem $f(x)=(m+2)x+5$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $f$ nie ma miejsca zerowego dla $m$ równego",
+   "opcje": {
+    "A": "$(-5)$",
+    "B": "$(-2)$",
+    "C": "$0$",
+    "D": "$2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Szukanie $m$ z wyrazu wolnego zamiast z warunku $a=0$.",
+    "D": "Błąd znaku w równaniu $m+2=0$."
+   },
+   "hint": [
+    "Brak miejsca zerowego: funkcja stała różna od zera.",
+    "$m+2=0$."
+   ],
+   "rozwiazanie": "$m=-2$: $f(x)=5$."
+  },
+  {
+   "id": "PP-2025-05-14.1-B",
+   "blizniak_od": "PP-2025-05-14.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.1 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "14.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTrzeci wyraz ciągu $(a_n)$ jest równy",
+   "wstep": "Ciąg $(a_n)$ jest określony następująco: $$\\begin{cases} a_1=2\\\\ a_{n+1}=3a_n \\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$",
+   "opcje": {
+    "A": "$6$",
+    "B": "$8$",
+    "C": "$18$",
+    "D": "$54$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Drugi wyraz zamiast trzeciego.",
+    "D": "Czwarty wyraz zamiast trzeciego."
+   },
+   "hint": [
+    "Licz wyraz po wyrazie.",
+    "$a_2=3\\cdot2$."
+   ],
+   "rozwiazanie": "$a_2=6$, $a_3=18$."
+  },
+  {
+   "id": "PP-2025-05-14.2-B",
+   "blizniak_od": "PP-2025-05-14.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14.2 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "14.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Ciąg $(a_n)$ jest określony następująco: $$\\begin{cases} a_1=2\\\\ a_{n+1}=3a_n \\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$",
+   "stwierdzenia": [
+    "Ciąg $(a_n)$ jest arytmetyczny.",
+    "Ciąg $(a_n)$ jest geometryczny."
+   ],
+   "poprawna": "FP",
+   "hint": [
+    "Wypisz $2,6,18,\\dots$",
+    "Porównaj różnice i ilorazy."
+   ],
+   "rozwiazanie": "Różnice $4,12$ – nie arytmetyczny; iloraz stale $3$ – geometryczny."
+  },
+  {
+   "id": "PP-2025-05-15-B",
+   "blizniak_od": "PP-2025-05-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wyznacz wartość $m$, dla której trzywyrazowy ciąg $(10-m,\\ m^2,\\ 5m-4)$ jest arytmetyczny i malejący.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie i uzasadnienie, że jedyną taką wartością jest $m=-1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie $m=3$ i $m=-1$ albo równanie i poprawna analiza monotoniczności dla jednej wartości."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie równania $2m^2=(10-m)+(5m-4)$."
+    }
+   ],
+   "odpowiedz": "$m=-1$",
+   "hint": [
+    "Środkowy wyraz to średnia skrajnych.",
+    "$m^2-2m-3=0$; sprawdź oba rozwiązania."
+   ],
+   "rozwiazanie": "$m=3$: $(7,9,11)$ – rosnący; $m=-1$: $(11,1,-9)$ – malejący."
+  },
+  {
+   "id": "PP-2025-05-16-B",
+   "blizniak_od": "PP-2025-05-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest ciąg geometryczny $(a_n)$, w którym $a_1=32$ oraz $a_2=16$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCzwarty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$8$",
+    "B": "$2$",
+    "C": "$4$",
+    "D": "$256$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Trzeci wyraz.",
+    "B": "Piąty wyraz.",
+    "D": "Iloraz $2$ zamiast $\\frac12$."
+   },
+   "hint": [
+    "$q=\\frac{a_2}{a_1}$.",
+    "$a_4=a_1q^3$."
+   ],
+   "rozwiazanie": "$q=\\frac12$, $a_4=4$."
+  },
+  {
+   "id": "PP-2025-05-17-B",
+   "blizniak_od": "PP-2025-05-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry i spełnia warunek $\\sqrt2\\operatorname{tg}\\alpha=2\\sin\\alpha$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nCosinus kąta $\\alpha$ jest równy",
+   "opcje": {
+    "A": "$\\frac12$",
+    "B": "$\\frac{\\sqrt2}{2}$",
+    "C": "$\\frac{\\sqrt3}{2}$",
+    "D": "$\\sqrt2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Odwrócenie ilorazu – cosinus kąta ostrego jest mniejszy od $1$."
+   },
+   "hint": [
+    "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$.",
+    "Podziel przez $\\sin\\alpha$."
+   ],
+   "rozwiazanie": "$\\cos\\alpha=\\frac{\\sqrt2}{2}$."
+  },
+  {
+   "id": "PP-2025-05-18.1-B",
+   "blizniak_od": "PP-2025-05-18.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18.1 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "18.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTangens kąta $\\alpha$ jest równy",
+   "wstep": "Dany jest trójkąt prostokątny $ABC$, w którym bok $BC$ jest przeciwprostokątną, przyprostokątna $AB$ ma długość $8$, a środkowa $CD$ ma długość $5$. Oznaczmy kąt $ADC$ przez $\\alpha$, a kąt $ABC$ przez $\\beta$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 185\" width=\"380\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,160 340,160 40,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"30\" x2=\"190.0\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M58,160 A18,18 0 0 0 40,142\" fill=\"none\" stroke=\"#222\"/><circle cx=\"47\" cy=\"153\" r=\"1.8\" fill=\"#222\"/><path d=\"M190.0,160 L168.0,160 A22,22 0 0 1 173.4,145.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><path d=\"M340,160 L310,160 A30,30 0 0 1 312.5,148.1 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"34\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"346\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"40\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"198.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"160.0\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">α</text><text x=\"296\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">β</text><text x=\"150.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\">8</text><text x=\"125.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$\\frac35$",
+    "B": "$\\frac43$",
+    "C": "$\\frac34$",
+    "D": "$\\frac45$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "B": "Odwrócony iloraz przyprostokątnych.",
+    "A": "Sinus zamiast tangensa."
+   },
+   "hint": [
+    "$|AD|=4$.",
+    "$|AC|^2=25-16$."
+   ],
+   "rozwiazanie": "$|AC|=3$, $\\operatorname{tg}\\alpha=\\frac34$."
+  },
+  {
+   "id": "PP-2025-05-18.2-B",
+   "blizniak_od": "PP-2025-05-18.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18.2 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "18.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSinus kąta $\\beta$ jest równy",
+   "wstep": "Dany jest trójkąt prostokątny $ABC$, w którym bok $BC$ jest przeciwprostokątną, przyprostokątna $AB$ ma długość $8$, a środkowa $CD$ ma długość $5$. Oznaczmy kąt $ADC$ przez $\\alpha$, a kąt $ABC$ przez $\\beta$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 380 185\" width=\"380\" height=\"185\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,160 340,160 40,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"40\" y1=\"30\" x2=\"190.0\" y2=\"160\" stroke=\"#222\" stroke-width=\"1.4\"/><path d=\"M58,160 A18,18 0 0 0 40,142\" fill=\"none\" stroke=\"#222\"/><circle cx=\"47\" cy=\"153\" r=\"1.8\" fill=\"#222\"/><path d=\"M190.0,160 L168.0,160 A22,22 0 0 1 173.4,145.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><path d=\"M340,160 L310,160 A30,30 0 0 1 312.5,148.1 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"34\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"346\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"40\" y=\"22\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"198.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"160.0\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">α</text><text x=\"296\" y=\"154\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">β</text><text x=\"150.0\" y=\"178\" text-anchor=\"middle\" font-size=\"15\">8</text><text x=\"125.0\" y=\"91.0\" text-anchor=\"middle\" font-size=\"15\">5</text></svg>",
+   "opcje": {
+    "A": "$\\frac{3}{\\sqrt{73}}$",
+    "B": "$\\frac{8}{\\sqrt{73}}$",
+    "C": "$\\frac35$",
+    "D": "$\\frac{5}{\\sqrt{73}}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Cosinus zamiast sinusa.",
+    "C": "Trójkąt $ADC$ zamiast $ABC$."
+   },
+   "hint": [
+    "Oblicz $|BC|$.",
+    "$|BC|^2=8^2+3^2$."
+   ],
+   "rozwiazanie": "$|BC|=\\sqrt{73}$, $\\sin\\beta=\\frac{3}{\\sqrt{73}}$."
+  },
+  {
+   "id": "PP-2025-05-19-B",
+   "blizniak_od": "PP-2025-05-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkty $A$, $B$ oraz $C$ leżą na okręgu o środku $O$. Miara kąta $BCA$ jest równa $65^\\circ$ (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta ostrego $ABO$ jest równa",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 290\" width=\"340\" height=\"290\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"170\" cy=\"150\" r=\"115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M160.0,35.4 L145.0,61.4 A30,30 0 0 1 167.7,64.4 Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"0.8\"/><path d=\"M218.6,254.2 L206.8,228.8 A28,28 0 0 1 192.3,244.6 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"0.8\"/><polygon points=\"65.8,198.6 218.6,254.2 160.0,35.4\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><polyline points=\"65.8,198.6 170.0,150.0 218.6,254.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"150\" r=\"2.5\" fill=\"#222\"/><text x=\"159.9770895840193\" y=\"27.437609719449256\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"53.77460449078525\" y=\"204.60110010018042\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"226.60110010018045\" y=\"268.22539550921476\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"172\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">O</text><text x=\"161.9770895840193\" y=\"77.43760971944926\" text-anchor=\"middle\" font-size=\"13\">65°</text></svg>",
+   "opcje": {
+    "A": "$15^\\circ$",
+    "B": "$25^\\circ$",
+    "C": "$30^\\circ$",
+    "D": "$65^\\circ$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Utożsamienie kąta $ABO$ z kątem wpisanym."
+   },
+   "hint": [
+    "Kąt środkowy $AOB$ jest dwa razy większy od wpisanego.",
+    "Trójkąt $AOB$ jest równoramienny."
+   ],
+   "rozwiazanie": "$|\\angle AOB|=130^\\circ$, $|\\angle ABO|=25^\\circ$."
+  },
+  {
+   "id": "PP-2025-05-20-B",
+   "blizniak_od": "PP-2025-05-20",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 20 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W trójkącie równoramiennym $ABC$: $|AC|=|BC|=5$ i $|AB|=4$. Na boku $BC$ wybrano taki punkt $D$, że trójkąty $ABC$ i $BDA$ są podobne (zobacz rysunek).\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOdcinek $BD$ ma długość",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 232 215\" width=\"232\" height=\"215\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"60.0,190 182.2,190 121.1,50.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"60\" y1=\"190\" x2=\"143.1\" y2=\"100.4\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"52\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"190.20201853215573\" y=\"206\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"121.10100926607787\" y=\"42.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"153.0973726018659\" y=\"100.39999999999999\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"80.55050463303894\" y=\"120.0\" text-anchor=\"middle\" font-size=\"15\">5</text><text x=\"121.10100926607787\" y=\"206\" text-anchor=\"middle\" font-size=\"15\">4</text></svg>",
+   "opcje": {
+    "A": "$2{,}5$",
+    "B": "$3{,}2$",
+    "C": "$4$",
+    "D": "$3{,}5$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "C": "Trójkąty przystające zamiast podobnych."
+   },
+   "hint": [
+    "Odpowiedniość: $A\\to B$, $B\\to D$, $C\\to A$.",
+    "$\\frac{|BD|}{|AB|}=\\frac{|AB|}{|AC|}$."
+   ],
+   "rozwiazanie": "$|BD|=\\frac{16}{5}=3{,}2$."
+  },
+  {
+   "id": "PP-2025-05-21-B",
+   "blizniak_od": "PP-2025-05-21",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "21",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest trójkąt $ABC$, w którym $|AB|=8$, $|BC|=10$ oraz $|\\angle ABC|=60^\\circ$ (zobacz rysunek).\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 203 195\" width=\"203\" height=\"195\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30.0,170 163.9,170 80.2,25.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><path d=\"M137.9,170 A26,26 0 0 1 150.9,147.5\" fill=\"none\" stroke=\"#222\"/><text x=\"24.0\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"169.9452624519932\" y=\"186\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"80.22947341949744\" y=\"17.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"96.9726312259966\" y=\"186\" text-anchor=\"middle\" font-size=\"15\">8</text><text x=\"134.0873679357453\" y=\"97.5\" text-anchor=\"middle\" font-size=\"15\">10</text><text x=\"123.94526245199319\" y=\"162\" text-anchor=\"middle\" font-size=\"12\">60°</text></svg>",
+   "stwierdzenia": [
+    "Trójkąt $ABC$ jest rozwartokątny.",
+    "Pole trójkąta $ABC$ jest równe $20\\sqrt3$."
+   ],
+   "poprawna": "FP",
+   "bledy_pf": {
+    "1": "$|AC|^2=84$; $10^2\\lt 8^2+84$, więc trójkąt jest ostrokątny."
+   },
+   "hint": [
+    "Trzeci bok – twierdzenie cosinusów.",
+    "Pole: $\\frac12\\cdot8\\cdot10\\cdot\\sin60^\\circ$."
+   ],
+   "rozwiazanie": "$|AC|^2=64+100-80=84$; najdłuższy bok $10$: $100\\lt 148$ – ostrokątny; $P=20\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-05-22-B",
+   "blizniak_od": "PP-2025-05-22",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 22 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "22",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dany jest kwadrat $ABCD$, w którym $A=(-2,5)$. Przekątne kwadratu przecinają się w punkcie $S=(4,-3)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrzekątna kwadratu $ABCD$ ma długość",
+   "opcje": {
+    "A": "$10$",
+    "B": "$14$",
+    "C": "$20$",
+    "D": "$10\\sqrt2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Połowa przekątnej $|AS|$.",
+    "D": "Bok kwadratu zamiast przekątnej."
+   },
+   "hint": [
+    "$S$ jest środkiem przekątnej.",
+    "$|AS|=\\sqrt{36+64}$."
+   ],
+   "rozwiazanie": "$|AS|=10$, przekątna $20$."
+  },
+  {
+   "id": "PP-2025-05-23-B",
+   "blizniak_od": "PP-2025-05-23",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 23 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "23",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Proste $k:\\ y=(m+3)x-1$ oraz $l:\\ y=2x+(m-4)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nProste $k$ oraz $l$ są równoległe, gdy liczba $m$ jest równa",
+   "opcje": {
+    "A": "$(-3)$",
+    "B": "$(-1)$",
+    "C": "$2$",
+    "D": "$3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Porównanie wyrazów wolnych zamiast współczynników kierunkowych."
+   },
+   "hint": [
+    "Równe współczynniki kierunkowe.",
+    "$m+3=2$."
+   ],
+   "rozwiazanie": "$m=-1$."
+  },
+  {
+   "id": "PP-2025-05-24-B",
+   "blizniak_od": "PP-2025-05-24",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 24 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "24",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Punkt $P=(0,0)$ leży na okręgu $\\mathcal O$ o środku $S=(-3,1)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOkrąg $\\mathcal O$ jest określony równaniem",
+   "opcje": {
+    "A": "$(x+3)^2+(y-1)^2=\\sqrt{10}$",
+    "B": "$(x+3)^2+(y-1)^2=10$",
+    "C": "$(x-3)^2+(y+1)^2=\\sqrt{10}$",
+    "D": "$(x-3)^2+(y+1)^2=10$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Promień zamiast jego kwadratu.",
+    "D": "Błędne znaki współrzędnych środka."
+   },
+   "hint": [
+    "$r=|SP|$.",
+    "Po prawej stronie $r^2$."
+   ],
+   "rozwiazanie": "$r^2=9+1=10$."
+  },
+  {
+   "id": "PP-2025-05-25-B",
+   "blizniak_od": "PP-2025-05-25",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 25 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "25",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Tworząca stożka ma długość $6$. Kąt rozwarcia tego stożka ma miarę $60^\\circ$.\n\n**Oblicz objętość tego stożka.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik $V=9\\sqrt3\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $r=3$ oraz $H=3\\sqrt3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $r=3$ albo $H=3\\sqrt3$."
+    }
+   ],
+   "odpowiedz": "$V=9\\sqrt3\\pi$",
+   "hint": [
+    "Połowa kąta rozwarcia to $30^\\circ$.",
+    "$r=6\\sin30^\\circ$, $H=6\\cos30^\\circ$."
+   ],
+   "rozwiazanie": "$r=3$, $H=3\\sqrt3$, $V=\\frac13\\pi\\cdot9\\cdot3\\sqrt3=9\\sqrt3\\pi$."
+  },
+  {
+   "id": "PP-2025-05-26-B",
+   "blizniak_od": "PP-2025-05-26",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 26 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "26",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Objętość sześcianu jest równa $512$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość przekątnej tego sześcianu jest równa",
+   "opcje": {
+    "A": "$8\\sqrt3$",
+    "B": "$8\\sqrt2$",
+    "C": "$2\\sqrt3$",
+    "D": "$2\\sqrt2$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Przekątna ściany zamiast przekątnej sześcianu."
+   },
+   "hint": [
+    "$a=\\sqrt[3]{512}$.",
+    "$d=a\\sqrt3$."
+   ],
+   "rozwiazanie": "$a=8$, $d=8\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-05-27-B",
+   "blizniak_od": "PP-2025-05-27",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 27 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich liczb naturalnych trzycyfrowych podzielnych przez $5$, w których zapisie dziesiętnym występuje dokładnie jeden raz cyfra $0$, jest",
+   "opcje": {
+    "A": "$81$",
+    "B": "$90$",
+    "C": "$99$",
+    "D": "$100$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięcie liczb zakończonych cyfrą $5$ (z zerem w środku)."
+   },
+   "hint": [
+    "Ostatnia cyfra to $0$ albo $5$.",
+    "Rozpatrz oba przypadki: zero na końcu albo zero w środku."
+   ],
+   "rozwiazanie": "Końcówka $0$: $9\\cdot9=81$; końcówka $5$ i zero w środku: $9$; razem $90$."
+  },
+  {
+   "id": "PP-2025-05-28-B",
+   "blizniak_od": "PP-2025-05-28",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 28 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Doświadczenie polega na dwukrotnym rzucie symetryczną sześcienną kostką do gry. Zdarzenie $A$ polega na tym, że suma wyrzuconych oczek będzie równa $10$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPrawdopodobieństwo zdarzenia $A$ jest równe",
+   "opcje": {
+    "A": "$\\frac2{36}$",
+    "B": "$\\frac3{36}$",
+    "C": "$\\frac{10}{36}$",
+    "D": "$\\frac6{36}$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Pominięcie kolejności: $(4,6)$ i $(6,4)$ to dwa różne wyniki."
+   },
+   "hint": [
+    "Wszystkich wyników jest $36$.",
+    "Wypisz pary o sumie $10$."
+   ],
+   "rozwiazanie": "$(4,6),(5,5),(6,4)$: $P=\\frac3{36}$."
+  },
+  {
+   "id": "PP-2025-05-29-B",
+   "blizniak_od": "PP-2025-05-29",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 29 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "29",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Średnia arytmetyczna sześciu liczb: $2,4,6,8,x,y$, jest równa $5$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma $x+y$ jest równa",
+   "opcje": {
+    "A": "$8$",
+    "B": "$9$",
+    "C": "$10$",
+    "D": "$12$"
+   },
+   "poprawna": "C",
+   "hint": [
+    "Suma sześciu liczb to $6\\cdot5$.",
+    "$20+x+y=30$."
+   ],
+   "rozwiazanie": "$x+y=10$."
+  },
+  {
+   "id": "PP-2025-05-30-B",
+   "blizniak_od": "PP-2025-05-30",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 30 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "30",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Na diagramie przedstawiono wyniki sprawdzianu z matematyki w klasie liczącej $20$ uczniów (na osi poziomej oceny, na pionowej liczba uczniów).\n\nUzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 280\" width=\"330\" height=\"280\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"160\" y=\"22\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\"></text><line x1=\"50\" y1=\"230\" x2=\"290\" y2=\"230\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"235\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"50\" y1=\"204\" x2=\"290\" y2=\"204\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"209\" text-anchor=\"end\" font-size=\"13\">1</text><line x1=\"50\" y1=\"178\" x2=\"290\" y2=\"178\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"183\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"50\" y1=\"152\" x2=\"290\" y2=\"152\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"157\" text-anchor=\"end\" font-size=\"13\">3</text><line x1=\"50\" y1=\"126\" x2=\"290\" y2=\"126\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"131\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"50\" y1=\"100\" x2=\"290\" y2=\"100\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"105\" text-anchor=\"end\" font-size=\"13\">5</text><line x1=\"50\" y1=\"74\" x2=\"290\" y2=\"74\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"79\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"50\" y1=\"48\" x2=\"290\" y2=\"48\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"42\" y=\"53\" text-anchor=\"end\" font-size=\"13\">7</text><rect x=\"50\" y=\"178\" width=\"40\" height=\"52\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"70.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"90\" y=\"152\" width=\"40\" height=\"78\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"110.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"130\" y=\"100\" width=\"40\" height=\"130\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"150.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"170\" y=\"126\" width=\"40\" height=\"104\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"190.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"210\" y=\"126\" width=\"40\" height=\"104\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"230.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">5</text><rect x=\"250\" y=\"178\" width=\"40\" height=\"52\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"#222\"/><text x=\"270.0\" y=\"248\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"170\" y=\"266\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\">ocena</text><text x=\"24\" y=\"140\" font-family=\"Arial\" font-size=\"12\" transform=\"rotate(-90 24 140)\" text-anchor=\"middle\">liczba uczniów</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Mediana ocen jest równa",
+     "odpowiedz": "3,5",
+     "akceptowane": [
+      "3,5"
+     ]
+    },
+    {
+     "etykieta": "2. Dominanta ocen jest równa",
+     "odpowiedz": "3",
+     "akceptowane": [
+      "3"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "3": "Tylko $10.$ wynik zamiast średniej $10.$ i $11.$",
+     "4": "Tylko $11.$ wynik zamiast średniej $10.$ i $11.$"
+    },
+    "2": {
+     "5": "Liczba uczniów zamiast oceny."
+    }
+   },
+   "hint": [
+    "Mediana to średnia $10.$ i $11.$ oceny po uporządkowaniu.",
+    "Dominanta – najczęstsza ocena."
+   ],
+   "rozwiazanie": "Skumulowane: $2,5,10,14,18,20$; $10.$ ocena $=3$, $11.$ $=4$; mediana $3{,}5$; dominanta $3$."
+  },
+  {
+   "id": "PP-2025-05-31-B",
+   "blizniak_od": "PP-2025-05-31",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 31 (matura PP, maj 2025)",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-05",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Rozważamy wszystkie prostopadłościany $ABCDEFGH$, w których krawędź $BC$ ma długość $3$, a suma długości wszystkich krawędzi wychodzących z wierzchołka $B$ jest równa $13$ (zobacz rysunek). Niech $P(x)$ oznacza pole powierzchni całkowitej takiego prostopadłościanu w zależności od długości $x$ krawędzi $AB$.\n\n**Wyznacz wzór i dziedzinę funkcji $P$. Oblicz długość $x$ krawędzi $AB$ tego z prostopadłościanów, którego pole powierzchni całkowitej jest największe.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 260\" width=\"290\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"60\" y1=\"230\" x2=\"200\" y2=\"230\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"230\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"190\" x2=\"110\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"190\" x2=\"60\" y2=\"230\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"60\" y1=\"60\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"60\" x2=\"250\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"20\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"20\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"60\" y1=\"230\" x2=\"60\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"200\" y1=\"230\" x2=\"200\" y2=\"60\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"250\" y1=\"190\" x2=\"250\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"190\" x2=\"110\" y2=\"20\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"52\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"204\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"260\" y=\"194\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"100\" y=\"194\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"50\" y=\"60\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text><text x=\"210\" y=\"64\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">F</text><text x=\"256\" y=\"14\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">G</text><text x=\"104\" y=\"14\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">H</text><text x=\"130.0\" y=\"246\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">x</text><text x=\"237.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"15\">3</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$P(x)=-2x^2+20x+60$, $D=(0,10)$ oraz $x=5$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór i dziedzina albo wzór i $x=5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wzór $P(x)=-2x^2+20x+60$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zależność $x+3+|BF|=13$ albo wzór pola w zależności od krawędzi."
+    }
+   ],
+   "odpowiedz": "$x=5$",
+   "hint": [
+    "$|BF|=10-x$.",
+    "$P=2(3x+3(10-x)+x(10-x))$."
+   ],
+   "rozwiazanie": "$P(x)=-2x^2+20x+60$, $x\\in(0,10)$; maksimum dla $x=5$."
+  }
+ ]
+}

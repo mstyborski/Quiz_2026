@@ -52,6 +52,14 @@ Najpewniejszą specyfikacją są testy `tests/e2e_*.py`, które przechodzą prze
 wejścia i urządzenia dziennie (bez ciasteczek, IP i identyfikatorów); panel czyta je operacją `traffic`. Na nowym
 serwerze: tabela `traffic(day, page, views, devices)` z inkrementacją w bazie zamiast pamięci podręcznej.
 
+**Baza zadań Q Matury.** Treść zadań nie jest w arkuszu Google, tylko w repozytorium: `matura/data/arkusze/<ID>.json`
+(jeden plik na arkusz egzaminacyjny, źródło prawdy), z którego `matura/narzedzia/buduj.py` buduje mały
+`matura/data/katalog.json` (metadane wszystkich zadań, skróty plików) i rdzeń `content.json`. Strona pobiera przy
+starcie tylko katalog i rdzeń, a plik arkusza dopiero przy rozwiązywaniu jego zadań, więc liczba zadań nie wpływa
+na start aplikacji. Narzędzie sprawdza każde zadanie (pola wg typu, klucz, wymagania, numerację diagnoz, wszystkie
+wzory w KaTeX). Przy migracji pliki arkuszy wczytuje się do tabeli `tasks(id, arkusz, poziom, dane JSONB)`,
+a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katalog + arkusz na żądanie) zostaje.
+
 ## 3. Model danych: arkusze → tabele
 
 Każda karta arkusza to w praktyce tabela z nagłówkiem w wierszu 1. Przy migracji:

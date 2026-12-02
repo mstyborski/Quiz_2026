@@ -1,0 +1,1290 @@
+{
+ "arkusz": {
+  "id": "PP-2025-08",
+  "nazwa": "Matura poprawkowa PP, sierpień 2025",
+  "poziom": "PP",
+  "pkt": 50,
+  "kolejnosc": 4
+ },
+ "tasks": [
+  {
+   "id": "PP-2025-08-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $|\\sqrt5-3|+|\\sqrt5-1|$ jest równa",
+   "opcje": {
+    "A": "$2\\sqrt5-4$",
+    "B": "$2\\sqrt5+4$",
+    "C": "$2$",
+    "D": "$4$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Opuszczenie wartości bezwzględnych bez zmiany znaku: $\\sqrt5-3$ jest ujemne.",
+    "D": "Błąd znaku przy opuszczaniu $|\\sqrt5-3|$."
+   },
+   "hint": [
+    "Ustal znak każdego wyrażenia: $\\sqrt5\\approx2{,}24$.",
+    "$|\\sqrt5-3|=3-\\sqrt5$."
+   ],
+   "rozwiazanie": "$3-\\sqrt5+\\sqrt5-1=2$."
+  },
+  {
+   "id": "PP-2025-08-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\dfrac{25^{-2}}{125^{-4}}$ jest równa",
+   "opcje": {
+    "A": "$5^{-16}$",
+    "B": "$5^{-2}$",
+    "C": "$5^4$",
+    "D": "$5^8$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Odejmowanie wykładników w złej kolejności i błąd znaku.",
+    "C": "Pominięcie zamiany podstaw na potęgi piątki w mianowniku."
+   },
+   "hint": [
+    "$25=5^2$, $125=5^3$.",
+    "$\\frac{5^{-4}}{5^{-12}}$."
+   ],
+   "rozwiazanie": "$5^{-4-(-12)}=5^8$."
+  },
+  {
+   "id": "PP-2025-08-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sqrt[3]{24}+\\sqrt[3]{192}$ jest równa",
+   "opcje": {
+    "A": "$6$",
+    "B": "$3\\sqrt[3]{6}$",
+    "C": "$6\\sqrt[3]{3}$",
+    "D": "$6\\sqrt[3]{6}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "D": "Rozkład z czynnikiem $6$ zamiast sześcianu: $24=4\\cdot6$, ale $4$ nie jest sześcianem liczby całkowitej."
+   },
+   "hint": [
+    "Wyłącz sześciany przed pierwiastek.",
+    "$24=8\\cdot3$, $192=64\\cdot3$."
+   ],
+   "rozwiazanie": "$2\\sqrt[3]3+4\\sqrt[3]3=6\\sqrt[3]3$."
+  },
+  {
+   "id": "PP-2025-08-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 4",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\log_3 2-\\log_3 18$ jest równa",
+   "opcje": {
+    "A": "$(-2)$",
+    "B": "$\\left(-\\frac12\\right)$",
+    "C": "$\\frac12$",
+    "D": "$2$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "D": "Odwrócenie ilorazu: $\\log_3\\frac{18}{2}$.",
+    "B": "Pomylenie wykładnika: $\\frac19=3^{-2}$."
+   },
+   "hint": [
+    "Różnica logarytmów to logarytm ilorazu.",
+    "$\\log_3\\frac{2}{18}=\\log_3\\frac19$."
+   ],
+   "rozwiazanie": "$\\log_3 3^{-2}=-2$."
+  },
+  {
+   "id": "PP-2025-08-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 5",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.2",
+    "I.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że liczba $8^{50}-2^{145}$ jest podzielna przez $31$.**",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne przekształcenia i pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do postaci $2^{150}-2^{145}$."
+    }
+   ],
+   "hint": [
+    "$8=2^3$.",
+    "Wyłącz $2^{145}$ przed nawias."
+   ],
+   "rozwiazanie": "$2^{150}-2^{145}=2^{145}(2^5-1)=31\\cdot2^{145}$."
+  },
+  {
+   "id": "PP-2025-08-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 6",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "6",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDla każdej liczby rzeczywistej $x$ i każdej liczby rzeczywistej $y$ wartość wyrażenia $(3x+y)^2-(3x-y)^2$ jest równa wartości wyrażenia",
+   "opcje": {
+    "A": "$12xy$",
+    "B": "$(-12xy)$",
+    "C": "$2y^2$",
+    "D": "$4y^2$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Pominięcie podwojonych iloczynów; zostały same $y^2$.",
+    "B": "Błąd znaku przy odejmowaniu nawiasu."
+   },
+   "hint": [
+    "Rozwiń oba kwadraty albo użyj wzoru $a^2-b^2=(a-b)(a+b)$.",
+    "$(a-b)=2y$, $(a+b)=6x$."
+   ],
+   "rozwiazanie": "$2y\\cdot6x=12xy$."
+  },
+  {
+   "id": "PP-2025-08-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 7",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "7",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nZbiorem wszystkich rozwiązań nierówności $3-x\\ge\\dfrac{5x-1}{2}$ jest przedział",
+   "opcje": {
+    "A": "$(-\\infty,1]$",
+    "B": "$\\left(-\\infty,\\frac76\\right]$",
+    "C": "$[1,+\\infty)$",
+    "D": "$\\left[\\frac76,+\\infty\\right)$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Odwrócenie znaku nierówności.",
+    "B": "Pomnożenie przez $2$ tylko lewej strony z pominięciem $-2x$."
+   },
+   "hint": [
+    "Pomnóż obie strony przez $2$.",
+    "$6-2x\\ge5x-1$."
+   ],
+   "rozwiazanie": "$7\\ge7x\\Rightarrow x\\le1$."
+  },
+  {
+   "id": "PP-2025-08-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 8",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.1",
+    "III.4",
+    "I.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dane jest równanie $$\\frac{3}{3x-7}=\\frac{5x}{x-8},\\quad x\ne\\tfrac73,\\ x\ne8.$$ **Wyznacz wszystkie rozwiązania tego równania należące do przedziału $\\left(\\frac54,+\\infty\\right)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne rozwiązanie i wskazanie $x=\\frac43$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie równania: $x=\\frac65$ oraz $x=\\frac43$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do równania kwadratowego, np. $3(x-8)=5x(3x-7)$."
+    }
+   ],
+   "odpowiedz": "$x=\\frac43$",
+   "hint": [
+    "Pomnóż „na krzyż”.",
+    "$15x^2-38x+24=0$."
+   ],
+   "rozwiazanie": "$\\Delta=1444-1440=4$, $x=\\frac{38\\pm2}{30}$: $\\frac43$ albo $\\frac65$; do przedziału należy tylko $\\frac43$."
+  },
+  {
+   "id": "PP-2025-08-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 9",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Rozwiąż nierówność** $$-3x^2\\gt 6x-9.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $x\\in(-3,1)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pierwiastki trójmianu: $-3$ i $1$."
+    }
+   ],
+   "odpowiedz": "$x\\in(-3,1)$",
+   "hint": [
+    "Przenieś wszystko na jedną stronę.",
+    "$-3x^2-6x+9\\gt 0$, czyli $x^2+2x-3\\lt 0$."
+   ],
+   "rozwiazanie": "$(x+3)(x-1)\\lt 0\\Rightarrow x\\in(-3,1)$."
+  },
+  {
+   "id": "PP-2025-08-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 10",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "10",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSuma wszystkich rozwiązań równania $(3x-12)(10+5x)(x-3)=0$ jest równa",
+   "opcje": {
+    "A": "$(-5)$",
+    "B": "$(-1)$",
+    "C": "$5$",
+    "D": "$9$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "D": "Rozwiązanie $2$ zamiast $-2$ z czynnika $10+5x$.",
+    "B": "Odczytanie „liczb” z nawiasów zamiast rozwiązań."
+   },
+   "hint": [
+    "Każdy czynnik przyrównaj do zera.",
+    "$x=4$, $x=-2$, $x=3$."
+   ],
+   "rozwiazanie": "$4-2+3=5$."
+  },
+  {
+   "id": "PP-2025-08-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 11",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IV.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Właściciel restauracji kupił $75$ kg pomidorów: $x$ kg malinowych po $11$ zł za kilogram oraz $y$ kg cherry po $7{,}98$ zł za kilogram. Za pomidory zapłacił łącznie $752{,}52$ zł.\n\n**Oblicz, ile kilogramów pomidorów malinowych kupił właściciel restauracji.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $51$ kg."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Układ $x+y=75$, $11x+7{,}98y=752{,}52$ albo równanie z jedną niewiadomą."
+    }
+   ],
+   "odpowiedz": "$51$ kg",
+   "hint": [
+    "$y=75-x$.",
+    "$11x+7{,}98(75-x)=752{,}52$."
+   ],
+   "rozwiazanie": "$3{,}02x+598{,}5=752{,}52\\Rightarrow x=51$."
+  },
+  {
+   "id": "PP-2025-08-12.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 12.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.3",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "12.1",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Uzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "wstep": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} -2x-10 & \\text{dla } x\\in(-5,-3]\\\\ x-1 & \\text{dla } x\\in(-3,4]\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 308\" width=\"308\" height=\"308\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"284\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"284\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"284\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"284\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"284\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"284\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"284\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"284\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"284\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"284\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"284\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"284\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"258\" x2=\"284\" y2=\"258\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"154\" x2=\"298\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"154\" y1=\"294\" x2=\"154\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−5</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"128\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"149\" y=\"288\" text-anchor=\"end\" font-size=\"12\">−5</text><text x=\"149\" y=\"262\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"149\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"149\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"149\" y=\"184\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"149\" y=\"132\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"149\" y=\"106\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"149\" y=\"80\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"149\" y=\"54\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"149\" y=\"28\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"149\" y=\"169\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"296\" y=\"172\" font-style=\"italic\">x</text><text x=\"162\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"24,154 76,258 258,76\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"258\" cy=\"76\" r=\"4\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"154\" r=\"4\" fill=\"white\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"193.0\" y=\"39.599999999999994\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Miejscem zerowym funkcji $f$ jest liczba",
+     "odpowiedz": "1",
+     "akceptowane": [
+      "1"
+     ]
+    },
+    {
+     "etykieta": "2. Wartość wyrażenia $f(-2)+3\\cdot f(2)$ jest równa",
+     "odpowiedz": "0",
+     "akceptowane": [
+      "0"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "-5": "W $x=-5$ jest puste kółko – ten argument nie należy do dziedziny."
+    },
+    "2": {
+     "-6": "$f(-2)$ liczone pierwszym wzorem, a $-2\\in(-3,4]$."
+    }
+   },
+   "hint": [
+    "Sprawdź, do którego przedziału należy każdy argument.",
+    "$f(-2)=-3$, $f(2)=1$."
+   ],
+   "rozwiazanie": "Miejsce zerowe $1$; $-3+3\\cdot1=0$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ]
+  },
+  {
+   "id": "PP-2025-08-12.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 12.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "12.2",
+   "typ": "uzupelnij",
+   "pkt": 2,
+   "tresc": "Uzupełnij zdania. Wpisz odpowiednie przedziały w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "wstep": "Funkcja $f$ jest określona następująco:\n$$f(x)=\\begin{cases} -2x-10 & \\text{dla } x\\in(-5,-3]\\\\ x-1 & \\text{dla } x\\in(-3,4]\\end{cases}$$\nWykres funkcji $y=f(x)$ przedstawiono na rysunku.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 308\" width=\"308\" height=\"308\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"284\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"284\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"284\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"284\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"284\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"284\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"284\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"284\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"284\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"284\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"284\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"284\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"258\" x2=\"284\" y2=\"258\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"14\" y1=\"154\" x2=\"298\" y2=\"154\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><line x1=\"154\" y1=\"294\" x2=\"154\" y2=\"10\" stroke=\"#222\" stroke-width=\"1.3\" marker-end=\"url(#ar)\"/><text x=\"24\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−5</text><text x=\"50\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−4</text><text x=\"76\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−3</text><text x=\"102\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−2</text><text x=\"128\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">−1</text><text x=\"180\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">1</text><text x=\"206\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">2</text><text x=\"232\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">3</text><text x=\"258\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">4</text><text x=\"284\" y=\"169\" text-anchor=\"middle\" font-size=\"12\">5</text><text x=\"149\" y=\"288\" text-anchor=\"end\" font-size=\"12\">−5</text><text x=\"149\" y=\"262\" text-anchor=\"end\" font-size=\"12\">−4</text><text x=\"149\" y=\"236\" text-anchor=\"end\" font-size=\"12\">−3</text><text x=\"149\" y=\"210\" text-anchor=\"end\" font-size=\"12\">−2</text><text x=\"149\" y=\"184\" text-anchor=\"end\" font-size=\"12\">−1</text><text x=\"149\" y=\"132\" text-anchor=\"end\" font-size=\"12\">1</text><text x=\"149\" y=\"106\" text-anchor=\"end\" font-size=\"12\">2</text><text x=\"149\" y=\"80\" text-anchor=\"end\" font-size=\"12\">3</text><text x=\"149\" y=\"54\" text-anchor=\"end\" font-size=\"12\">4</text><text x=\"149\" y=\"28\" text-anchor=\"end\" font-size=\"12\">5</text><text x=\"149\" y=\"169\" text-anchor=\"end\" font-size=\"12\">0</text><text x=\"296\" y=\"172\" font-style=\"italic\">x</text><text x=\"162\" y=\"18\" font-style=\"italic\">y</text><polyline points=\"24,154 76,258 258,76\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\"/><circle cx=\"258\" cy=\"76\" r=\"4\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"154\" r=\"4\" fill=\"white\" stroke=\"currentColor\" stroke-width=\"2\"/><text x=\"193.0\" y=\"39.599999999999994\" fill=\"currentColor\" font-style=\"italic\">y = f(x)</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Zbiorem wartości funkcji $f$ jest przedział",
+     "odpowiedz": "[-4,3]",
+     "akceptowane": [
+      "[-4,3]"
+     ]
+    },
+    {
+     "etykieta": "2. Zbiorem wszystkich rozwiązań nierówności $f(x)\\lt -2$ jest przedział",
+     "odpowiedz": "(-4,-1)",
+     "akceptowane": [
+      "(-4,-1)"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "[-4,3)": "$f(4)=3$ – punkt jest zamalowany.",
+     "(-4,3]": "$f(-3)=-4$ jest przyjmowane."
+    },
+    "2": {
+     "[-4,-1)": "$f(-4)=-2$ nie jest mniejsze od $-2$.",
+     "(-4,-1]": "$f(-1)=-2$ nie jest mniejsze od $-2$."
+    }
+   },
+   "hint": [
+    "Najniższy punkt wykresu to $(-3,-4)$.",
+    "Rozwiąż $f(x)\\lt -2$ osobno na każdym kawałku."
+   ],
+   "rozwiazanie": "Wartości $[-4,3]$; $-2x-10\\lt -2\\Rightarrow x\\gt -4$ i $x-1\\lt -2\\Rightarrow x\\lt -1$: $(-4,-1)$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ]
+  },
+  {
+   "id": "PP-2025-08-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 13",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "13",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Miejscem zerowym funkcji liniowej $g$ jest liczba $(-3)$. Dla argumentu $0$ funkcja $g$ przyjmuje wartość $\\left(-\\frac32\\right)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $g$ jest określona wzorem",
+   "opcje": {
+    "A": "$g(x)=-\\frac12x-\\frac32$",
+    "B": "$g(x)=-\\frac12x+\\frac32$",
+    "C": "$g(x)=\\frac12x-\\frac32$",
+    "D": "$g(x)=\\frac12x+\\frac32$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Błąd znaku współczynnika kierunkowego: $g(-3)=-3$, a nie $0$.",
+    "D": "Wzór z miejscem zerowym $-3$, ale $g(0)=\\frac32$."
+   },
+   "hint": [
+    "$b=g(0)=-\\frac32$.",
+    "$g(-3)=0$: $-3a-\\frac32=0$."
+   ],
+   "rozwiazanie": "$a=-\\frac12$."
+  },
+  {
+   "id": "PP-2025-08-14.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 14.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nFunkcja $f$ jest określona wzorem",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac12x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $6$. Prosta o równaniu $x=1$ jest osią symetrii wykresu funkcji $f$.",
+   "opcje": {
+    "A": "$f(x)=\\frac12(x-4)(x-6)$",
+    "B": "$f(x)=\\frac12(x-4)(x+6)$",
+    "C": "$f(x)=\\frac12(x+4)(x-6)$",
+    "D": "$f(x)=\\frac12(x+4)(x+6)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Drugie miejsce zerowe $4$ zamiast $-4$: symetria względem $x=1$ daje $2\\cdot1-6$.",
+    "B": "Błędne znaki w postaci iloczynowej."
+   },
+   "hint": [
+    "Miejsca zerowe są symetryczne względem $x=1$.",
+    "Drugie miejsce zerowe: $2-6=-4$."
+   ],
+   "rozwiazanie": "$f(x)=\\frac12(x+4)(x-6)$."
+  },
+  {
+   "id": "PP-2025-08-14.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 14.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.2",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Oceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac12x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $6$. Prosta o równaniu $x=1$ jest osią symetrii wykresu funkcji $f$.",
+   "stwierdzenia": [
+    "Współczynnik $b$ we wzorze funkcji $f$ jest liczbą dodatnią.",
+    "Współczynnik $c$ we wzorze funkcji $f$ jest liczbą dodatnią."
+   ],
+   "poprawna": "FF",
+   "hint": [
+    "Wymnóż $\\frac12(x+4)(x-6)$.",
+    "$\\frac12(x^2-2x-24)$."
+   ],
+   "rozwiazanie": "$f(x)=\\frac12x^2-x-12$: $b=-1$, $c=-12$."
+  },
+  {
+   "id": "PP-2025-08-14.3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 14.3",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "14.3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=f(x-3)$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nOsią symetrii wykresu funkcji $g$ jest prosta o równaniu",
+   "wstep": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=\\frac12x^2+bx+c$, gdzie $b$ oraz $c$ są liczbami rzeczywistymi. Jednym z miejsc zerowych funkcji $f$ jest liczba $6$. Prosta o równaniu $x=1$ jest osią symetrii wykresu funkcji $f$.",
+   "opcje": {
+    "A": "$x=-2$",
+    "B": "$x=1$",
+    "C": "$x=3$",
+    "D": "$x=4$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Przesunięcie w lewo zamiast w prawo: $f(x-3)$ przesuwa wykres o $3$ w prawo."
+   },
+   "hint": [
+    "$f(x-3)$ to wykres $f$ przesunięty o $3$ w prawo.",
+    "Oś symetrii też się przesuwa."
+   ],
+   "rozwiazanie": "$x=1+3=4$."
+  },
+  {
+   "id": "PP-2025-08-15",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 15",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "15",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg $(a_n)$ jest określony wzorem $a_n=\\dfrac{32\\cdot(-1)^n}{2^{n-1}}$ dla każdej liczby naturalnej $n\\ge1$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSzósty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-2)$",
+    "B": "$(-1)$",
+    "C": "$1$",
+    "D": "$2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "B": "Błąd znaku: $(-1)^6=1$.",
+    "D": "Mianownik $2^4$ zamiast $2^5$."
+   },
+   "hint": [
+    "Podstaw $n=6$.",
+    "$\\frac{32\\cdot1}{2^5}$."
+   ],
+   "rozwiazanie": "$\\frac{32}{32}=1$."
+  },
+  {
+   "id": "PP-2025-08-16",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 16",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "16",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg arytmetyczny $(a_n)$ ma różnicę $(-4)$ oraz $a_{10}=-24$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nSzósty wyraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-12)$",
+    "B": "$(-8)$",
+    "C": "$(-4)$",
+    "D": "$0$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Cofnięcie się o $3$ wyrazy zamiast $4$."
+   },
+   "hint": [
+    "$a_6=a_{10}-4r$.",
+    "$-24-4\\cdot(-4)$."
+   ],
+   "rozwiazanie": "$a_6=-8$."
+  },
+  {
+   "id": "PP-2025-08-17",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 17",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "17",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg geometryczny $(a_n)$ o wyrazach różnych od $0$ spełnia warunek $a_3=-8\\cdot a_6$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nIloraz ciągu $(a_n)$ jest równy",
+   "opcje": {
+    "A": "$(-2)$",
+    "B": "$\\left(-\\frac12\\right)$",
+    "C": "$\\frac12$",
+    "D": "$2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Odwrócenie zależności: $a_6=-8a_3$."
+   },
+   "hint": [
+    "$a_6=a_3q^3$.",
+    "$a_3=-8a_3q^3\\Rightarrow q^3=-\\frac18$."
+   ],
+   "rozwiazanie": "$q=-\\frac12$."
+  },
+  {
+   "id": "PP-2025-08-18",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 18",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "18",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Trzywyrazowy ciąg $(\\sqrt5,\\ 1,\\ x)$ jest arytmetyczny. Trzywyrazowy ciąg $(\\sqrt5,\\ 1,\\ y)$ jest geometryczny.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczby $x$ oraz $y$ spełniają warunki",
+   "opcje": {
+    "A": "$x\\lt 0$ i $y\\lt 0$",
+    "B": "$x\\lt 0$ i $y\\gt 0$",
+    "C": "$x\\gt 0$ i $y\\lt 0$",
+    "D": "$x\\gt 0$ i $y\\gt 0$"
+   },
+   "poprawna": "B",
+   "hint": [
+    "Arytmetyczny: $x=2\\cdot1-\\sqrt5$.",
+    "Geometryczny: $y=\\frac{1^2}{\\sqrt5}$."
+   ],
+   "rozwiazanie": "$x=2-\\sqrt5\\lt 0$, $y=\\frac{1}{\\sqrt5}\\gt 0$."
+  },
+  {
+   "id": "PP-2025-08-19",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 19",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "19",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Kąt $\\alpha$ jest ostry oraz $\\cos\\alpha=\\frac5{13}$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nTangens kąta $\\alpha$ jest równy",
+   "opcje": {
+    "A": "$\\frac5{12}$",
+    "B": "$\\frac{12}{13}$",
+    "C": "$\\frac{13}{12}$",
+    "D": "$\\frac{12}5$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "Odwrócony iloraz (cotangens).",
+    "B": "Sinus zamiast tangensa."
+   },
+   "hint": [
+    "$\\sin\\alpha=\\sqrt{1-\\frac{25}{169}}$.",
+    "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$."
+   ],
+   "rozwiazanie": "$\\sin\\alpha=\\frac{12}{13}$, $\\operatorname{tg}\\alpha=\\frac{12}5$."
+  },
+  {
+   "id": "PP-2025-08-20",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 20",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "20",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nLiczba $\\sin30^\\circ\\cdot\\cos60^\\circ+\\sin60^\\circ\\cdot\\cos30^\\circ$ jest równa",
+   "opcje": {
+    "A": "$\\frac12$",
+    "B": "$\\frac{\\sqrt2}{2}$",
+    "C": "$\\frac{\\sqrt3}{2}$",
+    "D": "$1$"
+   },
+   "poprawna": "D",
+   "hint": [
+    "Podstaw wartości z tablic.",
+    "$\\frac12\\cdot\\frac12+\\frac{\\sqrt3}{2}\\cdot\\frac{\\sqrt3}{2}$."
+   ],
+   "rozwiazanie": "$\\frac14+\\frac34=1$."
+  },
+  {
+   "id": "PP-2025-08-21.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 21.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "21.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nMiara kąta ostrego $BSA$ jest równa",
+   "wstep": "Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $S$ i o promieniu $36$. Punkt $S$ leży na odcinku $BD$. Kąt $BDA$ ma miarę $40^\\circ$, a kąt $DBC$ ma miarę $65^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"160\" cy=\"150\" r=\"115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><polygon points=\"46.7,170.0 160.0,265.0 248.1,223.9 160.0,35.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"160.0\" y1=\"265.0\" x2=\"160.0\" y2=\"35.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"46.7\" y1=\"170.0\" x2=\"160.0\" y2=\"150.0\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M160.0,35.0 L143.3,54.9 A26,26 0 0 0 160.0,61.0 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M160.0,265.0 L160.0,239.0 A26,26 0 0 1 183.6,254.0 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M160.0,150.0 L138.3,153.8 A22,22 0 0 0 160.0,172.0 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"0.9\"/><circle cx=\"160\" cy=\"150\" r=\"2.5\" fill=\"#222\"/><text x=\"160.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"159.99999999999997\" y=\"285.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"34.74710840359607\" y=\"174.969540431697\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"258.0951109586824\" y=\"231.92057511395205\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"172\" y=\"146\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">S</text><text x=\"148.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\">40°</text><text x=\"175.99999999999997\" y=\"235.0\" text-anchor=\"middle\" font-size=\"12\">65°</text><text x=\"103.37355420179804\" y=\"151.9847702158485\" text-anchor=\"middle\" font-size=\"13\">36</text></svg>",
+   "opcje": {
+    "A": "$20^\\circ$",
+    "B": "$40^\\circ$",
+    "C": "$50^\\circ$",
+    "D": "$80^\\circ$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "B": "Utożsamienie kąta środkowego z wpisanym.",
+    "A": "Dzielenie kąta wpisanego przez $2$ zamiast mnożenia."
+   },
+   "hint": [
+    "Kąt $BSA$ jest środkowy, oparty na tym samym łuku co $BDA$.",
+    "Kąt środkowy = $2\\cdot$ kąt wpisany."
+   ],
+   "rozwiazanie": "Kąt $BDA$ jest wpisany, a kąt $BSA$ – środkowy; oba są oparte na tym samym łuku $AB$ (tym, który nie zawiera punktu $D$). Kąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, więc $|\\angle BSA|=2\\cdot40^\\circ=80^\\circ$. Inaczej: trójkąt $ASD$ jest równoramienny ($|SA|=|SD|=36$), więc $|\\angle SAD|=|\\angle SDA|=40^\\circ$, a $BSA$ jest kątem zewnętrznym tego trójkąta: $40^\\circ+40^\\circ=80^\\circ$."
+  },
+  {
+   "id": "PP-2025-08-21.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 21.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "21.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość łuku $BC$, na którym jest oparty kąt wpisany $CDB$, jest równa",
+   "wstep": "Punkty $A$, $B$, $C$ oraz $D$ leżą na okręgu o środku w punkcie $S$ i o promieniu $36$. Punkt $S$ leży na odcinku $BD$. Kąt $BDA$ ma miarę $40^\\circ$, a kąt $DBC$ ma miarę $65^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 330 300\" width=\"330\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"160\" cy=\"150\" r=\"115\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><polygon points=\"46.7,170.0 160.0,265.0 248.1,223.9 160.0,35.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"160.0\" y1=\"265.0\" x2=\"160.0\" y2=\"35.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"46.7\" y1=\"170.0\" x2=\"160.0\" y2=\"150.0\" stroke=\"#222\" stroke-width=\"1.5\"/><path d=\"M160.0,35.0 L143.3,54.9 A26,26 0 0 0 160.0,61.0 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M160.0,265.0 L160.0,239.0 A26,26 0 0 1 183.6,254.0 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><path d=\"M160.0,150.0 L138.3,153.8 A22,22 0 0 0 160.0,172.0 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"0.9\"/><circle cx=\"160\" cy=\"150\" r=\"2.5\" fill=\"#222\"/><text x=\"160.0\" y=\"27.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"159.99999999999997\" y=\"285.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"34.74710840359607\" y=\"174.969540431697\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"258.0951109586824\" y=\"231.92057511395205\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"172\" y=\"146\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">S</text><text x=\"148.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"12\">40°</text><text x=\"175.99999999999997\" y=\"235.0\" text-anchor=\"middle\" font-size=\"12\">65°</text><text x=\"103.37355420179804\" y=\"151.9847702158485\" text-anchor=\"middle\" font-size=\"13\">36</text></svg>",
+   "opcje": {
+    "A": "$8\\pi$",
+    "B": "$10\\pi$",
+    "C": "$13\\pi$",
+    "D": "$20\\pi$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "C": "Łuk $CD$ zamiast $BC$.",
+    "D": "Kąt środkowy $100^\\circ$ zamiast $50^\\circ$."
+   },
+   "hint": [
+    "Kąt $BCD$ jest prosty (oparty na średnicy), więc $|\\angle CDB|=25^\\circ$.",
+    "Łuk $BC$ odpowiada kątowi środkowemu $50^\\circ$."
+   ],
+   "rozwiazanie": "$\\frac{50}{360}\\cdot2\\pi\\cdot36=10\\pi$."
+  },
+  {
+   "id": "PP-2025-08-22.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 22.1",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "22.1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nPole trójkąta $ABC$ jest równe",
+   "wstep": "Dany jest trójkąt $ABC$, w którym $|AB|=6$, $|AC|=4$ oraz $|\\angle CAB|=60^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 319 205\" width=\"319\" height=\"205\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30.0,180.0 289.8,180.0 116.6,30.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><path d=\"M30.0,180.0 L54.0,180.0 A24,24 0 0 0 42.0,159.2 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"24\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"295.8076211353316\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"116.60254037844389\" y=\"22.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"159.9038105676658\" y=\"198\" text-anchor=\"middle\" font-size=\"15\">6</text><text x=\"61.30127018922195\" y=\"105.0\" text-anchor=\"middle\" font-size=\"15\">4</text><text x=\"74\" y=\"172\" text-anchor=\"middle\" font-size=\"12\">60°</text></svg>",
+   "opcje": {
+    "A": "$6$",
+    "B": "$6\\sqrt3$",
+    "C": "$12$",
+    "D": "$12\\sqrt3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "D": "Pominięcie czynnika $\\frac12$.",
+    "C": "Pominięcie sinusa: $\\frac12\\cdot6\\cdot4$."
+   },
+   "hint": [
+    "$P=\\frac12ab\\sin\\gamma$.",
+    "$\\sin60^\\circ=\\frac{\\sqrt3}2$."
+   ],
+   "rozwiazanie": "$\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}2=6\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-08-22.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 22.2",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "22.2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nDługość boku $BC$ trójkąta $ABC$ jest równa",
+   "wstep": "Dany jest trójkąt $ABC$, w którym $|AB|=6$, $|AC|=4$ oraz $|\\angle CAB|=60^\\circ$ (zobacz rysunek).",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 319 205\" width=\"319\" height=\"205\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30.0,180.0 289.8,180.0 116.6,30.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><path d=\"M30.0,180.0 L54.0,180.0 A24,24 0 0 0 42.0,159.2 Z\" fill=\"none\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"24\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"295.8076211353316\" y=\"198\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"116.60254037844389\" y=\"22.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"159.9038105676658\" y=\"198\" text-anchor=\"middle\" font-size=\"15\">6</text><text x=\"61.30127018922195\" y=\"105.0\" text-anchor=\"middle\" font-size=\"15\">4</text><text x=\"74\" y=\"172\" text-anchor=\"middle\" font-size=\"12\">60°</text></svg>",
+   "opcje": {
+    "A": "$\\sqrt{28}$",
+    "B": "$\\sqrt{40}$",
+    "C": "$8$",
+    "D": "$\\sqrt{76}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "D": "Plus zamiast minus w twierdzeniu cosinusów.",
+    "B": "Pominięcie wyrazu z cosinusem (twierdzenie Pitagorasa)."
+   },
+   "hint": [
+    "Twierdzenie cosinusów.",
+    "$36+16-2\\cdot6\\cdot4\\cdot\\frac12$."
+   ],
+   "rozwiazanie": "$|BC|^2=28$."
+  },
+  {
+   "id": "PP-2025-08-23",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 23",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.4",
+    "VIII.8",
+    "VIII.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "23",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest trapez $ABCD$ o podstawach $AB$ i $CD$, przy czym $|AB|=2\\cdot|CD|$. Przekątne $AC$ i $BD$ przecinają się w punkcie $E$ (zobacz rysunek).\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 200\" width=\"360\" height=\"200\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30.0,170.0 330.0,170.0 230.0,50.0 80.0,50.0\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"30.0\" y1=\"170.0\" x2=\"230.0\" y2=\"50.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"330.0\" y1=\"170.0\" x2=\"80.0\" y2=\"50.0\" stroke=\"#222\" stroke-width=\"1.5\"/><text x=\"24\" y=\"188\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"336\" y=\"188\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"238\" y=\"44\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"72\" y=\"44\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"163.33333333333334\" y=\"80.0\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text></svg>",
+   "stwierdzenia": [
+    "Pola trójkątów $BCE$ oraz $AED$ są równe.",
+    "Pole trójkąta $ABE$ jest dwa razy większe od pola trójkąta $CDE$."
+   ],
+   "poprawna": "PF",
+   "bledy_pf": {
+    "2": "Trójkąty $ABE$ i $CDE$ są podobne w skali $2$, więc stosunek pól to $4$."
+   },
+   "hint": [
+    "Trójkąty $ABD$ i $ABC$ mają wspólną podstawę i równe wysokości.",
+    "Pola figur podobnych mają się jak kwadrat skali."
+   ],
+   "rozwiazanie": "$P_{ABD}=P_{ABC}$, więc $P_{AED}=P_{BCE}$; $\\frac{P_{ABE}}{P_{CDE}}=2^2=4$."
+  },
+  {
+   "id": "PP-2025-08-24",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 24",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "24",
+   "typ": "krotka",
+   "pkt": 1,
+   "tresc": "Proste $k:\\ y=(3-m)x+5$ oraz $l:\\ y=(m+3)x-4$.\n\nUzupełnij zdanie. Wpisz odpowiednią liczbę w wykropkowanym miejscu, aby zdanie było prawdziwe.",
+   "luki": [
+    {
+     "etykieta": "Proste $k$ oraz $l$ są równoległe, gdy liczba $m$ jest równa",
+     "odpowiedz": "0",
+     "akceptowane": [
+      "0"
+     ]
+    }
+   ],
+   "hint": [
+    "Równoległe: równe współczynniki kierunkowe.",
+    "$3-m=m+3$."
+   ],
+   "rozwiazanie": "$m=0$."
+  },
+  {
+   "id": "PP-2025-08-25",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 25",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "25",
+   "typ": "pf",
+   "pkt": 1,
+   "tresc": "Dany jest okrąg $\\mathcal O:\\ (x-1)^2+(y+3)^2=4$.\n\nOceń prawdziwość poniższych stwierdzeń. Wybierz P, jeśli stwierdzenie jest prawdziwe, albo F – jeśli jest fałszywe.",
+   "stwierdzenia": [
+    "Okrąg $\\mathcal O$ nie ma punktów wspólnych z osią $Ox$.",
+    "Okrąg $\\mathcal O$ ma z osią $Oy$ dokładnie dwa punkty wspólne."
+   ],
+   "poprawna": "PP",
+   "hint": [
+    "Środek $(1,-3)$, promień $2$.",
+    "Porównaj odległości środka od osi z promieniem."
+   ],
+   "rozwiazanie": "Odległość od $Ox$: $3\\gt 2$; od $Oy$: $1\\lt 2$."
+  },
+  {
+   "id": "PP-2025-08-26",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 26",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "26",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest graniastosłup prawidłowy trójkątny $ABCDEF$. Wysokość podstawy $ABC$ jest równa $2\\sqrt3$. Przekątna $AE$ ściany bocznej $ABED$ tworzy z krawędzią $AB$ kąt o mierze $60^\\circ$ (zobacz rysunek).\n\n**Oblicz objętość i pole powierzchni całkowitej tego graniastosłupa.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 360\" width=\"240\" height=\"360\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"40.0\" y1=\"330.0\" x2=\"200.0\" y2=\"330.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"330.0\" x2=\"140.0\" y2=\"290.0\" stroke=\"#222\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"140.0\" y1=\"290.0\" x2=\"40.0\" y2=\"330.0\" stroke=\"#222\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"40.0\" y1=\"100.0\" x2=\"200.0\" y2=\"100.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"100.0\" x2=\"140.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"60.0\" x2=\"40.0\" y2=\"100.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"40.0\" y1=\"330.0\" x2=\"40.0\" y2=\"100.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"200.0\" y1=\"330.0\" x2=\"200.0\" y2=\"100.0\" stroke=\"#222\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"290.0\" x2=\"140.0\" y2=\"60.0\" stroke=\"#222\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"40.0\" y1=\"330.0\" x2=\"200.0\" y2=\"100.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><line x1=\"140.0\" y1=\"290.0\" x2=\"120.0\" y2=\"330.0\" stroke=\"currentColor\" stroke-width=\"1.5\"/><path d=\"M40.0,330.0 L70.0,330.0 A30,30 0 0 0 57.1,305.4 Z\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\" stroke-width=\"0.9\"/><polyline points=\"128.0,330.0 131.6,322.8 123.6,322.8\" fill=\"none\" stroke=\"#222\"/><text x=\"32\" y=\"348\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">A</text><text x=\"208\" y=\"348\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">B</text><text x=\"144\" y=\"282\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">C</text><text x=\"30\" y=\"104\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">D</text><text x=\"210\" y=\"104\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">E</text><text x=\"140\" y=\"52\" text-anchor=\"middle\" font-size=\"15\" font-style=\"italic\">F</text><text x=\"140.0\" y=\"308\" text-anchor=\"middle\" font-size=\"13\">2√3</text><text x=\"80\" y=\"320\" text-anchor=\"middle\" font-size=\"12\">60°</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$V=48$ i $P_c=56\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$V=48$ albo $P_c=56\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a=4$ oraz $H=4\\sqrt3$ albo wzory na $V$ i $P_c$ w zależności od jednej zmiennej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a=4$ albo zależność $H=a\\sqrt3$."
+    }
+   ],
+   "odpowiedz": "$V=48$, $P_c=56\\sqrt3$",
+   "hint": [
+    "Wysokość trójkąta równobocznego: $\\frac{a\\sqrt3}{2}=2\\sqrt3$.",
+    "W trójkącie $ABE$: $H=a\\operatorname{tg}60^\\circ$."
+   ],
+   "rozwiazanie": "$a=4$, $H=4\\sqrt3$; $P_p=4\\sqrt3$, $V=48$; $P_c=2\\cdot4\\sqrt3+3\\cdot4\\cdot4\\sqrt3=56\\sqrt3$."
+  },
+  {
+   "id": "PP-2025-08-27",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 27",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "27",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Objętość walca o promieniu podstawy $2$ jest równa $16\\pi^2$.\n\nDokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWysokość tego walca jest równa",
+   "opcje": {
+    "A": "$2$",
+    "B": "$4$",
+    "C": "$2\\pi$",
+    "D": "$4\\pi$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "B": "Podzielenie przez $4\\pi$ dwa razy – zgubione jedno $\\pi$."
+   },
+   "hint": [
+    "$V=\\pi r^2H$.",
+    "$4\\pi H=16\\pi^2$."
+   ],
+   "rozwiazanie": "$H=4\\pi$."
+  },
+  {
+   "id": "PP-2025-08-28",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 28",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "28",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dokończ zdanie. Wybierz właściwą odpowiedź spośród podanych.\n\nWszystkich trzycyfrowych liczb naturalnych większych od $500$, w których zapisie dziesiętnym występują tylko cyfry nieparzyste, jest",
+   "opcje": {
+    "A": "$13$",
+    "B": "$50$",
+    "C": "$75$",
+    "D": "$107$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "B": "Tylko dwie możliwe cyfry setek zamiast trzech ($5,7,9$)."
+   },
+   "hint": [
+    "Cyfra setek: $5$, $7$ albo $9$.",
+    "Pozostałe cyfry: po $5$ możliwości."
+   ],
+   "rozwiazanie": "$3\\cdot5\\cdot5=75$."
+  },
+  {
+   "id": "PP-2025-08-29",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 29",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "29",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Doświadczenie losowe polega na dwukrotnym rzucie symetryczną sześcienną kostką do gry. Pierwsza wyrzucona liczba oczek jest cyfrą dziesiątek, a druga – cyfrą jedności liczby dwucyfrowej.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że otrzymana liczba będzie nieparzysta i podzielna przez $3$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $P(A)=\\frac6{36}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\Omega|=36$ albo poprawne wypisanie zdarzeń sprzyjających, albo $|A|=6$."
+    }
+   ],
+   "odpowiedz": "$\\frac{6}{36}=\\frac16$",
+   "hint": [
+    "Nieparzysta: cyfra jedności $1$, $3$ albo $5$.",
+    "Podzielna przez $3$: suma cyfr podzielna przez $3$."
+   ],
+   "rozwiazanie": "$21,51,33,63,15,45$: $|A|=6$, $P(A)=\\frac6{36}$."
+  },
+  {
+   "id": "PP-2025-08-30",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 30",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.2",
+    "SP-V.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "30",
+   "typ": "uzupelnij",
+   "pkt": 3,
+   "tresc": "W stacji diagnostycznej odnotowywano liczby usterek wykrytych podczas przeglądów pięcioletnich samochodów w lipcu 2025 roku. Wyniki przedstawiono na diagramie (na osi poziomej – liczba usterek, na pionowej – liczba samochodów).\n\nUzupełnij zdania. Wpisz odpowiednie liczby w wykropkowanych miejscach, aby zdania były prawdziwe.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 310 300\" width=\"310\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><line x1=\"60\" y1=\"250.0\" x2=\"290\" y2=\"250.0\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"255.0\" text-anchor=\"end\" font-size=\"13\">0</text><line x1=\"60\" y1=\"225.6\" x2=\"290\" y2=\"225.6\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"230.6\" text-anchor=\"end\" font-size=\"13\">2</text><line x1=\"60\" y1=\"201.1\" x2=\"290\" y2=\"201.1\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"206.1\" text-anchor=\"end\" font-size=\"13\">4</text><line x1=\"60\" y1=\"176.7\" x2=\"290\" y2=\"176.7\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"181.7\" text-anchor=\"end\" font-size=\"13\">6</text><line x1=\"60\" y1=\"152.2\" x2=\"290\" y2=\"152.2\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"157.2\" text-anchor=\"end\" font-size=\"13\">8</text><line x1=\"60\" y1=\"127.8\" x2=\"290\" y2=\"127.8\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"132.8\" text-anchor=\"end\" font-size=\"13\">10</text><line x1=\"60\" y1=\"103.3\" x2=\"290\" y2=\"103.3\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"108.3\" text-anchor=\"end\" font-size=\"13\">12</text><line x1=\"60\" y1=\"78.9\" x2=\"290\" y2=\"78.9\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"83.9\" text-anchor=\"end\" font-size=\"13\">14</text><line x1=\"60\" y1=\"54.4\" x2=\"290\" y2=\"54.4\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"59.4\" text-anchor=\"end\" font-size=\"13\">16</text><line x1=\"60\" y1=\"30.0\" x2=\"290\" y2=\"30.0\" stroke=\"#999\" stroke-width=\"0.7\"/><text x=\"52\" y=\"35.0\" text-anchor=\"end\" font-size=\"13\">18</text><rect x=\"68\" y=\"54.4\" width=\"30\" height=\"195.6\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"83.0\" y=\"268\" text-anchor=\"middle\" font-size=\"13\">1</text><rect x=\"114\" y=\"127.8\" width=\"30\" height=\"122.2\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"129.0\" y=\"268\" text-anchor=\"middle\" font-size=\"13\">2</text><rect x=\"160\" y=\"176.7\" width=\"30\" height=\"73.3\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"175.0\" y=\"268\" text-anchor=\"middle\" font-size=\"13\">3</text><rect x=\"206\" y=\"225.6\" width=\"30\" height=\"24.4\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"221.0\" y=\"268\" text-anchor=\"middle\" font-size=\"13\">4</text><rect x=\"252\" y=\"225.6\" width=\"30\" height=\"24.4\" fill=\"currentColor\" fill-opacity=\"0.18\" stroke=\"currentColor\"/><text x=\"267.0\" y=\"268\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"175.0\" y=\"288\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"13\">liczba usterek</text><text x=\"16\" y=\"140.0\" font-family=\"Arial\" font-size=\"12\" transform=\"rotate(-90 16 140.0)\" text-anchor=\"middle\">liczba samochodów</text></svg>",
+   "luki": [
+    {
+     "etykieta": "1. Dominanta liczby usterek jest równa",
+     "odpowiedz": "1",
+     "akceptowane": [
+      "1"
+     ]
+    },
+    {
+     "etykieta": "2. Średnia arytmetyczna liczby usterek jest równa",
+     "odpowiedz": "2",
+     "akceptowane": [
+      "2"
+     ]
+    },
+    {
+     "etykieta": "3. Liczba samochodów z co najmniej dwiema usterkami stanowi … procent liczby samochodów z dokładnie jedną usterką:",
+     "odpowiedz": "125",
+     "akceptowane": [
+      "125",
+      "125%"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "16": "Liczba samochodów zamiast liczby usterek."
+    },
+    "2": {
+     "3": "Średnia z wartości $1$–$5$ bez liczebności."
+    },
+    "3": {
+     "80": "Odwrócony stosunek: $\\frac{16}{20}$."
+    }
+   },
+   "hint": [
+    "Odczytaj liczebności: $16,10,6,2,2$.",
+    "Średnia: $\\frac{1\\cdot16+2\\cdot10+3\\cdot6+4\\cdot2+5\\cdot2}{36}$."
+   ],
+   "rozwiazanie": "Dominanta $1$; średnia $\\frac{72}{36}=2$; $\\frac{20}{16}=125\\%$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawne uzupełnienie trzech zdań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne uzupełnienie dwóch zdań."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Poprawne uzupełnienie jednego zdania."
+    }
+   ]
+  },
+  {
+   "id": "PP-2025-08-31",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, poziom podstawowy, sierpień 2025 (termin poprawkowy), zad. 31",
+   "poziom": "PP",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PP-2025-08",
+   "nr": "31",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Hotel ma $80$ pokoi jednoosobowych. Przy cenie $120$ zł za dobę wszystkie są wynajęte, a każdy wzrost ceny o $5$ zł zmniejsza liczbę wynajętych pokoi o $1$. Dobowy przychód przy podwyżce o $5x$ złotych opisuje funkcja $$P(x)=(80-x)(120+5x),$$ gdzie $x$ jest liczbą całkowitą, $0\\le x\\le80$.\n\n**Oblicz, jaka powinna być cena pokoju za dobę, aby dobowy przychód hotelu był największy.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik: $260$ zł."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x=28$."
+    }
+   ],
+   "odpowiedz": "$260$ zł",
+   "hint": [
+    "Miejsca zerowe $P$: $80$ i $-24$.",
+    "Wierzchołek: $x=\\frac{80-24}{2}=28$."
+   ],
+   "rozwiazanie": "$x=28$, cena $120+5\\cdot28=260$ zł."
+  }
+ ]
+}
