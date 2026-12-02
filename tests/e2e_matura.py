@@ -106,7 +106,7 @@ with sync_playwright() as p:
     ok(pg.evaluate("[guessG('Ola Testowa'),guessG('Kuba Nowak'),guessG('Jan Kowal'),guessG('Noemi Lis')].join()") == 'f,m,m,f', 'forma gramatyczna zgadywana z imienia')
     ok(pg.evaluate("gx('Rozumiem, ale pomyliłem się')+'|'+gx('nie pominąłeś',false)+'|'+gx('nie zdałem',false)") == 'Rozumiem, ale pomyliłam się|nie pominęłaś|nie zdałem', 'formy żeńskie (cytaty w 1. osobie bez zmian)')
     pg.wait_for_timeout(1600)
-    ok(len(re.findall(r'PP-20\d\d-\d\d-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
+    ok(len(re.findall(r'PP-20\d\d-\d\dS?-', sheet('Uczniowie')[1][9])) == 6, 'pula tygodnia wylosowana i zapisana na serwerze (6 zadań)')
     pg.click('[data-q="1"]'); pg.wait_for_selector('#tc')
     t = pg.evaluate('SES.list[0]')
     if pg.locator('#hb').count(): pg.click('#hb')

@@ -1,0 +1,650 @@
+{
+ "arkusz": {
+  "id": "PR-2026-05S",
+  "nazwa": "Matura PR formuła 2015, maj 2026",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 6.5
+ },
+ "tasks": [
+  {
+   "id": "PR-2026-05S-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=x^2+4$. W układzie współrzędnych $(x,y)$ styczna do wykresu tej funkcji w punkcie $(2,8)$ przecina oś $Ox$ w punkcie",
+   "opcje": {
+    "A": "$(-1,0)$",
+    "B": "$(0,0)$",
+    "C": "$(1,0)$",
+    "D": "$(2,0)$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Współczynnik kierunkowy stycznej to $f'(2)=4$, nie $2$.",
+    "C": "Styczna: $y=4(x-2)+8=4x$ – przechodzi przez początek układu.",
+    "D": "To rzut punktu styczności, a nie punkt przecięcia stycznej z osią $Ox$."
+   },
+   "hint": [
+    "Współczynnik kierunkowy stycznej w $x_0$ to $f'(x_0)$.",
+    "$f'(x)=2x$; styczna: $y=f'(2)(x-2)+8$."
+   ],
+   "rozwiazanie": "$f'(2)=4$, styczna $y=4(x-2)+8=4x$; dla $y=0$: $x=0$, więc punkt $(0,0)$."
+  },
+  {
+   "id": "PR-2026-05S-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Ciąg geometryczny $(a_n)$ jest określony dla każdej liczby naturalnej $n\\ge1$. Iloraz tego ciągu jest równy $\\frac23$, a suma wszystkich wyrazów tego ciągu jest równa $\\frac94$.\n\nPierwszy wyraz tego ciągu jest równy",
+   "opcje": {
+    "A": "$\\tfrac34$",
+    "B": "$\\tfrac43$",
+    "C": "$\\tfrac32$",
+    "D": "$\\tfrac{27}{4}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "C": "Pomnożono przez $q$ zamiast przez $1-q$: $a_1=S(1-q)=\\tfrac94\\cdot\\tfrac13$.",
+    "D": "Pomnożono przez $3$ zamiast podzielić: $a_1=\\tfrac{9}{4}\\cdot\\tfrac13$.",
+    "B": "$S=\\tfrac{a_1}{1-q}=3a_1$, więc $a_1=\\tfrac34$."
+   },
+   "hint": [
+    "Suma szeregu geometrycznego ($|q|<1$): $S=\\dfrac{a_1}{1-q}$.",
+    "$1-q=\\tfrac13$."
+   ],
+   "rozwiazanie": "$\\tfrac94=\\dfrac{a_1}{1/3}=3a_1\\Rightarrow a_1=\\tfrac34$."
+  },
+  {
+   "id": "PR-2026-05S-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "III.R4",
+    "II.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Najmniejszą liczbą naturalną $n$ spełniającą nierówność\n$$\\left|\\frac{2n-5}{3n+2}-\\frac23\\right|<\\frac{1}{20}$$\njest",
+   "opcje": {
+    "A": "$41$",
+    "B": "$42$",
+    "C": "$82$",
+    "D": "$84$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Dla $n=41$: $9n+6=375<380$ – nierówność nie zachodzi.",
+    "C": "Wartość bezwzględna: $\\tfrac{19}{3(3n+2)}$ – zgubiony czynnik $3$ w mianowniku.",
+    "D": "Sprowadź do wspólnego mianownika: różnica to $-\\tfrac{19}{3(3n+2)}$."
+   },
+   "hint": [
+    "Sprowadź różnicę do wspólnego mianownika: wyjdzie $-\\dfrac{19}{3(3n+2)}$.",
+    "$\\dfrac{19}{9n+6}<\\dfrac1{20}\\Leftrightarrow9n+6>380$."
+   ],
+   "rozwiazanie": "$\\left|\\dfrac{3(2n-5)-2(3n+2)}{3(3n+2)}\\right|=\\dfrac{19}{9n+6}<\\dfrac1{20}\\Leftrightarrow9n>374\\Leftrightarrow n>41{,}5\\ldots$ Najmniejsza: $n=42$."
+  },
+  {
+   "id": "PR-2026-05S-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczby $x$ oraz $y$ są takimi dodatnimi liczbami rzeczywistymi, że $x\\cdot y\\ne1$ i $y\\ne1$ oraz $\\log_{x\\cdot y}x=2026$.\n\nLiczba $\\log_y(x\\cdot y)$ jest równa",
+   "opcje": {
+    "A": "$\\left(-\\tfrac1{2025}\\right)$",
+    "B": "$(-2025)$",
+    "C": "$\\tfrac1{2025}$",
+    "D": "$2025$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Odwrócony wynik: $\\log_y(xy)=\\tfrac{1}{\\log_{xy}y}$, a $\\log_{xy}y=1-2026$.",
+    "C": "Znak: $\\log_{xy}y=1-2026=-2025<0$.",
+    "D": "$\\log_{xy}x+\\log_{xy}y=1$, więc $\\log_{xy}y=-2025$, a szukana liczba to odwrotność."
+   },
+   "hint": [
+    "$\\log_{xy}x+\\log_{xy}y=\\log_{xy}(xy)=1$.",
+    "$\\log_y(xy)=\\dfrac{1}{\\log_{xy}y}$."
+   ],
+   "rozwiazanie": "$\\log_{xy}y=1-2026=-2025$, więc $\\log_y(xy)=\\dfrac{1}{-2025}$."
+  },
+  {
+   "id": "PR-2026-05S-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "VI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "Ciąg $(a_n)$ jest określony wzorem rekurencyjnym\n$$\\begin{cases}a_1=\\sqrt2\\\\ a_{n+1}=\\dfrac{4}{a_n}\\end{cases}\\quad\\text{dla każdej liczby naturalnej } n\\ge1.$$\n**Oblicz dziesiąty wyraz tego ciągu.** Wpisz kolejno pierwszą, drugą oraz trzecią cyfrę po przecinku nieskończonego rozwinięcia dziesiętnego otrzymanego wyniku.",
+   "luki": [
+    {
+     "etykieta": "Trzy cyfry po przecinku:",
+     "odpowiedz": "828",
+     "akceptowane": [
+      "828",
+      "2,828"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "414": "To $\\sqrt2\\approx1{,}414$ – wyrazy nieparzyste; $a_{10}$ ma numer parzysty.",
+     "2,414": "Sprawdź: wyrazy parzyste są równe $2\\sqrt2$."
+    }
+   },
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $8$, $2$, $8$ ($a_{10}=2\\sqrt2\\approx2{,}828$)."
+    }
+   ],
+   "hint": [
+    "Oblicz kilka pierwszych wyrazów: $a_2=\\tfrac{4}{\\sqrt2}=2\\sqrt2$, $a_3=\\ldots$",
+    "Ciąg jest okresowy: nieparzyste $\\sqrt2$, parzyste $2\\sqrt2$."
+   ],
+   "rozwiazanie": "$a_1=\\sqrt2$, $a_2=2\\sqrt2$, $a_3=\\sqrt2$, … – wyrazy o numerach parzystych są równe $2\\sqrt2\\approx2{,}8284$. Cyfry: $8$, $2$, $8$."
+  },
+  {
+   "id": "PR-2026-05S-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1",
+    "XI.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Ze zbioru ośmiu liczb $\\{1,2,3,4,5,6,7,8\\}$ losujemy bez zwracania osiem razy po jednej liczbie. Wylosowane liczby ustawiamy w ciąg zgodnie z kolejnością losowania.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że wylosowane liczby utworzą ciąg, w którym iloczyn każdych trzech kolejnych wyrazów będzie liczbą podzielną przez $3$. Wynik podaj w postaci nieskracalnego ułamka zwykłego.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $P(A)=\\tfrac{1}{28}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie, że liczby $3$ i $6$ muszą stać na miejscach $3.$ i $6.$, oraz $|\\Omega|=8!$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $|\\Omega|=8!$ albo stwierdzenie, że każda trójka kolejnych wyrazów musi zawierać $3$ lub $6$."
+    }
+   ],
+   "hint": [
+    "Iloczyn jest podzielny przez $3$ tylko wtedy, gdy wśród trzech liczb jest $3$ lub $6$.",
+    "Pierwsza trójka (miejsca $1$–$3$) i ostatnia (miejsca $6$–$8$) muszą mieć po takiej liczbie, a środkowe trójki też."
+   ],
+   "rozwiazanie": "$|\\Omega|=8!$. Wielokrotności $3$ to tylko $3$ i $6$; każda z sześciu trójek kolejnych miejsc musi zawierać jedną z nich. Jeśli stoją na miejscach $p<q$, to $p\\le3$, $q\\ge6$ i $q-p\\le3$, więc $p=3$, $q=6$. $|A|=2\\cdot6!$, $P(A)=\\dfrac{2\\cdot6!}{8!}=\\dfrac{2}{56}=\\dfrac{1}{28}$."
+  },
+  {
+   "id": "PR-2026-05S-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "II.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że dla każdej dodatniej liczby rzeczywistej $x$ i dla każdej dodatniej liczby rzeczywistej $y$ prawdziwa jest nierówność**\n$$\\frac1x+\\frac1y\\le\\frac{x}{y^2}+\\frac{y}{x^2}$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie, np. doprowadzenie do $(x+y)(x-y)^2\\ge0$ z uzasadnieniem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do postaci $x^3+y^3-x^2y-xy^2\\ge0$ i rozkład na czynniki (bez pełnego uzasadnienia)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pomnożenie przez $x^2y^2>0$: $xy^2+x^2y\\le x^3+y^3$."
+    }
+   ],
+   "hint": [
+    "Pomnóż obie strony przez $x^2y^2>0$.",
+    "$x^3+y^3-x^2y-xy^2=(x+y)(x^2-xy+y^2)-xy(x+y)$."
+   ],
+   "rozwiazanie": "Mnożąc przez $x^2y^2>0$: $xy^2+x^2y\\le x^3+y^3\\Leftrightarrow x^3+y^3-x^2y-xy^2\\ge0\\Leftrightarrow(x+y)(x-y)^2\\ge0$, co jest prawdą, bo $x+y>0$ i $(x-y)^2\\ge0$."
+  },
+  {
+   "id": "PR-2026-05S-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11",
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Punkty $K$ i $L$ są środkami – odpowiednio – boków $AB$ i $BC$ kwadratu $ABCD$ o boku długości $a$. Punkt $M$ jest takim punktem na boku $BC$, że odcinki $DK$ i $KM$ są prostopadłe. Odcinek $AL$ przecina odcinki $DK$ oraz $DM$ w punktach – odpowiednio – $P$ oraz $Q$ (zobacz rysunek).\n\n**Wykaż, że $|PQ|=\\dfrac{\\sqrt5}{5}a$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 250\" width=\"260\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,220 220,220 220,30 30,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"30\" x2=\"125\" y2=\"220\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"125\" y1=\"220\" x2=\"220\" y2=\"172.5\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"30\" x2=\"220\" y2=\"172.5\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"220\" x2=\"220\" y2=\"125\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"106\" cy=\"182\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"182\" cy=\"144\" r=\"2.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"20\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"230\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"230\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"20\" y=\"26\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"125\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"232\" y=\"129\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><text x=\"232\" y=\"178.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"102\" y=\"200\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">P</text><text x=\"176\" y=\"136\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">Q</text><text x=\"18\" y=\"125\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">a</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie (np. w układzie współrzędnych: $P=\\left(\\tfrac25a,\\tfrac15a\\right)$, $Q=\\left(\\tfrac45a,\\tfrac25a\\right)$ i obliczenie $|PQ|$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie położenia $M$ ($|BM|=\\tfrac a4$) i jednego z punktów $P$, $Q$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyznaczenie $|BM|=\\tfrac a4$ (np. z podobieństwa trójkątów $DAK$ i $KBM$)."
+    }
+   ],
+   "hint": [
+    "Umieść kwadrat w układzie: $A=(0,0)$, $B=(a,0)$, $C=(a,a)$, $D=(0,a)$.",
+    "Z $DK\\perp KM$ wyznacz $M=\\left(a,\\tfrac a4\\right)$; potem przecięcia prostych."
+   ],
+   "rozwiazanie": "$K=\\left(\\tfrac a2,0\\right)$, $M=(a,m)$: $\\overrightarrow{KD}\\cdot\\overrightarrow{KM}=\\left(-\\tfrac a2\\right)\\cdot\\tfrac a2+a\\cdot m=0\\Rightarrow m=\\tfrac a4$. $AL:\\ y=\\tfrac x2$, $DK:\\ y=a-2x$, $DM:\\ y=a-\\tfrac34x$. Stąd $P=\\left(\\tfrac25a,\\tfrac15a\\right)$, $Q=\\left(\\tfrac45a,\\tfrac25a\\right)$, $|PQ|=\\sqrt{\\tfrac4{25}a^2+\\tfrac1{25}a^2}=\\tfrac{\\sqrt5}{5}a$."
+  },
+  {
+   "id": "PR-2026-05S-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5",
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest ciąg arytmetyczny $(a_n)$ o skończonej liczbie wyrazów. Liczba wyrazów tego ciągu jest większa od $6$. Pierwszy wyraz tego ciągu jest równy $1$, a ostatni wyraz tego ciągu jest równy $(-2025)$. Drugi, trzeci i szósty wyraz tego ciągu tworzą – w podanej kolejności – ciąg geometryczny.\n\n**Oblicz sumę wszystkich wyrazów ciągu $(a_n)$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $S=-1\\,026\\,168$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $r=-2$ i liczby wyrazów $n=1014$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $r=-2$ (z odrzuceniem $r=0$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $(1+2r)^2=(1+r)(1+5r)$."
+    }
+   ],
+   "hint": [
+    "$a_2=1+r$, $a_3=1+2r$, $a_6=1+5r$; warunek ciągu geometrycznego: $a_3^2=a_2a_6$.",
+    "Odrzuć $r=0$; z $1+(n-1)r=-2025$ wyznacz $n$."
+   ],
+   "rozwiazanie": "$(1+2r)^2=(1+r)(1+5r)\\Rightarrow r^2+2r=0$. $r=0$ odpada (ostatni wyraz $\\ne1$), więc $r=-2$. $1-2(n-1)=-2025\\Rightarrow n=1014>6$. $S=\\tfrac{1-2025}{2}\\cdot1014=-1012\\cdot1014=-1\\,026\\,168$."
+  },
+  {
+   "id": "PR-2026-05S-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin(6x)-2\\sin(2x)=0$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne rozwiązanie: $x=\\tfrac{k\\pi}{2}$ lub $x=\\tfrac{\\pi}{12}+\\tfrac{k\\pi}{2}$ lub $x=-\\tfrac{\\pi}{12}+\\tfrac{k\\pi}{2}$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie równań $\\sin2x=0$ i $\\sin2x=\\pm\\tfrac12$ z jednym błędem (np. niepełny zbiór)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do $\\sin2x\\,(1-4\\sin^22x)=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru $\\sin3t=3\\sin t-4\\sin^3t$ (dla $t=2x$)."
+    }
+   ],
+   "hint": [
+    "Podstaw $t=2x$: $\\sin3t-2\\sin t=0$.",
+    "$\\sin3t=3\\sin t-4\\sin^3t$."
+   ],
+   "rozwiazanie": "Dla $t=2x$: $3\\sin t-4\\sin^3t-2\\sin t=\\sin t(1-4\\sin^2t)=0$. $\\sin t=0\\Rightarrow x=\\tfrac{k\\pi}{2}$; $\\sin t=\\pm\\tfrac12\\Rightarrow t=\\pm\\tfrac\\pi6+k\\pi\\Rightarrow x=\\pm\\tfrac{\\pi}{12}+\\tfrac{k\\pi}{2}$, $k\\in\\mathbb Z$."
+  },
+  {
+   "id": "PR-2026-05S-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W ostrosłupie prawidłowym trójkątnym $ABCS$ podstawa $ABC$ jest trójkątem równobocznym. Długość okręgu opisanego na podstawie $ABC$ jest równa $6\\sqrt2\\pi$, a cosinus kąta między krawędziami bocznymi $SB$ i $SC$ jest równy $\\frac59$.\n\n**Oblicz długość krawędzi podstawy $ABC$ oraz cosinus kąta między ścianami bocznymi $SAC$ i $SBC$ tego ostrosłupa.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne wyniki: $|AB|=3\\sqrt6$, $\\cos\\varphi=\\tfrac{5}{14}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie wysokości ścian bocznych poprowadzonych na krawędź $SC$: $\\sqrt{42}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie krawędzi bocznej $|SC|=\\tfrac{9\\sqrt3}{2}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie krawędzi podstawy $a=3\\sqrt6$."
+    }
+   ],
+   "hint": [
+    "$R=3\\sqrt2$, $a=R\\sqrt3$; krawędź boczną $b$ daje twierdzenie cosinusów w trójkącie $SBC$.",
+    "Kąt między ścianami to kąt $AEB$, gdzie $E$ – spodek wysokości z $A$ (i z $B$) na $SC$."
+   ],
+   "rozwiazanie": "$2\\pi R=6\\sqrt2\\pi\\Rightarrow R=3\\sqrt2$, $a=R\\sqrt3=3\\sqrt6$. W $\\triangle SBC$: $a^2=2b^2\\left(1-\\tfrac59\\right)\\Rightarrow54=\\tfrac89b^2\\Rightarrow b=\\tfrac{9\\sqrt3}{2}$. Pole ściany: wysokość z $S$ na $AC$ to $\\sqrt{b^2-\\tfrac{a^2}{4}}=\\tfrac{3\\sqrt{21}}{2}$, $P=\\tfrac{27\\sqrt{14}}{4}$, więc $|AE|=|BE|=\\tfrac{2P}{b}=\\sqrt{42}$. $\\cos\\sphericalangle AEB=\\dfrac{42+42-54}{2\\cdot42}=\\dfrac{5}{14}$."
+  },
+  {
+   "id": "PR-2026-05S-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.4",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W układzie współrzędnych $(x,y)$ punkty $A=(1,-1)$ oraz $B=(4,0)$ są wierzchołkami trójkąta $ABC$, w którym $|CA|=|CB|$. Jedno z ramion trójkąta $ABC$ zawiera się w prostej o równaniu $x+2y-4=0$. Na boku $AC$ tego trójkąta obrano taki punkt $M$, że $|AM|:|MC|=1:4$.\n\n**Wyznacz równanie okręgu, który ma środek w punkcie $M$ i przechodzi przez punkt $C$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $\\left(x-\\tfrac65\\right)^2+\\left(y+\\tfrac35\\right)^2=\\tfrac{16}{5}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wyznaczenie $M=\\left(\\tfrac65,-\\tfrac35\\right)$ (lub promienia $|MC|=\\tfrac{4\\sqrt5}{5}$) przy poprawnym $C$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wyznaczenie $C=(2,1)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie symetralnej $AB$: $3x+y-7=0$ i stwierdzenie, że ramię $BC$ leży na danej prostej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Stwierdzenie, że $B$ leży na prostej $x+2y-4=0$ (a $A$ nie), albo równanie symetralnej $AB$."
+    }
+   ],
+   "hint": [
+    "Sprawdź, który z punktów $A$, $B$ leży na prostej $x+2y-4=0$ – to wskazuje ramię.",
+    "$C$ leży na symetralnej odcinka $AB$; $M=A+\\tfrac15\\overrightarrow{AC}$."
+   ],
+   "rozwiazanie": "$B$ spełnia równanie prostej, $A$ nie – więc ramię $BC$ leży na $x+2y-4=0$. Symetralna $AB$: $3x+y-7=0$. Przecięcie: $C=(2,1)$. $M=A+\\tfrac15\\overrightarrow{AC}=\\left(\\tfrac65,-\\tfrac35\\right)$, $r=|MC|=\\tfrac45|AC|=\\tfrac{4\\sqrt5}{5}$. Okrąg: $\\left(x-\\tfrac65\\right)^2+\\left(y+\\tfrac35\\right)^2=\\tfrac{16}{5}$."
+  },
+  {
+   "id": "PR-2026-05S-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie rzeczywiste wartości parametru $m$, gdzie $m\\ne0$, dla których funkcja kwadratowa $f$ określona wzorem**\n$$f(x)=m^2x^2-2mx-m+1$$\n**ma dwa różne miejsca zerowe $x_1$ oraz $x_2$ należące do przedziału $(-2,2)$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in(1,+\\infty)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie wszystkich warunków z jednym błędem rachunkowym lub bez wyznaczenia części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie warunków $\\Delta>0$ ($m>0$) oraz $f(2)>0$ ($m<\\tfrac14$ lub $m>1$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis wszystkich warunków: $\\Delta>0$, $-2<x_w<2$, $f(-2)>0$, $f(2)>0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\Delta=4m^3$ i rozwiązanie $\\Delta>0$."
+    }
+   ],
+   "hint": [
+    "Warunki: $\\Delta>0$, wierzchołek w $(-2,2)$, $f(-2)>0$ i $f(2)>0$ (bo $a=m^2>0$).",
+    "$\\Delta=4m^3$, $x_w=\\tfrac1m$, $f(2)=4m^2-5m+1$, $f(-2)=4m^2+3m+1$."
+   ],
+   "rozwiazanie": "$\\Delta=4m^2-4m^2(1-m)=4m^3>0\\Rightarrow m>0$. $x_w=\\tfrac1m\\in(-2,2)\\Rightarrow m>\\tfrac12$. $f(2)=4m^2-5m+1>0\\Rightarrow m<\\tfrac14$ lub $m>1$. $f(-2)=4m^2+3m+1>0$ zawsze. Część wspólna: $m\\in(1,+\\infty)$."
+  },
+  {
+   "id": "PR-2026-05S-14",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "W czworokącie $ABCD$ są dane: $|AB|=9$, $|AD|=10$ oraz $|\\sphericalangle BAD|=60^\\circ$. W ten czworokąt wpisano okrąg oraz na tym czworokącie opisano okrąg (zobacz rysunek).\n\n**Oblicz długości boków $BC$ i $CD$ oraz pole czworokąta $ABCD$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"139\" cy=\"162.1\" r=\"121.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"172\" cy=\"155.8\" r=\"76.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"40,232 238,232 253.7,123.1 150,41.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M40 232 L53 209.5 A26 26 0 0 1 66 232 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"74.6\" y=\"217\" text-anchor=\"middle\" font-size=\"13\">60°</text><text x=\"30\" y=\"246\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"246\" y=\"248\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"265.7\" y=\"125.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"146\" y=\"33.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"83\" y=\"136.7\" text-anchor=\"middle\" font-size=\"14\">10</text><text x=\"139\" y=\"250\" text-anchor=\"middle\" font-size=\"14\">9</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawne wyniki: $|BC|=5$, $|CD|=6$, $P=30\\sqrt3$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Obliczenie $|BC|=5$ i $|CD|=6$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie z jedną niewiadomą, np. $3x^2+3x+1=91$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $|BD|^2=91$, $|\\sphericalangle BCD|=120^\\circ$ i $|CD|=|BC|+1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dwa z warunków: $|BD|^2=91$, $|\\sphericalangle BCD|=120^\\circ$, $|AB|+|CD|=|AD|+|BC|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z tych warunków."
+    }
+   ],
+   "hint": [
+    "Czworokąt wpisany w okrąg: $|\\sphericalangle BCD|=180^\\circ-60^\\circ$; opisany na okręgu: $|AB|+|CD|=|AD|+|BC|$.",
+    "Policz $|BD|^2$ z twierdzenia cosinusów w obu trójkątach $ABD$ i $BCD$."
+   ],
+   "rozwiazanie": "$|BD|^2=81+100-90=91$. $|\\sphericalangle C|=120^\\circ$, $|CD|=|BC|+1=x+1$: $91=x^2+(x+1)^2+x(x+1)=3x^2+3x+1\\Rightarrow x=5$. $|BC|=5$, $|CD|=6$. $P=\\tfrac12\\cdot9\\cdot10\\cdot\\tfrac{\\sqrt3}{2}+\\tfrac12\\cdot5\\cdot6\\cdot\\tfrac{\\sqrt3}{2}=30\\sqrt3$."
+  },
+  {
+   "id": "PR-2026-05S-15.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 15.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R5",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "15.1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**a) Wykaż, że pole $P$ (wyrażone w metrach kwadratowych) trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem**\n$$P(x)=\\frac{2x^3}{x^2-16}$$",
+   "wstep": "W projekcie ogrodu zaplanowano kwietnik w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $10$ metrów. Na tym kwietniku ma znajdować się fontanna w kształcie koła o średnicy $4$ metrów, które ma być styczne do każdego z boków trójkątnego kwietnika (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości fontanny pole tego kwietnika było najmniejsze.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 240\" width=\"300\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"59,215 241,215 150,60.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"163\" r=\"52\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"163\" x2=\"202\" y2=\"163\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"176\" y=\"157.8\" text-anchor=\"middle\" font-size=\"14\">2</text><text x=\"150\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne wyprowadzenie wzoru."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie wysokości $h=\\dfrac{4x^2}{x^2-16}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis zależności, np. $\\tfrac12xh=2\\left(\\tfrac x2+c\\right)$ i $c^2=h^2+\\tfrac{x^2}{4}$ ($c$ – ramię)."
+    }
+   ],
+   "hint": [
+    "Pole trójkąta $=r\\cdot p$ ($p$ – połowa obwodu, $r=2$) oraz $P=\\tfrac12xh$.",
+    "Ramię $c$: z $\\tfrac12xh=x+2c$ wyznacz $c$ i wstaw do $c^2=h^2+\\tfrac{x^2}4$."
+   ],
+   "rozwiazanie": "$\\tfrac12xh=2\\left(\\tfrac x2+c\\right)\\Rightarrow c=\\tfrac{x(h-2)}{4}$. Z $c^2=h^2+\\tfrac{x^2}{4}$: $x^2(h-2)^2=16h^2+4x^2\\Rightarrow x^2h^2-4x^2h=16h^2\\Rightarrow h(x^2-16)=4x^2$, $h=\\dfrac{4x^2}{x^2-16}$. $P=\\tfrac12xh=\\dfrac{2x^3}{x^2-16}$."
+  },
+  {
+   "id": "PR-2026-05S-15.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2026 (klucz i schemat: Q Matura), zad. 15.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R5",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05S",
+   "nr": "15.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**b) Pole $P$ trójkątnego kwietnika o podstawie długości $x$ metrów jest określone wzorem $P(x)=\\dfrac{2x^3}{x^2-16}$ dla każdego $x\\in(4,10\\rangle$. Wyznacz długość $x$ podstawy trójkątnego kwietnika, dla której pole tego kwietnika jest najmniejsze. Oblicz to najmniejsze pole.**",
+   "wstep": "W projekcie ogrodu zaplanowano kwietnik w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $10$ metrów. Na tym kwietniku ma znajdować się fontanna w kształcie koła o średnicy $4$ metrów, które ma być styczne do każdego z boków trójkątnego kwietnika (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości fontanny pole tego kwietnika było najmniejsze.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 240\" width=\"300\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"59,215 241,215 150,60.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"163\" r=\"52\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"150\" y1=\"163\" x2=\"202\" y2=\"163\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"176\" y=\"157.8\" text-anchor=\"middle\" font-size=\"14\">2</text><text x=\"150\" y=\"233\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawne wyniki: $x=4\\sqrt3$ m, $P_{\\min}=12\\sqrt3$ m²."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie minimum (znak pochodnej) dla $x=4\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wyznaczenie miejsca zerowego pochodnej $x=4\\sqrt3$ w dziedzinie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie pochodnej $P'(x)=\\dfrac{2x^2(x^2-48)}{(x^2-16)^2}$."
+    }
+   ],
+   "hint": [
+    "Pochodna ilorazu: $\\left(\\tfrac uv\\right)'=\\tfrac{u'v-uv'}{v^2}$.",
+    "$P'(x)=\\dfrac{2x^2(x^2-48)}{(x^2-16)^2}$ – zbadaj znak w $(4,10\\rangle$."
+   ],
+   "rozwiazanie": "$P'(x)=\\dfrac{6x^2(x^2-16)-4x^4}{(x^2-16)^2}=\\dfrac{2x^2(x^2-48)}{(x^2-16)^2}$. W $(4,10\\rangle$: $P'<0$ dla $x<4\\sqrt3$, $P'>0$ dla $x>4\\sqrt3$ – minimum w $x=4\\sqrt3$. $P(4\\sqrt3)=\\dfrac{2\\cdot192\\sqrt3}{32}=12\\sqrt3$ m²."
+  }
+ ]
+}
