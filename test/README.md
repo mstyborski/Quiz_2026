@@ -47,6 +47,10 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 
 Zmiany wysłane później niż 8 s po terminie nie są przyjmowane. Próbę porzuconą po terminie (zamknięty telefon) kończy panel prowadzącego przy najbliższym odświeżeniu, z odpowiedziami zapisanymi wcześniej. Karta Próby pokazuje, czy test zakończył uczestnik, czy upływ czasu.
 
+## Wiele testów i przedmiotów
+
+Kolejne kolokwium z tego samego przedmiotu: ten sam skoroszyt (zabezpieczyć kartę Wyniki, stare pytania Aktywne = NIE, „Nowy termin”). Nowy przedmiot: kopia skoroszytu z własnym wdrożeniem i wpis w `test/testy.js` (skrót, nazwa, adres /exec); link dla uczestników `test/?t=SKRÓT`, panel `test/?t=SKRÓT#host`. Link bez `?t=` prowadzi do testu domyślnego. Pełna instrukcja krok po kroku jest w panelu prowadzącego pod przyciskiem „Testy i nowy przedmiot”. Dane w przeglądarce (próba, PIN) są zapisywane osobno dla każdego testu.
+
 ## Duża grupa (wydajność)
 
 Aplikacja Apps Script działa w imieniu właściciela, więc wszystkie telefony korzystają z jednego limitu jednoczesnych wykonań (30 na użytkownika). Dlatego serwer trzyma ustawienia i pytania w pamięci podręcznej (ustawienia 30 s, pytania 2 min; ręczna edycja arkusza i zmiany z panelu od razu ją czyszczą), blokada obejmuje tylko stan próby, a zapisy do arkusza dzieją się po jej zwolnieniu. Karta Próby dostaje wiersz przy starcie i przy zakończeniu (postęp na żywo jest w panelu), karta Wyniki odświeża się najwyżej co 45 s; zaległe odświeżenie robi panel prowadzącego albo menu „Odśwież kartę Wyniki”. Telefon wysyła zmiany paczkami (2 s po ostatniej zmianie), a po błędzie ponawia z rosnącym, losowo rozrzuconym odstępem; panel odpytuje serwer co 8 s.
