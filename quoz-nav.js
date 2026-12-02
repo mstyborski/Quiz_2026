@@ -24,6 +24,9 @@
     look: '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.3"/><circle cx="12" cy="7.5" r="1.3"/><circle cx="16" cy="10" r="1.3"/><path d="M12 21a3 3 0 0 1 0-6h2"/>',
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>', out: '<path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/>'
   };
+  // Zapamiętane PIN-y paneli: każdy moduł trzyma własny, więc wylogowanie w jednym nie wylogowuje z pozostałych.
+  function pinKeys() { var out = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (/^(pin|qt_pin|qt_.+_pin|qp_pin|qf_pin|impo_pin|qm_pin|qm_login)$/.test(k) && localStorage.getItem(k)) out.push(k); } } catch (e) {} return out; }
+  function logoutAll() { pinKeys().forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); location.reload(); }
   function ic(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[k] || '') + '</svg>'; }
   function rel() { var p = location.pathname; return p.indexOf(ROOT) === 0 ? p.slice(ROOT.length) : p.replace(/^\//, ''); }
   function current() {
@@ -74,11 +77,13 @@
         return '<button class="qn-it' + (m.k === cur ? ' on' : '') + '" data-go="' + m.p + '">' + ic(m.ic) + '<span>' + m.n + '<small>' + m.d + '</small></span></button>' +
           (m.l.length ? '<div class="qn-sub">' + m.l.map(function (x) { return '<button data-go="' + x[1] + '"' + (here(x[1]) ? ' class="on"' : '') + '>' + x[0] + '</button>'; }).join('') + '</div>' : '') +
           (m.k === 'home' || m.k === 'matura' ? '<hr>' : '');
-      }).join('') + '</nav>';
+      }).join('') + (function () { var n = pinKeys().filter(function (k) { return k !== 'qm_login'; }).length;
+        return '<hr><button class="qn-it" id="qn-out">' + ic('out') + '<span>Wyloguj ze wszystkich paneli<small>' + (n ? 'Zapamiętane PIN-y na tym urządzeniu: ' + n + '. Usuwa je z quizu, testu, pytań, fiszek, impo i matury.' : 'Na tym urządzeniu nie ma zapamiętanych PIN-ów.') + '</small></span></button>'; })() + '</nav>';
     document.body.appendChild(d);
     var close = function () { d.remove(); document.removeEventListener('keydown', esc); };
     var esc = function (e) { if (e.key === 'Escape') close(); };
     document.addEventListener('keydown', esc);
+    d.querySelector('#qn-out').onclick = function () { close(); logoutAll(); };
     d.querySelector('.qn-scrim').onclick = close; d.querySelector('.qn-x').onclick = close;
     Array.prototype.forEach.call(d.querySelectorAll('[data-go]'), function (b) { b.onclick = function () { close(); go(b.getAttribute('data-go')); }; });
     var f = d.querySelector('.qn-it.on') || d.querySelector('.qn-x'); if (f) f.focus();
