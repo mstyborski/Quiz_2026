@@ -131,6 +131,10 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 .acard{background:var(--card);border-radius:16px;padding:18px 18px 8px}
 .aseason{margin-bottom:18px;padding-bottom:16px}
+.trtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.trt{padding:14px 16px}.trn{font-size:34px;font-weight:800;color:var(--accent);line-height:1.1;margin:4px 0}
+.trr .chip{cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px}.trr .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.trtab{border-collapse:collapse;width:100%;font-size:15px}.trtab th,.trtab td{border-bottom:1px solid var(--border);padding:8px 10px;text-align:left}.trtab td+td,.trtab th+th{text-align:right}
 .manual-doc{background:var(--card);border-radius:16px;padding:22px 26px 30px;max-width:900px;line-height:1.6;font-size:16px}
 .manual-doc .mbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .manual-doc h2{font-size:24px;margin:30px 0 8px;padding-top:6px;border-top:1px solid var(--border)}
@@ -211,7 +215,7 @@ body.busy{cursor:progress}body.busy .wrap{opacity:.85}
 @media(max-width:720px){.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
-<script src="../quoz-swieta.js"></script>
+<script src="../quoz-swieta.js"></script><script src="../quoz-japonia.js"></script>
 <script src="../quoz-profil.js"></script>
 <script src="../quoz-nav.js" defer></script>
 </head>
@@ -536,7 +540,7 @@ function gpPage(){
 /* ---------- Panel prowadzącego (#admin): ustawienia i pytania ---------- */
 function adminPage(){
  document.body.className="admin";
- var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
+ var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":hash==="admin/ruch"?"r":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
  function api(o){o.type="admin";o.pin=pin;return postJ(o)}
  function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
@@ -551,8 +555,8 @@ function adminPage(){
  function head(){var g=D.game,live=setting("Tryb gry")==="Na żywo";
   return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="#tv" target="_blank">Ekran TV ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
   '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(live?'<span class="chip">Gra na żywo: <b>'+esc(PH[g.phase]||g.phase)+'</b>'+(g.n&&g.i>=0?' · pytanie '+(g.i+1)+' z '+g.n:'')+'</span>':'')+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
-  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
- function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
+  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><button class="atab'+(tab==="r"?" on":"")+'" data-t="r">Ruch</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
+ function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():tab==="r"?trafficHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
  /* --- ustawienia --- */
  /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
  function dispLabel(l){return String(l).replace(/^Tryb dowolny: /,"Wyzwanie: ").replace(" (tryb dowolny)"," (wyzwanie)")}
@@ -565,6 +569,33 @@ function adminPage(){
   var dl="";
   var pinF=o.label==="PIN prowadzącego";
   return '<input class="ain" id="'+id+'" value="'+esc(v)+'"'+(pinF?' inputmode="numeric" maxlength="12"':"")+(/\(s\)|Liczba|Limit/.test(o.label)&&!o.opts?' inputmode="numeric"':"")+'>'+dl}
+ /* ruch: licznik wejść (serwer: hit_/traffic_; bez ciasteczek i danych osobowych) */
+ var TR=null,TRD=Number(ls("trdays"))||30,TRL=false;
+ var TRN={start:"Strona główna",profil:"Mój wygląd",v2:"Quiz",glos:"Głosowanie i opinie",impo:"Q Impo",pytania:"Q Pytania",fiszki:"Q Fiszki",test:"Q Test",matura:"Q Matura"};
+ function trLoad(){if(TRL)return;TRL=true;api({op:"traffic",days:90}).then(function(d){TRL=false;TR=d&&d.ok?d.days:"!";if(tab==="r")draw()}).catch(function(){TRL=false;TR="!";if(tab==="r")draw()})}
+ function trSum(days,f){var v=0;days.forEach(function(x){Object.keys(x.p).forEach(function(k){if(f(k))v+=x.p[k][0]})});return v}
+ function trDev(days){var v=0;days.forEach(function(x){v+=x.p["*"]?x.p["*"][1]:0});return v}
+ function trafficHtml(){if(TR===null){trLoad();return '<p class="sub">Wczytywanie danych o ruchu…</p>'}
+  if(TR==="!")return '<div class="msg">Nie udało się wczytać danych o ruchu. Licznik zacznie działać po wdrożeniu nowej wersji serwera quizu.</div><button class="btn ghost" id="trre">Spróbuj ponownie</button>';
+  var all=TR,rng=all.slice(-TRD),isV=function(k){return k!=="*"},today=all.slice(-1),w7=all.slice(-7),w30=all.slice(-30);
+  function tile(t,days){return '<div class="acard trt"><div class="sub" style="margin:0">'+t+'</div><div class="trn">'+trSum(days,isV)+'</div><div class="sub" style="margin:0">wejść · '+trDev(days)+' urządz.</div></div>'}
+  var h='<div class="trtiles">'+tile("Dziś",today)+tile("7 dni",w7)+tile("30 dni",w30)+tile("90 dni",all)+'</div>';
+  // wykres dzienny
+  var W=900,H=200,mx=1;rng.forEach(function(x){mx=Math.max(mx,trSum([x],isV))});
+  var sl=W/rng.length,bw=Math.max(4,Math.min(44,Math.floor(sl)-4)),g='';
+  rng.forEach(function(x,i){var v=trSum([x],isV),u=x.p["*"]?x.p["*"][1]:0,X=i*sl+(sl-bw)/2,hv=Math.round(v/mx*(H-34)),hu=Math.round(Math.min(u,v)/mx*(H-34));
+   g+='<g><title>'+x.d+': '+v+' wejść, '+u+' urządzeń</title><rect x="'+X+'" y="'+(H-20-hv)+'" width="'+bw+'" height="'+hv+'" rx="3" fill="var(--accent)" opacity=".35"/><rect x="'+X+'" y="'+(H-20-hu)+'" width="'+bw+'" height="'+hu+'" rx="3" fill="var(--accent)"/></g>';
+   var st=rng.length>40?14:rng.length>10?7:1;if((i%st===0&&rng.length-1-i>=st/2)||i===rng.length-1)g+='<text x="'+(X+bw/2)+'" y="'+(H-4)+'" font-size="13" text-anchor="middle" fill="var(--muted)">'+x.d.slice(8,10)+'.'+x.d.slice(5,7)+'</text>'});
+  h+='<div class="acard" style="padding-bottom:14px"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 class="asec" style="margin:0">Wejścia dzień po dniu</h3><div class="trr">'+[7,30,90].map(function(n){return '<button class="chip'+(TRD===n?' on':'')+'" data-trd="'+n+'">'+n+' dni</button>'}).join("")+'</div></div>'+
+   '<div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:560px;height:auto;max-height:240px;display:block;margin-top:10px" role="img" aria-label="Wejścia dziennie">'+g+'</svg></div>'+
+   '<p class="sub" style="font-size:14px;margin:6px 0 0"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);opacity:.35"></span> wejścia &nbsp; <span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent)"></span> urządzenia (każde liczone raz dziennie)</p></div>';
+  // tabela modułów
+  var rows=Object.keys(TRN).map(function(m){var a=trSum(rng,function(k){return k===m}),pn=trSum(rng,function(k){return k===m+":panel"}),ek=trSum(rng,function(k){return k===m+":ekran"}),u=0;rng.forEach(function(x){if(x.p[m])u+=x.p[m][1]});return [m,a,pn,ek,u]}).filter(function(r){return r[1]+r[2]+r[3]>0}).sort(function(a,b){return (b[1]+b[2]+b[3])-(a[1]+a[2]+a[3])});
+  h+='<div class="acard" style="margin-top:16px;padding-bottom:14px"><h3 class="asec">Moduły (ostatnie '+TRD+' dni)</h3>'+(rows.length?'<div style="overflow-x:auto"><table class="trtab"><tr><th>Moduł</th><th>Uczestnicy: wejścia</th><th>Uczestnicy: urządzenia</th><th>Panel</th><th>Ekran prowadzącego</th></tr>'+rows.map(function(r){return '<tr><td>'+esc(TRN[r[0]])+'</td><td>'+r[1]+'</td><td>'+r[4]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join("")+'</table></div>':'<p class="sub">Brak wejść w tym okresie.</p>')+
+   '<p class="sub" style="font-size:14px;margin:10px 0 0">Licznik nie używa ciasteczek i nie zapisuje adresów IP ani danych osobowych. Pomija boty, przeglądarki sterowane automatycznie i wejścia z komputera deweloperskiego (localhost). Dane z bieżących minut mogą dojść z opóźnieniem do 2 minut.</p></div>';
+  return h}
+ function wireR(){var b=document.getElementById("trre");if(b)b.onclick=function(){TR=null;draw()};
+  Array.prototype.forEach.call(document.querySelectorAll("[data-trd]"),function(x){x.onclick=function(){TRD=Number(x.dataset.trd);ls("trdays",TRD);draw()}})}
  /* podręcznik prowadzącego: plik v2/podrecznik.html wczytywany dopiero po zalogowaniu PIN-em */
  var MAN=null;
  function manualHtml(){if(MAN===null){MAN="";fetch("podrecznik.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){MAN=t;if(tab==="m")draw()}).catch(function(){MAN="!";if(tab==="m")draw()})}
@@ -693,6 +724,7 @@ function adminPage(){
    document.getElementById("ssave").onclick=saveSettings;document.getElementById("sdrop").onclick=function(){dirty={};own={};applyPal(setting("Paleta kolorów"));draw()};return}
   if(tab==="p"){wireP();return}
   if(tab==="m"){wireM();return}
+  if(tab==="r"){wireR();return}
   document.getElementById("fcat").onchange=function(){F.cat=this.value;draw()};document.getElementById("fst").onchange=function(){F.st=this.value;draw()};
   var fq=document.getElementById("fq"),ft=null;fq.oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){F.q=v;draw();var e=document.getElementById("fq");e.focus();e.setSelectionRange(v.length,v.length)},300)};
   document.getElementById("qnew").onclick=function(){editor(null,0)};

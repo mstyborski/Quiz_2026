@@ -720,7 +720,9 @@ function doPost(e) {
   return doPostApp_(e);
 }
 function doPostApp_(e) {
-  var d = JSON.parse(e.postData.contents), type = d.type || 'result', c = cfg_(), cache = CacheService.getScriptCache();
+  var d = JSON.parse(e.postData.contents), type = d.type || 'result';
+  if (type === 'hit') return json_(hit_(d));                                 // licznik wejść: bez czytania arkusza
+  var c = cfg_(), cache = CacheService.getScriptCache();
   if (type === 'result') {                                                   // wynik w trybie dowolnym
     if (freeWindow_(c, 300000).status !== 'open') return json_({ ok: 0, closed: 1 });
     if (d.tok && !claim_('free', String(d.name).slice(0, 20), d.tok).ok) return json_({ ok: 0, taken: 1 });
@@ -826,6 +828,7 @@ function admin_(d, c) {
   var op = d.op;
   try {
     if (op === 'load') return admLoad_(c);
+    if (op === 'traffic') return traffic_(Number(d.days) || 90);     // tylko odczyt, poza blokadą
     if (op === 'phist') return { ok: 1, sessions: pHistAll_(), title: c.title };
     if (op === 'pexport') return admPExport_(d);
     if (op === 'phname') { var rn = admPHistName_(d); return rn.ok ? { ok: 1, sessions: pHistAll_() } : rn; }
@@ -1341,6 +1344,62 @@ function backupOn() {
 }
 function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
 function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
+
+// ===== Licznik wejść QUOZ =====
+// Każda strona QUOZ wysyła raz na wczytanie {type:'hit', p:'<moduł>[:panel|:ekran]', u:1|0, a:1|0}
+// (u – pierwsze wejście urządzenia na tę stronę dzisiaj, a – pierwsze wejście urządzenia na QUOZ dzisiaj).
+// Bez ciasteczek, adresów IP i identyfikatorów. Bieżące liczniki są w CacheService (bez blokady, żeby nie spowalniać
+// gier), a co ok. 2 minuty trafiają do właściwości skryptu: jeden wpis „st_RRRR-MM-DD” na dzień, przechowywany 400 dni.
+// Przy migracji: tabela traffic(day, page, views, devices) i ten sam kontrakt (POST hit, admin op 'traffic').
+var HIT_MODS = ['start', 'profil', 'v2', 'glos', 'impo', 'pytania', 'fiszki', 'test', 'matura'], HIT_KINDS = ['', ':panel', ':ekran'];
+function hitKeys_() { var k = ['*']; HIT_MODS.forEach(function (m) { HIT_KINDS.forEach(function (x) { k.push(m + x); }); }); return k; }
+function hitDay_(t) { return Utilities.formatDate(t || new Date(), 'Europe/Warsaw', 'yyyy-MM-dd'); }
+function hit_(d) {
+  var p = String(d.p || '');
+  if (hitKeys_().indexOf(p) < 1) return { ok: 0 };
+  var day = hitDay_(), c = CacheService.getScriptCache(), kv = 'hv|' + day + '|' + p, ku = 'hu|' + day + '|' + p, ka = 'hu|' + day + '|*';
+  var g = c.getAll([kv, ku, ka]), put = {};
+  put[kv] = String((Number(g[kv]) || 0) + 1);
+  if (d.u) put[ku] = String((Number(g[ku]) || 0) + 1);
+  if (d.a) put[ka] = String((Number(g[ka]) || 0) + 1);
+  c.putAll(put, 21600);
+  if (Date.now() - (Number(c.get('hflush')) || 0) > 120000) { c.put('hflush', String(Date.now()), 21600); hitFlush_(); }
+  return { ok: 1 };
+}
+// przenosi liczniki z pamięci podręcznej do właściwości (dziś i wczoraj, na przełomie doby)
+function hitFlush_() {
+  var lk = LockService.getDocumentLock() || LockService.getScriptLock();
+  if (!lk.tryLock(50)) return;
+  try {
+    var c = CacheService.getScriptCache(), pr = PropertiesService.getScriptProperties(), keys = hitKeys_();
+    [hitDay_(new Date(Date.now() - 864e5)), hitDay_()].forEach(function (day) {
+      var ck = []; keys.forEach(function (k) { ck.push('hv|' + day + '|' + k, 'hu|' + day + '|' + k); });
+      var g = c.getAll(ck), any = false, st = JSON.parse(pr.getProperty('st_' + day) || '{}'), zero = {};
+      keys.forEach(function (k) {
+        var v = Number(g['hv|' + day + '|' + k]) || 0, u = Number(g['hu|' + day + '|' + k]) || 0;
+        if (!v && !u) return;
+        any = true; st[k] = st[k] || [0, 0]; st[k][0] += v; st[k][1] += u;
+        zero['hv|' + day + '|' + k] = '0'; zero['hu|' + day + '|' + k] = '0';
+      });
+      if (any) { pr.setProperty('st_' + day, JSON.stringify(st)); c.putAll(zero, 21600); }
+    });
+    if (Math.random() < 0.02) {           // sprzątanie: dni starsze niż 400
+      var old = 'st_' + hitDay_(new Date(Date.now() - 400 * 864e5));
+      pr.getKeys().forEach(function (k) { if (/^st_\d{4}-\d\d-\d\d$/.test(k) && k < old) pr.deleteProperty(k); });
+    }
+  } finally { lk.releaseLock(); }
+}
+// dla panelu: ostatnie „days” dni, łącznie z jeszcze nieprzeniesionymi licznikami z pamięci podręcznej
+function traffic_(days) {
+  hitFlush_();
+  days = Math.max(1, Math.min(400, days));
+  var pr = PropertiesService.getScriptProperties().getProperties(), out = [];
+  for (var i = days - 1; i >= 0; i--) {
+    var day = hitDay_(new Date(Date.now() - i * 864e5));
+    out.push({ d: day, p: JSON.parse(pr['st_' + day] || '{}') });
+  }
+  return { ok: 1, days: out };
+}
 
 // ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
 // Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach

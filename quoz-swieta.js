@@ -6,7 +6,7 @@
 // zatrzymuje śnieg, sanie i migotanie. Plik wczytuje się w <head> przed quoz-profil.js (Q Matura: same ozdoby).
 (function () {
   if (window.QSwieta) return;
-  var SRV = (window.QUOZ_API && QUOZ_API.v2) || 'https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec';
+  var SRV = window.QUOZ_HUB || 'https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec';
   var K = 'quoz_swieta', TTL = 30 * 60 * 1000;
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -25,6 +25,7 @@
     if (!on()) return false;
     var p = prof(), h = document.documentElement;
     if (p.xmas === false) return false;
+    if (h.getAttribute('data-qskin') === 'japonia' || h.getAttribute('data-theme') === 'japonia') return false;   // własna scena skórki
     return h.getAttribute('data-qskin') !== 'kontrast' && h.getAttribute('data-theme') !== 'kontrast';
   }
   function set(v) {

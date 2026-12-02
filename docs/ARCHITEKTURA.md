@@ -33,7 +33,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 
 | Moduł | GET `action` | POST `type` | `op` panelu |
 |---|---|---|---|
-| v2 | `config`, `questions`, `state`, `freerank`, `pstate`, `gp`, `gpquestions`, `gpsubmit`*, `claim`*, `season` | `result`, `join`, `answer`, `host`, `pvote`, `popin`, `admin` | `load`, `set`, `season`, `qsave`, `qactive`, `qdelete`, `qmove`, `psave`, `pactive`, `pdelete`, `pmove`, `pticket`, `phist`, `phname`, `pexport` |
+| v2 | `config`, `questions`, `state`, `freerank`, `pstate`, `gp`, `gpquestions`, `gpsubmit`*, `claim`*, `season` | `result`, `join`, `answer`, `host`, `pvote`, `popin`, `hit`, `admin` | `load`, `set`, `season`, `traffic`, `qsave`, `qactive`, `qdelete`, `qmove`, `psave`, `pactive`, `pdelete`, `pmove`, `pticket`, `phist`, `phname`, `pexport` |
 | impo | `config`, `state`, `hstate`, `cats` | `join`, `leave`, `host`, `next`, `vote`, `clue`, `guess`, `admin` | `load`, `set`, `wsave`, `wactive`, `wdelete`, `wbulk`, `catrename` |
 | pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
@@ -46,6 +46,11 @@ także jako POST, a GET wycofać po zmianie stron.
 Szczegóły pól są w kodzie: `doGet`/`doPostApp_` w `*/apps_script.gs` i funkcje `get()`/`postJ()` w `*/index.html`.
 Najpewniejszą specyfikacją są testy `tests/e2e_*.py`, które przechodzą przez cały kontrakt na lokalnym mocku
 (`tests/server.js`). Ten sam zestaw testów można skierować na nowy serwer i porównać wyniki.
+
+**Licznik wejść.** Każda strona wysyła raz na wczytanie (z `quoz-config.js`, przez `navigator.sendBeacon`) POST
+`{type:'hit', p:'<moduł>[:panel|:ekran]', u:0|1, a:0|1}` do serwera centralnego (`QUOZ_HUB`, obecnie v2). Serwer liczy
+wejścia i urządzenia dziennie (bez ciasteczek, IP i identyfikatorów); panel czyta je operacją `traffic`. Na nowym
+serwerze: tabela `traffic(day, page, views, devices)` z inkrementacją w bazie zamiast pamięci podręcznej.
 
 ## 3. Model danych: arkusze → tabele
 

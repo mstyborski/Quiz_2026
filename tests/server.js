@@ -68,8 +68,10 @@ function makeEnv(fx) {
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache[k]; if (!e || e.t < Date.now()) return null; return e.v; },
       put: (k, v, s) => { cache[k] = { v: String(v), t: Date.now() + (s || 600) * 1000 }; },
+      getAll: ks => { const o = {}; ks.forEach(k => { const e = cache[k]; if (e && e.t >= Date.now()) o[k] = e.v; }); return o; },
+      putAll: (o, s) => { Object.keys(o).forEach(k => { cache[k] = { v: String(o[k]), t: Date.now() + (s || 600) * 1000 }; }); },
       remove: k => { delete cache[k]; }, removeAll: ks => ks.forEach(k => delete cache[k]) }) },
-    LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }), getDocumentLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ t, setMimeType() { return this; } }) },
     Utilities: { formatDate: (d, tz, f) => { const p = n => String(n).padStart(2, '0'); return f.replace('yyyy', d.getFullYear()).replace('MM', p(d.getMonth() + 1)).replace('dd', p(d.getDate())).replace('HH', p(d.getHours())).replace('mm', p(d.getMinutes())); } },
     Session: { getScriptTimeZone: () => 'Europe/Warsaw' },
