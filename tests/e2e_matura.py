@@ -156,6 +156,12 @@ with sync_playwright() as p:
     ok(pg.locator('#mc .mdate.unpaid').count() == 0 and sheet('Spotkania')[-1][5] == 'TAK', 'odhaczenie płatności: data zmienia kolor na zielony')
     pg.evaluate("go('spot')"); pg.wait_for_selector('#mc .mdate')
     ok(pg.locator('#mc [data-mf]').count() == 3, 'zakładka Spotkania z filtrami')
+    # --- podgląd ucznia z panelu (bez konta, bez zapisu) ---
+    nAtt = len(sheet('Próby'))
+    pg.evaluate("go('podglad')"); pg.wait_for_selector('#pvbar'); pg.wait_for_selector('#tabbar button')
+    pg.evaluate("session([TASKS.find(t=>t.id==='PP-2025-05-1')],'x')"); pg.wait_for_selector('button.o'); pg.click('button.o[data-k="B"]'); pg.wait_for_timeout(1800)
+    ok(len(sheet('Próby')) == nAtt and pg.evaluate("localStorage.getItem('qm_q_')===null&&localStorage.getItem('qm_cache_')===null"), 'podgląd ucznia: zadanie można rozwiązać, nic nie trafia na serwer ani do pamięci urządzenia')
+    pg.click('#pvbar a'); pg.wait_for_selector('#nav.adm'); ok(pg.locator('#pvbar').count() == 0, 'z podglądu wracam do panelu')
     # --- menu ucznia, pomyłka z potwierdzeniem ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('#tabbar button'); pg.click('#tbm'); pg.wait_for_selector('.drawer .it')
     ok(pg.locator('.drawer [data-v="omat"]').count() == 1 and pg.locator('#dout').count() == 1, 'dolny pasek i szuflada menu ucznia (z wylogowaniem)')
