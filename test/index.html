@@ -74,7 +74,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pp{font-size:12px;color:var(--muted);white-space:nowrap}
 .lnk{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.host .wrap{padding:20px 12px 80px}.code{font-size:48px}table{font-size:13px}}
+.skl{color:var(--accent);font-weight:600}
 </style>
+<script src="../quoz-profil.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -90,7 +92,9 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 "Zielony las":{bg:"#10301F",card:"#1A4A31",text:"#F1F4EA",muted:"#CADBCB",accent:"#F2B35E",btn:"#F2B35E",btntext:"#10301F",border:"#4F7A5E",bar:"#2E6B4A",ok:"#8EE0A0",bad:"#FFA79A"},
 "Fiolet":{bg:"#24123D",card:"#351D58",text:"#F4EEFB",muted:"#D5C8E8",accent:"#F5A3C7",btn:"#F5A3C7",btntext:"#24123D",border:"#6A4E92",bar:"#4E2E80",ok:"#8EDC9E",bad:"#FFA79A"},
 "Granat i czerwień":{bg:"#101B33",card:"#1A2A4D",text:"#F3F5FA",muted:"#C3CCE0",accent:"#FF6B5B",btn:"#FF6B5B",btntext:"#101B33",border:"#4A5D88",bar:"#2B3F6E",ok:"#7FDB95",bad:"#FF9A8A"}};
-function applyPal(n){var p=PAL[n]||{},r=document.documentElement.style,k,all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",ok:"#6FD08C",bad:"#FF9A8A",mid:"#F2C94C"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
+function applyPal(n){var p=PAL[n]||{},r=document.documentElement.style,k,all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",ok:"#6FD08C",bad:"#FF9A8A",mid:"#F2C94C"};for(k in all)r.setProperty("--"+k,p[k]||all[k]);if(window.QProfil){var base={},map={};for(k in all){base[k]=p[k]||all[k];map[k]="--"+k}QProfil.apply({map:map,base:base})}}
+// własny wygląd uczestnika (wspólny profil QUOZ na tym telefonie)
+function skinLink(){return window.QProfil?'<p class="sub"><a class="skl" href="'+QProfil.url(location.pathname)+'">🎨 Mój wygląd: kolory, czcionka, wielkość tekstu</a></p>':""}
 var TMARK='<svg class="amark" role="img" aria-label="Logo Q Test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><path d="M22 30 L29 37 L42 22" fill="none" stroke="#E8742B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var app=document.getElementById("app"),QT="Q Test",CFG=null,LET="ABCD";
 function $(id){return document.getElementById(id)}
@@ -119,11 +123,11 @@ document.addEventListener("contextmenu",function(e){if(watching)e.preventDefault
 function winText(w){if(!w)return"";if(w.status==="before")return"Test zostanie otwarty "+esc(w.from)+".";if(w.status==="after")return"Test został zamknięty"+(w.to?" ("+esc(w.to)+")":"")+".";if(w.status==="closed")return"Test nie jest jeszcze otwarty. Prowadzący otworzy go na sali.";return""}
 function startScreen(err){
  var c=CFG,w=c.win;
- if(w.status!=="open"){show(brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1><div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p><p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
+ if(w.status!=="open"){show(brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1><div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
  var h=brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1>'+
   '<div class="facts"><div><b>'+c.n+'</b>pytań</div><div><b>'+minTxt(c.time)+'</b>na cały test</div><div><b>'+c.max+'</b>pkt</div></div>'+
   '<div class="msg"><b>Zasady</b><ul><li>Możesz swobodnie przechodzić między pytaniami i zmieniać odpowiedzi do końca czasu. Odpowiedzi zapisują się na bieżąco.</li><li>Zegar biegnie od rozpoczęcia, także gdy strona jest zamknięta. Po upływie czasu test kończy się sam z zapisanymi odpowiedziami.</li><li>Obliczenia rób na kartce; podpisz ją i oddaj po teście.</li><li>Wyjście z tej strony (inna karta, inny program, wygaszenie ekranu) jest rejestrowane i widoczne dla prowadzącego.</li><li>Odpowiedzi liczbowe wpisuj jako liczbę całkowitą, ułamek zwykły (np. 3/8) lub dziesiętny z dokładnością do trzech miejsc.</li></ul></div>'+
-  '<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
+  skinLink()+'<label class="lab" for="alb">Numer albumu</label><input class="in" id="alb" inputmode="numeric" autocomplete="off" maxlength="20" value="'+esc(ls("alb"))+'">'+
   (c.roster?'':'<label class="lab" for="nm">Imię i nazwisko</label><input class="in" id="nm" autocomplete="name" maxlength="60" value="'+esc(ls("nm"))+'">')+
   (c.needCode?'<label class="lab" for="cd">Kod dostępu (podaje prowadzący)</label><input class="in" id="cd" autocomplete="off" maxlength="8" style="text-transform:uppercase;letter-spacing:.2em">':'')+
   '<label class="chk"><input type="checkbox" id="ag"><span>Znam zasady. Rozpoczęcie testu jest jednorazowe.</span></label>'+
@@ -170,8 +174,8 @@ function draw(){
  $("fin").onclick=function(){var miss=[];R.ans.forEach(function(v,k){if(!isAns(v))miss.push(k+1)});
   if(confirm((miss.length?"Bez odpowiedzi: "+miss.join(", ")+".\n\n":"")+"Zakończyć test? Po zakończeniu nie można zmienić odpowiedzi."))doFinish(false)};
 }
-function go(k){if(k<0||k>=R.qs.length)return;CI=k;flush();draw()}
-function setAns(v){R.ans[CI]=isAns(v)?v:null;PEND[CI]=1;savePend();clearTimeout(flushT);flushT=setTimeout(flush,800);svInfo()}
+function go(k){if(k<0||k>=R.qs.length)return;CI=k;if(Object.keys(PEND).length){clearTimeout(flushT);flushT=setTimeout(flush,600)}draw()}
+function setAns(v){R.ans[CI]=isAns(v)?v:null;PEND[CI]=1;savePend();clearTimeout(flushT);flushT=setTimeout(flush,2000);svInfo()}
 function savePend(){var o={};for(var k in PEND)o[k]=R.ans[+k];ls("pend",JSON.stringify(o))}
 function svInfo(){var e=$("sv");if(!e)return;var n=Object.keys(PEND).length;e.textContent=tries?"Brak połączenia, ponawiam zapis ("+tries+")…":n?"Zapisywanie…":"Wszystkie odpowiedzi zapisane."}
 function flush(fin){
@@ -183,8 +187,8 @@ function flush(fin){
   keys.forEach(function(k){if(JSON.stringify(R.ans[+k])===JSON.stringify(items.filter(function(x){return x.i===+k})[0].ans))delete PEND[k]});savePend();
   if(r.fin){finish(r.fin);return}
   if(r.left!==undefined)END=Date.now()+r.left*1000;
-  svInfo();if(finishing)flush(true);else if(Object.keys(PEND).length)flushT=setTimeout(flush,400)})
- .catch(function(){flushing=false;tries++;svInfo();flushT=setTimeout(function(){flush(fin||finishing)},Math.min(1500*tries,6000))});
+  svInfo();if(finishing)flush(true);else if(Object.keys(PEND).length)flushT=setTimeout(flush,1200)})
+ .catch(function(){flushing=false;tries++;svInfo();flushT=setTimeout(function(){flush(fin||finishing)},Math.min(1500*Math.pow(1.6,tries-1),12000)*(0.7+Math.random()*0.6))});
 }
 function doFinish(auto){finishing=true;Array.prototype.forEach.call(document.querySelectorAll("button,input"),function(x){x.disabled=true});var e=$("sv");if(e)e.textContent=auto?"Koniec czasu, zapisuję test…":"Kończę test…";flush(true)}
 function forget(){ATT="";ls("att",null);ls("pend",null);ls("ci",null);ls("run",null);PEND={}}
@@ -241,7 +245,7 @@ function resumeOrCache(){postJ({type:"resume",att:ATT,tok:TOK,lv:LV,lms:LMS}).th
 function boot(){
  clearTimeout(tmr);
  if(!SCRIPT_URL){show(brand()+'<h1 class="big">Q Test nie jest jeszcze podłączony</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku test/index.html).</div>');return}
- if(location.hash.indexOf("#host")===0){document.body.className="host";if(!PIN)hostLogin();else{hcmd("state");clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},5000)}return}
+ if(location.hash.indexOf("#host")===0){document.body.className="host";if(!PIN)hostLogin();else{hcmd("state");clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}return}
  get("action=config").then(function(c){ls("cfg",JSON.stringify(c));CFG=c;QT=c.title||QT;document.title=QT;applyPal(c.palette);
   if(ATT)resumeOrCache();
   else startScreen()}).catch(function(){if(ATT&&cachedRun()){try{CFG=JSON.parse(ls("cfg"))}catch(e){}resumeOrCache();return}show(brand()+'<h1 class="big">Brak połączenia</h1><div class="msg">Nie udało się połączyć z serwerem testu.</div><p><button class="btn" onclick="boot()">Spróbuj ponownie</button></p>')});

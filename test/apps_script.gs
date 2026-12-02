@@ -31,6 +31,15 @@ var SETDEF = [
   { label: 'Sesja (nadaje panel prowadzącego)', def: 's1' }
 ];
 var GRACE_MS = 8000;   // zapas na opóźnienie sieci przy ostatniej sekundzie testu
+// Wydajność przy dużej grupie (65+ osób): ustawienia i pytania idą z pamięci podręcznej (unieważnianej przy edycji arkusza
+// i przy zmianach z panelu), blokada obejmuje tylko stan próby w ScriptProperties, a zapisy do arkusza dzieją się po jej zwolnieniu.
+var CFG_TTL = 30, QS_TTL = 120, RES_EVERY_MS = 45000;
+function cache_() { return CacheService.getScriptCache(); }
+function cget_(k) { try { var v = cache_().get(k); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
+function cput_(k, o, ttl) { try { var v = JSON.stringify(o); if (v.length < 95000) cache_().put(k, v, ttl); } catch (e) {} }
+function cdrop_() { try { cache_().removeAll(['cfg', 'qs', 'ens']); } catch (e) {} QMEMO = null; CMEMO = null; }
+// Ręczna edycja arkusza (np. poprawka pytania w trakcie testu) od razu unieważnia pamięć podręczną.
+function onEdit() { cdrop_(); }
 
 function sh_(n) { return SpreadsheetApp.getActive().getSheetByName(n); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
@@ -46,7 +55,8 @@ function round2_(x) { return Math.round(x * 100) / 100; }
 
 // ---------- ustawienia ----------
 function ensure_() {
-  if (sh_(SET) && sh_(QS) && sh_(USERS) && sh_(ATT) && sh_(ANS)) return;
+  if (cache_().get('ens')) return;
+  if (sh_(SET) && sh_(QS) && sh_(USERS) && sh_(ATT) && sh_(ANS)) { cache_().put('ens', '1', 600); return; }
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -65,8 +75,13 @@ function cfgRaw_() {
   s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 2).getValues().forEach(function (r, i) { var k = String(r[0]).trim(); if (k) { c[k] = r[1]; at[k] = i + 2; } });
   return { c: c, at: at };
 }
+var CMEMO = null;
 function cfg_() {
-  var c = cfgRaw_().c;
+  if (CMEMO) return CMEMO;
+  var c = cget_('cfg'); if (!c) { c = cfgRaw_().c; cput_('cfg', c, CFG_TTL); }
+  CMEMO = cfgObj_(c); return CMEMO;
+}
+function cfgObj_(c) {
   return {
     title: clean_(c['Nazwa testu'] || 'Sprawdzian', 80),
     sub: clean_(c['Podtytuł (np. przedmiot, termin)'], 120),
@@ -85,6 +100,7 @@ function cfg_() {
 function setCfg_(label, value) {
   var r = cfgRaw_(), s = sh_(SET);
   if (r.at[label]) s.getRange(r.at[label], 2).setValue(value); else s.appendRow([label, value]);
+  cdrop_();
 }
 function window_(c) {
   var now = Date.now();
@@ -108,6 +124,7 @@ function splitList_(v) { return String(v === undefined || v === null ? '' : v).s
 var QMEMO = null;   // pytania czytane raz na wywołanie serwera
 function questions_(c) {
   if (QMEMO) return QMEMO;
+  var hit = cget_('qs'); if (hit) { QMEMO = hit; return hit; }
   var s = sh_(QS); if (!s || s.getLastRow() < 2) return [];
   var out = [];
   s.getRange(2, 1, s.getLastRow() - 1, QHEAD.length).getValues().forEach(function (r, k) {
@@ -128,7 +145,7 @@ function questions_(c) {
     }
     out.push(q);
   });
-  QMEMO = out;
+  QMEMO = out; cput_('qs', out, QS_TTL);
   return out;
 }
 function positions_(qs) {   // { n: [wersje...] } posortowane po Nr
@@ -147,7 +164,12 @@ function shuffled_(n, rnd) { var a = [], i; for (i = 0; i < n; i++) a.push(i); f
 function ukey_(sess, alb) { return 'U|' + sess + '|' + alb; }
 function getA_(id) { var v = props_().getProperty('A|' + id); return v ? JSON.parse(v) : null; }
 function putA_(a) { props_().setProperty('A|' + a.id, JSON.stringify(a)); }
-function qById_(row) { return questions_(cfg_()).filter(function (q) { return q.row === row; })[0] || null; }
+var QROW = null;
+function qById_(row) {
+  var qs = questions_(cfg_());
+  if (!QROW || QROW.src !== qs) { QROW = { src: qs, m: {} }; qs.forEach(function (q) { QROW.m[q.row] = q; }); }
+  return QROW.m[row] || null;
+}
 function roster_() {
   var s = sh_(USERS), m = {}; if (!s || s.getLastRow() < 2) return m;
   s.getRange(2, 1, s.getLastRow() - 1, 2).getValues().forEach(function (r) { var k = akey_(r[0]); if (k) m[k] = clean_(r[1], 60); });
@@ -202,8 +224,19 @@ function finish_(a, why) {
     rows.push([new Date(), a.sess, a.id, a.alb, a.name, i + 1, p.row, q ? q.ver : '', txt, p.got, q ? q.pts : 0, p.at ? round2_((p.at - a.start) / 1000) : '', a.lv || 0]);
   });
   a.pts = round2_(tot); a.state = 'done'; a.end = Date.now(); a.why = why;
-  var s = sh_(ANS); s.getRange(s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows);
-  writeAtt_(a);
+  LATER.push(function () { var s = sh_(ANS); s.getRange(s.getLastRow() + 1, 1, rows.length, rows[0].length).setValues(rows); writeAtt_(a); });
+  LATER.push(function () { resultsSoon_(); });
+}
+// Zapisy do arkusza odkładane na po zwolnieniu blokady (kolejność zachowana).
+var LATER = [];
+function later_() { var fs = LATER; LATER = []; fs.forEach(function (f) { try { f(); } catch (e) { console.error(e); } }); }
+// Karta Wyniki przepisuje się w całości, więc nie przy każdym zakończonym teście: najwyżej co RES_EVERY_MS,
+// a zaległe odświeżenie robi panel prowadzącego (odpytuje serwer co kilka sekund) albo menu arkusza.
+function resultsSoon_() {
+  var pr = props_(), last = Number(pr.getProperty('RES_AT') || 0);
+  if (Date.now() - last < RES_EVERY_MS) { pr.setProperty('RES_DIRTY', '1'); return; }
+  pr.setProperty('RES_AT', String(Date.now())); pr.deleteProperty('RES_DIRTY');
+  writeResults_(cfg_());
 }
 function expired_(a) { return a.state === 'run' && Date.now() > deadline_(a) + GRACE_MS; }
 function finishOut_(a, c) {
@@ -239,7 +272,7 @@ function start_(d, c) {
       return { row: q.row, perm: q.kind === 'choice' ? (c.shuffle ? shuffled_(q.o.length, rnd) : q.o.map(function (x, k) { return k; })) : [] };
     });
     var a = { id: id, sess: c.sess, alb: alb, name: name, tok: tok, start: Date.now(), end: 0, total: total, pos: pos, pts: 0, max: round2_(max), lv: 0, lms: 0, state: 'run' };
-    putA_(a); pr.setProperty(ukey_(c.sess, alb), id); writeAtt_(a);
+    putA_(a); pr.setProperty(ukey_(c.sess, alb), id); LATER.push(function () { writeAtt_(a); });
     return { ok: 1, att: id, run: runOut_(a) };
   });
 }
@@ -254,7 +287,7 @@ function resume_(d, c) {
     var a = auth_(d); if (!a) return { ok: 0, error: 'auth' };
     if (a.state === 'void') return { ok: 0, error: 'void' };
     leaves_(a, d);
-    if (expired_(a)) { finish_(a, 'czas'); try { writeResults_(c); } catch (e) {} }
+    if (expired_(a)) finish_(a, 'czas');
     putA_(a);
     return a.state === 'done' ? { ok: 1, fin: finishOut_(a, c) } : { ok: 1, run: runOut_(a) };
   });
@@ -273,22 +306,21 @@ function save_(d, c) {
         a.pos[i].ans = cleanAns_(a, i, it.ans); a.pos[i].at = Date.now(); n++;
       });
     }
-    if (a.state === 'run' && (late || d.finish)) { finish_(a, late ? 'czas' : 'uczestnik'); try { writeResults_(c); } catch (e) {} }
-    else if (a.state === 'run') writeAtt_(a);
+    if (a.state === 'run' && (late || d.finish)) finish_(a, late ? 'czas' : 'uczestnik');
     putA_(a);
     return a.state === 'done' ? { ok: 1, fin: finishOut_(a, c), saved: n, late: late ? 1 : 0 } : { ok: 1, saved: n, left: leftS_(a) };
   });
 }
 function ping_(d) {   // zgłoszenie wyjścia z aplikacji
-  return withLock_(function () { var a = auth_(d); if (!a) return { ok: 0 }; leaves_(a, d); putA_(a); if (a.state === 'run') writeAtt_(a); return { ok: 1 }; });
+  return withLock_(function () { var a = auth_(d); if (!a) return { ok: 0 }; leaves_(a, d); putA_(a); return { ok: 1 }; });
 }
 
 // ---------- wyniki ----------
 function attempts_(sess) {
-  var pr = props_(), out = [];
-  pr.getKeys().forEach(function (k) {
+  var all = props_().getProperties(), out = [];
+  Object.keys(all).forEach(function (k) {
     if (k.indexOf('U|' + sess + '|') !== 0) return;
-    var a = getA_(pr.getProperty(k)); if (a) out.push(a);
+    var v = all['A|' + all[k]]; if (v) { try { out.push(JSON.parse(v)); } catch (e) {} }
   });
   return out.sort(function (x, y) { return String(x.name).localeCompare(String(y.name), 'pl'); });
 }
@@ -319,7 +351,9 @@ function pinOk_(d, c) {
 function hostState_(c) {
   var sm = summary_(c), list = attempts_(c.sess), fin = 0;
   list.forEach(function (a) { if (expired_(a)) withLock_(function () { var x = getA_(a.id); if (x && expired_(x)) { finish_(x, 'czas'); putA_(x); fin++; } }); });
-  if (fin) { list = attempts_(c.sess); try { writeResults_(c); } catch (e) {} }
+  if (fin) list = attempts_(c.sess);
+  later_();
+  var pr = props_(); if (pr.getProperty('RES_DIRTY')) { pr.deleteProperty('RES_DIRTY'); pr.setProperty('RES_AT', String(Date.now())); try { writeResults_(c); } catch (e) {} }
   list = list.map(function (a) {
     return { alb: a.alb, name: a.name, i: a.pos.filter(answered_).length, n: a.pos.length, pts: a.pts, max: a.max, lv: a.lv || 0, lms: Math.round((a.lms || 0) / 1000),
       state: a.state, left: a.state === 'run' ? leftS_(a) : 0, start: fmt_(new Date(a.start)), got: a.pos.map(function (p) { return p.got === undefined ? null : p.got; }) };
@@ -350,31 +384,33 @@ function host_(d, c) {
     var alb = akey_(d.alb);
     withLock_(function () {
       var pr = props_(), id = pr.getProperty(ukey_(c.sess, alb)); if (!id) return;
-      var a = getA_(id); if (a) { a.state = 'void'; a.end = Date.now(); writeAtt_(a); }
+      var a = getA_(id); if (a) { a.state = 'void'; a.end = Date.now(); LATER.push(function () { writeAtt_(a); }); }
       pr.deleteProperty('A|' + id); pr.deleteProperty(ukey_(c.sess, alb));
     });
-  } else if (cmd === 'results') { writeResults_(c); }
+  } else if (cmd === 'results') { props_().setProperty('RES_AT', String(Date.now())); props_().deleteProperty('RES_DIRTY'); writeResults_(c); }
   else if (cmd !== 'state') return { ok: 0, error: 'cmd' };
   return hostState_(cfg_());
 }
 
 // ---------- wejście ----------
 function doGet(e) {
-  QMEMO = null; ensure_();
+  QMEMO = null; CMEMO = null; LATER = []; ensure_();
   var p = (e && e.parameter) || {}, c = cfg_();
   if (p.action === 'config') { var sm = summary_(c); return json_({ ok: 1, title: c.title, sub: c.sub, palette: c.palette, win: window_(c), needCode: !!c.code, roster: c.roster, n: sm.n, time: sm.time, max: sm.max }); }
   return json_({ ok: 0, error: 'action' });
 }
 function doPost(e) {
-  QMEMO = null; ensure_();
+  QMEMO = null; CMEMO = null; LATER = []; ensure_();
   var d; try { d = JSON.parse(e.postData.contents); } catch (x) { return json_({ ok: 0, error: 'json' }); }
-  var c = cfg_(), t = d.type;
-  if (t === 'start') return json_(start_(d, c));
-  if (t === 'resume') return json_(resume_(d, c));
-  if (t === 'save') return json_(save_(d, c));
-  if (t === 'ping') return json_(ping_(d));
-  if (t === 'host') return json_(host_(d, c));
-  return json_({ ok: 0, error: 'type' });
+  var c = cfg_(), t = d.type, out;
+  if (t === 'start') out = start_(d, c);
+  else if (t === 'resume') out = resume_(d, c);
+  else if (t === 'save') out = save_(d, c);
+  else if (t === 'ping') out = ping_(d);
+  else if (t === 'host') out = host_(d, c);
+  else out = { ok: 0, error: 'type' };
+  later_();   // zapisy do arkusza po zwolnieniu blokady
+  return json_(out);
 }
 
 // ---------- menu arkusza ----------
@@ -407,7 +443,7 @@ function checkQuestions() {
     ', łączny czas: ' + Math.floor(sm.time / 60) + ' min ' + (sm.time % 60) + ' s, maksimum: ' + sm.max + ' pkt.' + (warn.length ? '\n\nUwagi:\n' + warn.join('\n') : '') +
     '\n\nWiersz jest pomijany, gdy brak treści, Nr, poprawnej odpowiedzi (A–D) albo wartości liczbowej.');
 }
-function refreshResults() { writeResults_(cfg_()); }
+function refreshResults() { cdrop_(); props_().deleteProperty('RES_DIRTY'); writeResults_(cfg_()); }
 
 // ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
 var BK_KEEP = 8;

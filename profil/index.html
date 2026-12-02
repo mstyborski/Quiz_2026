@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mój wygląd · QUOZ</title>
+<link rel="icon" href="../test/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="../quoz-profil.js"></script>
+<style>
+:root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--ok:#6FD08C;--bad:#FF9A8A;--mid:#F2C94C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif;min-height:100vh}
+h1,h2{font-family:'Space Grotesk',Arial,sans-serif;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 90px;position:relative;z-index:1}
+h1{font-size:clamp(26px,6vw,36px);line-height:1.15}
+h2{font-size:19px;margin:26px 0 10px}
+.sub{color:var(--muted);font-size:16px;line-height:1.5;margin:10px 0 0}
+.card{background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--border)}
+.skins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sk{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:14px;padding:12px;font:inherit;cursor:pointer}
+.sk.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.sk b{font-size:16px}.sk small{color:var(--muted);font-size:13px;line-height:1.35}
+.sw{display:flex;gap:4px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;padding:10px 16px;font:inherit;font-size:16px;cursor:pointer}
+.seg button.on{border-color:var(--accent);background:var(--bar)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border);font-size:16px}
+.row:first-child{border-top:0}
+.row input{width:24px;height:24px;flex:none}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:12px;padding:14px 22px;font-weight:700;font-size:18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--border)}
+/* podgląd pytania jak w Q Test */
+.pv .qtop{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:15px}
+.pv .timer{font-family:'Space Grotesk',Arial,sans-serif;font-size:30px;font-weight:700;color:var(--accent)}
+.pv .tbar{height:6px;background:var(--bg);border-radius:4px;overflow:hidden;margin:6px 0 4px}.pv .tbar i{display:block;height:100%;width:62%;background:var(--accent)}
+.pv .q{font-size:clamp(18px,4.4vw,22px);line-height:1.5;margin:14px 0 6px}
+.pv .o{display:flex;gap:12px;align-items:flex-start;border:2px solid var(--border);background:var(--bg);border-radius:14px;padding:12px 14px;font-size:17px;margin-top:8px}
+.pv .o.on{border-color:var(--accent);background:var(--bar)}
+.pv .l{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;color:var(--accent)}
+.note{color:var(--muted);font-size:14px;line-height:1.5;margin-top:18px}
+.saved{color:var(--ok);font-weight:700;min-height:1.4em;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <h1>Mój wygląd w QUOZ</h1>
+ <p class="sub">Ustaw kolory i tekst tak, jak lubisz, najlepiej dzień przed kolokwium. Wybór obowiązuje we wszystkich modułach QUOZ na tym telefonie: w teście, quizie i fiszkach.</p>
+
+ <h2>Skórka</h2>
+ <div class="skins" id="skins"></div>
+
+ <h2>Tekst</h2>
+ <div class="card">
+  <div class="row"><span>Czcionka</span><div class="seg" id="font"><button data-v="">Standardowa</button><button data-v="a">Czytelna</button></div></div>
+  <div class="row"><span>Wielkość</span><div class="seg" id="size"><button data-v="1">100%</button><button data-v="1.15">115%</button><button data-v="1.3">130%</button></div></div>
+ </div>
+
+ <h2>Zachowanie</h2>
+ <div class="card">
+  <label class="row"><span>Spokojny tryb<br><small style="color:var(--muted)">bez animacji i przejść</small></span><input type="checkbox" id="calm"></label>
+  <label class="row"><span>Wyczuwalne kliknięcia<br><small style="color:var(--muted)">wibracja lub haptyka telefonu</small></span><input type="checkbox" id="hap"></label>
+ </div>
+
+ <h2>Podgląd</h2>
+ <div class="card pv" aria-label="Podgląd pytania">
+  <div class="qtop"><span>Pytanie 3 z 15</span><span class="timer">12:48</span></div>
+  <div class="tbar"><i></i></div>
+  <div class="q">Promień zbieżności szeregu Σ zⁿ/2ⁿ jest równy</div>
+  <div class="o"><span class="l">A</span><span>1/2</span></div>
+  <div class="o on"><span class="l">B</span><span>2</span></div>
+  <div class="o"><span class="l">C</span><span>1</span></div>
+  <div class="o"><span class="l">D</span><span>∞</span></div>
+ </div>
+
+ <div class="saved" id="saved" aria-live="polite"></div>
+ <p id="back"></p>
+ <p class="note">Ustawienia zapisują się tylko w tej przeglądarce na tym urządzeniu. Nie zakładasz konta i nikt poza Tobą ich nie widzi. Na innym telefonie albo po wyczyszczeniu danych przeglądarki ustaw je ponownie.</p>
+</div>
+<script>
+(function(){
+ var MAP={bg:'--bg',card:'--card',text:'--text',muted:'--muted',accent:'--accent',btn:'--btn',btntext:'--btntext',border:'--border',bar:'--bar',ok:'--ok',bad:'--bad',mid:'--mid'};
+ var BASE=QProfil.SKINS.morska.p, S=QProfil.SKINS, $=function(i){return document.getElementById(i)};
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var t0=0;function said(){var e=$('saved');e.textContent='Zapisano na tym telefonie.';clearTimeout(t0);t0=setTimeout(function(){e.textContent=''},1800)}
+ function draw(){
+  var pr=QProfil.apply({map:MAP,base:BASE});
+  $('skins').innerHTML=Object.keys(S).map(function(k){var s=S[k],p=s.p||BASE;
+   return '<button class="sk'+(pr.skin===k?' on':'')+'" data-k="'+k+'" aria-pressed="'+(pr.skin===k)+'"><span class="sw"><i style="background:'+p.bg+'"></i><i style="background:'+p.card+'"></i><i style="background:'+p.accent+'"></i><i style="background:'+p.ok+'"></i></span><b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small></button>'}).join('');
+  [].forEach.call(document.querySelectorAll('#font button'),function(b){b.classList.toggle('on',b.dataset.v===(pr.font||''))});
+  [].forEach.call(document.querySelectorAll('#size button'),function(b){b.classList.toggle('on',Math.abs(+b.dataset.v-(pr.size||1))<.01)});
+  $('calm').checked=!!pr.calm;
+  var hap=true;try{hap=localStorage.getItem('quoz_haptyka')!=='0'}catch(e){} $('hap').checked=hap;
+ }
+ $('skins').onclick=function(e){var b=e.target.closest('.sk');if(!b)return;QProfil.set({skin:b.dataset.k});draw();said()};
+ $('font').onclick=function(e){var b=e.target.closest('button');if(!b)return;QProfil.set({font:b.dataset.v});draw();said()};
+ $('size').onclick=function(e){var b=e.target.closest('button');if(!b)return;QProfil.set({size:+b.dataset.v});draw();said()};
+ $('calm').onchange=function(){QProfil.set({calm:this.checked});draw();said()};
+ $('hap').onchange=function(){try{localStorage.setItem('quoz_haptyka',this.checked?'1':'0')}catch(e){}said()};
+ var w=new URLSearchParams(location.search).get('wroc');
+ if(w&&/^\/[^\/]/.test(w))$('back').innerHTML='<a class="btn" href="'+esc(w)+'">Gotowe, wracam</a>';
+ else $('back').innerHTML='<a class="btn ghost" href="../">Strona główna QUOZ</a>';
+ draw();
+})();
+</script>
+<script src="../haptyka.js" defer></script>
+</body>
+</html>

@@ -64,7 +64,7 @@ function makeEnv(fx) {
   const stats = { answerPosts: 0, failNext: 0 };
   const env = {
     SpreadsheetApp: { flush() {}, getActive: () => ss, openById: () => ss, create: (t) => { const n = new SS({ sheets: { 'Arkusz1': { data: [] } } }); n.title = t; n.id = 'mock-' + (created.length + 1); created.push(n); return n; }, getUi: () => ({ createMenu: () => ({ addItem() { return this; }, addSeparator() { return this; }, addToUi() {} }), alert() {} }) },
-    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; }, getKeys: () => Object.keys(props) }) },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; }, getKeys: () => Object.keys(props), getProperties: () => Object.assign({}, props) }) },
     CacheService: { getScriptCache: () => ({
       get: k => { const e = cache[k]; if (!e || e.t < Date.now()) return null; return e.v; },
       put: (k, v, s) => { cache[k] = { v: String(v), t: Date.now() + (s || 600) * 1000 }; },
@@ -117,7 +117,8 @@ http.createServer((req, res) => {
   if (u.pathname === '/__stats') { sendJson(res, env.__stats); return; }
   if (u.pathname === '/__fail') { env.__stats.failNext = Number(u.searchParams.get('n')) || 1; sendJson(res, { ok: 1 }); return; }
   if (u.pathname === '/__set') { // ?label=..&value=..
-    const s = env.__ss.getSheetByName('Sterowanie'); s.d.forEach(r => { if (r[0] === u.searchParams.get('label')) r[1] = u.searchParams.get('value'); }); sendJson(res, { ok: 1 }); return; }
+    const s = env.__ss.getSheetByName('Sterowanie'); s.d.forEach(r => { if (r[0] === u.searchParams.get('label')) r[1] = u.searchParams.get('value'); });
+    if (typeof env.onEdit === 'function') env.onEdit({}); sendJson(res, { ok: 1 }); return; }  // jak ręczna edycja arkusza (wyzwalacz onEdit)
   let f = u.pathname === '/' ? '/' + path.dirname(GS) + '/index.html' : u.pathname;
   if (f.endsWith('/')) f += 'index.html';
   const fp = path.join(ROOT, f);

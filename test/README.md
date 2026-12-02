@@ -47,6 +47,14 @@ Adresy: `test/` (uczestnik: numer albumu, imię i nazwisko, ewentualnie kod dost
 
 Zmiany wysłane później niż 8 s po terminie nie są przyjmowane. Próbę porzuconą po terminie (zamknięty telefon) kończy panel prowadzącego przy najbliższym odświeżeniu, z odpowiedziami zapisanymi wcześniej. Karta Próby pokazuje, czy test zakończył uczestnik, czy upływ czasu.
 
+## Duża grupa (wydajność)
+
+Aplikacja Apps Script działa w imieniu właściciela, więc wszystkie telefony korzystają z jednego limitu jednoczesnych wykonań (30 na użytkownika). Dlatego serwer trzyma ustawienia i pytania w pamięci podręcznej (ustawienia 30 s, pytania 2 min; ręczna edycja arkusza i zmiany z panelu od razu ją czyszczą), blokada obejmuje tylko stan próby, a zapisy do arkusza dzieją się po jej zwolnieniu. Karta Próby dostaje wiersz przy starcie i przy zakończeniu (postęp na żywo jest w panelu), karta Wyniki odświeża się najwyżej co 45 s; zaległe odświeżenie robi panel prowadzącego albo menu „Odśwież kartę Wyniki”. Telefon wysyła zmiany paczkami (2 s po ostatniej zmianie), a po błędzie ponawia z rosnącym, losowo rozrzuconym odstępem; panel odpytuje serwer co 8 s.
+
+## Wygląd uczestnika
+
+Na ekranie startowym (także przed otwarciem testu) jest odnośnik „Mój wygląd”, prowadzący do wspólnego profilu QUOZ (`/profil/`): skórka (np. Stokrotki, Maki, Nocna, Wysoki kontrast), czytelna czcionka, wielkość tekstu, spokojny tryb, haptyka. Profil zapisuje się tylko w przeglądarce telefonu, bez konta i danych osobowych. Własna skórka uczestnika ma pierwszeństwo przed paletą z Sterowania; „Jak ustawił prowadzący” przywraca paletę prowadzącego.
+
 ## Kopia zapasowa
 
 Menu arkusza → „Kopia zapasowa: włącz co tydzień”, jak w pozostałych modułach (podfolder Kopie, 8 najnowszych kopii).
