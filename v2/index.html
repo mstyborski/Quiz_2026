@@ -131,6 +131,18 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 .acard{background:var(--card);border-radius:16px;padding:18px 18px 8px}
 .aseason{margin-bottom:18px;padding-bottom:16px}
+.manual-doc{background:var(--card);border-radius:16px;padding:22px 26px 30px;max-width:900px;line-height:1.6;font-size:16px}
+.manual-doc .mbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.manual-doc h2{font-size:24px;margin:30px 0 8px;padding-top:6px;border-top:1px solid var(--border)}
+.manual-doc h3{font-size:18px;margin:20px 0 4px;color:var(--accent)}
+.manual-doc p{margin:8px 0}
+.manual-doc code{background:var(--bg);padding:1px 6px;border-radius:6px;font-size:.92em}
+.manual-doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.manual-doc th,.manual-doc td{border:1px solid var(--border);padding:7px 9px;text-align:left;vertical-align:top}
+.manual-doc th{background:var(--bar)}
+.mtoc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px;background:var(--bg);border-radius:12px;padding:14px 16px;margin:10px 0 6px}
+.mtoc b{grid-column:1/-1;margin-bottom:4px}.mtoc a{color:var(--text);text-decoration:none}.mtoc a:hover{color:var(--accent)}
+@media print{body.manual .ahead,body.manual .atabs,body.manual .mbar button,body.manual #toast{display:none!important}body.manual .manual-doc{max-width:none;padding:0;background:#fff;color:#000}body.manual{background:#fff!important}.manual-doc h2{break-after:avoid}.manual-doc table{break-inside:avoid}}
 .asec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
 .afield{margin:0 0 12px;border-left:3px solid transparent;padding-left:8px;margin-left:-11px}
 .afield.chg{border-left-color:var(--accent)}
@@ -524,7 +536,7 @@ function gpPage(){
 /* ---------- Panel prowadzącego (#admin): ustawienia i pytania ---------- */
 function adminPage(){
  document.body.className="admin";
- var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
+ var D=null,pin=ls("pin"),tab=hash==="admin/glosowanie"?"p":hash==="admin/podrecznik"?"m":(ls("admtab")||"set"),dirty={},own={},F={cat:"",q:"",st:"all"},busy=false;
  function api(o){o.type="admin";o.pin=pin;return postJ(o)}
  function toast(t,bad){var e=document.getElementById("toast");if(!e){e=document.createElement("div");e.id="toast";document.body.appendChild(e)}e.className="toast"+(bad?" bad":"");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(function(){e.style.opacity=0},bad?6000:2500)}
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
@@ -539,8 +551,8 @@ function adminPage(){
  function head(){var g=D.game,live=setting("Tryb gry")==="Na żywo";
   return '<div class="ahead"><div class="abrand">'+QMARK+'<div><p class="eyebrow">Panel prowadzącego</p><h1 class="big">'+esc(QT)+(QS?' <span class="asub">· '+esc(QS)+'</span>':'')+'</h1></div></div><div class="alinks"><a class="btn ghost" href="#tv" target="_blank">Ekran TV ↗</a><a class="btn ghost" href="'+esc(pageUrl())+'" target="_blank">Strona uczestnika ↗</a><button class="btn ghost" id="arf" title="Pobierz aktualny stan z arkusza">Odśwież</button><button class="btn ghost" id="aout">Wyloguj</button></div></div>'+
   '<div class="astat"><span class="chip">Tryb: <b>'+esc(setting("Tryb gry"))+'</b></span>'+(live?'<span class="chip">Gra na żywo: <b>'+esc(PH[g.phase]||g.phase)+'</b>'+(g.n&&g.i>=0?' · pytanie '+(g.i+1)+' z '+g.n:'')+'</span>':'')+(setting("Tryb gry").indexOf("Głosowanie")===0?'<span class="chip">Sesja: <b>'+({lobby:"strona startowa",topic:"temat "+((D.pgame||{}).i+1)+" z "+(D.pgame||{}).n,end:"zakończona"}[(D.pgame||{}).phase]||"")+'</b></span><span class="chip">Zestaw: <b>'+esc(setting("Zestaw głosowań i opinii")||"Wszystkie")+'</b></span>':'<span class="chip">Kategoria: <b>'+esc(setting("Kategoria do gry"))+'</b></span><span class="chip">Do gry trafi: <b>'+D.use.length+'</b> '+plPyt(D.use.length)+'</span>')+'</div>'+
-  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
- function draw(){var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
+  '<div class="atabs"><button class="atab'+(tab==="set"?" on":"")+'" data-t="set">Ustawienia</button><button class="atab'+(tab==="q"?" on":"")+'" data-t="q">Pytania ('+D.questions.length+')</button><button class="atab'+(tab==="p"?" on":"")+'" data-t="p">Głosowania i opinie ('+(D.topics||[]).length+')</button><button class="atab'+(tab==="m"?" on":"")+'" data-t="m">Podręcznik</button><a class="atab lk" href="#historia" target="_blank">Historia głosowań ↗</a></div>'}
+ function draw(){document.body.classList.toggle("manual",tab==="m");var h=head()+(tab==="set"?settingsHtml():tab==="p"?topicsHtml():tab==="m"?manualHtml():questionsHtml());show(h);wire();if(tab==="q")tex(document.getElementById("qlist"))}
  /* --- ustawienia --- */
  /* tryb dowolny nazywa się teraz „Wyzwanie”; etykiety w arkuszu zostają, zmienia się tylko wyświetlana nazwa */
  function dispLabel(l){return String(l).replace(/^Tryb dowolny: /,"Wyzwanie: ").replace(" (tryb dowolny)"," (wyzwanie)")}
@@ -553,6 +565,13 @@ function adminPage(){
   var dl="";
   var pinF=o.label==="PIN prowadzącego";
   return '<input class="ain" id="'+id+'" value="'+esc(v)+'"'+(pinF?' inputmode="numeric" maxlength="8"':"")+(/\(s\)|Liczba|Limit/.test(o.label)&&!o.opts?' inputmode="numeric"':"")+'>'+dl}
+ /* podręcznik prowadzącego: plik v2/podrecznik.html wczytywany dopiero po zalogowaniu PIN-em */
+ var MAN=null;
+ function manualHtml(){if(MAN===null){MAN="";fetch("podrecznik.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){MAN=t;if(tab==="m")draw()}).catch(function(){MAN="!";if(tab==="m")draw()})}
+  var body=MAN===""?'<p class="sub">Wczytywanie podręcznika…</p>':MAN==="!"?'<div class="msg">Nie udało się wczytać podręcznika. Sprawdź połączenie i spróbuj ponownie.</div>':MAN;
+  return '<div class="manual-doc"><div class="mbar"><p class="eyebrow" style="margin:0">Podręcznik prowadzącego QUOZ</p><button class="btn ghost" id="mprint">Drukuj lub zapisz PDF</button></div>'+body+'</div>'}
+ function wireM(){var b=document.getElementById("mprint");if(b)b.onclick=function(){window.print()};if(MAN==="!"){MAN=null}
+  Array.prototype.forEach.call(document.querySelectorAll(".mtoc a"),function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("href").slice(1));if(t)t.scrollIntoView({behavior:"smooth"})}})}
  /* motyw świąteczny całego QUOZ: osobny przełącznik, zapisywany od razu (nie w karcie Sterowanie) */
  function seasonHtml(){var on=!!D.swieta,pv=window.QSwieta&&QSwieta.forced()!==null;
   return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}
@@ -673,6 +692,7 @@ function adminPage(){
    document.getElementById("xmas").onclick=function(){var v=!D.swieta;run({op:"season",on:v},v?"Motyw świąteczny włączony.":"Motyw świąteczny wyłączony.").then(function(ok){if(ok&&window.QSwieta)QSwieta.set(!!D.swieta)})};
    document.getElementById("ssave").onclick=saveSettings;document.getElementById("sdrop").onclick=function(){dirty={};own={};applyPal(setting("Paleta kolorów"));draw()};return}
   if(tab==="p"){wireP();return}
+  if(tab==="m"){wireM();return}
   document.getElementById("fcat").onchange=function(){F.cat=this.value;draw()};document.getElementById("fst").onchange=function(){F.st=this.value;draw()};
   var fq=document.getElementById("fq"),ft=null;fq.oninput=function(){var v=this.value;clearTimeout(ft);ft=setTimeout(function(){F.q=v;draw();var e=document.getElementById("fq");e.focus();e.setSelectionRange(v.length,v.length)},300)};
   document.getElementById("qnew").onclick=function(){editor(null,0)};
