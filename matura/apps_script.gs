@@ -1,18 +1,20 @@
 // Q Matura: przygotowanie do matury z matematyki z rodziny Q (QUOZ). Osobny serwer Apps Script i osobny arkusz
 // (folder Q/Q Matura na Dysku – dane osobowe uczniów, udostępnianie niezależne od reszty Q).
-// Karty arkusza: Sterowanie, Uczniowie, Próby, Zgłoszenia, Zdarzenia.
+// Karty arkusza: Sterowanie, Uczniowie, Próby, Zgłoszenia, Zdarzenia, Nauczyciele, Spotkania (terminy i płatności).
 // Treść zadań (arkusze CKE, podpowiedzi, baza wiedzy) leży w repozytorium (matura/data/content.json), a serwer
 // przechowuje wyłącznie dane uczniów: próby, samoocenę, pominięcia, pulę tygodnia i ustawienia.
 // Logowanie: osobisty kod ucznia nadany przez prowadzącego (karta Uczniowie). Logowanie Google przygotowane, domyślnie wyłączone.
 // Prowadzący: właściciel (PIN z karty Sterowanie, login pusty) oraz nauczyciele z karty Nauczyciele (login + PIN).
 // Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
-var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele';
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)'];
 var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
 var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
+var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)'];
+var DURS = [15, 30, 45, 60, 90];
 var SETDEF = [
   { label: 'Nazwa', def: 'Q Matura' },
   { label: 'PIN prowadzącego', def: '' },
@@ -42,7 +44,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -51,7 +53,7 @@ function ensure_() {
       s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
-    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD]].forEach(function (x) {
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
     // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
@@ -245,10 +247,24 @@ function stats_(c) {
   });
   return { teachers: T, tasks: tasks, weeks: weeks, reasons: reasons, names: tlist_(), today: today_() };
 }
+// Spotkania i konsultacje: termin, czas trwania, płatność. Prowadzący widzi spotkania swoich uczniów (właściciel – wszystkie).
+function hhmm_(v) {
+  if (v instanceof Date) return Utilities.formatDate(v, Session.getScriptTimeZone(), 'HH:mm');
+  var m = String(v || '').replace(/^'/, '').match(/^(\d{1,2}):(\d{2})/); return m && +m[1] < 24 && +m[2] < 60 ? ('0' + m[1]).slice(-2) + ':' + m[2] : '';
+}
+function meets_(me, key) {
+  var mineK = {}; users_().forEach(function (u) { if (mine_(me, u)) mineK[u.key] = u.name; });
+  return rows_(MEET, MHEAD, key).filter(function (r) { return ckey_(r[0]) in mineK && r[9]; }).map(function (r) {
+    return { id: String(r[9]), code: String(r[0]).trim(), name: mineK[ckey_(r[0])], date: day_(r[1]), time: hhmm_(r[2]), dur: Number(r[3]) || 0,
+      kind: String(r[4]) === 'konsultacje' ? 'konsultacje' : 'spotkanie', paid: String(r[5]).toUpperCase() === 'TAK', note: String(r[6] || ''), teacher: String(r[7] || '') };
+  }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+}
+function meetRow_(me, id) { return rows_(MEET, MHEAD).filter(function (r) { return String(r[9]) === String(id); })[0]; }
 function admin_(d, c) {
   var me = who_(d, c); if (me.error) return { ok: 0, error: me.error };
   var op = d.op, owner = me.role === 'owner';
-  if (op === 'load') { var cc = tcfg_(me.login, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: roster_(c, me), me: me, teachers: owner ? tlist_() : [] }; }
+  if (op === 'load') { var cc = tcfg_(me.login, c); return { ok: 1, title: c.title, lesson: cc.lesson, poolN: cc.poolN, students: roster_(c, me), me: me, teachers: owner ? tlist_() : [], meetings: meets_(me) }; }
+  if (op === 'meetings') return { ok: 1, meetings: meets_(me) };
   if (op === 'student') {
     var u = users_().filter(function (x) { return x.key === ckey_(d.code); })[0];
     return u && mine_(me, u) ? { ok: 1, today: today_(), state: state_(u, c) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
@@ -300,6 +316,27 @@ function admin_(d, c) {
       if (d.on !== undefined) sh_(TCH).getRange(tt.row, 4).setValue(qsecCell_(d.on ? 'TAK' : 'NIE'));
       if (d.newPin) { res.pin = newPin_(); sh_(TCH).getRange(tt.row, 3).setValue(qsecCell_("'" + res.pin)); }
       res.teachers = tlist_(); return res;
+    }
+    if (op === 'meetAdd') {
+      var um = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!um || !mine_(me, um)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+      var md = day_(d.date); if (!md) return { ok: 0, error: 'Podaj datę spotkania.' };
+      var dur = Number(d.dur); if (DURS.indexOf(dur) < 0) return { ok: 0, error: 'Czas spotkania: 15, 30, 45, 60 albo 90 minut.' };
+      var mid = 'M' + new Date().getTime().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+      sh_(MEET).appendRow(qsecRow_([um.code, "'" + md, "'" + hhmm_(d.time), dur, d.kind === 'konsultacje' ? 'konsultacje' : 'spotkanie', d.paid ? 'TAK' : 'NIE', clean_(d.note, 300), um.teacher, new Date(), mid]));
+      return { ok: 1, id: mid, meetings: meets_(me) };
+    }
+    if (op === 'meetSet') {
+      var mr = meetRow_(me, d.id), uo = mr && users_().filter(function (x) { return x.key === ckey_(mr[0]); })[0];
+      if (!mr || !uo || !mine_(me, uo)) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+      if (d.del) sh_(MEET).deleteRow(mr.row);
+      else {
+        if (d.paid !== undefined) sh_(MEET).getRange(mr.row, 6).setValue(qsecCell_(d.paid ? 'TAK' : 'NIE'));
+        if (d.date !== undefined && day_(d.date)) sh_(MEET).getRange(mr.row, 2).setValue(qsecCell_("'" + day_(d.date)));
+        if (d.time !== undefined) sh_(MEET).getRange(mr.row, 3).setValue(qsecCell_("'" + hhmm_(d.time)));
+        if (d.dur !== undefined && DURS.indexOf(Number(d.dur)) >= 0) sh_(MEET).getRange(mr.row, 4).setValue(Number(d.dur));
+        if (d.note !== undefined) sh_(MEET).getRange(mr.row, 7).setValue(qsecCell_(clean_(d.note, 300)));
+      }
+      return { ok: 1, meetings: meets_(me) };
     }
     if (op === 'discussed') {
       var ud = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!ud || !mine_(me, ud)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };

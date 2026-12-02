@@ -81,6 +81,17 @@ ok(off['ok'] and 'wyłączone' in api(dict(T, op='load'))['error'], 'wyłączone
 np_ = api({'type': 'admin', 'pin': '1213', 'op': 'setTeacher', 'tlogin': 'akowalska', 'on': True, 'newPin': 1})
 ok(api(dict(T, pin=np_['pin'], op='load'))['ok'] == 1, 'nowy PIN nauczyciela działa')
 TPIN = np_['pin']
+# --- spotkania i płatności ---
+OW = {'type': 'admin', 'pin': '1213'}
+ma = api(dict(OW, op='meetAdd', code='ABC-234', date='2026-12-10', time='17:30', dur=45, kind='konsultacje'))
+ok(ma['ok'] and ma['meetings'][0]['dur'] == 45 and not ma['meetings'][0]['paid'] and ma['meetings'][0]['time'] == '17:30', 'prowadzący dodaje spotkanie (data, godzina, 45 min, nieopłacone)')
+ok(api(dict(OW, op='meetAdd', code='ABC-234', date='2026-12-11', dur=50))['ok'] == 0, 'czas spotkania tylko 15/30/45/60/90 min')
+ok(api(dict(OW, op='meetSet', id=ma['id'], paid=True))['meetings'][0]['paid'], 'odhaczenie płatności')
+ok(api(dict(T, pin=TPIN, op='meetings'))['meetings'] == [], 'nauczyciel nie widzi spotkań cudzych uczniów')
+ok(api(dict(T, pin=TPIN, op='meetSet', id=ma['id'], paid=False))['ok'] == 0, 'nauczyciel nie zmienia cudzych spotkań')
+mt = api(dict(T, pin=TPIN, op='meetAdd', code=nt['code'], date='2026-12-12', dur=15))
+ok(mt['ok'] and len(mt['meetings']) == 1 and len(api(dict(OW, op='load'))['meetings']) == 2, 'nauczyciel planuje spotkania swoich uczniów, właściciel widzi wszystkie')
+ok(api(dict(OW, op='meetSet', id=mt['id'], **{'del': 1}))['ok'] and len(api(dict(OW, op='meetings'))['meetings']) == 1, 'usunięcie spotkania')
 
 if not MARKED:
     print('pominięto test interfejsu (brak MARKED)'); sys.exit(0)
@@ -139,6 +150,12 @@ with sync_playwright() as p:
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_raport.png'), full_page=True)
     pg.click('#disc'); pg.wait_for_timeout(500)
     ok(sheet('Zgłoszenia')[1][9] == 'TAK', 'prowadzący oznacza zgłoszenia jako omówione')
+    pg.evaluate("document.querySelector('#mc details').open=true"); pg.click('#mc .durs label:nth-child(2)'); pg.click('#madd'); pg.wait_for_selector('#mc .mdate.unpaid')
+    ok(sheet('Spotkania')[-1][3] == 30 and sheet('Spotkania')[-1][5] == 'NIE', 'raport ucznia: dodanie spotkania 30 min (data na czerwono)')
+    pg.click('#mc .mdate.unpaid'); pg.wait_for_timeout(800)
+    ok(pg.locator('#mc .mdate.unpaid').count() == 0 and sheet('Spotkania')[-1][5] == 'TAK', 'odhaczenie płatności: data zmienia kolor na zielony')
+    pg.evaluate("go('spot')"); pg.wait_for_selector('#mc .mdate')
+    ok(pg.locator('#mc [data-mf]').count() == 3, 'zakładka Spotkania z filtrami')
     # --- menu ucznia, pomyłka z potwierdzeniem ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('#tabbar button'); pg.click('#tbm'); pg.wait_for_selector('.drawer .it')
     ok(pg.locator('.drawer [data-v="omat"]').count() == 1 and pg.locator('#dout').count() == 1, 'dolny pasek i szuflada menu ucznia (z wylogowaniem)')
