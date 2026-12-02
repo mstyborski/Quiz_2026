@@ -46,6 +46,7 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 [data-theme=noc] :is(.fig,.o) svg rect[fill="white"]{fill:transparent} [data-theme=noc] :is(.fig,.o) svg text{fill:var(--ink)} [data-theme=noc] :is(.fig,.o) svg line[stroke="#bbb"],[data-theme=noc] :is(.fig,.o) svg line[stroke="#999"]{stroke:#3c4b4f} [data-theme=noc] :is(.fig,.o) svg [stroke="#222"]{stroke:var(--ink)} [data-theme=noc] :is(.fig,.o) svg [fill="#222"]{fill:var(--ink)}
 .wst{background:var(--acc2);border-left:3px solid var(--acc);padding:8px 12px;margin-bottom:10px;border-radius:8px}
 .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px} .opts.w{grid-template-columns:1fr} .o svg{display:block;max-width:100%;height:auto;margin-top:4px;color:var(--fig)}
+ .o .katex svg{display:block;max-width:none;height:inherit;margin-top:0;color:inherit} /* pierwiastki i nawiasy KaTeX to też SVG: nie podlegają regule rysunków */
 button.o{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px;text-align:left;cursor:pointer;font:inherit}
 .ok{background:var(--okb)!important;border-color:var(--ok)!important} .no{background:var(--nob)!important;border-color:var(--no)!important}
 .pf{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0;gap:10px}
