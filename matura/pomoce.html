@@ -3,6 +3,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="../haptyka.js"></script>
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/contrib/auto-render.min.js"></script>
 <title>Q Matura · pomoce dydaktyczne</title>
 <style>
 :root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#1f7a8c;--acc2:#e9f4f6;--line:#d6e2e4;--ok:#2e8b57;--okb:#e6f4ec;--no:#c0392b;--nob:#fbeaea;--lv3:#d49a2a;--lv4:#b5487a;--hero:#16535f}
@@ -39,6 +42,9 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .ca{color:var(--acc)} .cp{color:var(--lv4)} .cq{color:#b0761a} .cb{color:var(--lv4)}
 .fx{font-size:1.35em;font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;margin:6px 0 10px;line-height:1.4}
 .fx b{font-weight:700}
+.fx .katex,.mx .katex{font-size:1.08em}
+.mxa .katex{font-size:1.04em}
+.fx .katex .enclosing,.mx .katex .enclosing{font-weight:700}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
 .chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.9em;cursor:pointer}
 .chip.on{background:var(--acc);border-color:var(--acc);color:#fff} .chip.on .mut{color:rgba(255,255,255,.85)}
@@ -110,8 +116,47 @@ const plusQ=q=>Math.abs(q)<1e-9?'':(q>0?' + '+F(q):' − '+F(-q));
 const fact=n=>n<=1?1:n*fact(n-1);
 const C=(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
 const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
-const bnH=(n,k,cls='')=>`<span class="bn ${cls}"><span class="pa">(</span><span class="st"><span>${n}</span><span>${k}</span></span><span class="pa">)</span></span>`;
-const frH=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const bnH=(n,k)=>`\\(\\binom{${TX(n)}}{${TX(k)}}\\)`;
+const frH=(a,b)=>`\\(\\dfrac{${TX(a)}}{${TX(b)}}\\)`;
+// ---------- wzory: LaTeX (KaTeX) ----------
+// Wzory piszemy w zwykłym zapisie (−, ·, ², √, α…) w elementach .fx (blok) i .mx (w tekście); przed wyświetleniem
+// zamieniamy je na LaTeX i składamy KaTeX-em. bnH/frH dają LaTeX w \( \), który działa też w zwykłym tekście.
+const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-','ˣ':'x','ᵏ':'k'},SUBM={'₀':'0','₁':'1','₂':'2','₃':'3','ₙ':'n'};
+const FN={sin:'\\sin',cos:'\\cos',tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}',lim:'\\lim\\limits',log:'\\log'};
+function TX(s){s=String(s).replace(/&nbsp;/g,'\\quad ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'\\&');
+ s=s.replace(/√\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'\\sqrt{$1}').replace(/√(\d+(?:,\d+)?|[a-zA-Z])/g,'\\sqrt{$1}');
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻ˣᵏ]+/g,m=>'^{'+[...m].map(c=>SUPM[c]).join('')+'}').replace(/[₀₁₂₃ₙ]+/g,m=>'_{'+[...m].map(c=>SUBM[c]).join('')+'}');
+ const R=[['−','-'],['–','\\text{–}'],['·','\\cdot '],['×','\\times '],['≈','\\approx '],['≤','\\le '],['≥','\\ge '],['≠','\\ne '],['⇔','\\Leftrightarrow '],['⟹','\\Longrightarrow '],['→','\\to '],['…','\\ldots '],['∞','\\infty '],['∪','\\cup '],['∩','\\cap '],[' \\\\ ',' \\setminus '],['⟨','\\langle '],['⟩','\\rangle '],['∅','\\emptyset '],['ℝ','\\mathbb{R}'],['α','\\alpha '],['β','\\beta '],['γ','\\gamma '],['π','\\pi '],['φ','\\varphi '],['ζ','\\zeta '],['°','^{\\circ}'],['′',"'"],['½','\\tfrac12'],['%','\\%']];
+ R.forEach(([a,b])=>{s=s.split(a).join(b)});
+ s=s.replace(/(\d),(\d)/g,'$1{,}$2');
+ // słowa: funkcje → \sin itd., wyrazy polskie (co najmniej 3 litery) → \text{…}; pomijamy polecenia LaTeX-a
+ s=s.replace(/(?<![\\a-zA-Z{])([A-Za-zÀ-žąćęłńóśźżĄĆĘŁŃÓŚŹŻ]{2,}(?:[ ,]+[A-Za-zÀ-žąćęłńóśźżĄĆĘŁŃÓŚŹŻ]{2,})*)/g,(m,w,o,str)=>{if(FN[w])return FN[w]+' ';if(w.length<3&&!/[ąćęłńóśźż]/i.test(w))return w;const sp=str[o+m.length]===' '?'\\ ':'',pre=o>0&&str[o-1]===' '?'\\ ':'';return pre+'\\text{'+w+'}'+sp});
+ return s}
+function h2t(html){return html.replace(/\\\(|\\\)/g,'').replace(/<b class="(\w+)"[^>]*>([\s\S]*?)<\/b>/g,(m,c,x)=>'\\htmlClass{'+c+'}{'+x+'}').replace(/<sub>([\s\S]*?)<\/sub>/g,'_{$1}').replace(/<sup>([\s\S]*?)<\/sup>/g,'^{$1}').replace(/<[^>]+>/g,'')}
+const KOPT={throwOnError:false,trust:true,strict:'ignore'};
+// wzory w zwykłym tekście (np. „x₁ = 2 − √3 ≈ 0,27”) wykrywamy automatycznie i też składamy KaTeX-em
+const MCH=/^[0-9A-Za-zΔαβγπφζ′'₀₁₂₃ₙ⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻ˣ()\[\]⟨⟩{}|+\-−·/×=≈<>≤≥≠→⇔√°½∞.,!∪∩\\]+$/,MOP=/[=≈<>≤≥≠→⇔+−·/×√²³ⁿ⁻^∪∩]/,PLW=new Set(['i','w','z','o','u','na','po','za','do','od','ze','we','co','by','to','ta','ku']);
+function mathy(t){if(!MCH.test(t)||PLW.has(t))return false;const ws=t.match(/[A-Za-z]+/g)||[];return ws.every(w=>FN[w]||/^[abcdfghknpqrstxyzABCDEFGHKLMNOPQRSTWXY]{1,3}$/.test(w))}
+function autoMath(root){if(!window.katex)return;const W=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('svg,.fx,.mx,.katex,script,style,textarea,option,code,.wym,.em,button,label,output,.tk')?NodeFilter.FILTER_REJECT:MOP.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+ const L=[];while(W.nextNode())L.push(W.currentNode);
+ L.forEach(n=>{const parts=n.nodeValue.split(/(\s+)/),out=[];let run=[];
+  const flush=()=>{const ws=[];while(run.length&&/^\s+$/.test(run[run.length-1]))ws.unshift(run.pop());if(!run.length){out.push(...ws);return}
+   {const nw=run.filter(x=>!/^\s+$/.test(x));if(nw.length>1&&/^[a-z]$/.test(nw[nw.length-1])&&/,$/.test(nw[nw.length-2])){const last=run.pop();let sp='';while(run.length&&/^\s+$/.test(run[run.length-1]))sp=run.pop()+sp;ws.unshift(sp,last)}}let txt=run.join(''),tail='';const m=txt.match(/[.,;:!?]+$/);if(m&&!/[)\]⟩]\.$/.test(txt)){tail=m[0];txt=txt.slice(0,-tail.length)}
+   const toks=txt.trim().split(/\s+/);if(MOP.test(txt)&&(toks.length>1||/[0-9A-Za-zα-ω]/.test(txt))&&!/^[+−\-=·]+$/.test(txt))out.push({m:txt});else out.push(txt);if(tail)out.push(tail);out.push(...ws);run=[]};
+  parts.forEach(p=>{if(/^\s+$/.test(p)){if(run.length)run.push(p);else out.push(p);return}const core=p.replace(/[.,;:!?]+$/,'');if(core&&mathy(core)){run.push(p);if(/[.;:!?]$/.test(p)&&!/[)\]⟩]\.$/.test(p)){flush()}}else{flush();out.push(p)}});flush();
+  if(!out.some(x=>typeof x==='object'))return;const fr=document.createDocumentFragment();
+  out.forEach(x=>{if(typeof x==='string')fr.appendChild(document.createTextNode(x));else{const sp=document.createElement('span');sp.className='mxa';sp.dataset.t=x.m;try{katex.render(TX(x.m),sp,KOPT)}catch(e){sp.textContent=x.m}fr.appendChild(sp)}});n.parentNode.replaceChild(fr,n)})}
+
+function texify(root){if(!window.katex)return;
+ root.querySelectorAll('.fx,.mx').forEach(el=>{if(el.querySelector('.katex')||el.dataset.raw===el.innerHTML)return;
+  const src=el.innerHTML.split(/<br\s*\/?>/i),lines=src.map(l=>TX(h2t(l)));el.innerHTML='';
+  lines.forEach((t,i)=>{const sp=document.createElement('span');sp.dataset.t=src[i].replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>');if(i)el.appendChild(document.createElement('br'));try{katex.render(t,sp,KOPT)}catch(e){sp.textContent=t}el.appendChild(sp)});el.dataset.raw=el.innerHTML});
+ if(window.renderMathInElement)renderMathInElement(root,{delimiters:[{left:'\\(',right:'\\)',display:false}],ignoredClasses:['fx','mx'],...KOPT});autoMath(root)}
+// tekst bez KaTeX-a (wzory w zapisie źródłowym) – do testów i kopiowania
+window.plainText=el=>{const c=el.cloneNode(true);c.querySelectorAll('[data-t]').forEach(x=>x.replaceWith(x.dataset.t));return c.textContent};
+let texQ=0;new MutationObserver(()=>{if(!texQ)texQ=requestAnimationFrame(()=>{texQ=0;texify(document.getElementById('M'))})}).observe(document.getElementById('M'),{childList:true,subtree:true,characterData:true});
+const mx=s=>`<span class="mx">${s}</span>`;
+
 
 // ---------- płaszczyzna ----------
 function plane(o){const P={x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,W:o.W||480};P.u=P.W/(P.x1-P.x0);P.H=(P.y1-P.y0)*P.u;
@@ -263,7 +308,7 @@ function tKwadratowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1
    <li>Zbiór wartości: ${a>0?`[${F(q)}, +∞)`:`(−∞, ${F(q)}]`}; ${a>0?'najmniejsza':'największa'} wartość ${F(q)} dla x = ${F(p)}.</li>
    <li>Monotoniczność: ${a>0?`maleje w (−∞, ${F(p)}], rośnie w [${F(p)}, +∞)`:`rośnie w (−∞, ${F(p)}], maleje w [${F(p)}, +∞)`}.</li>
    <li>Δ = ${F(b*b-4*a*c)}; miejsca zerowe: ${zsTxt}.</li></ul>
-   ${p<0?`<div class="note warn"><b>Uwaga na znak!</b> p = ${F(p)}, więc we wzorze stoi (x <b>+</b> ${F(-p)})²: (x − (${F(p)}))² = (x + ${F(-p)})². Wierzchołek leży na lewo od osi Oy.</div>`:p>0?`<div class="note">p = ${F(p)} &gt; 0: we wzorze (x <b>−</b> ${F(p)})², a wierzchołek przesuwa się <b>w prawo</b>.</div>`:''}`;
+   ${p<0?`<div class="note warn"><b>Uwaga na znak!</b> p = ${F(p)}, więc we wzorze stoi (x + ${F(-p)})²: (x − (${F(p)}))² = (x + ${F(-p)})². Wierzchołek leży na lewo od osi Oy.</div>`:p>0?`<div class="note">p = ${F(p)} &gt; 0: we wzorze (x − ${F(p)})², a wierzchołek przesuwa się <b>w prawo</b>.</div>`:''}`;
   if(S.ch){const ok=a===S.ch.a&&p===S.ch.p&&q===S.ch.q;document.getElementById('chi').innerHTML=`<div class="${ok?'okm':'note'}">${ok?'✓ Brawo! To jest szukana parabola: '+can.replace(/<[^>]+>/g,''):`Ustaw parabolę o wierzchołku <b>W = (${F(S.ch.p)}, ${F(S.ch.q)})</b>, przechodzącą przez punkt <b>(${F(S.ch.pt[0])}, ${F(S.ch.pt[1])})</b>.`}</div>`}}
  bindCtl(M,S,draw);document.getElementById('gh').onchange=e=>{S.gh=e.target.checked;draw()};document.getElementById('gen').onchange=e=>{S.gen=e.target.checked;draw()};
  document.getElementById('chb').onclick=()=>{const A=[-2,-1,-0.5,0.5,1,2][Math.floor(Math.random()*6)],p=Math.floor(Math.random()*9)-4,q=Math.floor(Math.random()*9)-4,dx=Math.abs(A)===0.5?2:1;S.ch={a:A,p,q,pt:[p+dx,q+A*dx*dx]};draw()};
@@ -376,7 +421,7 @@ function tSymetrie(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={mode:
   const ce=document.getElementById('ctl');ce.innerHTML=c;bindCtl(ce,S,draw);
   ce.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{S.sel=+b.dataset.v;draw()});ce.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;draw()});
   document.querySelectorAll('#ty .chip').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;draw()});
-  const sy=SYM[S.t];let h=`<div class="fx" style="font-size:1.1em">Symetria ${sy.n}</div>`;
+  const sy=SYM[S.t];let h=`<h2 style="margin:4px 0 10px">Symetria ${sy.n}</h2>`;
   if(S.mode==='fig'){const V=S.v,W_=V.map(p=>img(...p)),ori=a=>Math.sign((a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[1][1]-a[0][1])*(a[2][0]-a[0][0]));
    const oname=s=>s>0?'przeciwnie do ruchu wskazówek zegara':s<0?'zgodnie z ruchem wskazówek zegara':'(punkty współliniowe)';
    h+=`<div class="note"><b>Reguła:</b> ${S.t==='s'?`(x, y) → (2·${F(S.a)} − x, 2·${F(S.b)} − y)`:sy.r}</div>
@@ -392,7 +437,7 @@ function tSymetrie(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={mode:
 
 // =================== RÓWNANIE OKRĘGU ===================
 function tOkrag(){const P=plane({x0:-9,x1:9,y0:-9,y1:9,W:480});const S={a:2,b:-1,r:3,pt:null};
- M.innerHTML=`<div class="card"><h1>Równanie okręgu</h1><div class="fx" style="margin:4px 0">(x − <b class="cp">a</b>)² + (y − <b class="cq">b</b>)² = <b class="ca">r</b>² &nbsp;– okrąg o środku S = (<b class="cp">a</b>, <b class="cq">b</b>) i promieniu <b class="ca">r</b></div><div class="mut">Kliknij płaszczyznę, aby sprawdzić położenie punktu względem okręgu.</div></div>
+ M.innerHTML=`<div class="card"><h1>Równanie okręgu</h1><div style="margin:4px 0;font-size:1.1em"><span class="mx">(x − <b class="cp">a</b>)² + (y − <b class="cq">b</b>)² = <b class="ca">r</b>²</span> – okrąg o środku <span class="mx">S = (<b class="cp">a</b>, <b class="cq">b</b>)</span> i promieniu <span class="mx"><b class="ca">r</b></span></div><div class="mut">Kliknij płaszczyznę, aby sprawdzić położenie punktu względem okręgu.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('a','a',-6,6,0.5,S.a,'cp')}${ctl('b','b',-6,6,0.5,S.b,'cq')}${ctl('r','r',0.5,6,0.5,S.r,'ca')}<div id="info"></div>
   <div class="note" style="margin-top:12px"><b>Z postaci ogólnej:</b> x² + y² + <input id="gA" size="3" value="-4"> x + <input id="gB" size="3" value="2"> y + <input id="gC" size="3" value="-4"> = 0 <button class="btn sec" id="gO" style="padding:4px 10px">Sprawdź</button><div id="gR" style="margin-top:6px"></div></div></div></div>`;
  const sg=v=>v<0?'+ '+F(-v):'− '+F(v);
@@ -498,7 +543,7 @@ function tHorner(){const S={cs:[2,-3,-11,6],c:3,step:99};
 
 // =================== TWIERDZENIE BÉZOUTA ===================
 function tBezout(){const P=plane({x0:-6,x1:6,y0:-8,y1:8,W:420});const S={cs:[1,-2,-5,6],c:1};
- M.innerHTML=`<div class="card"><h1>Twierdzenie Bézouta</h1><div class="fx" style="margin:4px 0">Reszta z dzielenia W(x) przez (x − c) jest równa W(c). &nbsp; W(c) = 0 ⇔ (x − c) dzieli W(x).</div></div>
+ M.innerHTML=`<div class="card"><h1>Twierdzenie Bézouta</h1><div style="margin:4px 0;font-size:1.1em">Reszta z dzielenia <span class="mx">W(x)</span> przez <span class="mx">(x − c)</span> jest równa <span class="mx">W(c)</span>. W szczególności <span class="mx">W(c) = 0 ⇔ (x − c) | W(x)</span>.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" style="align-items:center">W(x): <input id="bc" value="${S.cs.join(', ')}" style="flex:1;min-width:150px;padding:8px;border-radius:10px;border:1.5px solid var(--line);font:inherit"></div>${ctl('c','c',-6,6,0.5,S.c,'cp')}<div id="info"></div><div id="cand"></div></div></div>
  <div class="card bio"><div class="em">EB</div><div><h2>Kim był Étienne Bézout?</h2><p><b>Étienne Bézout</b> <span class="wym">[czyt. etién bezú]</span> <b>(1730–1783)</b> – francuski matematyk, autor popularnych podręczników dla szkół marynarki i artylerii. Zajmował się równaniami algebraicznymi; jego nazwisko nosi też twierdzenie o liczbie punktów przecięcia krzywych algebraicznych.</p></div></div>`;
  function draw(){const cs=S.cs,c=S.c,v=polyVal(cs,c),b=horner(cs,c);let g=P.fn(x=>polyVal(cs,x),'c1');
