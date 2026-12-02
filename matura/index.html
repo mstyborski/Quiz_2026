@@ -358,6 +358,11 @@ const POM=[
  {id:'sinusy',e:'🔺',n:'Twierdzenie sinusów',d:'a / sin α = 2R z okręgiem opisanym',c:['VII.R5','VIII.R2'],k:'okręgu opisanego|twierdzeni\\w* sinusów',s:['VII','VIII']},
  {id:'kosinusy',e:'📐',n:'Twierdzenie cosinusów',d:'a² = b² + c² − 2bc cos α; związek z Pitagorasem',c:['VII.3'],k:'cosinusów',s:['VII','VIII']},
  {id:'pochodna',e:'📉',n:'Pochodna',d:'Sieczna → styczna, f′ a monotoniczność',c:['XIII.R4','XIII.R5','XIII.R6'],k:'pochodn|styczn\\w* do wykresu',s:['V','XIII']},
+ {id:'ciagi',e:'📊',n:'Ciągi',d:'Arytmetyczny i geometryczny: wyrazy, sumy, monotoniczność',c:['VI.4','VI.5','VI.6','VI.7','VI.R1'],k:'',s:[]},
+ {id:'prawd',e:'🎲',n:'Prawdopodobieństwo',d:'Klasyczna definicja i warunkowe: dwie kostki, trzy monety',c:['XII.1'],k:'prawdopodobieństw',s:['XII']},
+ {id:'calk',e:'🌳',n:'Prawdopodobieństwo całkowite',d:'Drzewo, wzór na P(A) i wzór Bayesa',c:['XII.R2','XII.R3'],k:'urn|całkowit|Bayes',s:['XII']},
+ {id:'oczek',e:'⚖️',n:'Wartość oczekiwana',d:'E(X) jako punkt równowagi, gry sprawiedliwe',c:['XII.R4'],k:'oczekiwan',s:['XII']},
+ {id:'redukcyjne',e:'〰️',n:'Wzory redukcyjne',d:'Przesuwanie wykresów sin, cos, tg',c:['VII.R2','VII.R3'],k:'(90|180|270)° ?[−+-]|redukc',s:['VII']},
  {id:'kartezjusz',e:'🧭',n:'Układ kartezjański',d:'Współrzędne punktu, ćwiartki, Kartezjusz',c:['IX'],k:'układzie współrzędnych',s:['V','IX']},
  {id:'pascal',e:'🔺',n:'Trójkąt Pascala',d:'Symbol Newtona w trójkącie, Pascal',c:['XI','II.R5'],k:'Newton|binom',s:['II','XI','XII']}];
 function pomFor(t){const codes=t.wym_szczegolowe.map(c=>c.replace(/^SP-/,'')),dz=new Set(codes.map(c=>c.split('.')[0]));const txt=(t.tresc||'')+' '+(t.wstep||'');

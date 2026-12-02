@@ -101,11 +101,11 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['pochodna','Pochodna']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['pochodna','Pochodna']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
-function F(x){if(Math.abs(x)<1e-9)x=0;let s=String(+x.toFixed(2));return s.replace('.',',').replace('-','−')}
+function F(x,d=2){if(Math.abs(x)<1e-9)x=0;let s=String(+x.toFixed(d));return s.replace('.',',').replace('-','−')}
 const sgnTerm=(v,first)=>v<0?(first?'−':' − '):(first?'':' + ');
 function coefX(c,x,first){ // c·x z obsługą 1 i −1
  if(Math.abs(c)<1e-9)return '';const a=Math.abs(c);return sgnTerm(c,first)+(a===1&&x?'':F(a))+x}
@@ -121,11 +121,11 @@ const frH=(a,b)=>`\\(\\dfrac{${TX(a)}}{${TX(b)}}\\)`;
 // ---------- wzory: LaTeX (KaTeX) ----------
 // Wzory piszemy w zwykłym zapisie (−, ·, ², √, α…) w elementach .fx (blok) i .mx (w tekście); przed wyświetleniem
 // zamieniamy je na LaTeX i składamy KaTeX-em. bnH/frH dają LaTeX w \( \), który działa też w zwykłym tekście.
-const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-','ˣ':'x','ᵏ':'k'},SUBM={'₀':'0','₁':'1','₂':'2','₃':'3','ₙ':'n'};
+const SUPM={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','ⁿ':'n','⁻':'-','ˣ':'x','ᵏ':'k'},SUBM={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n'};
 const FN={sin:'\\sin',cos:'\\cos',tg:'\\operatorname{tg}',ctg:'\\operatorname{ctg}',lim:'\\lim\\limits',log:'\\log'};
 function TX(s){s=String(s).replace(/&nbsp;/g,'\\quad ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'\\&');
  s=s.replace(/√\(([^()]*(?:\([^()]*\)[^()]*)*)\)/g,'\\sqrt{$1}').replace(/√(\d+(?:,\d+)?|[a-zA-Z])/g,'\\sqrt{$1}');
- s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻ˣᵏ]+/g,m=>'^{'+[...m].map(c=>SUPM[c]).join('')+'}').replace(/[₀₁₂₃ₙ]+/g,m=>'_{'+[...m].map(c=>SUBM[c]).join('')+'}');
+ s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ⁻ˣᵏ]+/g,m=>'^{'+[...m].map(c=>SUPM[c]).join('')+'}').replace(/[₀₁₂₃₄₅₆₇₈₉ₙ]+/g,m=>'_{'+[...m].map(c=>SUBM[c]).join('')+'}');
  const R=[['−','-'],['–','\\text{–}'],['·','\\cdot '],['×','\\times '],['≈','\\approx '],['≤','\\le '],['≥','\\ge '],['≠','\\ne '],['⇔','\\Leftrightarrow '],['⟹','\\Longrightarrow '],['→','\\to '],['…','\\ldots '],['∞','\\infty '],['∪','\\cup '],['∩','\\cap '],[' \\\\ ',' \\setminus '],['⟨','\\langle '],['⟩','\\rangle '],['∅','\\emptyset '],['ℝ','\\mathbb{R}'],['α','\\alpha '],['β','\\beta '],['γ','\\gamma '],['π','\\pi '],['φ','\\varphi '],['ζ','\\zeta '],['°','^{\\circ}'],['′',"'"],['½','\\tfrac12'],['%','\\%']];
  R.forEach(([a,b])=>{s=s.split(a).join(b)});
  s=s.replace(/(\d),(\d)/g,'$1{,}$2');
@@ -287,32 +287,38 @@ function tLiniowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,b:
  draw()}
 
 // =================== FUNKCJA KWADRATOWA ===================
-function tKwadratowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,p:2,q:-3,gh:true,gen:true,ch:null};
- M.innerHTML=`<div class="card"><h1>Funkcja kwadratowa w postaci kanonicznej</h1><div class="fx" style="margin:4px 0">f(x) = <b class="ca">a</b>(x − <b class="cp">p</b>)² + <b class="cq">q</b>, &nbsp;wierzchołek W = (<b class="cp">p</b>, <b class="cq">q</b>)</div><div class="mut">Parabola y = ax² zostaje przesunięta o wektor [p, q]: o p w prawo (lub w lewo) i o q w górę (lub w dół).</div></div>
- <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('a','a',-3,3,0.25,S.a,'ca')}${ctl('p','p',-6,6,0.5,S.p,'cp')}${ctl('q','q',-6,6,0.5,S.q,'cq')}
-  <div class="chips"><label class="chip"><input type="checkbox" id="gh" checked> pokaż y = ax²</label><label class="chip"><input type="checkbox" id="gen" checked> postać ogólna</label><button class="btn sec" id="chb">🎯 Wyzwanie</button></div><div id="chi"></div><div id="info"></div></div></div>`;
- function draw(){const{a,p,q}=S;let g='';const f=x=>a*(x-p)**2+q;
+function tKwadratowa(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={a:1,p:2,q:-3,x1:-1,x2:3,mode:'kan',gh:true,gen:true,ch:null};
+ M.innerHTML=`<div class="card"><h1>Funkcja kwadratowa</h1><div class="chips" id="km"><button class="chip" data-k="kan">postać kanoniczna</button><button class="chip" data-k="il">postać iloczynowa</button></div><div id="hd"></div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div id="cx"></div>
+  <div class="chips"><label class="chip" id="ghl"><input type="checkbox" id="gh" checked> pokaż y = ax²</label><label class="chip"><input type="checkbox" id="gen" checked> postać ogólna</label><button class="btn sec" id="chb">🎯 Wyzwanie</button></div><div id="chi"></div><div id="info"></div></div></div>`;
+ function ctls(){const il=S.mode==='il',cx=document.getElementById('cx');cx.innerHTML=ctl('a','a',-3,3,0.25,S.a,'ca')+(il?ctl('x1','x₁',-7,7,0.5,S.x1,'cp')+ctl('x2','x₂',-7,7,0.5,S.x2,'cq'):ctl('p','p',-6,6,0.5,S.p,'cp')+ctl('q','q',-6,6,0.5,S.q,'cq'));bindCtl(cx,S,draw);
+  document.getElementById('chb').style.display=il?'none':'';document.getElementById('ghl').style.display=il?'none':'';
+  document.querySelectorAll('#km .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===S.mode));
+  document.getElementById('hd').innerHTML=il?`<div class="fx" style="margin:4px 0">f(x) = <b class="ca">a</b>(x − <b class="cp">x₁</b>)(x − <b class="cq">x₂</b>)</div><div class="mut">Postać iloczynowa istnieje, gdy Δ ≥ 0. Od razu widać miejsca zerowe x₁ i x₂, a wierzchołek leży w połowie między nimi: p = (x₁ + x₂)/2.</div>`:`<div class="fx" style="margin:4px 0">f(x) = <b class="ca">a</b>(x − <b class="cp">p</b>)² + <b class="cq">q</b>, &nbsp;wierzchołek W = (<b class="cp">p</b>, <b class="cq">q</b>)</div><div class="mut">Parabola y = ax² zostaje przesunięta o wektor [p, q]: o p w prawo (lub w lewo) i o q w górę (lub w dół).</div>`}
+ function draw(){const il=S.mode==='il',a=S.a,p=il?(S.x1+S.x2)/2:S.p,q=il?a*(p-S.x1)*(p-S.x2):S.q;let g='';const f=x=>a*(x-p)**2+q;
   if(S.ch)g+=P.dot([S.ch.p,S.ch.q],'var(--ok)',8,true)+P.dot(S.ch.pt,'var(--ok)',6,true);
   if(Math.abs(a)<1e-9){g+=P.fn(()=>q,'c1');document.getElementById('pl').innerHTML=P.svg(g);document.getElementById('info').innerHTML=`<div class="nom">Dla a = 0 wzór daje f(x) = ${F(q)} – to funkcja <b>stała</b>, a nie kwadratowa. Funkcja kwadratowa wymaga a ≠ 0.</div>`;return}
-  if(S.gh&&(p||q)){g+=P.fn(x=>a*x*x,'gh');if(Math.hypot(p,q)>0.6)g+=P.seg([0,0],[p,q],'vec','marker-end="url(#av)"')+P.txt([p/2,q/2],`[${F(p)}, ${F(q)}]`,8,-6,'start','style="fill:var(--lv4);font-weight:700"')}
+  if(S.gh&&!il&&(p||q)){g+=P.fn(x=>a*x*x,'gh');if(Math.hypot(p,q)>0.6)g+=P.seg([0,0],[p,q],'vec','marker-end="url(#av)"')+P.txt([p/2,q/2],`[${F(p)}, ${F(q)}]`,8,-6,'start','style="fill:var(--lv4);font-weight:700"')}
   g+=`<line class="dsh" x1="${P.X(p)}" y1="0" x2="${P.X(p)}" y2="${P.H}"/>`+P.txt([p,P.y1],'x = '+F(p),6,16,'start','style="fill:var(--mut)"');
   g+=P.fn(f,'c1');const D=-4*a*q;let zs=[];if(D>=0){const s=Math.sqrt(-q/a);zs=D===0?[p]:[p-s,p+s];zs.forEach(z=>{if(z>=P.x0&&z<=P.x1)g+=P.dot([z,0],'var(--acc)',5,true)})}
   g+=P.dot([p,q],'var(--lv4)',6.5)+P.txt([p,q],`W = (${F(p)}, ${F(q)})`,10,a>0?18:-10);
   document.getElementById('pl').innerHTML=P.svg(g);
   const aS=a===1?'':a===-1?'−':F(a);const can=`f(x) = <b class="ca">${aS}</b>${p?`(x ${p>0?'−':'+'} <b class="cp">${F(Math.abs(p))}</b>)²`:'x²'}${q?` ${q>0?'+':'−'} <b class="cq">${F(Math.abs(q))}</b>`:''}`;
   const b=-2*a*p,c=a*p*p+q;const r=-q/a,sr=Math.sqrt(Math.max(0,r)),nice=Math.abs(sr*100-Math.round(sr*100))<1e-6;const ex=sg=>nice?F(p+sg*sr):`${p?F(p)+' '+(sg<0?'−':'+')+' ':(sg<0?'−':'')}√${F(r)} ≈ ${F(p+sg*sr)}`;
-  const zsTxt=D<0?'brak (Δ &lt; 0)':zs.length===1?`jedno: x₀ = ${F(zs[0])}`:`x₁ = ${ex(-1)}, x₂ = ${ex(1)}`;
-  document.getElementById('info').innerHTML=`<div class="fx">${can}</div>${S.gen?`<div class="mut" style="margin:-6px 0 8px">postać ogólna: f(x) = ${poly([a,b,c])}</div>`:''}
+  const x1=Math.min(S.x1,S.x2),x2=Math.max(S.x1,S.x2),zsTxt=il?(x1===x2?`jedno (podwójne): x₀ = ${F(x1)}`:`x₁ = ${F(x1)}, x₂ = ${F(x2)} – widać je od razu we wzorze`):D<0?'brak (Δ &lt; 0)':zs.length===1?`jedno: x₀ = ${F(zs[0])}`:`x₁ = ${ex(-1)}, x₂ = ${ex(1)}`;
+  const xf=v=>Math.abs(v)<1e-9?'x':v>0?`(x − <b class="${v===S.x1?'cp':'cq'}">${F(v)}</b>)`:`(x + <b class="${v===S.x1?'cp':'cq'}">${F(-v)}</b>)`;
+  const ilo=`f(x) = <b class="ca">${aS}</b>${S.x1===S.x2?`${Math.abs(S.x1)<1e-9?'x':`(x ${S.x1>0?'−':'+'} <b class="cp">${F(Math.abs(S.x1))}</b>)`}²`:xf(S.x1)+xf(S.x2)}`;
+  document.getElementById('info').innerHTML=`<div class="fx">${il?ilo:can}</div>${il?`<div class="mut" style="margin:-6px 0 4px">postać kanoniczna: ${can.replace(/<[^>]+>/g,'')}</div>`:''}${S.gen?`<div class="mut" style="margin:-6px 0 8px">postać ogólna: f(x) = ${poly([a,b,c])}</div>`:''}
   <ul class="props"><li><b class="ca">a = ${F(a)}</b>: ramiona skierowane ${a>0?'<b>w górę</b>':'<b>w dół</b>'}${Math.abs(a)>1?', parabola węższa niż y = x²':Math.abs(a)<1?', parabola szersza niż y = x²':''}.</li>
    <li>Wierzchołek <b>W = (<span class="cp">${F(p)}</span>, <span class="cq">${F(q)}</span>)</b>, oś symetrii x = ${F(p)}.</li>
    <li>Zbiór wartości: ${a>0?`[${F(q)}, +∞)`:`(−∞, ${F(q)}]`}; ${a>0?'najmniejsza':'największa'} wartość ${F(q)} dla x = ${F(p)}.</li>
    <li>Monotoniczność: ${a>0?`maleje w (−∞, ${F(p)}], rośnie w [${F(p)}, +∞)`:`rośnie w (−∞, ${F(p)}], maleje w [${F(p)}, +∞)`}.</li>
    <li>Δ = ${F(b*b-4*a*c)}; miejsca zerowe: ${zsTxt}.</li></ul>
-   ${p<0?`<div class="note warn"><b>Uwaga na znak!</b> p = ${F(p)}, więc we wzorze stoi (x + ${F(-p)})²: (x − (${F(p)}))² = (x + ${F(-p)})². Wierzchołek leży na lewo od osi Oy.</div>`:p>0?`<div class="note">p = ${F(p)} &gt; 0: we wzorze (x − ${F(p)})², a wierzchołek przesuwa się <b>w prawo</b>.</div>`:''}`;
+   ${il?`<div class="note"><b>Z iloczynowej do kanonicznej:</b> p = (x₁ + x₂)/2 = (${F(S.x1)} + ${F(S.x2)})/2 = ${F(p)}, q = f(p) = ${F(q)}. ${S.x1<0||S.x2<0?'Uwaga na znak: ujemne miejsce zerowe daje plus w nawiasie, np. '+(Math.min(S.x1,S.x2)<0?`x₁ = ${F(Math.min(S.x1,S.x2))} → (x + ${F(-Math.min(S.x1,S.x2))})`:''):''}</div>`:p<0?`<div class="note warn"><b>Uwaga na znak!</b> p = ${F(p)}, więc we wzorze stoi (x + ${F(-p)})²: (x − (${F(p)}))² = (x + ${F(-p)})². Wierzchołek leży na lewo od osi Oy.</div>`:p>0?`<div class="note">p = ${F(p)} &gt; 0: we wzorze (x − ${F(p)})², a wierzchołek przesuwa się <b>w prawo</b>.</div>`:''}`;
   if(S.ch){const ok=a===S.ch.a&&p===S.ch.p&&q===S.ch.q;document.getElementById('chi').innerHTML=`<div class="${ok?'okm':'note'}">${ok?'✓ Brawo! To jest szukana parabola: '+can.replace(/<[^>]+>/g,''):`Ustaw parabolę o wierzchołku <b>W = (${F(S.ch.p)}, ${F(S.ch.q)})</b>, przechodzącą przez punkt <b>(${F(S.ch.pt[0])}, ${F(S.ch.pt[1])})</b>.`}</div>`}}
- bindCtl(M,S,draw);document.getElementById('gh').onchange=e=>{S.gh=e.target.checked;draw()};document.getElementById('gen').onchange=e=>{S.gen=e.target.checked;draw()};
+ document.querySelectorAll('#km .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.k;S.ch=null;document.getElementById('chi').innerHTML='';ctls();draw()});document.getElementById('gh').onchange=e=>{S.gh=e.target.checked;draw()};document.getElementById('gen').onchange=e=>{S.gen=e.target.checked;draw()};
  document.getElementById('chb').onclick=()=>{const A=[-2,-1,-0.5,0.5,1,2][Math.floor(Math.random()*6)],p=Math.floor(Math.random()*9)-4,q=Math.floor(Math.random()*9)-4,dx=Math.abs(A)===0.5?2:1;S.ch={a:A,p,q,pt:[p+dx,q+A*dx*dx]};draw()};
- draw()}
+ ctls();draw()}
 
 // =================== PRZESUWANIE O WEKTOR ===================
 const FUN={
@@ -625,7 +631,7 @@ function tTryg(){const S={al:30};
   let gg=`<line x1="30" y1="${GH/2}" x2="${GW-10}" y2="${GH/2}" class="ax"/><line x1="30" y1="10" x2="30" y2="${GH-10}" class="ax"/>${[90,180,270,360].map(a=>`<line x1="${gx(a)}" y1="${GH/2-4}" x2="${gx(a)}" y2="${GH/2+4}" class="ax"/><text class="tk" x="${gx(a)}" y="${GH/2+18}" text-anchor="middle">${a}°</text>`).join('')}<text class="tk" x="24" y="${gy(1)+4}" text-anchor="end">1</text><text class="tk" x="24" y="${gy(-1)+4}" text-anchor="end">−1</text>`;
   gg+=`<path d="${p1}" style="fill:none;stroke:var(--lv4);stroke-width:3"/><path d="${p2}" style="fill:none;stroke:#b0761a;stroke-width:3"/><line x1="${gx(al)}" y1="10" x2="${gx(al)}" y2="${GH-10}" style="stroke:var(--acc);stroke-dasharray:4 4"/><circle cx="${gx(al)}" cy="${gy(s)}" r="5" style="fill:var(--lv4)"/><circle cx="${gx(al)}" cy="${gy(c)}" r="5" style="fill:#b0761a"/><text class="lbl" x="${GW-14}" y="${gy(-0.2)}" text-anchor="end" style="fill:var(--lv4)">y = sin x</text><text class="lbl" x="${GW-14}" y="${gy(1.15)}" text-anchor="end" style="fill:#b0761a">y = cos x</text>`;
   document.getElementById('gr').innerHTML=`<svg viewBox="0 0 ${GW} ${GH}" style="width:100%;display:block">${gg}</svg>`;
-  const q=al%90===0?null:al<90?1:al<180?2:al<270?3:4,sp=SPEC[al],r2=v=>F(Math.round(v*1000)/1000);
+  const q=al%90===0?null:al<90?1:al<180?2:al<270?3:4,sp=SPEC[al],r2=v=>F(v,3);
   document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('on',+x.dataset.a===al));
   document.getElementById('info').innerHTML=`<ul class="props"><li><b class="cp">sin ${al}°</b> = ${sp?`<b>${sp[0]}</b>`:r2(s)}</li><li><b class="cq">cos ${al}°</b> = ${sp?`<b>${sp[1]}</b>`:r2(c)}</li><li><b style="color:var(--ok)">tg ${al}°</b> = ${sp?`<b>${sp[2]}</b>`:Math.abs(c)<1e-9?'— (nie istnieje)':r2(s/c)}${sp&&sp[2]==='—'?' (nie istnieje: cos = 0)':''}</li>
    <li>${q?`${['I','II','III','IV'][q-1]} ćwiartka: ${['wszystkie funkcje dodatnie','dodatni tylko sinus','dodatni tylko tangens (i cotangens)','dodatni tylko cosinus'][q-1]}.`:'Kąt na osi układu – jedna z funkcji jest równa 0.'}</li>
@@ -670,7 +676,7 @@ function tBernoulli(){const S={n:10,p:0.5,k:3,mode:'eq'};
   const W=520,H=230,bw=(W-40)/(n+1),mx=Math.max(...pr);let g=`<line x1="30" y1="${H-24}" x2="${W-6}" y2="${H-24}" class="ax"/>`;
   pr.forEach((v,i)=>{const h=v/mx*(H-50);g+=`<rect x="${32+i*bw+2}" y="${H-24-h}" width="${bw-4}" height="${h}" style="fill:${sel(i)?'var(--acc)':'var(--line)'}"/><text class="tk" x="${32+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${i}</text>`});
   document.getElementById('hist').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg><p class="mut" style="text-align:center;margin:4px 0 0">liczba sukcesów k · najbardziej prawdopodobna: ${pr.indexOf(mx)} · średnio n·p = ${F(Math.round(n*p*100)/100)}</p>`;
-  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));const r4=v=>F(Math.round(v*10000)/10000),pS=Math.abs(p-1/6)<1e-9?'1/6':F(p),qS=Math.abs(p-1/6)<1e-9?'5/6':F(Math.round((1-p)*100)/100);
+  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));const r4=v=>F(v,4),pS=Math.abs(p-1/6)<1e-9?'1/6':F(p),qS=Math.abs(p-1/6)<1e-9?'5/6':F(Math.round((1-p)*100)/100);
   document.getElementById('info').innerHTML=mode==='eq'?`<div class="fx" style="font-size:1.05em">P = ${bnH(n,k)} · (${pS})${sup(k)} · (${qS})${sup(n-k)} = ${C(n,k)} · ${r4(p**k)} · ${r4((1-p)**(n-k))} ≈ <b class="ca">${r4(tot)}</b></div>`
    :`<div class="fx" style="font-size:1.05em">P(${mode==='ge'?'S ≥ '+k:'S ≤ '+k}) ≈ <b class="ca">${r4(tot)}</b></div><div class="note">Sumujemy prawdopodobieństwa zaznaczonych słupków.${mode==='ge'&&k>0?` Często szybciej przez zdarzenie przeciwne: 1 − P(S ≤ ${k-1}) = 1 − ${r4(1-tot)}.`:''}</div>`}
  bindCtl(M,S,draw);document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw()});
@@ -744,7 +750,7 @@ function tPochodna(){const P=plane({x0:-5,x1:5,y0:-5,y1:5,W:460});const S={fn:'k
   g+=P.fn(x=>m*(x-x0)+y0,'tg');
   if(sl!=null){g+=P.fn(x=>sl*(x-x0)+y0,'c2');g+=P.dot([x1,y1],'var(--lv4)',5.5);g+=P.seg([x0,y0],[x1,y0],'dsh')+P.seg([x1,y0],[x1,y1],'dsh')}
   g+=P.dot([x0,y0],'var(--acc)',6.5);document.getElementById('pl').innerHTML=P.svg(g);
-  document.querySelectorAll('#fns .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fn));const r3=v=>F(Math.round(v*1000)/1000);
+  document.querySelectorAll('#fns .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fn));const r3=v=>F(v,3);
   const mono=m>1e-9?'rośnie':m<-1e-9?'maleje':'ma poziomą styczną – możliwe ekstremum (sprawdź zmianę znaku f′)';
   document.getElementById('info').innerHTML=`<ul class="props"><li><span class="cp">Sieczna</span>: iloraz różnicowy ${sl==null?'— (h = 0)':`(f(${r3(x1)}) − f(${r3(x0)})) / ${r3(h)} ≈ <b class="cp">${r3(sl)}</b>`}</li>
    <li><span style="color:var(--ok);font-weight:700">Styczna</span>: f′(x) = ${o.dt}, f′(${F(x0)}) ≈ <b style="color:var(--ok)">${r3(m)}</b></li>
@@ -754,8 +760,128 @@ function tPochodna(){const P=plane({x0:-5,x1:5,y0:-5,y1:5,W:460});const S={fn:'k
  bindCtl(M,S,draw);document.querySelectorAll('#fns .chip').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;draw()});document.getElementById('dv').onchange=e=>{S.der=e.target.checked;draw()};
  document.getElementById('an').onclick=()=>{clearT();const h0=Math.abs(S.h)>0.2?S.h:2;if(CALM()){setCtl('h',0.05*Math.sign(h0),S);draw();return}const t0=performance.now(),T=2200;const st=now=>{const f=Math.min(1,(now-t0)/T),hh=h0*(1-f)+0.02*Math.sign(h0)*f;S.h=hh;document.getElementById('h').value=hh;document.getElementById('ho').textContent=F(Math.round(hh*100)/100);draw();if(f<1)timers.push(requestAnimationFrame(st))};timers.push(requestAnimationFrame(st))};
  draw()}
+// =================== PRAWDOPODOBIEŃSTWO KLASYCZNE ===================
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a)||1;const frac=(k,n)=>{if(!n)return '—';const g=gcd(k,n);return g===n?String(k/g):`${k/g}/${n/g}`};
+const DICE={s7:['suma oczek = 7',(a,b)=>a+b===7],s10:['suma ≥ 10',(a,b)=>a+b>=10],d:['dublet (a = b)',(a,b)=>a===b],six:['co najmniej jedna szóstka',(a,b)=>a===6||b===6],ev:['iloczyn parzysty',(a,b)=>a*b%2===0],s3:['suma podzielna przez 3',(a,b)=>(a+b)%3===0],gt:['pierwsza > druga',(a,b)=>a>b],le4:['obie ≤ 4',(a,b)=>a<=4&&b<=4],odd1:['pierwsza nieparzysta',(a)=>a%2===1]};
+const COINS={o2:['co najmniej 2 orły',w=>w.split('').filter(c=>c==='O').length>=2],r1:['dokładnie 1 reszka',w=>w.split('').filter(c=>c==='R').length===1],eq:['wszystkie takie same',w=>/^(O+|R+)$/.test(w)],fo:['pierwszy orzeł',w=>w[0]==='O'],no:['brak orła',w=>!w.includes('O')]};
+function tPrawd(){const S={mode:'k',A:'s7',B:'',cA:'o2',cB:''};
+ M.innerHTML=`<div class="card"><h1>Prawdopodobieństwo klasyczne</h1><div class="fx" style="margin:4px 0">P(A) = ${frH('|A|','|Ω|')}</div><div class="mut">Gdy wszystkie wyniki doświadczenia są jednakowo prawdopodobne, prawdopodobieństwo zdarzenia A to stosunek liczby wyników sprzyjających do liczby wszystkich wyników. Prawdopodobieństwo warunkowe: P(A | B) = |A ∩ B| / |B| – liczymy tylko wśród wyników z B.</div>
+  <div class="chips" id="pm"><button class="chip" data-m="k">🎲 dwa rzuty kostką</button><button class="chip" data-m="m">🪙 trzy rzuty monetą</button></div></div>
+ <div class="lay"><div class="card"><div id="grid"></div></div><div class="card"><div id="ev"></div><div id="info"></div></div></div>
+ <div class="card bio"><div class="em">PL</div><div><h2>Skąd ta definicja?</h2><p>Tak prawdopodobieństwo zdefiniował <b>Pierre-Simon Laplace</b> <span class="wym">[czyt. pjer simą laplás]</span> <b>(1749–1827)</b>, francuski matematyk, fizyk i astronom, w <i>Teorii analitycznej prawdopodobieństwa</i> (1812). Napisał, że rachunek prawdopodobieństwa to w gruncie rzeczy zdrowy rozsądek sprowadzony do rachunków.</p></div></div>`;
+ function draw(){const k=S.mode==='k',L=k?DICE:COINS,a=k?S.A:S.cA,b=k?S.B:S.cB,fa=L[a][1],fb=b?L[b][1]:null;
+  document.querySelectorAll('#pm .chip').forEach(x=>x.classList.toggle('on',x.dataset.m===S.mode));
+  document.getElementById('ev').innerHTML=`<p style="margin:0 0 4px"><b>Zdarzenie A:</b></p><div class="chips">${Object.entries(L).map(([id,o])=>`<button class="chip ${id===a?'on':''}" data-a="${id}">${o[0]}</button>`).join('')}</div>
+   <p style="margin:8px 0 4px"><b>Warunek B</b> (opcjonalnie):</p><div class="chips"><button class="chip ${!b?'on':''}" data-b="">bez warunku</button>${Object.entries(L).map(([id,o])=>`<button class="chip ${id===b?'on':''}" data-b="${id}">${o[0]}</button>`).join('')}</div>`;
+  let om,A_,B_,AB;
+  if(k){const cells=[];for(let i=1;i<=6;i++)for(let j=1;j<=6;j++)cells.push([i,j]);om=36;A_=cells.filter(([i,j])=>fa(i,j)).length;B_=fb?cells.filter(([i,j])=>fb(i,j)).length:36;AB=cells.filter(([i,j])=>fa(i,j)&&(!fb||fb(i,j))).length;
+   let t=`<table style="border-collapse:collapse;margin:auto;font-variant-numeric:tabular-nums"><tr><td style="padding:4px 8px;font-size:.8em;color:var(--mut)">I \\ II</td>${[1,2,3,4,5,6].map(j=>`<td style="padding:4px 8px;text-align:center;font-weight:700">${j}</td>`).join('')}</tr>`;
+   for(let i=1;i<=6;i++){t+=`<tr><td style="padding:4px 8px;text-align:center;font-weight:700">${i}</td>`;for(let j=1;j<=6;j++){const inA=fa(i,j),inB=!fb||fb(i,j);t+=`<td style="padding:6px;text-align:center;border:1px solid var(--line);font-size:.85em;${!inB?'opacity:.25;':''}background:${inA&&inB?'var(--acc)':inB&&fb?'var(--acc2)':'transparent'};color:${inA&&inB?'#fff':'var(--ink)'}">${i},${j}</td>`}t+='</tr>'}
+   document.getElementById('grid').innerHTML=t+'</table><p class="mut" style="text-align:center;margin:6px 0 0">Wiersz – wynik pierwszego rzutu, kolumna – drugiego. Ω ma 6 · 6 = 36 wyników.</p>'}
+  else{const ws=[];['O','R'].forEach(x=>['O','R'].forEach(y=>['O','R'].forEach(z=>ws.push(x+y+z))));om=8;A_=ws.filter(fa).length;B_=fb?ws.filter(fb).length:8;AB=ws.filter(w=>fa(w)&&(!fb||fb(w))).length;
+   document.getElementById('grid').innerHTML=`<div class="chips" style="justify-content:center">${ws.map(w=>{const inA=fa(w),inB=!fb||fb(w);return `<span class="chip" style="font-family:monospace;font-size:1.1em;cursor:default;${!inB?'opacity:.25;':''}${inA&&inB?'background:var(--acc);color:#fff;border-color:var(--acc)':inB&&fb?'background:var(--acc2)':''}">${w}</span>`}).join('')}</div><p class="mut" style="text-align:center">O – orzeł, R – reszka. Ω ma 2 · 2 · 2 = 8 wyników.</p>`}
+  const r2=v=>F(v,3);
+  document.getElementById('info').innerHTML=fb?`<div class="fx">P(A | B) = ${frH('|A ∩ B|','|B|')} = ${frH(AB,B_)} = ${frac(AB,B_)} ≈ ${r2(AB/B_)}</div><div class="note">Bez warunku: P(A) = ${A_}/${om} = ${frac(A_,om)}. ${Math.abs(AB/B_-A_/om)<1e-9?'Warunek nie zmienia prawdopodobieństwa – zdarzenia A i B są <b>niezależne</b>.':AB/B_>A_/om?'Informacja, że zaszło B, <b>zwiększa</b> szansę na A.':'Informacja, że zaszło B, <b>zmniejsza</b> szansę na A.'}</div>`
+   :`<div class="fx">P(A) = ${frH(A_,om)} = ${frac(A_,om)} ≈ ${r2(A_/om)}</div><div class="note">Zdarzenie przeciwne A′: P(A′) = 1 − P(A) = ${frac(om-A_,om)}. ${k&&a==='six'?'Tu szybciej przez przeciwne: brak szóstki to 5 · 5 = 25 wyników, więc P = 1 − 25/36 = 11/36.':''}</div>`;
+  document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{if(k)S.A=x.dataset.a;else S.cA=x.dataset.a;draw()});document.querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{if(k)S.B=x.dataset.b;else S.cB=x.dataset.b;draw()})}
+ document.querySelectorAll('#pm .chip').forEach(x=>x.onclick=()=>{S.mode=x.dataset.m;draw()});draw()}
+
+// =================== PRAWDOPODOBIEŃSTWO CAŁKOWITE ===================
+function tCalk(){const S={n:2,p1:0.6,p2:0.4,a1:0.3,a2:0.5,a3:0.2};
+ M.innerHTML=`<div class="card"><h1>Prawdopodobieństwo całkowite</h1><div class="fx" style="margin:4px 0">P(A) = P(A | B₁) · P(B₁) + P(A | B₂) · P(B₂) + …</div><div class="mut">Gdy doświadczenie ma etapy (np. najpierw losujemy urnę, potem kulę), rysujemy drzewo. Prawdopodobieństwo gałęzi to iloczyn liczb na niej, a P(A) to suma gałęzi prowadzących do A. Wzór Bayesa odwraca pytanie: z której urny pochodzi kula, skoro wypadło A?</div>
+  <div class="chips"><button class="chip" data-n="2">dwie hipotezy</button><button class="chip" data-n="3">trzy hipotezy</button><button class="btn sec" data-pr="urny">🏺 dwie urny</button><button class="btn sec" data-pr="test">🧪 test diagnostyczny</button><button class="btn sec" data-pr="fab">🏭 trzy maszyny</button></div></div>
+ <div class="lay"><div class="card"><div id="tree"></div></div><div class="card"><div id="cx"></div><div id="info"></div></div></div>`;
+ const PR={urny:[2,0.5,0.5,0.3,0.6,0,'Wybieramy losowo jedną z dwóch urn. W pierwszej 30% kul jest białych, w drugiej 60%. A – wylosowanie białej kuli.'],test:[2,0.02,0.98,0.95,0.05,0,'B₁ – osoba chora (2% populacji), B₂ – zdrowa. Test wykrywa chorobę u 95% chorych, ale daje fałszywy alarm u 5% zdrowych. A – wynik dodatni.'],fab:[3,0.5,0.3,0.02,0.03,0.05,'Trzy maszyny robią 50%, 30% i 20% produkcji, a braki to odpowiednio 2%, 3% i 5%. A – losowy wyrób jest wadliwy.']};
+ let desc='';
+ function ctls(){const c=document.getElementById('cx');c.innerHTML=ctl('p1','P(B₁)',0.01,0.99,0.01,S.p1,'ca')+(S.n===3?ctl('p2','P(B₂)',0.01,0.98,0.01,S.p2,'cp'):'')+ctl('a1','P(A | B₁)',0,1,0.01,S.a1,'ca')+ctl('a2','P(A | B₂)',0,1,0.01,S.a2,'cp')+(S.n===3?ctl('a3','P(A | B₃)',0,1,0.01,S.a3,'cq'):'');bindCtl(c,S,draw);document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',+x.dataset.n===S.n))}
+ function draw(){const n=S.n;let pb=n===2?[S.p1,1-S.p1]:[S.p1,S.p2,1-S.p1-S.p2];if(pb[2]!=null&&pb[2]<0){S.p2=Math.round((1-S.p1-0.01)*100)/100;setCtl('p2',S.p2,S);pb=[S.p1,S.p2,1-S.p1-S.p2]}
+  const pa=[S.a1,S.a2,S.a3].slice(0,n),br=pb.map((p,i)=>p*pa[i]),PA=br.reduce((s,v)=>s+v,0),r=v=>F(v,4),cols=['var(--acc)','var(--lv4)','#b0761a'];
+  const W=460,H=n===3?330:250,root=[30,H/2];let g='';
+  pb.forEach((p,i)=>{const y=(i+0.5)*H/n,B=[190,y];g+=`<line x1="${root[0]}" y1="${root[1]}" x2="${B[0]}" y2="${B[1]}" style="stroke:${cols[i]};stroke-width:2.5"/><text class="lbl" x="${(root[0]+B[0])/2}" y="${(root[1]+B[1])/2-6}" text-anchor="middle" style="fill:${cols[i]};font-weight:700">${r(p)}</text><circle cx="${B[0]}" cy="${B[1]}" r="15" style="fill:var(--card);stroke:${cols[i]};stroke-width:2"/><text class="lbl" x="${B[0]}" y="${B[1]+5}" text-anchor="middle">B${'₁₂₃'[i]}</text>`;
+   [[pa[i],'A',-1],[1-pa[i],'A′',1]].forEach(([q,l,s])=>{const y2=y+s*(H/n)*0.28,E=[350,y2];g+=`<line x1="${B[0]+15}" y1="${B[1]}" x2="${E[0]}" y2="${E[1]}" style="stroke:${l==='A'?'var(--ok)':'var(--line)'};stroke-width:${l==='A'?3:2}"/><text class="tk" x="${(B[0]+E[0])/2+8}" y="${(B[1]+E[1])/2+(s<0?-4:12)}" text-anchor="middle">${r(q)}</text><text class="lbl" x="${E[0]+8}" y="${E[1]+5}" style="${l==='A'?'fill:var(--ok);font-weight:700':'fill:var(--mut)'}">${l}${l==='A'?' : '+r(p*q):''}</text>`})});
+  document.getElementById('tree').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg>${desc?`<p class="mut">${desc}</p>`:''}`;
+  document.getElementById('info').innerHTML=`<div class="fx" style="font-size:1.05em">P(A) = ${pb.map((p,i)=>`${r(pa[i])} · ${r(p)}`).join(' + ')} ≈ <b class="ca">${r(PA)}</b></div>
+   ${PA>0?`<div class="note"><b>Wzór Bayesa:</b> ${pb.map((p,i)=>`P(B${'₁₂₃'[i]} | A) = ${r(br[i])} / ${r(PA)} ≈ <b>${r(br[i]/PA)}</b>`).join('; ')}.</div>`:''}
+   ${desc.includes('Test')&&PA>0?`<div class="note warn">Zaskoczenie: przy dodatnim wyniku testu szansa choroby to tylko około ${Math.round(br[0]/PA*100)}%, bo zdrowych jest dużo więcej i ich fałszywe alarmy przeważają.</div>`:''}`}
+ document.querySelectorAll('[data-n]').forEach(x=>x.onclick=()=>{S.n=+x.dataset.n;if(S.n===3&&S.p1+S.p2>=1){S.p1=0.5;S.p2=0.3}desc='';ctls();draw()});
+ document.querySelectorAll('[data-pr]').forEach(x=>x.onclick=()=>{const[n,p1,p2,a1,a2,a3,d]=PR[x.dataset.pr];Object.assign(S,{n,p1,p2,a1,a2,a3});desc=d;ctls();draw()});
+ ctls();draw()}
+
+// =================== CIĄGI ===================
+function tCiagi(){const S={t:'a',a1:2,r:1.5,q:2,n:6,g1:1};
+ M.innerHTML=`<div class="card"><h1>Ciąg arytmetyczny i geometryczny</h1><div class="chips" id="ct"><button class="chip" data-t="a">arytmetyczny: dodajemy r</button><button class="chip" data-t="g">geometryczny: mnożymy przez q</button></div><div id="hd"></div></div>
+ <div class="lay"><div class="card"><div id="bars"></div></div><div class="card"><div id="cx"></div><div id="info"></div></div></div>`;
+ function ctls(){const c=document.getElementById('cx'),a=S.t==='a';c.innerHTML=(a?ctl('a1','a₁',-10,10,0.5,S.a1,'ca')+ctl('r','r',-4,4,0.5,S.r,'cp'):ctl('g1','a₁',-5,5,0.5,S.g1,'ca')+ctl('q','q',-3,3,0.25,S.q,'cp'))+ctl('n','n',1,15,1,S.n,'cq');bindCtl(c,S,draw);
+  document.querySelectorAll('#ct .chip').forEach(x=>x.classList.toggle('on',x.dataset.t===S.t));
+  document.getElementById('hd').innerHTML=a?`<div class="fx" style="margin:4px 0">aₙ = a₁ + (n − 1)r, &nbsp; Sₙ = ${frH('a₁ + aₙ','2')} · n</div><div class="mut">Każdy wyraz powstaje z poprzedniego przez dodanie tej samej liczby r. Wyraz środkowy jest średnią arytmetyczną sąsiadów: aₙ = (aₙ₋₁ + aₙ₊₁)/2.</div>`
+   :`<div class="fx" style="margin:4px 0">aₙ = a₁ · qⁿ⁻¹, &nbsp; Sₙ = a₁ · ${frH('1 − qⁿ','1 − q')} (q ≠ 1)</div><div class="mut">Każdy wyraz powstaje z poprzedniego przez pomnożenie przez tę samą liczbę q. Kwadrat wyrazu środkowego to iloczyn sąsiadów: aₙ² = aₙ₋₁ · aₙ₊₁.</div>`}
+ function draw(){const ar=S.t==='a',n=S.n,a1=ar?S.a1:S.g1,d=ar?S.r:S.q,t=[...Array(Math.max(n,8))].map((_,i)=>ar?a1+i*d:a1*d**i),sn=t.slice(0,n).reduce((s,v)=>s+v,0),an=t[n-1];
+  const sh=t.slice(0,Math.max(n,8)),mx=Math.max(1,...sh.map(Math.abs)),W=480,H=260,z=H/2,bw=(W-30)/sh.length,k=(H/2-26)/mx;let g=`<line x1="20" y1="${z}" x2="${W-4}" y2="${z}" class="ax"/>`;
+  sh.forEach((v,i)=>{const h=v*k,on=i<n;g+=`<rect x="${24+i*bw+3}" y="${v>=0?z-h:z}" width="${bw-6}" height="${Math.abs(h)}" style="fill:${i===n-1?'var(--acc)':on?'#9fcdd6':'var(--line)'}"/><text class="tk" x="${24+i*bw+bw/2}" y="${v>=0?z-h-5:z-h+13}" text-anchor="middle" style="font-size:${Math.abs(v)>=1000?8:10}px">${F(Math.round(v*100)/100)}</text><text class="tk" x="${24+i*bw+bw/2}" y="${H-4}" text-anchor="middle">a${String(i+1).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('')}</text>`});
+  document.getElementById('bars').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg><p class="mut" style="text-align:center;margin:4px 0 0">Ciemne słupki – wyrazy od a₁ do aₙ (do sumy Sₙ), najciemniejszy – aₙ.</p>`;
+  const r2=v=>F(v,3),mono=ar?(d>0?'rosnący':d<0?'malejący':'stały'):(a1===0||d===0?'od pewnego miejsca stały (zera)':d===1?'stały':d<0?'niemonotoniczny (znaki na przemian)':(a1>0)===(d>1)?'rosnący':'malejący');
+  let h=ar?`<div class="fx" style="font-size:1.05em">a${String(n).split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join('')} = ${F(a1)} + ${n-1} · ${F(d)} = <b class="ca">${r2(an)}</b></div><div class="fx" style="font-size:1.05em">S = (${F(a1)} + ${r2(an)})/2 · ${n} = <b class="ca">${r2(sn)}</b></div>`
+   :`<div class="fx" style="font-size:1.05em">aₙ = ${F(a1)} · ${F(d)}${sup(n-1)} = <b class="ca">${r2(an)}</b></div><div class="fx" style="font-size:1.05em">S = ${d===1?`${F(a1)} · ${n}`:`${F(a1)} · (1 − ${F(d)}${sup(n)})/(1 − ${F(d)})`} = <b class="ca">${r2(sn)}</b></div>`;
+  h+=`<ul class="props"><li>Ciąg jest <b>${mono}</b>.</li>${!ar&&Math.abs(d)<1&&d!==0?`<li>|q| &lt; 1: suma wszystkich wyrazów (szereg geometryczny) S = a₁/(1 − q) = ${r2(a1/(1-d))}.</li>`:''}<li>Sprawdzenie trzech kolejnych wyrazów: ${ar?`(${r2(t[0])} + ${r2(t[2])})/2 = ${r2(t[1])}`:`${r2(t[0])} · ${r2(t[2])} = ${r2(t[1]**2)} = ${r2(t[1])}²`}.</li></ul>`;
+  document.getElementById('info').innerHTML=h}
+ document.querySelectorAll('#ct .chip').forEach(x=>x.onclick=()=>{S.t=x.dataset.t;ctls();draw()});ctls();draw()}
+
+// =================== WZORY REDUKCYJNE ===================
+const RED=[{l:'sin(x + 90°) = cos x',F:'sin',s:1,ph:90,G:x=>Math.cos(x),gt:'cos x',k:'90° zmienia sinus na cosinus; w II ćwiartce sinus jest dodatni, więc znak +.'},
+ {l:'cos(x + 90°) = −sin x',F:'cos',s:1,ph:90,G:x=>-Math.sin(x),gt:'−sin x',k:'90° zmienia cosinus na sinus; w II ćwiartce cosinus jest ujemny, więc znak −.'},
+ {l:'sin(x + 180°) = −sin x',F:'sin',s:1,ph:180,G:x=>-Math.sin(x),gt:'−sin x',k:'180° nie zmienia funkcji; w III ćwiartce sinus jest ujemny.'},
+ {l:'cos(x + 180°) = −cos x',F:'cos',s:1,ph:180,G:x=>-Math.cos(x),gt:'−cos x',k:'180° nie zmienia funkcji; w III ćwiartce cosinus jest ujemny.'},
+ {l:'tg(x + 180°) = tg x',F:'tg',s:1,ph:180,G:x=>Math.tan(x),gt:'tg x',k:'Tangens ma okres 180°: przesunięcie o okres nie zmienia wykresu.'},
+ {l:'sin(180° − x) = sin x',F:'sin',s:-1,ph:180,G:x=>Math.sin(x),gt:'sin x',k:'Najpierw odbicie (sin(−x)), potem przesunięcie – wykres wraca na swoje miejsce.'},
+ {l:'cos(180° − x) = −cos x',F:'cos',s:-1,ph:180,G:x=>-Math.cos(x),gt:'−cos x',k:'W II ćwiartce cosinus jest ujemny.'},
+ {l:'sin(90° − x) = cos x',F:'sin',s:-1,ph:90,G:x=>Math.cos(x),gt:'cos x',k:'Kąty dopełniające: sinus jednego to cosinus drugiego.'},
+ {l:'cos(90° − x) = sin x',F:'cos',s:-1,ph:90,G:x=>Math.sin(x),gt:'sin x',k:'Kąty dopełniające: cosinus jednego to sinus drugiego.'},
+ {l:'sin(−x) = −sin x',F:'sin',s:-1,ph:0,G:x=>-Math.sin(x),gt:'−sin x',k:'Sinus jest funkcją nieparzystą – wykres symetryczny względem punktu (0, 0).'},
+ {l:'cos(−x) = cos x',F:'cos',s:-1,ph:0,G:x=>Math.cos(x),gt:'cos x',k:'Cosinus jest funkcją parzystą – wykres symetryczny względem osi Oy.'}];
+function tRedukcyjne(){const S={i:0,ph:0};const D=Math.PI/180,FF={sin:Math.sin,cos:Math.cos,tg:Math.tan};
+ M.innerHTML=`<div class="card"><h1>Wzory redukcyjne na wykresach</h1><div class="mut">Wybierz wzór i przesuwaj suwak φ: wykres f(x + φ) (albo f(φ − x)) przesuwa się, aż nałoży się na wykres prawej strony wzoru.</div><div class="chips" id="rl">${RED.map((r,i)=>`<button class="chip" data-i="${i}">${r.l}</button>`).join('')}</div></div>
+ <div class="card"><div id="pl"></div><div id="cx"></div><div class="chips"><button class="btn" id="an">▶ Animuj</button></div><div id="info"></div></div>`;
+ function ctls(){const r=RED[S.i],c=document.getElementById('cx');S.ph=0;c.innerHTML=ctl('ph','φ',r.ph?0:0,Math.max(r.ph,15),15,0,'cp').replace('φ','φ (°)');bindCtl(c,S,draw);if(!r.ph){document.getElementById('ph').disabled=true}document.querySelectorAll('#rl .chip').forEach(x=>x.classList.toggle('on',+x.dataset.i===S.i))}
+ function draw(){const r=RED[S.i],f=FF[r.F],ph=S.ph,W=760,H=260,X=d=>20+(d+360)/720*(W-30),Y=y=>H/2-y*58,lim=r.F==='tg'?2.1:1.6;
+  const path=(fn,st)=>{let d='',pen=false,py=null;for(let a=-360;a<=360;a+=1.5){const y=fn(a*D);if(!isFinite(y)||Math.abs(y)>lim||(py!=null&&Math.abs(y-py)>1.5)){pen=false;py=isFinite(y)?y:null;continue}d+=(pen?'L':'M')+X(a).toFixed(1)+' '+Y(y).toFixed(1);pen=true;py=y}return `<path d="${d}" style="${st}"/>`};
+  let g=`<line x1="20" y1="${H/2}" x2="${W-6}" y2="${H/2}" class="ax"/><line x1="${X(0)}" y1="8" x2="${X(0)}" y2="${H-8}" class="ax"/>`;
+  [-360,-270,-180,-90,90,180,270,360].forEach(a=>g+=`<line x1="${X(a)}" y1="${H/2-4}" x2="${X(a)}" y2="${H/2+4}" class="ax"/><text class="tk" x="${X(a)}" y="${H/2+18}" text-anchor="middle">${a}°</text>`);
+  g+=`<text class="tk" x="${X(0)-6}" y="${Y(1)+4}" text-anchor="end">1</text><text class="tk" x="${X(0)-6}" y="${Y(-1)+4}" text-anchor="end">−1</text>`;
+  g+=path(x=>f(x),'fill:none;stroke:var(--mut);stroke-width:1.6;stroke-dasharray:6 5');
+  g+=path(r.G,'fill:none;stroke:#b0761a;stroke-width:7;opacity:.35');
+  g+=path(x=>f(r.s*x+ph*D),'fill:none;stroke:var(--lv4);stroke-width:3');
+  const hit=Math.abs(ph-r.ph)<1e-9;
+  document.getElementById('pl').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg><div class="chips" style="justify-content:center;font-size:.9em"><span style="color:var(--mut)">┅ y = ${r.F} x</span><span style="color:var(--lv4);font-weight:700">━ y = ${r.F}(${r.s<0?(ph?ph+'° − x':'−x'):(ph?'x + '+ph+'°':'x')})</span><span style="color:#b0761a;font-weight:700">▬ y = ${r.gt}</span></div>`;
+  document.getElementById('info').innerHTML=`<div class="${hit?'okm':'note'}">${hit?`<b>Wykresy się pokrywają</b>, więc dla każdego x:`:`Przesuń do φ = ${r.ph}°, aby zobaczyć wzór:`}</div><div class="fx" style="text-align:center;font-size:1.25em">${r.l.replace('x','x')}</div><div class="note">${r.k}</div>
+   <div class="note"><b>Reguła na każdy wzór redukcyjny:</b> przy 90° i 270° funkcja zmienia się na „kofunkcję” (sin ↔ cos, tg ↔ ctg), przy 180° i 360° pozostaje ta sama. Znak wyniku to znak funkcji wyjściowej w ćwiartce, w której leży kąt (dla ostrego x).</div>`}
+ document.querySelectorAll('#rl .chip').forEach(x=>x.onclick=()=>{S.i=+x.dataset.i;ctls();draw()});
+ document.getElementById('an').onclick=()=>{clearT();const r=RED[S.i];if(!r.ph)return;if(CALM()){setCtl('ph',r.ph,S);draw();return}const t0=performance.now(),T=1800;const st=now=>{const f=Math.min(1,(now-t0)/T);S.ph=f<1?Math.round(r.ph*(f<.5?2*f*f:1-(-2*f+2)**2/2)):r.ph;document.getElementById('ph').value=S.ph;document.getElementById('pho').textContent=S.ph;draw();if(f<1)timers.push(requestAnimationFrame(st))};timers.push(requestAnimationFrame(st))};
+ ctls();draw()}
+
+// =================== WARTOŚĆ OCZEKIWANA ===================
+const pnum=t=>{t=String(t).trim().replace('−','-').replace(',','.');const m=t.match(/^(-?\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)$/);return m?+m[1]/+m[2]:t===''?NaN:+t};
+const EPR={kostka:[['1','1/6'],['2','1/6'],['3','1/6'],['4','1/6'],['5','1/6'],['6','1/6']],gra:[['10','1/6'],['-3','5/6']],los:[['-5','0,97'],['45','0,02'],['195','0,01']],dwie:[['0','25/36'],['1','10/36'],['2','1/36']]};
+const EDS={kostka:'Wynik rzutu kostką.',gra:'Gra: płacisz 3 zł; jeśli wypadnie szóstka, dostajesz 13 zł (zysk 10 zł). X – zysk.',los:'Los za 5 zł: z prawdopodobieństwem 0,02 wygrywasz 50 zł, z 0,01 – 200 zł. X – zysk (wygrana minus cena losu).',dwie:'Dwa rzuty kostką, X – liczba wyrzuconych szóstek.'};
+function tOczek(){let rows=EPR.gra.map(r=>r.slice()),pr='gra';
+ M.innerHTML=`<div class="card"><h1>Wartość oczekiwana</h1><div class="fx" style="margin:4px 0">E(X) = x₁ · p₁ + x₂ · p₂ + … + xₙ · pₙ</div><div class="mut">Średni wynik w bardzo długiej serii powtórzeń. Gra jest <b>sprawiedliwa</b>, gdy wartość oczekiwana zysku wynosi 0.</div>
+  <div class="chips">${Object.keys(EPR).map(k=>`<button class="btn sec" data-pr="${k}">${{kostka:'🎲 rzut kostką',gra:'🎯 gra o szóstkę',los:'🎟️ loteria',dwie:'🎲🎲 liczba szóstek'}[k]}</button>`).join('')}</div></div>
+ <div class="lay"><div class="card"><div id="tb"></div><div class="chips"><button class="btn sec" id="add">+ wiersz</button></div><p class="mut" id="ds"></p></div><div class="card"><div id="beam"></div><div id="info"></div></div></div>`;
+ function table(){document.getElementById('tb').innerHTML=`<table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">wartość xᵢ</th><th style="text-align:left">prawdopodobieństwo pᵢ</th><th></th></tr>${rows.map((r,i)=>`<tr><td><input data-r="${i}" data-c="0" value="${r[0]}" style="width:100%;padding:6px;border-radius:8px;border:1.5px solid var(--line);font:inherit"></td><td><input data-r="${i}" data-c="1" value="${r[1]}" style="width:100%;padding:6px;border-radius:8px;border:1.5px solid var(--line);font:inherit"></td><td><button class="chip" data-del="${i}" aria-label="usuń">✕</button></td></tr>`).join('')}</table>`;
+  document.querySelectorAll('#tb input').forEach(e=>e.oninput=()=>{rows[+e.dataset.r][+e.dataset.c]=e.value;pr='';draw()});document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(rows.length>1){rows.splice(+b.dataset.del,1);table();draw()}});document.getElementById('ds').textContent=EDS[pr]||''}
+ function draw(){const v=rows.map(r=>[pnum(r[0]),pnum(r[1])]),ok=v.every(([x,p])=>isFinite(x)&&isFinite(p)&&p>=0),sp=v.reduce((s,r)=>s+(isFinite(r[1])?r[1]:0),0),r3=x=>F(x,3);
+  if(!ok){document.getElementById('info').innerHTML='<div class="nom">Wpisz liczby (prawdopodobieństwa mogą być ułamkami, np. 1/6).</div>';document.getElementById('beam').innerHTML='';return}
+  const E=v.reduce((s,[x,p])=>s+x*p,0),Var=v.reduce((s,[x,p])=>s+p*(x-E)**2,0);
+  const xs=v.map(r=>r[0]),lo=Math.min(...xs,E),hi=Math.max(...xs,E),pad=(hi-lo)*0.1||1,W=480,H=170,X=x=>20+(x-lo+pad)/(hi-lo+2*pad)*(W-40),mp=Math.max(...v.map(r=>r[1]),0.001);
+  let g=`<line x1="14" y1="120" x2="${W-14}" y2="120" style="stroke:var(--ink);stroke-width:4"/>`;v.forEach(([x,p])=>{const h=p/mp*85;g+=`<rect x="${X(x)-9}" y="${120-h}" width="18" height="${h}" rx="3" style="fill:var(--acc);opacity:.8"/><text class="tk" x="${X(x)}" y="138" text-anchor="middle">${F(x)}</text><text class="tk" x="${X(x)}" y="${114-h}" text-anchor="middle">${r3(p)}</text>`});
+  g+=`<path d="M${X(E)} 122 l-12 22 h24z" style="fill:#b0761a"/><text class="lbl" x="${X(E)}" y="162" text-anchor="middle" style="fill:#b0761a;font-weight:700">E = ${r3(E)}</text>`;
+  document.getElementById('beam').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg><p class="mut" style="text-align:center;margin:0">Wartość oczekiwana to punkt podparcia, w którym „belka” z ciężarkami pᵢ się równoważy.</p>`;
+  document.getElementById('info').innerHTML=`${Math.abs(sp-1)>1e-6?`<div class="nom">Suma prawdopodobieństw wynosi ${r3(sp)}, a powinna 1.</div>`:''}<div class="fx" style="font-size:1.05em">E(X) = ${v.map(([x,p])=>`${F(x)} · ${r3(p)}`).join(' + ')} = <b class="ca">${r3(E)}</b></div>
+   <ul class="props"><li>${pr==='kostka'||pr==='dwie'?'':E>1e-9?'Średnio <b>zyskujesz</b>':E<-1e-9?'Średnio <b>tracisz</b>':'Gra <b>sprawiedliwa</b>'}${pr==='kostka'||pr==='dwie'?`Średnio wypada ${r3(E)}, choć ${pr==='kostka'?'takiego wyniku na kostce nie ma – wartość oczekiwana nie musi być możliwym wynikiem':'to nie musi być liczba całkowita'}.`:Math.abs(E)>1e-9?` ${r3(Math.abs(E))} na jedną grę; po 100 grach – około ${r3(Math.abs(E)*100)}.`:': w długiej serii nikt nie zyskuje.'}</li><li class="mut">Wariancja D²(X) = Σ pᵢ(xᵢ − E)² ≈ ${r3(Var)} – mierzy rozrzut wyników wokół E.</li></ul>`}
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{pr=b.dataset.pr;rows=EPR[pr].map(r=>r.slice());table();draw()});document.getElementById('add').onclick=()=>{rows.push(['0','0']);pr='';table();draw()};
+ table();draw()}
+
 // ---------- nawigacja ----------
-const VIEWS={przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
