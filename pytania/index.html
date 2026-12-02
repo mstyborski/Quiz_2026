@@ -115,6 +115,7 @@ button.qv{cursor:pointer}
 body.busy{cursor:progress}
 @media(max-width:900px){.hgrid{grid-template-columns:1fr}.host .wrap{padding:20px 16px 130px}.minqr{display:none}.host .qi{grid-template-columns:auto 1fr}.qa{grid-column:1/-1;max-width:none;justify-content:flex-start}}
 </style>
+<script src="../quoz-profil.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -130,7 +131,7 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 "Fiolet":{bg:"#24143F",card:"#36215C",text:"#F5F0FA",muted:"#D5C9E6",accent:"#FF9FD0",btn:"#FF9FD0",btntext:"#24143F",border:"#6F5A99",bar:"#563A8C",hostbar:"#170C2B",ok:"#8EE0A8",bad:"#FFA79A"},
 "Granat i czerwień":{bg:"#0B1F3A",card:"#14325A",text:"#F4F4F6",muted:"#C7D2E0",accent:"#FF6B6B",btn:"#E63946",btntext:"#FFFFFF",border:"#476A96",bar:"#2B5A94",hostbar:"#07152A",ok:"#6FD08C",bad:"#FFB3A8"}};
 var palKey="";
-function applyPal(n){if(n===palKey)return;palKey=n;var p=PAL[n]||{},r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
+function applyPal(n){if(n===palKey)return;palKey=n;var p=PAL[n]||{},r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A"};for(k in all)r.setProperty("--"+k,p[k]||all[k]);if(window.QProfil)QProfil.apply()}
 var IMARK='<svg class="amark" role="img" aria-label="Logo Q Pytania" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0F2A43"/><circle cx="31" cy="30" r="17" fill="none" stroke="#F4F1EA" stroke-width="8"/><circle cx="31" cy="30" r="9.5" fill="#E8742B"/><path d="M28 27.2 a3.1 3.1 0 1 1 4.3 2.9 c-.8 .35 -1.3 .9 -1.3 1.8 V32.4" fill="none" stroke="#0F2A43" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="35.5" r="1.45" fill="#0F2A43"/><path d="M38 38 L50 50" stroke="#E8742B" stroke-width="9" stroke-linecap="round"/></svg>';
 var app=document.getElementById("app");
 

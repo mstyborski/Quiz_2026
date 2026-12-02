@@ -1,6 +1,7 @@
 // QUOZ: wspólny profil wyglądu uczestnika (skórka, czcionka, wielkość tekstu, spokojny tryb, haptyka).
 // Zapis tylko w tej przeglądarce (localStorage „quoz_profil”), bez konta i bez danych osobowych; wszystkie moduły
 // QUOZ działają pod jednym adresem, więc profil ustawiony raz (np. dzień przed kolokwium) obowiązuje wszędzie.
+// Każdy moduł QUOZ (poza Q Matura, która ma własne skórki) wczytuje ten plik w <head> i woła QProfil.apply() po ustawieniu swojej palety.
 // Moduł mapuje paletę na swoje zmienne CSS: QProfil.apply({ map: { bg: '--bg', ... } }). Klucze palety:
 // bg card text muted accent btn btntext border bar ok bad mid. Ustawienia: /profil/.
 (function () {
@@ -20,8 +21,9 @@
   function set(o) { var c = get(); for (var k in o) c[k] = o[k]; try { localStorage.setItem(K, JSON.stringify(c)); } catch (e) {} return c; }
   var last = null;
   // opt.map: { klucz palety: zmienna CSS modułu }; opt.base: paleta modułu (gdy skórka = „jak ustawił prowadzący”)
+  var DEFMAP = {}; ['bg', 'card', 'text', 'muted', 'accent', 'btn', 'btntext', 'border', 'bar', 'ok', 'bad', 'mid'].forEach(function (k) { DEFMAP[k] = '--' + k; });
   function apply(opt) {
-    opt = opt || last || {}; last = opt;
+    opt = opt || last || { map: DEFMAP }; last = opt;
     var pr = get(), sk = SKINS[pr.skin] || SKINS[''], root = document.documentElement, map = opt.map || {};
     var pal = sk.p || opt.base || null;
     if (pal) for (var k in map) if (pal[k]) root.style.setProperty(map[k], pal[k]);
@@ -49,5 +51,8 @@
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
   window.addEventListener('storage', function (e) { if (e.key === K) apply(); });   // zmiana w innej karcie
+  // Od razu przy wczytaniu (przed paletą modułu i w ekranach bez niej, np. panel prowadzącego);
+  // moduł po ustawieniu swojej palety woła QProfil.apply() ponownie, żeby skórka uczestnika miała pierwszeństwo.
   window.QProfil = { get: get, set: set, apply: apply, own: own, SKINS: SKINS, url: function (back) { return ROOT + 'profil/' + (back ? '?wroc=' + encodeURIComponent(back) : ''); } };
+  apply();
 })();

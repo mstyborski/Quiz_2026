@@ -198,6 +198,7 @@ body.busy{cursor:progress}body.busy .wrap{opacity:.85}
 @media(max-width:720px){.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<script src="../quoz-profil.js"></script>
 </head>
 <body>
 <div id="app"></div>
@@ -215,7 +216,7 @@ var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"
 "Fiolet":{bg:"#24143F",card:"#36215C",text:"#F5F0FA",muted:"#D5C9E6",accent:"#FF9FD0",btn:"#FF9FD0",btntext:"#24143F",border:"#6F5A99",bar:"#563A8C",hostbar:"#170C2B",ok:"#8EE0A8",bad:"#FFA79A"},
 "Granat i czerwień":{bg:"#0B1F3A",card:"#14325A",text:"#F4F4F6",muted:"#C7D2E0",accent:"#FF6B6B",btn:"#E63946",btntext:"#FFFFFF",border:"#476A96",bar:"#2B5A94",hostbar:"#07152A",ok:"#6FD08C",bad:"#FFB3A8"}};
 var palKey="";
-function applyPal(n){if(n===palKey)return;palKey=n;var base=PAL["Morska"],p=PAL[n]||base,r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k])}
+function applyPal(n){if(n===palKey)return;palKey=n;var base=PAL["Morska"],p=PAL[n]||base,r=document.documentElement.style,k;var all={bg:"#0F2A43",card:"#17395A",text:"#F4F1EA",muted:"#C9D6E2",accent:"#F09A5E",btn:"#E8742B",btntext:"#0F2A43",border:"#4A6A8A",bar:"#2C5C8A",hostbar:"#0b1e31",ok:"#6FD08C",bad:"#FF9A8A",pick:"#FFFFFF"};for(k in all)r.setProperty("--"+k,p[k]||all[k]);if(window.QProfil)QProfil.apply()}
 /* Tytuł karty: „Q · <widok>”, niezależnie od nazwy quizu i wydarzenia */
 function tabTitle(mode){var h=location.hash.replace("#","");document.title="Q · "+(h.split("/")[0]==="admin"?"Panel sterowania":h==="tv"?"Ekran prowadzącego":h==="gp"?"Grand Prix":(mode==="poll"||FORCEP)?"Głosowanie i opinie":"Quiz")}
 function setT(d){if(d&&d.title){QT=d.title;QS=d.sub||"";tabTitle(d.mode)}if(d){LOGO=d.logo||"";IDL=d.idl||null;if(d.brk)BRK=d.brk;applyPal(d.palette||"")}}

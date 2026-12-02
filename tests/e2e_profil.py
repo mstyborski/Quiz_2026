@@ -26,6 +26,8 @@ with sync_playwright() as p:
     ok(st[0] == '#F4EFE4' and st[1] == '#A8321F', 'Q Test w skórce Maki mimo palety prowadzącego')
     ok(st[2] == 'maki' and st[3] and st[4], 'Q Test: czytelna czcionka i spokojny tryb')
     ok(str(st[5]) == '1.3', 'Q Test: tekst powiększony do 130%')
+    pg.goto(BASE + '/test/#host'); pg.wait_for_selector('#pn')
+    ok(pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()") == '#F4EFE4', 'panel prowadzącego też w skórce z profilu')
     pg.goto(BASE + '/profil/'); pg.click('.sk[data-k=""]'); pg.goto(BASE + '/test/'); pg.wait_for_selector('.skl')
     ok(pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()") != '#F4EFE4', 'powrót do palety prowadzącego')
     ok(not errs, 'brak błędów JavaScript: ' + '; '.join(errs))
