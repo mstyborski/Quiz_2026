@@ -7,12 +7,14 @@
 // Prowadzący: właściciel (PIN z karty Sterowanie, login pusty) oraz nauczyciele z karty Nauczyciele (login + PIN).
 // Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
-var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania';
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)'];
 var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
 var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
+// Korzystanie z pomocy dydaktycznych: narzędzie, czas oglądania, skąd otwarte (zadanie / menu / ciekawostka)
+var PHEAD = ['Kod', 'Data', 'Narzędzie', 'Czas (s)', 'Skąd', 'Zadanie', 'Id (nie zmieniaj)'], PSRC = { zadanie: 1, menu: 1, ciekawostka: 1 };
 var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)'];
 var DURS = [15, 30, 45, 60, 90];
 var SETDEF = [
@@ -44,7 +46,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -53,7 +55,7 @@ function ensure_() {
       s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
-    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD]].forEach(function (x) {
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
     // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
@@ -142,8 +144,8 @@ function sync_(d, c) {
   var u = auth_(d); if (u.error) return { ok: 0, error: u.error, relogin: 1 };
   var items = (d.items || []).slice(0, 300);
   return withLock_(function () {
-    var seen = {}, now = new Date(), today = today_(), saved = 0, A = [], F = [], E = [];
-    [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD]].forEach(function (x) { rows_(x[0], x[1], u.key).forEach(function (r) { seen[String(r[x[1].length - 1])] = 1; }); });
+    var seen = {}, now = new Date(), today = today_(), saved = 0, A = [], F = [], E = [], PM = [];
+    [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [POMS, PHEAD]].forEach(function (x) { rows_(x[0], x[1], u.key).forEach(function (r) { seen[String(r[x[1].length - 1])] = 1; }); });
     var fs = sh_(FEEL), frows = rows_(FEEL, FHEAD, u.key);
     var cache = CacheService.getScriptCache(); // pula i ustawienia nie mają własnego wiersza: ich identyfikatory pamięta pamięć podręczna
     items.forEach(function (it) { if ((it.k === 'pool' || it.k === 'settings') && cache.get('uid_' + clean_(it.uid, 40))) seen[clean_(it.uid, 40)] = 1; });
@@ -158,6 +160,8 @@ function sync_(d, c) {
         if (old) fs.getRange(old.row, 1, 1, FHEAD.length).setValues(qsecRows_([row])); else F.push(row);
       } else if ((it.k === 'skip' && id) || it.k === 'early') {
         E.push([u.code, it.k === 'skip' ? 'pominięcie' : 'przerwana sesja', id, day, clean_(it.typ, 20), uid]);
+      } else if (it.k === 'pom' && /^[a-z]{2,20}$/.test(String(it.t))) {
+        PM.push([u.code, day, String(it.t), Math.max(1, Math.min(3600, Math.round(Number(it.s) || 0))), PSRC[it.src] ? it.src : 'menu', tid_(it.id), uid]);
       } else if (it.k === 'pool') {
         cache.put('uid_' + uid, '1', 21600);
         var ids = (it.ids || []).map(tid_).filter(String).slice(0, 20);
@@ -168,7 +172,7 @@ function sync_(d, c) {
       } else return;
       seen[uid] = 1; saved++;
     });
-    [[ATT, A, AHEAD], [FEEL, F, FHEAD], [EV, E, EHEAD]].forEach(function (x) {
+    [[ATT, A, AHEAD], [FEEL, F, FHEAD], [EV, E, EHEAD], [POMS, PM, PHEAD]].forEach(function (x) {
       if (x[1].length) { var s = sh_(x[0]); s.getRange(s.getLastRow() + 1, 1, x[1].length, x[2].length).setValues(qsecRows_(x[1])); }
     });
     if (saved) sh_(USERS).getRange(u.row, 8).setValue(qsecCell_(now));
@@ -245,7 +249,13 @@ function stats_(c) {
     if (String(r[9]).toUpperCase() !== 'TAK') T[t].open++;
     String(r[4] || '').split(';').map(function (x) { return x.trim(); }).filter(String).forEach(function (x) { var k = x + '|' + t; reasons[k] = (reasons[k] || 0) + 1; });
   });
-  return { teachers: T, tasks: tasks, weeks: weeks, reasons: reasons, names: tlist_(), today: today_() };
+  var pom = {}, pst = {};
+  rows_(POMS, PHEAD).forEach(function (r) {
+    var u = byKey[ckey_(r[0])], tool = String(r[2]); if (!u || !/^[a-z]{2,20}$/.test(tool)) return; var k = tool + '|' + (u.teacher || ''), src = PSRC[r[4]] ? String(r[4]) : 'menu';
+    var o = pom[k] = pom[k] || { n: 0, s: 0, st: 0, zadanie: 0, menu: 0, ciekawostka: 0, d7: 0 }; o.n++; o.s += Number(r[3]) || 0; o[src]++; if (day_(r[1]) >= d7) o.d7++;
+    if (!pst[k + '|' + u.key]) { pst[k + '|' + u.key] = 1; o.st++; }
+  });
+  return { teachers: T, tasks: tasks, weeks: weeks, reasons: reasons, pom: pom, names: tlist_(), today: today_() };
 }
 // Spotkania i konsultacje: termin, czas trwania, płatność. Prowadzący widzi spotkania swoich uczniów (właściciel – wszystkie).
 function hhmm_(v) {
@@ -267,7 +277,7 @@ function admin_(d, c) {
   if (op === 'meetings') return { ok: 1, meetings: meets_(me) };
   if (op === 'student') {
     var u = users_().filter(function (x) { return x.key === ckey_(d.code); })[0];
-    return u && mine_(me, u) ? { ok: 1, today: today_(), state: state_(u, c) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
+    return u && mine_(me, u) ? { ok: 1, today: today_(), state: state_(u, c), pom: rows_(POMS, PHEAD, u.key).map(function (r) { return { t: String(r[2]), d: day_(r[1]), s: Number(r[3]) || 0, src: String(r[4]), id: tid_(r[5]) }; }) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
   }
   if (op === 'stats') return owner ? { ok: 1, stats: stats_(c) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
   return withLock_(function () {

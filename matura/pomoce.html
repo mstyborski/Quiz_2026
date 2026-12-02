@@ -2,6 +2,7 @@
 <html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="../haptyka.js"></script>
 <title>Q Matura · pomoce dydaktyczne</title>
 <style>
 :root{--bg:#f3f6f6;--card:#fff;--ink:#1c2526;--mut:#5d6b6d;--acc:#1f7a8c;--acc2:#e9f4f6;--line:#d6e2e4;--ok:#2e8b57;--okb:#e6f4ec;--no:#c0392b;--nob:#fbeaea;--lv3:#d49a2a;--lv4:#b5487a;--hero:#16535f}
@@ -23,6 +24,7 @@ svg.pl{width:100%;height:auto;display:block;background:var(--card);border-radius
 .tk{font-size:11px;fill:var(--mut)}
 .lbl{font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
 .c1{stroke:var(--acc);stroke-width:3.2;fill:none;stroke-linecap:round}
+.tg{stroke:var(--ok);stroke-width:2.6;fill:none}
 .c2{stroke:var(--lv4);stroke-width:3.2;fill:none;stroke-linecap:round}
 .gh{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5;fill:none;opacity:.75}
 .dsh{stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 4}
@@ -93,7 +95,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['pochodna','Pochodna']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -301,12 +303,12 @@ function tWektor(){const P=plane({x0:-8,x1:8,y0:-8,y1:8,W:480});const S={fn:'kw'
  draw()}
 
 // =================== WZAJEMNE POŁOŻENIE OKRĘGÓW ===================
-function tOkregi(){const P=plane({x0:-12,x1:12,y0:-8,y1:8,W:500});const S={r1:3,r2:2,d:4};
+function tOkregi(){const P=plane({x0:-12,x1:12,y0:-8,y1:8,W:500});const S={r1:3,r2:2,d:4,tg:true};
  const INFO={rz:{n:'rozłączne zewnętrznie',pts:'0',tg:'4',w:'|O₁O₂| &gt; r₁ + r₂'},sz:{n:'styczne zewnętrznie',pts:'1',tg:'3',w:'|O₁O₂| = r₁ + r₂'},p:{n:'przecinające się',pts:'2',tg:'2',w:'|r₁ − r₂| &lt; |O₁O₂| &lt; r₁ + r₂'},
   sw:{n:'styczne wewnętrznie',pts:'1',tg:'1',w:'|O₁O₂| = |r₁ − r₂|'},rw:{n:'rozłączne wewnętrznie',pts:'0',tg:'0',w:'|O₁O₂| &lt; |r₁ − r₂|'},ws:{n:'współśrodkowe',pts:'0',tg:'0',w:'|O₁O₂| = 0 i r₁ ≠ r₂ (szczególny przypadek okręgów rozłącznych wewnętrznie)'},pok:{n:'pokrywające się',pts:'nieskończenie wiele',tg:'nieskończenie wiele',w:'|O₁O₂| = 0 i r₁ = r₂'}};
  M.innerHTML=`<div class="card"><h1>Wzajemne położenie dwóch okręgów</h1><div class="mut">O położeniu decyduje porównanie odległości środków |O₁O₂| z sumą i różnicą promieni. Zmieniaj promienie i odległość albo wybierz przypadek.</div></div>
  <div class="lay"><div class="card"><div id="pl"></div><div id="bar" style="margin-top:8px"></div></div><div class="card">${ctl('r1','r₁',0.5,6,0.25,S.r1,'ca')}${ctl('r2','r₂',0.5,6,0.25,S.r2,'cp')}${ctl('d','|O₁O₂|',0,12,0.25,S.d,'cq')}
-  <div class="chips" id="cs">${[['rz','rozłączne zewn.'],['sz','styczne zewn.'],['p','przecinające się'],['sw','styczne wewn.'],['rw','rozłączne wewn.'],['ws','współśrodkowe']].map(([k,v])=>`<button class="chip" data-c="${k}">${v}</button>`).join('')}</div><div id="info"></div></div></div>`;
+  <label class="chip"><input type="checkbox" id="tgs" checked> pokaż wspólne styczne <span style="color:var(--ok)">■ zewnętrzne</span> <span style="color:#b0761a">■ wewnętrzne</span></label><div class="chips" id="cs">${[['rz','rozłączne zewn.'],['sz','styczne zewn.'],['p','przecinające się'],['sw','styczne wewn.'],['rw','rozłączne wewn.'],['ws','współśrodkowe']].map(([k,v])=>`<button class="chip" data-c="${k}">${v}</button>`).join('')}</div><div id="info"></div></div></div>`;
  function kind(){const{r1,r2,d}=S,e=1e-9,sum=r1+r2,dif=Math.abs(r1-r2);if(d<e)return r1===r2?'pok':'ws';if(d>sum+e)return 'rz';if(Math.abs(d-sum)<e)return 'sz';if(d>dif+e)return 'p';if(Math.abs(d-dif)<e)return 'sw';return 'rw'}
  function draw(){const{r1,r2,d}=S,k=kind(),O1=[-d/2,0],O2=[d/2,0],sum=r1+r2,dif=Math.abs(r1-r2);let g='';
   const circ=(o,r,c)=>`<circle cx="${P.X(o[0])}" cy="${P.Y(o[1])}" r="${r*P.u}" style="fill:${c};fill-opacity:.08;stroke:${c};stroke-width:3"/>`;
@@ -317,6 +319,10 @@ function tOkregi(){const P=plane({x0:-12,x1:12,y0:-8,y1:8,W:500});const S={r1:3,
   if(k==='p'){const xx=(d*d+r1*r1-r2*r2)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-xx*xx));[[O1[0]+xx,h],[O1[0]+xx,-h]].forEach(p=>g+=P.dot(p,'var(--ink)',5.5))}
   if(k==='sz')g+=P.dot([O1[0]+r1,0],'var(--ink)',6);
   if(k==='sw')g+=P.dot([r1>r2?O1[0]+r1:O1[0]-r1,0],'var(--ink)',6);
+  // wspólne styczne: prosta n·p = q (n – jednostkowy wektor normalny); zewnętrzne: cos θ = (r₂ − r₁)/d, wewnętrzne: cos θ = −(r₁ + r₂)/d
+  if(S.tg&&d>0){const L=[];[[1,1],[1,-1]].forEach(([s1,s2])=>{const cs=(s2*r2-s1*r1)/d;if(Math.abs(cs)>1+1e-9)return;const c0=Math.max(-1,Math.min(1,cs)),th=Math.acos(c0);[th,-th].forEach(t=>{const n=[Math.cos(t),Math.sin(t)],q=n[0]*O1[0]-s1*r1;if(L.some(o=>Math.abs(o.t-t)<1e-6&&o.s===s2))return;L.push({t,s:s2});const p0=[q*n[0],q*n[1]],dir=[-n[1],n[0]];
+   g+=`<line x1="${P.X(p0[0]-40*dir[0])}" y1="${P.Y(p0[1]-40*dir[1])}" x2="${P.X(p0[0]+40*dir[0])}" y2="${P.Y(p0[1]+40*dir[1])}" clip-path="url(#cl)" style="stroke:${s2>0?'var(--ok)':'#b0761a'};stroke-width:1.8"/>`;
+   [[O1,s1*r1],[O2,s2*r2]].forEach(([o,sr])=>g+=P.dot([o[0]-sr*n[0],o[1]-sr*n[1]],s2>0?'var(--ok)':'#b0761a',3.5))})});S.nt=L.length}
   g+=P.dot(O1,'var(--acc)',4.5)+P.dot(O2,'var(--lv4)',4.5)+P.txt(O1,'O₁',-6,16,'end')+P.txt(O2,'O₂',6,16);
   document.getElementById('pl').innerHTML=P.svg(g);
   // pasek porównania: gdzie wypada |O₁O₂| względem |r₁ − r₂| i r₁ + r₂
@@ -331,7 +337,7 @@ function tOkregi(){const P=plane({x0:-12,x1:12,y0:-8,y1:8,W:500});const S={r1:3,
   document.getElementById('info').innerHTML=`<div class="okm" style="font-size:1.1em">Okręgi <b>${I.n}</b></div>
   <ul class="props"><li>Warunek: <b>${I.w}</b></li><li>|O₁O₂| = ${F(d)}, r₁ + r₂ = ${F(sum)}, |r₁ − r₂| = ${F(dif)}</li><li>Punkty wspólne: <b>${I.pts}</b> · wspólne styczne: <b>${I.tg}</b></li></ul>
   <div class="note">Na maturze okręgi są zwykle dane równaniami. Odczytaj środki i promienie z postaci (x − a)² + (y − b)² = r², oblicz |O₁O₂| = √((a₂ − a₁)² + (b₂ − b₁)²) i porównaj z r₁ + r₂ oraz |r₁ − r₂|.</div>`}
- bindCtl(M,S,draw);
+ bindCtl(M,S,draw);document.getElementById('tgs').onchange=e=>{S.tg=e.target.checked;draw()};
  document.querySelectorAll('#cs .chip').forEach(c=>c.onclick=()=>{const k=c.dataset.c;let{r1,r2}=S;
   if((k==='sw'||k==='rw'||k==='ws')&&Math.abs(r1-r2)<1){r2=Math.max(0.5,r1-2);if(Math.abs(r1-r2)<1){r1=r2+2}}
   const sum=r1+r2,dif=Math.abs(r1-r2),q=v=>Math.round(v*4)/4;
@@ -458,11 +464,256 @@ function tNewton(){const S={n:3,sg:1,a:3,b:2};
  document.getElementById('mn').onchange=e=>{S.sg=e.target.checked?-1:1;old()};
  old()}
 
+// =================== WIELOMIANY: wspólne ===================
+function parseCoefs(t){
+ // akceptuje „2, -3, 0, 5” oraz „2 -3 0 5”; przecinek dziesiętny tylko z kropką lub bez spacji
+ const v=String(t).replace(/−/g,'-').split(/[\s;]+|,\s*/).filter(x=>x!=='').map(x=>+x.replace(',','.'));return v.length&&v.every(x=>isFinite(x))?v:null}
+function polyStr(cs,x='x'){let s='';const n=cs.length-1;cs.forEach((c,i)=>{const p=n-i;if(Math.abs(c)<1e-12)return;const a=Math.abs(c),neg=c<0;const body=(a===1&&p>0?'':F(a))+(p>0?x+(p>1?sup(p):''):'');s+=(s?(neg?' − ':' + '):(neg?'−':''))+body});return s||'0'}
+const polyVal=(cs,x)=>cs.reduce((r,c)=>r*x+c,0);
+function horner(cs,c){const b=[cs[0]];for(let i=1;i<cs.length;i++)b.push(cs[i]+c*b[i-1]);return b}
+
+// =================== SCHEMAT HORNERA ===================
+function tHorner(){const S={cs:[2,-3,-11,6],c:3,step:99};
+ M.innerHTML=`<div class="card"><h1>Schemat Hornera</h1><div class="mut">Szybkie dzielenie wielomianu W(x) przez dwumian (x − c). Wpisz współczynniki od najwyższej potęgi (brakujące potęgi jako 0) i liczbę c.</div></div>
+ <div class="card"><div class="chips" style="align-items:center">W(x): <input id="hc" value="${S.cs.join(', ')}" style="flex:1;min-width:180px;padding:8px;border-radius:10px;border:1.5px solid var(--line);font:inherit"> c = <input id="hcc" value="${S.c}" size="4" style="padding:8px;border-radius:10px;border:1.5px solid var(--line);font:inherit"></div>
+  <div class="chips"><button class="btn" id="hs">▶ Krok po kroku</button><button class="btn sec" id="ha">Pokaż całość</button></div><div id="ht" style="overflow-x:auto"></div><div id="hi"></div></div>
+ <div class="card bio"><div class="em">WH</div><div><h2>Skąd nazwa?</h2><p><b>William George Horner</b> <span class="wym">[czyt. łíljam dżordż hórner]</span> (1786–1837) – angielski nauczyciel matematyki, opisał tę metodę w 1819 r. Tę samą metodę znali wcześniej m.in. chińscy matematycy (Qin Jiushao <span class="wym">[czyt. czin dziuszao]</span>, XIII w.) i Paolo Ruffini <span class="wym">[czyt. páolo ruffíni]</span>, dlatego bywa nazywana schematem Ruffiniego–Hornera.</p></div></div>`;
+ function draw(){const cs=S.cs,c=S.c,b=horner(cs,c),n=cs.length,st=Math.min(S.step,n-1);
+  const cell=(v,on,cls='')=>`<td class="${cls}" style="padding:8px 12px;text-align:center;min-width:46px;${on?'':'color:transparent'}">${F(v)}</td>`;
+  let t=`<table style="border-collapse:collapse;margin:12px auto;font-size:1.1em;font-variant-numeric:tabular-nums"><tr><td style="padding:8px 12px;border-right:2px solid var(--ink)"></td>${cs.map(v=>`<td style="padding:8px 12px;text-align:center;font-weight:700">${F(v)}</td>`).join('')}</tr>`;
+  t+=`<tr><td style="padding:8px 12px;border-right:2px solid var(--ink);color:var(--lv4);font-weight:700">c = ${F(c)}</td><td></td>${cs.slice(1).map((_,i)=>cell(c*b[i],i+1<=st,'cp')).join('')}</tr>`;
+  t+=`<tr style="border-top:2px solid var(--ink)"><td style="padding:8px 12px;border-right:2px solid var(--ink)"></td>${b.map((v,i)=>`<td style="padding:8px 12px;text-align:center;${i<=st?'':'color:transparent'};${i===n-1?'background:var(--acc2);border-radius:8px;font-weight:700':''};${i===st&&S.step<99?'outline:2px solid var(--acc);border-radius:8px':''}">${F(v)}</td>`).join('')}</tr></table>`;
+  document.getElementById('ht').innerHTML=t;
+  let h='';if(st>0&&st<n-1||S.step<99&&st<n-1)h+=`<div class="note">Krok ${st}: ${st===0?'przepisuję pierwszy współczynnik':`${F(c)} · ${F(b[st-1])} = ${F(c*b[st-1])}, a potem ${F(cs[st])} + ${F(c*b[st-1])} = <b>${F(b[st])}</b>`}. ${st<n-1?'Kliknij „Krok po kroku” dalej.':''}</div>`;
+  if(st===0&&S.step<99)h=`<div class="note">Krok 0: pierwszy współczynnik przepisuję bez zmian – <b>${F(b[0])}</b>.</div>`;
+  if(st>=n-1){const q=b.slice(0,-1),r=b[n-1];h+=`<div class="fx" style="font-size:1.15em">W(x) = (x ${c<0?'+ '+F(-c):'− '+F(c)})(${polyStr(q)})${r?` ${r<0?'−':'+'} ${F(Math.abs(r))}`:''}</div>
+   <ul class="props"><li>Iloraz: Q(x) = ${polyStr(q)} (stopień o 1 niższy)</li><li>Reszta: r = <b>${F(r)}</b> = W(${F(c)}) – <i>twierdzenie Bézouta</i></li><li>${r===0?`<b class="ca">Reszta 0:</b> liczba ${F(c)} jest pierwiastkiem, a (x ${c<0?'+ '+F(-c):'− '+F(c)}) dzieli W(x).`:`Reszta ≠ 0, więc ${F(c)} nie jest pierwiastkiem W(x).`}</li></ul>
+   <div class="note">Każda liczba w dolnym wierszu = liczba nad nią + c · poprzednia liczba z dolnego wiersza.</div>`}
+  document.getElementById('hi').innerHTML=h}
+ const read=()=>{const v=parseCoefs(document.getElementById('hc').value),c=+String(document.getElementById('hcc').value).replace(',','.').replace('−','-');if(v&&v.length>=2&&isFinite(c)){S.cs=v;S.c=c;return true}return false};
+ document.getElementById('hs').onclick=()=>{if(!read())return;S.step=S.step>=S.cs.length-1?0:S.step+1;draw()};
+ document.getElementById('ha').onclick=()=>{if(!read())return;S.step=99;draw()};
+ ['hc','hcc'].forEach(id=>document.getElementById(id).oninput=()=>{if(read()){S.step=99;draw()}});
+ draw()}
+
+// =================== TWIERDZENIE BÉZOUTA ===================
+function tBezout(){const P=plane({x0:-6,x1:6,y0:-8,y1:8,W:420});const S={cs:[1,-2,-5,6],c:1};
+ M.innerHTML=`<div class="card"><h1>Twierdzenie Bézouta</h1><div class="fx" style="margin:4px 0">Reszta z dzielenia W(x) przez (x − c) jest równa W(c). &nbsp; W(c) = 0 ⇔ (x − c) dzieli W(x).</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" style="align-items:center">W(x): <input id="bc" value="${S.cs.join(', ')}" style="flex:1;min-width:150px;padding:8px;border-radius:10px;border:1.5px solid var(--line);font:inherit"></div>${ctl('c','c',-6,6,0.5,S.c,'cp')}<div id="info"></div><div id="cand"></div></div></div>
+ <div class="card bio"><div class="em">EB</div><div><h2>Kim był Étienne Bézout?</h2><p><b>Étienne Bézout</b> <span class="wym">[czyt. etién bezú]</span> <b>(1730–1783)</b> – francuski matematyk, autor popularnych podręczników dla szkół marynarki i artylerii. Zajmował się równaniami algebraicznymi; jego nazwisko nosi też twierdzenie o liczbie punktów przecięcia krzywych algebraicznych.</p></div></div>`;
+ function draw(){const cs=S.cs,c=S.c,v=polyVal(cs,c),b=horner(cs,c);let g=P.fn(x=>polyVal(cs,x),'c1');
+  g+=`<line x1="${P.X(c)}" y1="${P.Y(0)}" x2="${P.X(c)}" y2="${P.Y(Math.max(P.y0,Math.min(P.y1,v)))}" style="stroke:var(--lv4);stroke-width:2.5"/>`;
+  if(v>=P.y0&&v<=P.y1)g+=P.dot([c,v],Math.abs(v)<1e-9?'var(--ok)':'var(--lv4)',6.5)+P.txt([c,v],`(${F(c)}, ${F(v)})`,8,v>=0?-8:18);
+  document.getElementById('pl').innerHTML=P.svg(g);
+  const zero=Math.abs(v)<1e-9,xc=c<0?'x + '+F(-c):c?'x − '+F(c):'x';
+  document.getElementById('info').innerHTML=`<div class="fx" style="font-size:1.1em">W(x) = ${polyStr(cs)}</div>
+   <div class="${zero?'okm':'note'}">W(${F(c)}) = <b>${F(v)}</b>, więc reszta z dzielenia przez (${xc}) wynosi <b>${F(v)}</b>.${zero?` Liczba ${F(c)} jest <b>pierwiastkiem</b>: W(x) = (${xc})(${polyStr(b.slice(0,-1))}).`:''}</div>`;
+  const a0=cs[cs.length-1],an=cs[0];let cd='';
+  if(Number.isInteger(a0)&&Number.isInteger(an)&&a0!==0&&cs.every(Number.isInteger)){const dv=n=>{n=Math.abs(n);const r=[];for(let i=1;i<=n;i++)if(n%i===0)r.push(i);return r};
+   const cands=an===1||an===-1?dv(a0).flatMap(d=>[d,-d]):[];
+   if(cands.length)cd=`<div class="note"><b>Pierwiastki całkowite</b> wielomianu o współczynnikach całkowitych są dzielnikami wyrazu wolnego ${F(a0)}. Sprawdź kandydatów:<div class="chips" style="margin-top:6px">${cands.sort((x,y)=>Math.abs(x)-Math.abs(y)||x-y).map(d=>{const z=Math.abs(polyVal(cs,d))<1e-9;return `<button class="chip ${z?'on':''}" data-c="${d}" title="W(${d}) = ${F(polyVal(cs,d))}">${F(d)}${z?' ✓':''}</button>`}).join('')}</div><span class="mut">Kliknij liczbę, aby ustawić c. Zaznaczone ✓ to pierwiastki.</span></div>`}
+  document.getElementById('cand').innerHTML=cd;document.querySelectorAll('#cand [data-c]').forEach(b=>b.onclick=()=>{const d=+b.dataset.c;if(Math.abs(d)<=6){setCtl('c',d,S)}else S.c=d;draw()})}
+ bindCtl(M,S,draw);document.getElementById('bc').oninput=e=>{const v=parseCoefs(e.target.value);if(v&&v.length>=2){S.cs=v;draw()}};
+ draw()}
+
+// =================== TWIERDZENIE SINUSÓW ===================
+function tSinusy(){const S={al:50,be:70,R:3};
+ M.innerHTML=`<div class="card"><h1>Twierdzenie sinusów</h1><div class="fx" style="margin:4px 0">${frH('a','sin α')} = ${frH('b','sin β')} = ${frH('c','sin γ')} = 2R</div><div class="mut">R – promień okręgu opisanego na trójkącie. Bok i sinus kąta naprzeciw niego są do siebie proporcjonalne.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('al','α',10,150,1,S.al,'ca')}${ctl('be','β',10,150,1,S.be,'cp')}${ctl('R','R',1,4,0.25,S.R,'cq')}<div id="info"></div></div></div>`;
+ function draw(){let{al,be,R}=S;if(al+be>=175){be=Math.max(5,174-al);setCtl('be',be,S)}const ga=180-al-be,rad=d=>d*Math.PI/180;
+  const W=420,H=420,cx=210,cy=210,k=46,th0=rad(-90-ga),pt=t=>[cx+R*k*Math.cos(t),cy-R*k*Math.sin(t)];
+  const A=pt(th0),B=pt(th0+rad(2*ga)),C=pt(th0+rad(2*ga+2*al));const a=2*R*Math.sin(rad(al)),b=2*R*Math.sin(rad(be)),c=2*R*Math.sin(rad(ga));
+  const ang=(V,P1,P2,col,lab)=>{const a1=Math.atan2(P1[1]-V[1],P1[0]-V[0]),a2=Math.atan2(P2[1]-V[1],P2[0]-V[0]);let d=a2-a1;while(d<=-Math.PI)d+=2*Math.PI;while(d>Math.PI)d-=2*Math.PI;const r=24,e=[V[0]+r*Math.cos(a1+d),V[1]+r*Math.sin(a1+d)],s=[V[0]+r*Math.cos(a1),V[1]+r*Math.sin(a1)],m=a1+d/2;
+   return `<path d="M${V[0]} ${V[1]} L${s[0]} ${s[1]} A${r} ${r} 0 0 ${d>0?1:0} ${e[0]} ${e[1]}Z" style="fill:${col};fill-opacity:.25;stroke:${col}"/><text class="lbl" x="${V[0]+40*Math.cos(m)}" y="${V[1]+40*Math.sin(m)+5}" text-anchor="middle" style="fill:${col};font-weight:700">${lab}</text>`};
+  let g=`<circle cx="${cx}" cy="${cy}" r="${R*k}" style="fill:none;stroke:var(--mut);stroke-width:1.5;stroke-dasharray:5 5"/><line x1="${cx}" y1="${cy}" x2="${cx+R*k}" y2="${cy}" style="stroke:#b0761a;stroke-width:2"/><text class="lbl" x="${cx+R*k/2}" y="${cy-6}" text-anchor="middle" style="fill:#b0761a;font-weight:700">R</text><circle cx="${cx}" cy="${cy}" r="3" style="fill:#b0761a"/>`;
+  g+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" style="fill:var(--acc);fill-opacity:.08;stroke:var(--ink);stroke-width:2.5"/>`;
+  g+=ang(A,B,C,'var(--acc)','α')+ang(B,C,A,'var(--lv4)','β')+ang(C,A,B,'#b0761a','γ');
+  const mid=(P1,P2,l)=>{const m=[(P1[0]+P2[0])/2,(P1[1]+P2[1])/2],o=[m[0]-cx,m[1]-cy],L=Math.hypot(...o)||1;return `<text class="lbl" x="${m[0]+o[0]/L*16}" y="${m[1]+o[1]/L*16+5}" text-anchor="middle" style="font-weight:700">${l}</text>`};
+  g+=mid(B,C,'a')+mid(C,A,'b')+mid(A,B,'c');[[A,'A'],[B,'B'],[C,'C']].forEach(([p,l])=>{const o=[p[0]-cx,p[1]-cy],L=Math.hypot(...o)||1;g+=`<text class="lbl" x="${p[0]+o[0]/L*16}" y="${p[1]+o[1]/L*16+5}" text-anchor="middle">${l}</text>`});
+  document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  const r2=v=>F(Math.round(v*100)/100);
+  document.getElementById('info').innerHTML=`<ul class="props"><li>γ = 180° − α − β = <b>${ga}°</b></li>
+   <li>a = ${r2(a)}, sin α ≈ ${r2(Math.sin(rad(al)))} → a / sin α ≈ <b>${r2(a/Math.sin(rad(al)))}</b></li><li>b = ${r2(b)}, sin β ≈ ${r2(Math.sin(rad(be)))} → b / sin β ≈ <b>${r2(b/Math.sin(rad(be)))}</b></li><li>c = ${r2(c)}, sin γ ≈ ${r2(Math.sin(rad(ga)))} → c / sin γ ≈ <b>${r2(c/Math.sin(rad(ga)))}</b></li><li>2R = <b>${r2(2*R)}</b> – wszystkie ilorazy są równe.</li></ul>
+   <div class="note"><b>Kiedy stosować?</b> Gdy znasz bok i kąt naprzeciw niego oraz jeszcze jeden kąt lub bok – albo gdy w zadaniu występuje promień okręgu opisanego.</div>
+   ${Math.max(al,be,ga)>90?'<div class="note warn">Trójkąt rozwartokątny: środek okręgu opisanego leży poza trójkątem, a sinus kąta rozwartego jest dodatni, np. sin 120° = sin 60°.</div>':''}`}
+ bindCtl(M,S,draw);draw()}
+
+// =================== TWIERDZENIE COSINUSÓW ===================
+function tKosinusy(){const S={b:4,c:5,al:60};
+ M.innerHTML=`<div class="card"><h1>Twierdzenie cosinusów</h1><div class="fx" style="margin:4px 0">a² = b² + c² − 2bc · cos α</div><div class="mut">Uogólnienie twierdzenia Pitagorasa: dla α = 90° składnik 2bc · cos α znika.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('b','b',1,7,0.5,S.b,'cp')}${ctl('c','c',1,7,0.5,S.c,'cq')}${ctl('al','α',5,175,1,S.al,'ca')}<div class="chips"><button class="chip" data-a="60">60°</button><button class="chip" data-a="90">90°</button><button class="chip" data-a="120">120°</button></div><div id="info"></div></div></div>`;
+ function draw(){const{b,c,al}=S,ra=al*Math.PI/180,ca=Math.cos(ra),a=Math.sqrt(b*b+c*c-2*b*c*ca);
+  const minX=Math.min(0,b*ca),maxX=Math.max(c,b*ca),k=Math.min(300/(maxX-minX),260/(b*Math.sin(ra)+0.5),60),o=[30-minX*k,300];
+  const P_=(x,y)=>[o[0]+x*k,o[1]-y*k],A=P_(0,0),B=P_(c,0),C=P_(b*ca,b*Math.sin(ra)),D=P_(b*ca,0);
+  let g=`<line x1="${Math.min(A[0],D[0])-10}" y1="${A[1]}" x2="${Math.max(B[0],D[0])+10}" y2="${A[1]}" style="stroke:var(--line);stroke-width:1"/>`;
+  g+=`<line x1="${C[0]}" y1="${C[1]}" x2="${D[0]}" y2="${D[1]}" style="stroke:var(--mut);stroke-dasharray:5 4;stroke-width:1.5"/>`;
+  if(Math.abs(ca)>0.02)g+=`<line x1="${A[0]}" y1="${A[1]+10}" x2="${D[0]}" y2="${D[1]+10}" style="stroke:#b0761a;stroke-width:4"/><text class="lbl" x="${(A[0]+D[0])/2}" y="${A[1]+28}" text-anchor="middle" style="fill:#b0761a">b · cos α = ${F(Math.round(b*ca*100)/100)}</text>`;
+  g+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" style="fill:var(--acc);fill-opacity:.08;stroke:var(--ink);stroke-width:2.5"/>`;
+  const r=26;g+=`<path d="M${A[0]} ${A[1]} L${A[0]+r} ${A[1]} A${r} ${r} 0 0 0 ${A[0]+r*Math.cos(ra)} ${A[1]-r*Math.sin(ra)}Z" style="fill:var(--acc);fill-opacity:.3;stroke:var(--acc)"/><text class="lbl" x="${A[0]+44*Math.cos(ra/2)}" y="${A[1]-44*Math.sin(ra/2)+5}" text-anchor="middle" style="fill:var(--acc);font-weight:700">α</text>`;
+  g+=`<text class="lbl" x="${(A[0]+B[0])/2}" y="${A[1]+(ca<0?-8:46)}" text-anchor="middle" style="fill:#b0761a;font-weight:700">c</text><text class="lbl" x="${(A[0]+C[0])/2-12}" y="${(A[1]+C[1])/2}" text-anchor="end" style="fill:var(--lv4);font-weight:700">b</text><text class="lbl" x="${(B[0]+C[0])/2+10}" y="${(B[1]+C[1])/2}" style="font-weight:700">a</text>`;
+  [[A,'A',-12,6],[B,'B',8,16],[C,'C',0,-10]].forEach(([p,l,dx,dy])=>g+=`<text class="lbl" x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="middle">${l}</text>`);
+  document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 ${Math.max(360,(maxX-minX)*k+70)} 340">${g}</svg>`;
+  const r2=v=>F(Math.round(v*100)/100);document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('on',+x.dataset.a===al));
+  document.getElementById('info').innerHTML=`<div class="fx" style="font-size:1.1em">a² = ${F(b*b)} + ${F(c*c)} − 2 · ${F(b)} · ${F(c)} · cos ${al}°</div>
+  <ul class="props"><li>cos ${al}° ≈ ${r2(ca)} ${al===60?'(dokładnie ½)':al===120?'(dokładnie −½)':al===90?'(dokładnie 0)':''}</li><li>a² ≈ ${r2(a*a)}, a ≈ <b>${r2(a)}</b></li>
+   <li>${al<90?'α ostry: cos α > 0, więc a² <b>mniejsze</b> niż b² + c².':al>90?'α rozwarty: cos α < 0, więc odejmujemy liczbę ujemną – a² <b>większe</b> niż b² + c².':'α = 90°: cos α = 0 i zostaje <b>twierdzenie Pitagorasa</b> a² = b² + c².'}</li></ul>
+  <div class="note"><b>Kiedy stosować?</b> Gdy znasz dwa boki i kąt między nimi (szukasz trzeciego boku) albo trzy boki (szukasz kąta: cos α = (b² + c² − a²) / 2bc).</div>`}
+ bindCtl(M,S,draw);document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{setCtl('al',+x.dataset.a,S);draw()});draw()}
+
+// =================== FUNKCJE TRYGONOMETRYCZNE ===================
+const SPEC={0:['0','1','0'],30:['½','√3/2','√3/3'],45:['√2/2','√2/2','1'],60:['√3/2','½','√3'],90:['1','0','—'],120:['√3/2','−½','−√3'],135:['√2/2','−√2/2','−1'],150:['½','−√3/2','−√3/3'],180:['0','−1','0'],210:['−½','−√3/2','√3/3'],225:['−√2/2','−√2/2','1'],240:['−√3/2','−½','√3'],270:['−1','0','—'],300:['−√3/2','½','−√3'],315:['−√2/2','√2/2','−1'],330:['−½','√3/2','−√3/3'],360:['0','1','0']};
+function tTryg(){const S={al:30};
+ M.innerHTML=`<div class="card"><h1>Funkcje trygonometryczne na okręgu jednostkowym</h1><div class="mut">Punkt na okręgu o promieniu 1 ma współrzędne (cos α, sin α). Tangens to sin α / cos α – wysokość, na której promień przecina prostą x = 1.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card">${ctl('al','α',0,360,1,S.al,'ca')}<div class="chips">${[0,30,45,60,90,120,135,150,180,210,240,270,300,330].map(a=>`<button class="chip" data-a="${a}">${a}°</button>`).join('')}</div><div id="info"></div></div></div>
+ <div class="card"><h2>Wykresy sinusa i cosinusa</h2><div id="gr"></div></div>`;
+ function draw(){const al=S.al,ra=al*Math.PI/180,s=Math.sin(ra),c=Math.cos(ra),k=130,cx=170,cy=170,X=x=>cx+x*k,Y=y=>cy-y*k;
+  let g=`<line x1="20" y1="${cy}" x2="330" y2="${cy}" class="ax"/><line x1="${cx}" y1="330" x2="${cx}" y2="12" class="ax"/><circle cx="${cx}" cy="${cy}" r="${k}" style="fill:none;stroke:var(--mut);stroke-width:1.5"/>`;
+  [['I',1],['II',2],['III',3],['IV',4]].forEach(([q,i])=>{const m=(i-0.5)*Math.PI/2;g+=`<text class="tk" x="${X(0.55*Math.cos(m))}" y="${Y(0.55*Math.sin(m))}" text-anchor="middle">${q}</text>`});
+  const r=30;g+=`<path d="M${cx} ${cy} L${cx+r} ${cy} A${r} ${r} 0 ${al>180?1:0} 0 ${cx+r*c} ${cy-r*s}Z" style="fill:var(--acc);fill-opacity:.25;stroke:var(--acc)"/>`;
+  g+=`<line x1="${X(c)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(s)}" style="stroke:var(--lv4);stroke-width:4"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(0)}" style="stroke:#b0761a;stroke-width:4"/>`;
+  if(Math.abs(c)>0.05){const t=s/c;if(Math.abs(t)<1.25){g+=`<line x1="${X(1)}" y1="12" x2="${X(1)}" y2="330" style="stroke:var(--line);stroke-width:1.5"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(t)}" style="stroke:var(--acc);stroke-width:1.5;stroke-dasharray:5 4"/><line x1="${X(1)}" y1="${Y(0)}" x2="${X(1)}" y2="${Y(t)}" style="stroke:var(--ok);stroke-width:4"/><text class="lbl" x="${X(1)+6}" y="${Y(t/2)+4}" style="fill:var(--ok);font-weight:700">tg</text>`}}
+  g+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(c)}" y2="${Y(s)}" style="stroke:var(--ink);stroke-width:2.5"/><circle cx="${X(c)}" cy="${Y(s)}" r="6" style="fill:var(--acc)"/>`;
+  g+=`<text class="lbl" x="${X(c)+(c>=0?8:-8)}" y="${Y(s/2)+4}" text-anchor="${c>=0?'start':'end'}" style="fill:var(--lv4);font-weight:700">sin</text><text class="lbl" x="${X(c/2)}" y="${Y(0)+(s>=0?18:-8)}" text-anchor="middle" style="fill:#b0761a;font-weight:700">cos</text>`;
+  document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 340 340">${g}</svg>`;
+  // wykres
+  const GW=640,GH=200,gx=a=>30+a/360*(GW-50),gy=y=>GH/2-y*70;let p1='',p2='';for(let a=0;a<=360;a+=3){p1+=(a?'L':'M')+gx(a)+' '+gy(Math.sin(a*Math.PI/180));p2+=(a?'L':'M')+gx(a)+' '+gy(Math.cos(a*Math.PI/180))}
+  let gg=`<line x1="30" y1="${GH/2}" x2="${GW-10}" y2="${GH/2}" class="ax"/><line x1="30" y1="10" x2="30" y2="${GH-10}" class="ax"/>${[90,180,270,360].map(a=>`<line x1="${gx(a)}" y1="${GH/2-4}" x2="${gx(a)}" y2="${GH/2+4}" class="ax"/><text class="tk" x="${gx(a)}" y="${GH/2+18}" text-anchor="middle">${a}°</text>`).join('')}<text class="tk" x="24" y="${gy(1)+4}" text-anchor="end">1</text><text class="tk" x="24" y="${gy(-1)+4}" text-anchor="end">−1</text>`;
+  gg+=`<path d="${p1}" style="fill:none;stroke:var(--lv4);stroke-width:3"/><path d="${p2}" style="fill:none;stroke:#b0761a;stroke-width:3"/><line x1="${gx(al)}" y1="10" x2="${gx(al)}" y2="${GH-10}" style="stroke:var(--acc);stroke-dasharray:4 4"/><circle cx="${gx(al)}" cy="${gy(s)}" r="5" style="fill:var(--lv4)"/><circle cx="${gx(al)}" cy="${gy(c)}" r="5" style="fill:#b0761a"/><text class="lbl" x="${GW-14}" y="${gy(-0.2)}" text-anchor="end" style="fill:var(--lv4)">y = sin x</text><text class="lbl" x="${GW-14}" y="${gy(1.15)}" text-anchor="end" style="fill:#b0761a">y = cos x</text>`;
+  document.getElementById('gr').innerHTML=`<svg viewBox="0 0 ${GW} ${GH}" style="width:100%;display:block">${gg}</svg>`;
+  const q=al%90===0?null:al<90?1:al<180?2:al<270?3:4,sp=SPEC[al],r2=v=>F(Math.round(v*1000)/1000);
+  document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('on',+x.dataset.a===al));
+  document.getElementById('info').innerHTML=`<ul class="props"><li><b class="cp">sin ${al}°</b> = ${sp?`<b>${sp[0]}</b>`:r2(s)}</li><li><b class="cq">cos ${al}°</b> = ${sp?`<b>${sp[1]}</b>`:r2(c)}</li><li><b style="color:var(--ok)">tg ${al}°</b> = ${sp?`<b>${sp[2]}</b>`:Math.abs(c)<1e-9?'— (nie istnieje)':r2(s/c)}${sp&&sp[2]==='—'?' (nie istnieje: cos = 0)':''}</li>
+   <li>${q?`${['I','II','III','IV'][q-1]} ćwiartka: ${['wszystkie funkcje dodatnie','dodatni tylko sinus','dodatni tylko tangens (i cotangens)','dodatni tylko cosinus'][q-1]}.`:'Kąt na osi układu – jedna z funkcji jest równa 0.'}</li>
+   <li>Jedynka trygonometryczna: sin²α + cos²α = ${r2(s*s)} + ${r2(c*c)} = 1.</li></ul>
+  <div class="note">Rymowanka: <i>„W pierwszej ćwiartce same plusy, w drugiej tylko sinus, w trzeciej tangens i cotangens, a w czwartej cosinus.”</i></div>
+  ${al>90&&al<180?`<div class="note">Wzór redukcyjny: sin(180° − α) = sin α, cos(180° − α) = −cos α; tu sin ${al}° = sin ${180-al}°.</div>`:''}`}
+ bindCtl(M,S,draw);document.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>{setCtl('al',+x.dataset.a,S);draw()});draw()}
+
+// =================== SCHEMATY KOMBINATORYCZNE ===================
+function tKombi(){const S={n:4,k:2,ord:true,rep:false};const L='ABCDEFGH';
+ M.innerHTML=`<div class="card"><h1>Schematy kombinatoryczne</h1><div class="mut">Wybieramy k elementów ze zbioru n-elementowego. O wzorze decydują dwa pytania: czy liczy się kolejność i czy elementy mogą się powtarzać.</div></div>
+ <div class="lay"><div class="card">${ctl('n','n',1,8,1,S.n,'ca')}${ctl('k','k',0,8,1,S.k,'cp')}
+  <div class="note" style="margin-top:6px"><b>1. Czy kolejność ma znaczenie?</b><div class="chips"><button class="chip" data-o="1">tak (ciąg, ustawienie, kod)</button><button class="chip" data-o="0">nie (zbiór, grupa, wybór)</button></div>
+  <b>2. Czy elementy mogą się powtarzać?</b><div class="chips"><button class="chip" data-r="1">tak (losowanie ze zwracaniem)</button><button class="chip" data-r="0">nie (bez zwracania)</button></div></div><div id="info"></div></div>
+ <div class="card"><h2>Wszystkie możliwości</h2><div id="lst"></div></div></div>`;
+ function gen(){const{n,k,ord,rep}=S,out=[],cur=[];const go=start=>{if(cur.length===k){out.push(cur.join(''));return}if(out.length>300)return;for(let i=ord?0:start;i<n;i++){if(!rep&&cur.includes(L[i]))continue;cur.push(L[i]);go(rep?i:i+1);cur.pop()}};go(0);return out}
+ function draw(){const{n,k,ord,rep}=S;const kr=document.getElementById('k');kr.max=rep?8:n;if(!rep&&S.k>n){S.k=n;setCtl('k',n,S)}const K=S.k;
+  document.querySelectorAll('[data-o]').forEach(b=>b.classList.toggle('on',+b.dataset.o===+ord));document.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r===+rep));
+  let name,form,val,ex;
+  if(ord&&rep){name='Wariacje z powtórzeniami';form=`n<sup>k</sup> = ${n}${sup(K)}`;val=n**K;ex=`Ile jest ${K}-znakowych kodów z ${n} cyfr (cyfry mogą się powtarzać)?`}
+  else if(ord&&!rep){if(K===n){name='Permutacje';form=`n! = ${n}!`;val=fact(n);ex=`Na ile sposobów można ustawić ${n} osób w kolejce?`}else{name='Wariacje bez powtórzeń';val=fact(n)/fact(n-K);ex=`Na ile sposobów można przyznać złoto, srebro i brąz wśród ${n} zawodników? (tu k = ${K})`;form=`${frH('n!','(n − k)!')} = ${[...Array(K)].map((_,i)=>n-i).join(' · ')||'1'}`}}
+  else if(!ord&&!rep){name='Kombinacje';form=`${bnH('n','k')} = ${bnH(n,K)} = ${frH(n+'!',K+'! · '+(n-K)+'!')}`;val=C(n,K);ex=`Na ile sposobów można wybrać ${K}-osobową delegację z ${n} osób?`}
+  else{name='Kombinacje z powtórzeniami';form=`${bnH('n + k − 1','k')} = ${bnH(n+K-1,K)}`;val=C(n+K-1,K);ex=`Na ile sposobów można kupić ${K} pączków, mając do wyboru ${n} rodzajów?`}
+  const L_=gen();document.getElementById('info').innerHTML=`<div class="okm" style="font-size:1.1em"><b>${name}</b></div><div class="fx">${form} = <b class="ca">${val}</b></div><p class="mut" style="margin:0">Przykład: ${ex}</p>
+   ${!ord&&!rep?`<div class="note">Kombinacji jest k! = ${fact(K)} razy mniej niż wariacji bez powtórzeń, bo każdy zbiór ${K} elementów można ustawić na ${fact(K)} sposobów.</div>`:''}${!ord&&rep?'<div class="note warn">Kombinacje z powtórzeniami wykraczają poza podstawę programową – na maturze takie zadania rozwiązuje się zwykle wypisując przypadki.</div>':''}`;
+  document.getElementById('lst').innerHTML=`<div class="mut" style="margin-bottom:6px">Zbiór: {${L.slice(0,n).split('').join(', ')}}, k = ${K}${val>300?' – pokazuję pierwsze 300':''}</div><div class="chips">${L_.slice(0,300).map(x=>`<span class="chip" style="font-family:monospace;cursor:default">${x||'∅'}</span>`).join('')}</div>`}
+ bindCtl(M,S,draw);document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{S.ord=b.dataset.o==='1';draw()});document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.rep=b.dataset.r==='1';draw()});draw()}
+
+// =================== SCHEMAT BERNOULLIEGO ===================
+function tBernoulli(){const S={n:10,p:0.5,k:3,mode:'eq'};
+ M.innerHTML=`<div class="card"><h1>Schemat Bernoulliego</h1><div class="fx" style="margin:4px 0">P(S<sub>n</sub> = k) = ${bnH('n','k')} p<sup>k</sup>(1 − p)<sup>n−k</sup></div><div class="mut">n niezależnych prób, w każdej sukces z tym samym prawdopodobieństwem p. Ile wynosi prawdopodobieństwo dokładnie k sukcesów?</div></div>
+ <div class="lay"><div class="card">${ctl('n','n',1,20,1,S.n,'ca')}${ctl('p','p',0.05,0.95,0.05,S.p,'cp')}${ctl('k','k',0,20,1,S.k,'cq')}
+  <div class="chips"><button class="chip" data-m="eq">dokładnie k</button><button class="chip" data-m="ge">co najmniej k</button><button class="chip" data-m="le">co najwyżej k</button></div><div class="chips"><button class="btn sec" data-pr="moneta">🪙 rzut monetą</button><button class="btn sec" data-pr="kostka">🎲 szóstka na kostce</button><button class="btn sec" data-pr="test">📝 zgadywanie w teście (1 z 4)</button></div><div id="info"></div></div>
+ <div class="card"><h2>Rozkład liczby sukcesów</h2><div id="hist"></div></div></div>
+ <div class="card bio"><div class="em">JB</div><div><h2>Kim był Jakob Bernoulli?</h2>
+  <p><b>Jakob Bernoulli</b> <span class="wym">[czyt. jákob bernúli]</span> <b>(1655–1705)</b> – szwajcarski matematyk z Bazylei, profesor tamtejszego uniwersytetu, pierwszy z wielkiej rodziny matematyków (brat Johann, bratanek Daniel).</p>
+  <div class="tl"><span><b>1713</b> – pośmiertnie wydana <i>Sztuka przewidywania</i> (<i>Ars Conjectandi</i>)</span><span><b>prawo wielkich liczb</b> – częstość sukcesów zbliża się do p</span><span><b>liczba e</b> – natknął się na nią, licząc procent składany</span></div>
+  <p style="margin-top:10px">Zachwycała go spirala logarytmiczna, która po powiększeniu wygląda tak samo. Chciał mieć ją na nagrobku z napisem <i>Eadem mutata resurgo</i> („Zmieniona, odradzam się taka sama”) – kamieniarz wyrył jednak spiralę Archimedesa.</p></div></div>`;
+ const PR={moneta:[10,0.5,5],kostka:[6,1/6,1],test:[10,0.25,5]};
+ function draw(){let{n,p,k,mode}=S;const kr=document.getElementById('k');kr.max=n;if(k>n){k=S.k=n;setCtl('k',n,S)}
+  const pr=[...Array(n+1)].map((_,i)=>C(n,i)*p**i*(1-p)**(n-i)),sel=i=>mode==='eq'?i===k:mode==='ge'?i>=k:i<=k,tot=pr.reduce((s,v,i)=>s+(sel(i)?v:0),0);
+  const W=520,H=230,bw=(W-40)/(n+1),mx=Math.max(...pr);let g=`<line x1="30" y1="${H-24}" x2="${W-6}" y2="${H-24}" class="ax"/>`;
+  pr.forEach((v,i)=>{const h=v/mx*(H-50);g+=`<rect x="${32+i*bw+2}" y="${H-24-h}" width="${bw-4}" height="${h}" style="fill:${sel(i)?'var(--acc)':'var(--line)'}"/><text class="tk" x="${32+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${i}</text>`});
+  document.getElementById('hist').innerHTML=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block">${g}</svg><p class="mut" style="text-align:center;margin:4px 0 0">liczba sukcesów k · najbardziej prawdopodobna: ${pr.indexOf(mx)} · średnio n·p = ${F(Math.round(n*p*100)/100)}</p>`;
+  document.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));const r4=v=>F(Math.round(v*10000)/10000),pS=Math.abs(p-1/6)<1e-9?'1/6':F(p),qS=Math.abs(p-1/6)<1e-9?'5/6':F(Math.round((1-p)*100)/100);
+  document.getElementById('info').innerHTML=mode==='eq'?`<div class="fx" style="font-size:1.05em">P = ${bnH(n,k)} · (${pS})${sup(k)} · (${qS})${sup(n-k)} = ${C(n,k)} · ${r4(p**k)} · ${r4((1-p)**(n-k))} ≈ <b class="ca">${r4(tot)}</b></div>`
+   :`<div class="fx" style="font-size:1.05em">P(${mode==='ge'?'S ≥ '+k:'S ≤ '+k}) ≈ <b class="ca">${r4(tot)}</b></div><div class="note">Sumujemy prawdopodobieństwa zaznaczonych słupków.${mode==='ge'&&k>0?` Często szybciej przez zdarzenie przeciwne: 1 − P(S ≤ ${k-1}) = 1 − ${r4(1-tot)}.`:''}</div>`}
+ bindCtl(M,S,draw);document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw()});
+ document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{const[n,p,k]=PR[b.dataset.pr];setCtl('n',n,S);S.p=p;document.getElementById('p').value=p;document.getElementById('po').textContent=Math.abs(p-1/6)<1e-9?'1/6':F(p);setCtl('k',k,S);draw()});draw()}
+
+// =================== ŚREDNIE ===================
+function tSrednie(){const S={a:2,b:8,txt:'4, 5, 5, 6, 10'};
+ M.innerHTML=`<div class="card"><h1>Średnie</h1><div class="mut">Dla liczb dodatnich zawsze: harmoniczna ≤ geometryczna ≤ arytmetyczna ≤ kwadratowa, z równością tylko wtedy, gdy wszystkie liczby są równe.</div></div>
+ <div class="lay"><div class="card"><h2>Dwie liczby na jednym rysunku</h2>${ctl('a','a',0.5,10,0.5,S.a,'ca')}${ctl('b','b',0.5,10,0.5,S.b,'cp')}<div id="pic"></div></div>
+ <div class="card"><h2>Twoje dane</h2><input id="sd" value="${S.txt}" style="width:100%;padding:8px;border-radius:10px;border:1.5px solid var(--line);font:inherit"><div class="mut" style="margin:4px 0">Liczby oddziel przecinkami. Średnia ważona: wpisz „wartość:waga”, np. 5:2, 4:3, 3:1.</div><div id="dat"></div></div></div>`;
+ function means(v,w){const W=w.reduce((s,x)=>s+x,0),A=v.reduce((s,x,i)=>s+x*w[i],0)/W,pos=v.every(x=>x>0);const G=pos?Math.exp(v.reduce((s,x,i)=>s+w[i]*Math.log(x),0)/W):null,H=pos?W/v.reduce((s,x,i)=>s+w[i]/x,0):null,Q=Math.sqrt(v.reduce((s,x,i)=>s+w[i]*x*x,0)/W);return{A,G,H,Q,W}}
+ function draw(){const{a,b}=S,m=means([a,b],[1,1]),r2=v=>v==null?'—':F(Math.round(v*100)/100);
+  const W=440,k=W/(a+b+1),o=[(W-(a+b)*k)/2,200],A=o,B=[o[0]+(a+b)*k,o[1]],Cc=[o[0]+(a+b)*k/2,o[1]],D=[o[0]+a*k,o[1]],R=(a+b)*k/2,h=Math.sqrt(a*b)*k,T=[D[0],o[1]-h];
+  const foot=(()=>{const dx=T[0]-Cc[0],dy=T[1]-Cc[1],L=Math.hypot(dx,dy)||1,t=h*h/L;return[T[0]-dx/L*t,T[1]-dy/L*t]})();
+  const qy=Math.sqrt((a*a+b*b)/2)*k;let g=`<path d="M${A[0]} ${A[1]} A${R} ${R} 0 0 1 ${B[0]} ${B[1]}" style="fill:none;stroke:var(--mut);stroke-width:1.5"/><line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="ax"/>`;
+  g+=`<line x1="${Cc[0]}" y1="${Cc[1]}" x2="${Cc[0]}" y2="${Cc[1]-R}" style="stroke:#b0761a;stroke-width:3"/><text class="lbl" x="${Cc[0]+6}" y="${Cc[1]-R/2}" style="fill:#b0761a;font-weight:700">A</text>`;
+  g+=`<line x1="${D[0]}" y1="${D[1]}" x2="${T[0]}" y2="${T[1]}" style="stroke:var(--acc);stroke-width:3"/><text class="lbl" x="${D[0]-6}" y="${D[1]-h/2}" text-anchor="end" style="fill:var(--acc);font-weight:700">G</text>`;
+  g+=`<line x1="${Cc[0]}" y1="${Cc[1]}" x2="${T[0]}" y2="${T[1]}" style="stroke:var(--mut);stroke-width:1;stroke-dasharray:4 4"/><line x1="${T[0]}" y1="${T[1]}" x2="${foot[0]}" y2="${foot[1]}" style="stroke:var(--lv4);stroke-width:3"/><text class="lbl" x="${(T[0]+foot[0])/2+6}" y="${(T[1]+foot[1])/2}" style="fill:var(--lv4);font-weight:700">H</text>`;
+  g+=`<line x1="${D[0]}" y1="${D[1]}" x2="${Cc[0]}" y2="${Cc[1]-R}" style="stroke:var(--ok);stroke-width:2.5"/><text class="lbl" x="${(D[0]+Cc[0])/2+8}" y="${Cc[1]-R/2-10}" style="fill:var(--ok);font-weight:700">K</text>`;
+  g+=`<text class="tk" x="${(A[0]+D[0])/2}" y="${o[1]+16}" text-anchor="middle">a</text><text class="tk" x="${(D[0]+B[0])/2}" y="${o[1]+16}" text-anchor="middle">b</text>`;
+  document.getElementById('pic').innerHTML=`<svg viewBox="0 0 ${W} 222" style="width:100%;display:block">${g}</svg>
+   <ul class="props"><li style="color:var(--lv4)">H = 2ab/(a + b) = <b>${r2(m.H)}</b> (harmoniczna)</li><li style="color:var(--acc)">G = √(ab) = <b>${r2(m.G)}</b> (geometryczna)</li><li style="color:#b0761a">A = (a + b)/2 = <b>${r2(m.A)}</b> (arytmetyczna – promień półokręgu)</li><li style="color:var(--ok)">K = √((a² + b²)/2) = <b>${r2(m.Q)}</b> (kwadratowa)</li></ul>`;
+  const raw=document.getElementById('sd').value.replace(/−/g,'-').split(/[;,]\s+|;|\s*,\s*(?=[-\d])|\s+/).filter(Boolean);const v=[],w=[];let bad=false;
+  raw.forEach(t=>{const[x,y]=t.split(':');const X=+x.replace(',','.'),Y=y===undefined?1:+y.replace(',','.');if(!isFinite(X)||!isFinite(Y)||Y<0)bad=true;else{v.push(X);w.push(Y)}});
+  if(bad||!v.length){document.getElementById('dat').innerHTML='<div class="nom">Sprawdź zapis danych.</div>';return}
+  const M_=means(v,w),wt=w.some(x=>x!==1),sorted=v.flatMap((x,i)=>Array(Number.isInteger(w[i])?w[i]:1).fill(x)).sort((x,y)=>x-y),med=sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2;
+  const cnt={};sorted.forEach(x=>cnt[x]=(cnt[x]||0)+1);const mx=Math.max(...Object.values(cnt)),dom=Object.keys(cnt).filter(x=>cnt[x]===mx);
+  document.getElementById('dat').innerHTML=`<ul class="props"><li>Średnia ${wt?'ważona':'arytmetyczna'}: ${wt?`(${v.map((x,i)=>F(x)+'·'+F(w[i])).join(' + ')}) / ${F(M_.W)}`:`(${v.map(F).join(' + ')}) / ${v.length}`} = <b>${r2(M_.A)}</b></li>
+   <li>Geometryczna: ${M_.G==null?'— (tylko dla liczb dodatnich)':`<b>${r2(M_.G)}</b>`} · harmoniczna: ${M_.H==null?'—':`<b>${r2(M_.H)}</b>`} · kwadratowa: <b>${r2(M_.Q)}</b></li>
+   ${w.every(Number.isInteger)?`<li>Mediana: <b>${F(med)}</b> (dane uporządkowane: ${sorted.map(F).join(', ')}) · dominanta: ${mx>1?dom.map(x=>F(+x)).join(', '):'brak'}</li>`:''}</ul>
+   <div class="note">Średnia arytmetyczna jest wrażliwa na wartości odstające, mediana – nie. Dopisz do danych liczbę 100 i porównaj.</div>`}
+ bindCtl(M,S,draw);document.getElementById('sd').oninput=draw;draw()}
+
+// =================== PRZEDZIAŁY ===================
+function tPrzedzialy(){const S={a1:-3,a2:2,ac1:true,ac2:false,ai1:false,ai2:false,b1:0,b2:5,bc1:false,bc2:true,bi1:false,bi2:false,op:'and'};
+ const one=(p,lab,col)=>`<div class="note" style="border-left-color:${col}"><b style="color:${col}">${lab}</b>${ctl(p+'1','od',-8,8,0.5,S[p+'1'],'')}<div class="chips"><label class="chip"><input type="checkbox" id="${p}c1" ${S[p+'c1']?'checked':''}> domknięty z lewej</label><label class="chip"><input type="checkbox" id="${p}i1"> −∞</label></div>${ctl(p+'2','do',-8,8,0.5,S[p+'2'],'')}<div class="chips"><label class="chip"><input type="checkbox" id="${p}c2" ${S[p+'c2']?'checked':''}> domknięty z prawej</label><label class="chip"><input type="checkbox" id="${p}i2"> +∞</label></div></div>`;
+ M.innerHTML=`<div class="card"><h1>Przedziały na osi liczbowej</h1><div class="mut">Ustaw przedziały A i B, a potem wybierz działanie. Kółko zamalowane – koniec należy do przedziału, puste – nie należy.</div><div class="chips" id="ops">${[['and','A ∩ B (część wspólna)'],['or','A ∪ B (suma)'],['amb','A \\ B (różnica)'],['bma','B \\ A'],['na',"A′ (dopełnienie)"],['nb',"B′"]].map(([k,v])=>`<button class="chip" data-op="${k}">${v}</button>`).join('')}</div></div>
+ <div class="card"><div id="ax"></div><div id="res" class="fx" style="text-align:center"></div></div>
+ <div class="lay"><div>${one('a','A','var(--acc)')}</div><div>${one('b','B','var(--lv4)')}</div></div>`;
+ const iv=p=>({l:S[p+'i1']?-Infinity:S[p+'1'],r:S[p+'i2']?Infinity:S[p+'2'],lc:!S[p+'i1']&&S[p+'c1'],rc:!S[p+'i2']&&S[p+'c2']});
+ const inI=(I,x)=>(x>I.l||(x===I.l&&I.lc))&&(x<I.r||(x===I.r&&I.rc));
+ const fmtI=I=>{if(I.l===I.r)return `{${F(I.l)}}`;return `${I.l===-Infinity?'(−∞':(I.lc?'⟨':'(')+F(I.l)}, ${I.r===Infinity?'+∞)':F(I.r)+(I.rc?'⟩':')')}`};
+ function cells(f,pts){pts=[...new Set(pts.filter(isFinite))].sort((x,y)=>x-y);const C_=[];const t=x=>f(x);
+  if(!pts.length){return t(0)?[{l:-Infinity,r:Infinity,lc:false,rc:false}]:[]}
+  const seq=[];seq.push({kind:'o',l:-Infinity,r:pts[0],v:t(pts[0]-1)});pts.forEach((p,i)=>{seq.push({kind:'p',l:p,r:p,v:t(p)});seq.push({kind:'o',l:p,r:i<pts.length-1?pts[i+1]:Infinity,v:t(i<pts.length-1?(p+pts[i+1])/2:p+1)})});
+  let cur=null;seq.forEach(c=>{if(c.v){if(!cur)cur={l:c.l,lc:c.kind==='p',r:c.r,rc:c.kind==='p'};else{cur.r=c.r;cur.rc=c.kind==='p'}}else if(cur){C_.push(cur);cur=null}});if(cur)C_.push(cur);return C_}
+ function draw(){const A=iv('a'),B=iv('b');if(A.l>A.r||(A.l===A.r&&!(A.lc&&A.rc))){}const F_={and:x=>inI(A,x)&&inI(B,x),or:x=>inI(A,x)||inI(B,x),amb:x=>inI(A,x)&&!inI(B,x),bma:x=>inI(B,x)&&!inI(A,x),na:x=>!inI(A,x),nb:x=>!inI(B,x)}[S.op];
+  const R=cells(F_,[A.l,A.r,B.l,B.r]);const W=640,X=x=>20+(Math.max(-9.5,Math.min(9.5,x))+9.5)/19*(W-40);
+  const band=(I,y,col,w=8)=>{const x1=X(I.l),x2=X(I.r);let s=`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" style="stroke:${col};stroke-width:${w};stroke-linecap:butt;opacity:.85"/>`;
+   if(I.l===-Infinity)s+=`<path d="M${x1-2} ${y} l10 -7 v14z" style="fill:${col}"/>`;else s+=`<circle cx="${x1}" cy="${y}" r="6.5" style="fill:${I.lc?col:'var(--card)'};stroke:${col};stroke-width:2.5"/>`;
+   if(I.r===Infinity)s+=`<path d="M${x2+2} ${y} l-10 -7 v14z" style="fill:${col}"/>`;else s+=`<circle cx="${x2}" cy="${y}" r="6.5" style="fill:${I.rc?col:'var(--card)'};stroke:${col};stroke-width:2.5"/>`;return s};
+  let g=`<line x1="14" y1="120" x2="${W-8}" y2="120" class="ax" marker-end=""/>`;for(let x=-9;x<=9;x++)g+=`<line x1="${X(x)}" y1="116" x2="${X(x)}" y2="124" class="ax"/><text class="tk" x="${X(x)}" y="140" text-anchor="middle">${F(x)}</text>`;
+  const okA=A.l<A.r||(A.l===A.r&&A.lc&&A.rc),okB=B.l<B.r||(B.l===B.r&&B.lc&&B.rc);
+  if(okA)g+=band(A,30,'var(--acc)')+`<text class="lbl" x="8" y="35" style="fill:var(--acc);font-weight:700">A</text>`;if(okB)g+=band(B,62,'var(--lv4)')+`<text class="lbl" x="8" y="67" style="fill:var(--lv4);font-weight:700">B</text>`;
+  R.forEach(I=>g+=I.l===I.r?`<circle cx="${X(I.l)}" cy="98" r="7" style="fill:#b0761a"/>`:band(I,98,'#b0761a',10));
+  document.getElementById('ax').innerHTML=`<svg viewBox="0 0 ${W} 150" style="width:100%;display:block">${g}</svg>`;
+  const nm={and:'A ∩ B',or:'A ∪ B',amb:'A \\ B',bma:'B \\ A',na:"A′",nb:"B′"}[S.op];
+  document.getElementById('res').innerHTML=(!okA||!okB)?'<span class="mut" style="font-size:.7em">Przedział musi mieć lewy koniec mniejszy od prawego.</span>':`A = ${fmtI(A)}, B = ${fmtI(B)}<br><b style="color:#b0761a">${nm} = ${R.length?(R.length===1&&R[0].l===-Infinity&&R[0].r===Infinity?'ℝ':R.map(fmtI).join(' ∪ ')):'∅'}</b>`;
+  document.querySelectorAll('[data-op]').forEach(b=>b.classList.toggle('on',b.dataset.op===S.op))}
+ bindCtl(M,S,draw);['a','b'].forEach(p=>['c1','c2','i1','i2'].forEach(s=>{const e=document.getElementById(p+s);e.onchange=()=>{S[p+s]=e.checked;draw()}}));
+ document.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{S.op=b.dataset.op;draw()});draw()}
+
+// =================== POCHODNA ===================
+const DFUN={kw:{t:'x²',f:x=>x*x,d:x=>2*x,dt:'2x'},sz:{t:'x³ − 3x',f:x=>x**3-3*x,d:x=>3*x*x-3,dt:'3x² − 3'},wm:{t:'1/x',f:x=>1/x,d:x=>-1/(x*x),dt:'−1/x²',bad:x=>Math.abs(x)<0.05},sq:{t:'√x',f:x=>x<0?NaN:Math.sqrt(x),d:x=>1/(2*Math.sqrt(x)),dt:'1/(2√x)',bad:x=>x<=0.02},si:{t:'sin x',f:Math.sin,d:Math.cos,dt:'cos x'}};
+function tPochodna(){const P=plane({x0:-5,x1:5,y0:-5,y1:5,W:460});const S={fn:'kw',x0:1,h:2,der:false};
+ M.innerHTML=`<div class="card"><h1>Pochodna – nachylenie stycznej</h1><div class="fx" style="margin:4px 0">f′(x₀) = lim<sub>h→0</sub> ${frH('f(x₀ + h) − f(x₀)','h')}</div><div class="mut">Sieczna przez dwa punkty wykresu przy h → 0 staje się styczną. Jej współczynnik kierunkowy to pochodna.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" id="fns">${Object.entries(DFUN).map(([k,o])=>`<button class="chip" data-f="${k}">f(x) = ${o.t}</button>`).join('')}</div>${ctl('x0','x₀',-4,4,0.25,S.x0,'ca')}${ctl('h','h',-3,3,0.05,S.h,'cp')}
+  <div class="chips"><button class="btn" id="an">▶ h → 0</button><label class="chip"><input type="checkbox" id="dv"> pokaż wykres f′</label></div><div id="info"></div></div></div>`;
+ function draw(){const o=DFUN[S.fn];let{x0,h}=S;if(o.bad&&o.bad(x0)){x0=S.x0=S.fn==='sq'?1:1;setCtl('x0',x0,S)}const y0=o.f(x0),x1=x0+h,y1=o.f(x1),m=o.d(x0),sl=Math.abs(h)>1e-9&&isFinite(y1)?(y1-y0)/h:null;let g='';
+  if(S.der)g+=P.fn(o.d,'gh');g+=P.fn(o.f,'c1');
+  g+=P.fn(x=>m*(x-x0)+y0,'tg');
+  if(sl!=null){g+=P.fn(x=>sl*(x-x0)+y0,'c2');g+=P.dot([x1,y1],'var(--lv4)',5.5);g+=P.seg([x0,y0],[x1,y0],'dsh')+P.seg([x1,y0],[x1,y1],'dsh')}
+  g+=P.dot([x0,y0],'var(--acc)',6.5);document.getElementById('pl').innerHTML=P.svg(g);
+  document.querySelectorAll('#fns .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fn));const r3=v=>F(Math.round(v*1000)/1000);
+  const mono=m>1e-9?'rośnie':m<-1e-9?'maleje':'ma poziomą styczną – możliwe ekstremum (sprawdź zmianę znaku f′)';
+  document.getElementById('info').innerHTML=`<ul class="props"><li><span class="cp">Sieczna</span>: iloraz różnicowy ${sl==null?'— (h = 0)':`(f(${r3(x1)}) − f(${r3(x0)})) / ${r3(h)} ≈ <b class="cp">${r3(sl)}</b>`}</li>
+   <li><span style="color:var(--ok);font-weight:700">Styczna</span>: f′(x) = ${o.dt}, f′(${F(x0)}) ≈ <b style="color:var(--ok)">${r3(m)}</b></li>
+   <li>Równanie stycznej: y = ${r3(m)}(x ${x0<0?'+ '+F(-x0):'− '+F(x0)}) ${y0<0?'− '+r3(-y0):'+ '+r3(y0)}</li>
+   <li>W punkcie x₀ = ${F(x0)} funkcja ${mono}.</li></ul>
+   <div class="note">Gdy f′(x) > 0 na przedziale, funkcja na nim rośnie; gdy f′(x) < 0 – maleje. ${S.der?'Przerywana linia to wykres f′: tam, gdzie przecina oś Ox, styczna do f jest pozioma.':'Włącz „pokaż wykres f′”, aby to zobaczyć.'}</div>`}
+ bindCtl(M,S,draw);document.querySelectorAll('#fns .chip').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;draw()});document.getElementById('dv').onchange=e=>{S.der=e.target.checked;draw()};
+ document.getElementById('an').onclick=()=>{clearT();const h0=Math.abs(S.h)>0.2?S.h:2;if(CALM()){setCtl('h',0.05*Math.sign(h0),S);draw();return}const t0=performance.now(),T=2200;const st=now=>{const f=Math.min(1,(now-t0)/T),hh=h0*(1-f)+0.02*Math.sign(h0)*f;S.h=hh;document.getElementById('h').value=hh;document.getElementById('ho').textContent=F(Math.round(hh*100)/100);draw();if(f<1)timers.push(requestAnimationFrame(st))};timers.push(requestAnimationFrame(st))};
+ draw()}
 // ---------- nawigacja ----------
-const VIEWS={pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
- document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0)}
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
 addEventListener('hashchange',route);route();
 </script>
 </body></html>

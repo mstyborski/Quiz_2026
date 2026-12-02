@@ -61,7 +61,7 @@ wzory w KaTeX). Przy migracji pliki arkuszy wczytuje się do tabeli `tasks(id, a
 a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katalog + arkusz na żądanie) zostaje.
 
 **Pomoce dydaktyczne Q Matury.** `matura/pomoce.html` to samodzielna strona statyczna (bez backendu i bibliotek):
-trójkąt Pascala, dwumian Newtona, układ kartezjański, funkcja liniowa, funkcja kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów. Q Matura ładuje ją
+przedziały, schemat Hornera, twierdzenie Bézouta, trójkąt Pascala, dwumian Newtona, schematy kombinatoryczne, schemat Bernoulliego, średnie, układ kartezjański, funkcja liniowa i kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów, funkcje trygonometryczne, twierdzenia sinusów i cosinusów, pochodna. Korzystanie z nich trafia do karty „Pomoce” (narzędzie, czas, skąd otwarte) i do statystyk właściciela. Q Matura ładuje ją
 dopiero po kliknięciu, w ramce z tego samego źródła (`#<narzędzie>`, `?emb=1`), i przekazuje jej kolory skórki.
 Przypisanie do zadań to stała `POM` w `matura/index.html` (kody wymagań i wzorzec w treści). Nowe narzędzie to nowa
 funkcja w `pomoce.html` i wpis w `POM`. Na własnym hostingu ramki muszą być dozwolone dla tego samego źródła.
