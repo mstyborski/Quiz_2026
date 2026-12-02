@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Quiz żeglarski – Podsumowanie Sezonu 2026</title>
 <style>
@@ -56,7 +56,7 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid #4A6A8A;b
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
 <script>
 var TIME=20;
 var SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec";
@@ -74,7 +74,7 @@ var Q=[
 var LET=["A","B","C","D"];
 var app=document.getElementById("app"),i=0,pts=0,good=0,sel=-1,left=TIME,tm=null,t0=0,name="";
 try{name=localStorage.getItem("qn")||""}catch(e){}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function pageUrl(){return location.href.split("#")[0]}
 function show(h){app.innerHTML='<div class="wrap">'+h+'</div>'}
 function intro(){show('<p class="eyebrow">Quiz żeglarski · Podsumowanie Sezonu 2026</p><h1 class="big">Zagraj na telefonie</h1><p class="sub">'+Q.length+' pytań w blokach po dwa, '+TIME+' sekund na każde. Im szybciej odpowiesz poprawnie, tym więcej punktów. Bez logowania. Wynik trafi na ekran główny.</p><input class="name" id="nm" maxlength="20" placeholder="Twój pseudonim" value="'+esc(name)+'"><button class="btn" id="go">Start</button>');document.getElementById("go").onclick=start}

@@ -49,24 +49,24 @@ function ensure_() {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
       s = ss.insertSheet(SET);
-      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
-      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.getRange(1, 1, 1, 2).setValues(qsecRows_([['Ustawienie', 'Wartość']]));
+      s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
     if (!sh_(CARDS)) {
-      s = ss.insertSheet(CARDS); s.getRange(1, 1, 1, CHEAD.length).setValues([CHEAD]); s.setFrozenRows(1);
-      var rows = starter_(); s.getRange(2, 1, rows.length, CHEAD.length).setValues(rows);
+      s = ss.insertSheet(CARDS); s.getRange(1, 1, 1, CHEAD.length).setValues(qsecRows_([CHEAD])); s.setFrozenRows(1);
+      var rows = starter_(); s.getRange(2, 1, rows.length, CHEAD.length).setValues(qsecRows_(rows));
     }
-    if (!sh_(USERS)) { s = ss.insertSheet(USERS); s.getRange(1, 1, 1, UHEAD.length).setValues([UHEAD]); s.setFrozenRows(1); }
-    if (!sh_(GROUPS)) { s = ss.insertSheet(GROUPS); s.getRange(1, 1, 2, GHEAD.length).setValues([GHEAD, ['Moja grupa', newCode_(), '', 'TAK']]); s.setFrozenRows(1); }
-    if (!sh_(PROG)) { s = ss.insertSheet(PROG); s.getRange(1, 1, 1, PHEAD.length).setValues([PHEAD]); s.setFrozenRows(1); }
+    if (!sh_(USERS)) { s = ss.insertSheet(USERS); s.getRange(1, 1, 1, UHEAD.length).setValues(qsecRows_([UHEAD])); s.setFrozenRows(1); }
+    if (!sh_(GROUPS)) { s = ss.insertSheet(GROUPS); s.getRange(1, 1, 2, GHEAD.length).setValues(qsecRows_([GHEAD, ['Moja grupa', newCode_(), '', 'TAK']])); s.setFrozenRows(1); }
+    if (!sh_(PROG)) { s = ss.insertSheet(PROG); s.getRange(1, 1, 1, PHEAD.length).setValues(qsecRows_([PHEAD])); s.setFrozenRows(1); }
   });
 }
 
 // Arkusze sprzed wprowadzenia grup dostają kolumny Grupa i Aktywny
 function ensureUserCols_() {
   var s = sh_(USERS); if (String(s.getRange(1, 7).getValue()) === UHEAD[6]) return;
-  s.getRange(1, 7, 1, 2).setValues([[UHEAD[6], UHEAD[7]]]);
+  s.getRange(1, 7, 1, 2).setValues(qsecRows_([[UHEAD[6], UHEAD[7]]]));
 }
 // Kod zaproszenia: 6 znaków bez mylących liter i cyfr (0/O, 1/I/L)
 function newCode_() { var a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', o = ''; for (var i = 0; i < 6; i++) o += a.charAt(Math.floor(Math.random() * a.length)); return o; }
@@ -127,7 +127,7 @@ function cards_() {
   if (miss) withLock_(function () {
     var col = s.getRange(2, 6, last - 1, 1).getValues();
     out.forEach(function (c) { if (!c.id) { c.id = String(col[c.row - 2][0]).trim() || newId_(); col[c.row - 2][0] = c.id; } });
-    s.getRange(2, 6, last - 1, 1).setValues(col);
+    s.getRange(2, 6, last - 1, 1).setValues(qsecRows_(col));
   });
   return out;
 }
@@ -181,7 +181,7 @@ function auth_(d, c, create) {
   return withLock_(function () {
     var again = users_().filter(function (x) { return x.key === key; })[0];
     if (again) return again.ph === ph ? access_(again, { key: key, name: again.name, row: again.row }) : { error: 'Ten pseudonim jest zajęty albo PIN jest błędny.' };
-    sh_(USERS).appendRow([key, name, ph, new Date(), new Date(), clean_(d.uid, 80), g.name, 'TAK']);
+    sh_(USERS).appendRow(qsecRow_([key, name, ph, new Date(), new Date(), clean_(d.uid, 80), g.name, 'TAK']));
     return { key: key, name: name, row: sh_(USERS).getLastRow(), created: 1, al: g.decks.length ? g.decks : null };
   });
 }
@@ -255,15 +255,15 @@ function sync_(d, c) {
       var nx = leitner_(p ? p.box : 0, r, c.ivals, today, !!it.free, p ? p.next : '');
       if (p) {
         p.box = nx.box; p.next = nx.next; p.n++; if (r === 'bad') p.bad++; p.sid = sid;
-        s.getRange(p.row, 4, 1, 6).setValues([[p.box, p.next, p.n, p.bad, now, sid]]);
+        s.getRange(p.row, 4, 1, 6).setValues(qsecRows_([[p.box, p.next, p.n, p.bad, now, sid]]));
       } else {
         p = { id: id, box: nx.box, next: nx.next, n: 1, bad: r === 'bad' ? 1 : 0, sid: sid };
         pm[id] = p; add.push([u.key, id, deckOf[id], p.box, p.next, 1, p.bad, now, sid]);
       }
       saved++;
     });
-    if (add.length) s.getRange(s.getLastRow() + 1, 1, add.length, PHEAD.length).setValues(add);
-    if (saved) sh_(USERS).getRange(u.row, 5).setValue(now);
+    if (add.length) s.getRange(s.getLastRow() + 1, 1, add.length, PHEAD.length).setValues(qsecRows_(add));
+    if (saved) sh_(USERS).getRange(u.row, 5).setValue(qsecCell_(now));
     return { ok: 1, saved: saved };
   });
 }
@@ -340,9 +340,9 @@ function uSet_(d) {
   if (d.hasOwnProperty('group')) {
     var g = clean_(d.group, 40);
     if (g && !groups_().some(function (x) { return nkey_(x.name) === nkey_(g); })) return { ok: 0, error: 'Nie ma takiej grupy.' };
-    s.getRange(u.row, 7).setValue(g);
+    s.getRange(u.row, 7).setValue(qsecCell_(g));
   }
-  if (d.hasOwnProperty('on')) s.getRange(u.row, 8).setValue(d.on ? 'TAK' : 'NIE');
+  if (d.hasOwnProperty('on')) s.getRange(u.row, 8).setValue(qsecCell_(d.on ? 'TAK' : 'NIE'));
   return { ok: 1, msg: 'Zapisano: ' + u.name + '.' };
 }
 function gDecks_(v) { return (v || []).map(function (x) { return clean_(x, 60); }).filter(String).join('; '); }
@@ -350,16 +350,16 @@ function gAdd_(d) {
   var name = clean_(d.name, 40);
   if (!name) return { ok: 0, error: 'Podaj nazwę grupy.' };
   if (groups_().some(function (x) { return nkey_(x.name) === nkey_(name); })) return { ok: 0, error: 'Grupa o tej nazwie już istnieje.' };
-  sh_(GROUPS).appendRow([name, newCode_(), gDecks_(d.decks), 'TAK']);
+  sh_(GROUPS).appendRow(qsecRow_([name, newCode_(), gDecks_(d.decks), 'TAK']));
   return { ok: 1, msg: 'Dodano grupę ' + name + '.' };
 }
 function gSet_(d) {
   var g = groups_().filter(function (x) { return nkey_(x.name) === nkey_(d.name); })[0];
   if (!g) return { ok: 0, error: 'Nie ma takiej grupy.' };
   var s = sh_(GROUPS);
-  if (d.newCode) s.getRange(g.row, 2).setValue(newCode_());
-  if (d.hasOwnProperty('decks')) s.getRange(g.row, 3).setValue(gDecks_(d.decks));
-  if (d.hasOwnProperty('on')) s.getRange(g.row, 4).setValue(d.on ? 'TAK' : 'NIE');
+  if (d.newCode) s.getRange(g.row, 2).setValue(qsecCell_(newCode_()));
+  if (d.hasOwnProperty('decks')) s.getRange(g.row, 3).setValue(qsecCell_(gDecks_(d.decks)));
+  if (d.hasOwnProperty('on')) s.getRange(g.row, 4).setValue(qsecCell_(d.on ? 'TAK' : 'NIE'));
   return { ok: 1, msg: d.newCode ? 'Nowy kod grupy ' + g.name + ' (stary przestał działać).' : 'Zapisano grupę ' + g.name + '.' };
 }
 
@@ -402,7 +402,7 @@ function importQuiz_(c, d) {
     have[nkey_(dk) + '|' + nkey_(f)] = 1;
     add.push([dk, f, b, '', 'TAK', newId_()]);
   });
-  if (add.length) { var s = sh_(CARDS); s.getRange(s.getLastRow() + 1, 1, add.length, CHEAD.length).setValues(add); }
+  if (add.length) { var s = sh_(CARDS); s.getRange(s.getLastRow() + 1, 1, add.length, CHEAD.length).setValues(qsecRows_(add)); }
   return { ok: 1, added: add.length, skipped: skip };
 }
 
@@ -413,6 +413,10 @@ function doGet(e) {
   return json_({ ok: 0, error: 'unknown action' });
 }
 function doPost(e) {
+  var qg = qsecGate_(e); if (qg) return json_(qg);
+  return doPostApp_(e);
+}
+function doPostApp_(e) {
   try {
     var d = JSON.parse(e.postData.contents), c = cfg_();
     if (d.type === 'login') return json_(login_(d, c));
@@ -440,7 +444,7 @@ function setup() {
   if (r.getSelectedButton() !== ui.Button.OK || !clean_(r.getResponseText(), 20)) return;
   var s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
   rows.forEach(function (x, i) { if (String(x[0]).trim() === 'PIN prowadzącego') at = i + 2; });
-  if (at < 0) s.appendRow(['PIN prowadzącego', clean_(r.getResponseText(), 20)]); else s.getRange(at, 2).setValue(clean_(r.getResponseText(), 20));
+  if (at < 0) s.appendRow(qsecRow_(['PIN prowadzącego', clean_(r.getResponseText(), 20)])); else s.getRange(at, 2).setValue(qsecCell_(clean_(r.getResponseText(), 20)));
   cards_();
   ui.alert('Gotowe. Arkusz ma karty Sterowanie, Karty, Uczestnicy i Postępy, PIN jest zapisany.');
 }
@@ -451,7 +455,7 @@ function writeStats() {
     stats_(dk.name).people.forEach(function (p) { out.push([dk.name, p.name, p.uid, p.total, p.seen, p.known, p.due, p.fresh, p.acc === null ? '' : p.acc, p.last]); });
   });
   s.getRange(1, 1, Math.max(s.getLastRow(), 1), 10).clearContent();
-  s.getRange(1, 1, out.length, 10).setValues(out); s.setFrozenRows(1);
+  s.getRange(1, 1, out.length, 10).setValues(qsecRows_(out)); s.setFrozenRows(1);
 }
 
 // Talia startowa: pokazuje zapis wzorów ($…$ w treści, $$…$$ jako wzór wyświetlany)
@@ -490,3 +494,34 @@ function backupOn() {
 }
 function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
 function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
+
+// ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
+// Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach
+// na własny serwer staje się zwykłym middleware: limit żądań, neutralizacja formuł przy zapisie i sprawdzanie PIN-u.
+// 1) qsecGate_  – odrzuca zbyt duże żądania i ogranicza liczbę zapisów na minutę dla całego modułu (ochrona przed botami
+//                 zalewającymi arkusz; Google ma limit 10 mln komórek na plik). Zwykłe zajęcia mieszczą się z dużym zapasem.
+// 2) qsecCell_  – tekst zaczynający się od = + - @ zapisuje jako tekst, nie formułę (wstrzykiwanie formuł do arkusza).
+// 3) qsecPin_   – PIN z blokadą po 10 błędach w ciągu 10 minut; pusty PIN w Sterowaniu oznacza zamknięty panel.
+var QSEC = { maxBody: 250000, writesPerMin: 900 };
+function qsecGate_(e) {
+  var n = e && e.postData && e.postData.contents ? e.postData.contents.length : 0;
+  if (n > QSEC.maxBody) return { ok: 0, error: 'Żądanie jest zbyt duże.' };
+  try {
+    var cache = CacheService.getScriptCache(), k = 'qsec_w_' + Math.floor(Date.now() / 60000), v = Number(cache.get(k) || 0) + 1;
+    cache.put(k, String(v), 120);
+    if (v > QSEC.writesPerMin) return { ok: 0, busy: 1, error: 'Serwer jest chwilowo przeciążony. Spróbuj ponownie za minutę.' };
+  } catch (x) {}
+  return null;
+}
+function qsecCell_(v) { return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) && !/^[+\-]?\d[\d\s.,]*$/.test(v)) ? "'" + v : v; }
+function qsecRow_(a) { return Array.isArray(a) ? a.map(qsecCell_) : a; }
+function qsecRows_(a) { return Array.isArray(a) ? a.map(qsecRow_) : a; }
+function qsecPin_(given, real) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('qsec_pinfail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  real = String(real === undefined || real === null ? '' : real).trim();
+  if (!real) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(given === undefined || given === null ? '' : given).trim() !== real) { cache.put('qsec_pinfail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+// ===== koniec QSEC =====

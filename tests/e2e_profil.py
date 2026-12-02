@@ -18,7 +18,7 @@ with sync_playwright() as p:
     ok(pg.locator('.sk').count() == 7, 'siedem skórek do wyboru')
     pg.click('.sk[data-k=maki]'); pg.click('#font button[data-v=a]'); pg.click('#size button[data-v="1.3"]'); pg.check('#calm'); pg.uncheck('#hap')
     pr = json.loads(pg.evaluate("localStorage.getItem('quoz_profil')"))
-    ok(pr == {'skin': 'maki', 'font': 'a', 'size': 1.3, 'calm': True}, 'profil zapisany w przeglądarce')
+    ok({k: pr.get(k) for k in ('skin', 'font', 'size', 'calm')} == {'skin': 'maki', 'font': 'a', 'size': 1.3, 'calm': True}, 'profil zapisany w przeglądarce')
     ok(pg.evaluate("localStorage.getItem('quoz_haptyka')") == '0', 'haptyka wyłączona we wspólnym ustawieniu')
     ok(pg.locator('.sk.on[data-k=maki]').count() == 1, 'wybrana skórka zaznaczona')
     pg.click('text=Gotowe, wracam'); pg.wait_for_selector('.skl')

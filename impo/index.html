@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -149,10 +149,10 @@ body.busy{cursor:progress}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
 <script>
 /* Adres wdrożenia Apps Script z pliku impo/apps_script.gs (osobny projekt, nie quizowy). */
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxJpp8w3nckHj2cUSNf1yxFiKJ0Dsj_fRCW1187IqhQ3i7Ru1gTej-C1d-78QQwNddVTQ/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxJpp8w3nckHj2cUSNf1yxFiKJ0Dsj_fRCW1187IqhQ3i7Ru1gTej-C1d-78QQwNddVTQ/exec";if(window.QUOZ_API&&QUOZ_API.impo)SCRIPT_URL=QUOZ_API.impo;
 var BRAND="Q Impo",QT=BRAND;
 var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#BFD4E8",hostbar:"#E4E0D6",ok:"#1E7B46",bad:"#B3261E",pick:"#111111"},
 "Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",hostbar:"#111315",ok:"#7BE08F",bad:"#FF9A8A"},
@@ -166,7 +166,7 @@ var IMARK='<svg class="amark" role="img" aria-label="Logo Q Impo" xmlns="http://
 var app=document.getElementById("app");
 
 /* ---------- Narzędzia ---------- */
-function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $(id){return document.getElementById(id)}
 function show(h){app.innerHTML='<div class="wrap">'+h+'</div>'}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem("impo_"+k)||"";localStorage.setItem("impo_"+k,v)}catch(e){return ""}}

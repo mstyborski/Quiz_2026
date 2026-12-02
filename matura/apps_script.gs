@@ -47,15 +47,15 @@ function ensure_() {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
       s = ss.insertSheet(SET);
-      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
-      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.getRange(1, 1, 1, 2).setValues(qsecRows_([['Ustawienie', 'Wartość']]));
+      s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
     [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD]].forEach(function (x) {
-      if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues([x[1]]); s.setFrozenRows(1); }
+      if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
     // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
-    if (!sh_(USERS).getRange(1, UHEAD.length).getValue()) sh_(USERS).getRange(1, UHEAD.length).setValue(UHEAD[UHEAD.length - 1]);
+    if (!sh_(USERS).getRange(1, UHEAD.length).getValue()) sh_(USERS).getRange(1, UHEAD.length).setValue(qsecCell_(UHEAD[UHEAD.length - 1]));
   });
 }
 function cfg_() {
@@ -74,7 +74,7 @@ function cfg_() {
 function setCfg_(label, value) {
   var s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
   rows.forEach(function (x, i) { if (String(x[0]).trim() === label) at = i + 2; });
-  if (at < 0) s.appendRow([label, value]); else s.getRange(at, 2).setValue(value);
+  if (at < 0) s.appendRow(qsecRow_([label, value])); else s.getRange(at, 2).setValue(qsecCell_(value));
 }
 
 // ---------- uczniowie ----------
@@ -153,23 +153,23 @@ function sync_(d, c) {
       } else if (it.k === 'feel' && id && FEELS[it.f]) {
         var row = [u.code, id, day, FEELS[it.f], (it.r || []).map(function (x) { return clean_(x, 20); }).join('; '), clean_(it.note, 300), Number(it.p) || 0, Math.max(1, Number(it.pkt) || 1), clean_(it.diag, 300), 'NIE', uid];
         var old = frows.filter(function (r) { return tid_(r[1]) === id; })[0];
-        if (old) fs.getRange(old.row, 1, 1, FHEAD.length).setValues([row]); else F.push(row);
+        if (old) fs.getRange(old.row, 1, 1, FHEAD.length).setValues(qsecRows_([row])); else F.push(row);
       } else if ((it.k === 'skip' && id) || it.k === 'early') {
         E.push([u.code, it.k === 'skip' ? 'pominięcie' : 'przerwana sesja', id, day, clean_(it.typ, 20), uid]);
       } else if (it.k === 'pool') {
         cache.put('uid_' + uid, '1', 21600);
         var ids = (it.ids || []).map(tid_).filter(String).slice(0, 20);
-        if (ids.length) sh_(USERS).getRange(u.row, 9, 1, 3).setValues([[day_(it.lesson) || u.lesson || '', ids.join('; '), day]]);
+        if (ids.length) sh_(USERS).getRange(u.row, 9, 1, 3).setValues(qsecRows_([[day_(it.lesson) || u.lesson || '', ids.join('; '), day]]));
       } else if (it.k === 'settings') {
         cache.put('uid_' + uid, '1', 21600);
-        sh_(USERS).getRange(u.row, 12).setValue(JSON.stringify(it.v || {}).slice(0, 2000));
+        sh_(USERS).getRange(u.row, 12).setValue(qsecCell_(JSON.stringify(it.v || {}).slice(0, 2000)));
       } else return;
       seen[uid] = 1; saved++;
     });
     [[ATT, A, AHEAD], [FEEL, F, FHEAD], [EV, E, EHEAD]].forEach(function (x) {
-      if (x[1].length) { var s = sh_(x[0]); s.getRange(s.getLastRow() + 1, 1, x[1].length, x[2].length).setValues(x[1]); }
+      if (x[1].length) { var s = sh_(x[0]); s.getRange(s.getLastRow() + 1, 1, x[1].length, x[2].length).setValues(qsecRows_(x[1])); }
     });
-    if (saved) sh_(USERS).getRange(u.row, 8).setValue(now);
+    if (saved) sh_(USERS).getRange(u.row, 8).setValue(qsecCell_(now));
     return { ok: 1, saved: saved };
   });
 }
@@ -202,7 +202,7 @@ function who_(d, c) {
     if (pin === c.pin) return { role: 'owner', login: '', name: 'właściciel' };
   } else {
     var t = teachers_().filter(function (x) { return x.login === login; })[0];
-    if (t && t.on && t.pin && pin === t.pin) { sh_(TCH).getRange(t.row, 7).setValue(new Date()); return { role: 'teacher', login: t.login, name: t.name }; }
+    if (t && t.on && t.pin && pin === t.pin) { sh_(TCH).getRange(t.row, 7).setValue(qsecCell_(new Date())); return { role: 'teacher', login: t.login, name: t.name }; }
     if (t && !t.on && pin === t.pin) return { error: 'Twoje konto jest wyłączone. Skontaktuj się z właścicielem Q Matura.' };
   }
   cache.put('pin_fail', String(fails + 1), 600); return { error: 'pin' };
@@ -259,27 +259,27 @@ function admin_(d, c) {
       var name = clean_(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
       var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
       var code; do { code = newCode_(); } while (keys[ckey_(code)]);
-      sh_(USERS).appendRow([code, name, d.level === 'PR' ? 'PR' : 'PP', d.mode === 'konsultacje' ? 'konsultacje' : 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', me.role === 'owner' ? clean_(d.teacher, 40).toLowerCase() : me.login]);
+      sh_(USERS).appendRow(qsecRow_([code, name, d.level === 'PR' ? 'PR' : 'PP', d.mode === 'konsultacje' ? 'konsultacje' : 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', me.role === 'owner' ? clean_(d.teacher, 40).toLowerCase() : me.login]));
       return { ok: 1, code: code, students: roster_(c, me) };
     }
     if (op === 'set') {
       var u2 = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!u2 || !mine_(me, u2)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
       var s = sh_(USERS);
-      if (d.name !== undefined) s.getRange(u2.row, 2).setValue(clean_(d.name, 60));
-      if (d.level !== undefined) s.getRange(u2.row, 3).setValue(d.level === 'PR' ? 'PR' : 'PP');
-      if (d.mode !== undefined) s.getRange(u2.row, 4).setValue(d.mode === 'konsultacje' ? 'konsultacje' : 'kurs');
-      if (d.on !== undefined) s.getRange(u2.row, 5).setValue(d.on ? 'TAK' : 'NIE');
-      if (d.lesson !== undefined) s.getRange(u2.row, 9).setValue(day_(d.lesson));
-      if (d.pool !== undefined) s.getRange(u2.row, 10, 1, 2).setValues([[(d.pool || []).map(tid_).filter(String).slice(0, 20).join('; '), today_()]]);
-      if (d.note !== undefined) s.getRange(u2.row, 13).setValue(String(d.note).slice(0, 1000));
-      if (d.teacher !== undefined && owner) s.getRange(u2.row, 14).setValue(clean_(d.teacher, 40).toLowerCase());
+      if (d.name !== undefined) s.getRange(u2.row, 2).setValue(qsecCell_(clean_(d.name, 60)));
+      if (d.level !== undefined) s.getRange(u2.row, 3).setValue(qsecCell_(d.level === 'PR' ? 'PR' : 'PP'));
+      if (d.mode !== undefined) s.getRange(u2.row, 4).setValue(qsecCell_(d.mode === 'konsultacje' ? 'konsultacje' : 'kurs'));
+      if (d.on !== undefined) s.getRange(u2.row, 5).setValue(qsecCell_(d.on ? 'TAK' : 'NIE'));
+      if (d.lesson !== undefined) s.getRange(u2.row, 9).setValue(qsecCell_(day_(d.lesson)));
+      if (d.pool !== undefined) s.getRange(u2.row, 10, 1, 2).setValues(qsecRows_([[(d.pool || []).map(tid_).filter(String).slice(0, 20).join('; '), today_()]]));
+      if (d.note !== undefined) s.getRange(u2.row, 13).setValue(qsecCell_(String(d.note).slice(0, 1000)));
+      if (d.teacher !== undefined && owner) s.getRange(u2.row, 14).setValue(qsecCell_(clean_(d.teacher, 40).toLowerCase()));
       return { ok: 1, students: roster_(c, me) };
     }
     if (op === 'defaults') {
       if (!owner) {
         var t = teachers_().filter(function (x) { return x.login === me.login; })[0];
-        if (d.lesson !== undefined) sh_(TCH).getRange(t.row, 8).setValue(day_(d.lesson));
-        if (d.poolN !== undefined) sh_(TCH).getRange(t.row, 9).setValue(Math.max(3, Math.min(20, Number(d.poolN) || 8)));
+        if (d.lesson !== undefined) sh_(TCH).getRange(t.row, 8).setValue(qsecCell_(day_(d.lesson)));
+        if (d.poolN !== undefined) sh_(TCH).getRange(t.row, 9).setValue(qsecCell_(Math.max(3, Math.min(20, Number(d.poolN) || 8))));
         var ct = tcfg_(me.login, c); return { ok: 1, lesson: ct.lesson, poolN: ct.poolN, students: roster_(c, me) };
       }
       if (d.lesson !== undefined) setCfg_('Data najbliższej lekcji (domyślna)', day_(d.lesson));
@@ -291,20 +291,20 @@ function admin_(d, c) {
       var have = {}; teachers_().forEach(function (x) { have[x.login] = 1; });
       var base = slug_(nm), lg = base, i = 2; while (have[lg]) lg = base + (i++);
       var pin = newPin_();
-      sh_(TCH).appendRow([lg, nm, "'" + pin, 'TAK', clean_(d.email, 120), new Date(), '', '', '', '']);
+      sh_(TCH).appendRow(qsecRow_([lg, nm, "'" + pin, 'TAK', clean_(d.email, 120), new Date(), '', '', '', '']));
       return { ok: 1, login: lg, pin: pin, teachers: tlist_() };
     }
     if (op === 'setTeacher' && owner) {
       var tt = teachers_().filter(function (x) { return x.login === String(d.tlogin || '').toLowerCase(); })[0]; if (!tt) return { ok: 0, error: 'Nie ma takiego nauczyciela.' };
       var res = { ok: 1 };
-      if (d.on !== undefined) sh_(TCH).getRange(tt.row, 4).setValue(d.on ? 'TAK' : 'NIE');
-      if (d.newPin) { res.pin = newPin_(); sh_(TCH).getRange(tt.row, 3).setValue("'" + res.pin); }
+      if (d.on !== undefined) sh_(TCH).getRange(tt.row, 4).setValue(qsecCell_(d.on ? 'TAK' : 'NIE'));
+      if (d.newPin) { res.pin = newPin_(); sh_(TCH).getRange(tt.row, 3).setValue(qsecCell_("'" + res.pin)); }
       res.teachers = tlist_(); return res;
     }
     if (op === 'discussed') {
       var ud = users_().filter(function (x) { return x.key === ckey_(d.code); })[0]; if (!ud || !mine_(me, ud)) return { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
       var key = ckey_(d.code), ids = (d.ids || []).map(tid_), fs = sh_(FEEL), k = 0;
-      rows_(FEEL, FHEAD, key).forEach(function (r) { if (ids.indexOf(tid_(r[1])) >= 0) { fs.getRange(r.row, 10).setValue('TAK'); k++; } });
+      rows_(FEEL, FHEAD, key).forEach(function (r) { if (ids.indexOf(tid_(r[1])) >= 0) { fs.getRange(r.row, 10).setValue(qsecCell_('TAK')); k++; } });
       return { ok: 1, marked: k };
     }
     return { ok: 0, error: 'Nieznana operacja' };
@@ -317,6 +317,10 @@ function doGet(e) {
   return json_({ ok: 0, error: 'unknown action' });
 }
 function doPost(e) {
+  var qg = qsecGate_(e); if (qg) return json_(qg);
+  return doPostApp_(e);
+}
+function doPostApp_(e) {
   try {
     var d = JSON.parse(e.postData.contents), c = cfg_();
     if (d.type === 'login') return json_(login_(d, c));
@@ -352,7 +356,7 @@ function addStudentUi() {
   var res = withLock_(function () {
     var keys = {}; users_().forEach(function (x) { keys[x.key] = 1; });
     var code; do { code = newCode_(); } while (keys[ckey_(code)]);
-    sh_(USERS).appendRow([code, clean_(r.getResponseText(), 60), 'PP', 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', '']);
+    sh_(USERS).appendRow(qsecRow_([code, clean_(r.getResponseText(), 60), 'PP', 'kurs', 'TAK', '', new Date(), '', '', '', '', '', '', '']));
     return code;
   });
   ui.alert('Kod ucznia: ' + res + '\nUczeń wpisuje go raz na stronie Q Matura (albo otwiera link matura/?k=' + ckey_(res) + ').');
@@ -389,3 +393,34 @@ function backupOn() {
 }
 function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
 function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
+
+// ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
+// Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach
+// na własny serwer staje się zwykłym middleware: limit żądań, neutralizacja formuł przy zapisie i sprawdzanie PIN-u.
+// 1) qsecGate_  – odrzuca zbyt duże żądania i ogranicza liczbę zapisów na minutę dla całego modułu (ochrona przed botami
+//                 zalewającymi arkusz; Google ma limit 10 mln komórek na plik). Zwykłe zajęcia mieszczą się z dużym zapasem.
+// 2) qsecCell_  – tekst zaczynający się od = + - @ zapisuje jako tekst, nie formułę (wstrzykiwanie formuł do arkusza).
+// 3) qsecPin_   – PIN z blokadą po 10 błędach w ciągu 10 minut; pusty PIN w Sterowaniu oznacza zamknięty panel.
+var QSEC = { maxBody: 250000, writesPerMin: 900 };
+function qsecGate_(e) {
+  var n = e && e.postData && e.postData.contents ? e.postData.contents.length : 0;
+  if (n > QSEC.maxBody) return { ok: 0, error: 'Żądanie jest zbyt duże.' };
+  try {
+    var cache = CacheService.getScriptCache(), k = 'qsec_w_' + Math.floor(Date.now() / 60000), v = Number(cache.get(k) || 0) + 1;
+    cache.put(k, String(v), 120);
+    if (v > QSEC.writesPerMin) return { ok: 0, busy: 1, error: 'Serwer jest chwilowo przeciążony. Spróbuj ponownie za minutę.' };
+  } catch (x) {}
+  return null;
+}
+function qsecCell_(v) { return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) && !/^[+\-]?\d[\d\s.,]*$/.test(v)) ? "'" + v : v; }
+function qsecRow_(a) { return Array.isArray(a) ? a.map(qsecCell_) : a; }
+function qsecRows_(a) { return Array.isArray(a) ? a.map(qsecRow_) : a; }
+function qsecPin_(given, real) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('qsec_pinfail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  real = String(real === undefined || real === null ? '' : real).trim();
+  if (!real) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(given === undefined || given === null ? '' : given).trim() !== real) { cache.put('qsec_pinfail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+// ===== koniec QSEC =====

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -217,9 +217,9 @@ body.busy{cursor:progress}body.busy .wrap{opacity:.85}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
 <script>
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbz4e9oBETSZ1E2W5HgDCMPa7KP2Uzk7VcQupOLNoCw4yFNaVEXits1yqmRA9E-XT5jb/exec";if(window.QUOZ_API&&QUOZ_API.v2)SCRIPT_URL=QUOZ_API.v2;
 var QT="Quiz",QS="";
 function plPyt(n){var d=n%10,s=n%100;return n===1?"pytanie":(d>=2&&d<=4&&(s<12||s>14))?"pytania":"pytań"}
 function QSUB(){return QS?" · "+QS:""}
@@ -241,13 +241,13 @@ var app=document.getElementById("app"),hash=location.hash.replace("#","");
 /* Adres z ?glosowanie otwiera Głosowanie i opinie niezależnie od ustawienia „Tryb gry” (stan głosowań jest osobny od quizu). */
 var FORCEP=/[?&]glosowanie(=|&|$)/.test(location.search);
 function pollUrl(){return location.href.split("#")[0].split("?")[0]+"?glosowanie"}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function show(h){app.innerHTML='<div class="wrap">'+(LOGO?'<img class="logo" src="'+esc(LOGO)+'" alt="">':'')+h+'</div>';fit();Array.prototype.forEach.call(app.querySelectorAll('img'),function(i){if(!i.complete)i.onload=fit});if(/\$|\\\(|\\\[/.test(h))tex(app)}
 /* Ekran z pytaniem ma się zmieścić bez przewijania: w razie potrzeby całość jest proporcjonalnie zmniejszana (do 55%). */
 function fit(){var w=app.querySelector('.wrap');if(!w||document.body.classList.contains('admin'))return;w.style.zoom='';if(!w.querySelector('.tiles,.btns,.qimg'))return;var z=1;while(z>0.55&&w.getBoundingClientRect().height>window.innerHeight+2){z=Math.round((z-0.05)*100)/100;w.style.zoom=z}}
 window.addEventListener('resize',function(){fit()});
 /* LaTeX: $...$, $$...$$, \(...\), \[...\] przez KaTeX (ładowany tylko gdy potrzebny) */
-var KX="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/",kxP=null;
+var KX="../vendor/katex/",kxP=null;
 function kxLoad(){if(kxP)return kxP;kxP=new Promise(function(ok,no){var l=document.createElement("link");l.rel="stylesheet";l.href=KX+"katex.min.css";document.head.appendChild(l);
  var s=document.createElement("script");s.src=KX+"katex.min.js";s.onload=function(){var t=document.createElement("script");t.src=KX+"contrib/auto-render.min.js";t.onload=ok;t.onerror=no;document.head.appendChild(t)};s.onerror=no;document.head.appendChild(s)});return kxP}
 function tex(el){kxLoad().then(function(){if(window.renderMathInElement)renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"\\[",right:"\\]",display:true},{left:"$",right:"$",display:false},{left:"\\(",right:"\\)",display:false}],throwOnError:false,ignoredTags:["script","noscript","style","textarea","input"]});fit()}).catch(function(){})}
@@ -564,7 +564,7 @@ function adminPage(){
   if(o.opts&&!own[o.label]){var op2=o.opts.slice();if(v!==""&&op2.indexOf(v)<0)op2.unshift(v);if(v===""&&op2.indexOf("")<0)op2.unshift("");return '<select class="ain" id="'+id+'">'+op2.map(function(x){return'<option value="'+esc(x)+'"'+(x===v?" selected":"")+'>'+(x===""?"(puste)":esc(x))+'</option>'}).join("")+'<option value="__own__">Własna wartość…</option></select>'}
   var dl="";
   var pinF=o.label==="PIN prowadzącego";
-  return '<input class="ain" id="'+id+'" value="'+esc(v)+'"'+(pinF?' inputmode="numeric" maxlength="8"':"")+(/\(s\)|Liczba|Limit/.test(o.label)&&!o.opts?' inputmode="numeric"':"")+'>'+dl}
+  return '<input class="ain" id="'+id+'" value="'+esc(v)+'"'+(pinF?' inputmode="numeric" maxlength="12"':"")+(/\(s\)|Liczba|Limit/.test(o.label)&&!o.opts?' inputmode="numeric"':"")+'>'+dl}
  /* podręcznik prowadzącego: plik v2/podrecznik.html wczytywany dopiero po zalogowaniu PIN-em */
  var MAN=null;
  function manualHtml(){if(MAN===null){MAN="";fetch("podrecznik.html",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){MAN=t;if(tab==="m")draw()}).catch(function(){MAN="!";if(tab==="m")draw()})}
@@ -575,7 +575,7 @@ function adminPage(){
  /* motyw świąteczny całego QUOZ: osobny przełącznik, zapisywany od razu (nie w karcie Sterowanie) */
  function seasonHtml(){var on=!!D.swieta,pv=window.QSwieta&&QSwieta.forced()!==null;
   return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}
- function settingsHtml(){var h=seasonHtml()+'<div class="agrid">',open=false,n=0;
+ function settingsHtml(){var h=(D.weakPin?'<div class="msg" style="margin-bottom:16px;border-left:6px solid var(--bad)"><b>PIN prowadzącego jest krótki.</b> Ustaw w polu „PIN prowadzącego” co najmniej 8 cyfr: panel i ekran TV są dostępne z internetu, a krótki PIN łatwiej odgadnąć. Taki sam długi PIN warto ustawić w pozostałych modułach (karta Sterowanie w ich arkuszach).</div>':'')+seasonHtml()+'<div class="agrid">',open=false,n=0;
   D.settings.forEach(function(o,k){if(o.section){if(open)h+='</div>';h+='<div class="acard"><h3 class="asec">'+esc(o.section)+'</h3>';open=true;return}
    if(!open){h+='<div class="acard">';open=true}
    var id="f"+k,ch=dirty.hasOwnProperty(o.label);h+='<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'});
@@ -756,7 +756,7 @@ function historyPage(){
    if(t.kind==="opin")t.opinions.forEach(function(o){ops.push([lab,dt,t.i+1,t.t,o.text,o.at?new Date(o.at):"",o.hidden?"TAK":""])});
    else t.o.forEach(function(o,k){data.push([lab,dt,t.i+1,t.t,KIND[t.kind],o,t.counts[k],pct(t.counts[k],t.voters),t.voters]);if(t.names)t.names[k].forEach(function(n){open.push([lab,t.i+1,t.t,o,n])})})})});
   return{data:data,ops:ops,open:open}}
- function lib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
+ function lib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="../vendor/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
  function xlsx(list,name){lib().then(function(X){var r=rowsOf(list),wb=X.utils.book_new();
    function add(a,n,w){var ws=X.utils.aoa_to_sheet(a,{cellDates:true,dateNF:"yyyy-mm-dd hh:mm"});ws["!cols"]=w.map(function(x){return{wch:x}});ws["!autofilter"]={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:a.length-1,c:a[0].length-1}})};X.utils.book_append_sheet(wb,ws,n)}
    add(r.data,"Głosowania",[28,16,5,50,16,30,8,10,11]);add(r.ops,"Opinie",[28,16,5,40,70,16,8]);if(r.open.length>1)add(r.open,"Głosy jawne",[28,5,40,30,30]);

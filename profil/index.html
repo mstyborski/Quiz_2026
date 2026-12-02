@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mój wygląd · QUOZ</title>
 <link rel="icon" href="../test/favicon.svg">
@@ -85,7 +85,7 @@ h2{font-size:19px;margin:26px 0 10px}
 (function(){
  var MAP={bg:'--bg',card:'--card',text:'--text',muted:'--muted',accent:'--accent',btn:'--btn',btntext:'--btntext',border:'--border',bar:'--bar',ok:'--ok',bad:'--bad',mid:'--mid'};
  var BASE=QProfil.SKINS.morska.p, S=QProfil.SKINS, $=function(i){return document.getElementById(i)};
- function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
  var t0=0;function said(){var e=$('saved');e.textContent='Zapisano na tym telefonie.';clearTimeout(t0);t0=setTimeout(function(){e.textContent=''},1800)}
  function draw(){
   var pr=QProfil.apply({map:MAP,base:BASE});

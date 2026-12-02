@@ -18,19 +18,19 @@ function claimCore_(scope, name, tok, uid) {
   if (!key) return { ok: 0 };
   {
     var s = sh_(NAMES);
-    if (!s) { s = SpreadsheetApp.getActive().insertSheet(NAMES); s.appendRow(['Gra', 'Klucz', 'Pseudonim', 'Kod urządzenia', 'Czas', 'Dane uczestnika (niewidoczne na ekranie)']); s.setFrozenRows(1); }
+    if (!s) { s = SpreadsheetApp.getActive().insertSheet(NAMES); s.appendRow(qsecRow_(['Gra', 'Klucz', 'Pseudonim', 'Kod urządzenia', 'Czas', 'Dane uczestnika (niewidoczne na ekranie)'])); s.setFrozenRows(1); }
     var last = s.getLastRow();
     if (last >= 2) {
       var rows = s.getRange(2, 1, last - 1, 4).getValues();
       for (var i = 0; i < rows.length; i++) {
         if (String(rows[i][0]) === scope && String(rows[i][1]) === key) {
           if (String(rows[i][3]) !== String(tok)) return { ok: 0, taken: 1 };
-          if (uid) s.getRange(i + 2, 6).setValue(String(uid).slice(0, 60));
+          if (uid) s.getRange(i + 2, 6).setValue(qsecCell_(String(uid).slice(0, 60)));
           return { ok: 1 };
         }
       }
     }
-    s.appendRow([scope, key, String(name).trim().slice(0, 20), String(tok), new Date(), uid ? String(uid).slice(0, 60) : '']);
+    s.appendRow(qsecRow_([scope, key, String(name).trim().slice(0, 20), String(tok), new Date(), uid ? String(uid).slice(0, 60) : '']));
     return { ok: 1 };
   }
 }
@@ -312,9 +312,9 @@ function liveRank_(game) { return liveScores_(game, cfg_().streak); }   // bez p
 function writeRankSheet_(title, arr, uids) {
   var s = sh_(RANKS) || SpreadsheetApp.getActive().insertSheet(RANKS);
   s.getRange(1, 1, 300, 6).clearContent();
-  s.getRange(1, 1, 2, 5).setValues([[title, '', '', '', ''], ['Miejsce', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika']]);
+  s.getRange(1, 1, 2, 5).setValues(qsecRows_([[title, '', '', '', ''], ['Miejsce', 'Pseudonim', 'Punkty', 'Poprawne', 'Dane uczestnika']]));
   var rows = arr.slice(0, 295).map(function (p, i) { return [i + 1, p.name, p.pts, p.good, uids[nkey_(p.name)] || '']; });
-  if (rows.length) s.getRange(3, 1, rows.length, 5).setValues(rows);
+  if (rows.length) s.getRange(3, 1, rows.length, 5).setValues(qsecRows_(rows));
 }
 function updateLiveRank_(c, st) {
   writeRankSheet_('Gra na żywo · ' + c.title + (c.sub ? ' · ' + c.sub : '') + ' · ' +
@@ -330,10 +330,10 @@ function archiveLive_(game, c) {
   if (!arr.length) return 0;
   var uids = uidMap_(game), st = getState_(), nq = st.game === game ? st.ids.length : '';
   var s = sh_(HIST);
-  if (!s) { s = SpreadsheetApp.getActive().insertSheet(HIST); s.appendRow(['Data gry', 'Tryb', 'Identyfikator gry', 'Quiz', 'Miejsce', 'Pseudonim', 'Dane uczestnika', 'Punkty', 'Poprawne', 'Liczba pytań']); s.setFrozenRows(1); }
+  if (!s) { s = SpreadsheetApp.getActive().insertSheet(HIST); s.appendRow(qsecRow_(['Data gry', 'Tryb', 'Identyfikator gry', 'Quiz', 'Miejsce', 'Pseudonim', 'Dane uczestnika', 'Punkty', 'Poprawne', 'Liczba pytań'])); s.setFrozenRows(1); }
   var when = new Date(Number(String(game).slice(1)) || Date.now()), quiz = c.title + (c.sub ? ' · ' + c.sub : '');
   var rows = arr.map(function (p, i) { return [when, 'Na żywo', game, quiz, i + 1, p.name, uids[nkey_(p.name)] || '', p.pts, p.good, nq]; });
-  s.getRange(s.getLastRow() + 1, 1, rows.length, 10).setValues(rows);
+  s.getRange(s.getLastRow() + 1, 1, rows.length, 10).setValues(qsecRows_(rows));
   props.setProperty('arch_' + game, '1');
   return rows.length;
 }
@@ -518,8 +518,8 @@ function writeGpSheet_(c) {
     return row;
   });
   s.getRange(1, 1, 200, 24).clearContent();   // kolumny Z:AA (dane wykresu) zostają
-  s.getRange(1, 1, 1, head.length).setValues([head]);
-  if (rows.length) s.getRange(2, 1, rows.length, head.length).setValues(rows);
+  s.getRange(1, 1, 1, head.length).setValues(qsecRows_([head]));
+  if (rows.length) s.getRange(2, 1, rows.length, head.length).setValues(qsecRows_(rows));
 }
 
 function gpPublic_(c, name) {
@@ -573,8 +573,8 @@ function gpSubmit_(c, p) {
       det.push({ bonus: bon, ch: ch, c: q.c, ok: sc.ok, kind: q.kind, val: q.val, tol: q.tol, expl: q.expl, cap: q.cap || mediaFor_(q, c).auto || '' });
     });
     var s = sh_(GPA);
-    if (!s) { s = SpreadsheetApp.getActive().insertSheet(GPA); s.appendRow(['Czas', 'Runda', 'Klucz', 'Pseudonim', 'Próba', 'Punkty', 'Poprawne']); s.setFrozenRows(1); }
-    s.appendRow([new Date(), r.n, key, name, rows.length + 1, pts, good]);
+    if (!s) { s = SpreadsheetApp.getActive().insertSheet(GPA); s.appendRow(qsecRow_(['Czas', 'Runda', 'Klucz', 'Pseudonim', 'Próba', 'Punkty', 'Poprawne'])); s.setFrozenRows(1); }
+    s.appendRow(qsecRow_([new Date(), r.n, key, name, rows.length + 1, pts, good]));
     CacheService.getScriptCache().remove('gprank');
     writeGpSheet_(c);
     var rk = gpRanking_(c), place = 0, tot = 0;
@@ -650,8 +650,8 @@ function idReport() {
   out.sort(function (a, b) { return a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : (Number(b[3]) || 0) - (Number(a[3]) || 0); });
   var s = sh_('Wyniki imienne') || SpreadsheetApp.getActive().insertSheet('Wyniki imienne');
   s.getRange(1, 1, 400, 6).clearContent();
-  s.getRange(1, 1, 1, 6).setValues([['Tryb', 'Pseudonim', 'Dane uczestnika', 'Punkty', 'Poprawne', 'Rejestracja']]);
-  if (out.length) s.getRange(2, 1, out.length, 6).setValues(out);
+  s.getRange(1, 1, 1, 6).setValues(qsecRows_([['Tryb', 'Pseudonim', 'Dane uczestnika', 'Punkty', 'Poprawne', 'Rejestracja']]));
+  if (out.length) s.getRange(2, 1, out.length, 6).setValues(qsecRows_(out));
   SpreadsheetApp.getUi().alert('Zestawienie zapisano w zakładce "Wyniki imienne" (' + out.length + ' wierszy).');
 }
 function releaseName() {
@@ -703,6 +703,7 @@ function doGet(e) {
   if (action === 'pstate') return json_(withMeta_(pStateOut_(p, c), c));
   if (action === 'gp') return json_(withMeta_(gpPublic_(c, String(p.name || '').slice(0, 20)), c));
   if (action === 'gpquestions') return json_(withMeta_(gpQuestions_(c, p), c));
+  if (action === 'gpsubmit' || action === 'claim') { var qg = qsecGate_(e); if (qg) return json_(qg); }
   if (action === 'gpsubmit') return json_(gpSubmit_(c, p));
   if (action === 'claim') {
     var scope = p.scope === 'live' ? getState_().game : (p.scope === 'gp' ? 'gp' : 'free');
@@ -715,6 +716,10 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  var qg = qsecGate_(e); if (qg) return json_(qg);
+  return doPostApp_(e);
+}
+function doPostApp_(e) {
   var d = JSON.parse(e.postData.contents), type = d.type || 'result', c = cfg_(), cache = CacheService.getScriptCache();
   if (type === 'result') {                                                   // wynik w trybie dowolnym
     if (freeWindow_(c, 300000).status !== 'open') return json_({ ok: 0, closed: 1 });
@@ -724,7 +729,7 @@ function doPost(e) {
     try {
       var at = freeAttempts_(c, nkey_(d.name));
       if (at.indexOf(att) < 0 && at.length >= c.freeLimit) return json_({ ok: 0, limit: 1 });
-      od.appendRow([new Date(), String(d.name).slice(0, 20), Number(d.pts), Number(d.good), String(d.id || '').slice(0, 60), c.title + (c.sub ? ' · ' + c.sub : ''), att]);
+      od.appendRow(qsecRow_([new Date(), String(d.name).slice(0, 20), Number(d.pts), Number(d.good), String(d.id || '').slice(0, 60), c.title + (c.sub ? ' · ' + c.sub : ''), att]));
     } finally { lk.releaseLock(); }
     try { writeRankSheet_('Tryb dowolny · ' + c.title + (c.sub ? ' · ' + c.sub : '') + ' ' + (c.freeBest ? '(najlepszy wynik gracza)' : '(pierwsza próba gracza)'), freeRanking_(c), uidMap_('free')); } catch (e) {}
     return json_({ ok: 1 });
@@ -741,7 +746,7 @@ function doPost(e) {
     if (!cache.get('j|' + st.game + '|' + name)) {
       cache.put('j|' + st.game + '|' + name, '1', 21600);
       var team = c.teams.indexOf(String(d.team || '')) >= 0 ? String(d.team) : '';
-      sh_(LIVE).appendRow([new Date(), st.game, name, -1, -1, 0, 0, 0, '', team]);
+      sh_(LIVE).appendRow(qsecRow_([new Date(), st.game, name, -1, -1, 0, 0, 0, '', team]));
       cache.remove('rk');
     }
     return json_({ ok: 1 });
@@ -762,7 +767,7 @@ function doPost(e) {
       if (prev !== null && !c.change) return json_({ ok: 0, dup: 1, choice: Number(prev) });
       var ms = Math.min(c.time * 1000, Math.max(Number(d.ms) || 0, now - st.startedAt - 2000, 0));
       var sc = score_(q, choice, ms, c.time);
-      sh_(LIVE).appendRow([new Date(), st.game, name, i, choice, sc.ok, sc.pts, ms, st.round || 1]);
+      sh_(LIVE).appendRow(qsecRow_([new Date(), st.game, name, i, choice, sc.ok, sc.pts, ms, st.round || 1]));
       SpreadsheetApp.flush();
       cache.put(key, String(choice), 21600);   // dopiero po udanym zapisie
       cache.remove('rk');
@@ -773,7 +778,7 @@ function doPost(e) {
 }
 
 function host_(d, c) {
-  if (c.pin && String(d.pin) !== c.pin) return { ok: 0, error: 'pin' };
+  var pe = qsecPin_(d.pin, c.pin); if (pe) return pe;
   var st = getState_(), now = Date.now(), cmd = d.cmd;
   var lock = LockService.getScriptLock(); lock.waitLock(5000);
   try {
@@ -817,9 +822,7 @@ function host_(d, c) {
 var ADM_FIELDS = 15;   // Pytania: kolumny A–O (zob. QCOLS)
 
 function admin_(d, c) {
-  var cache = CacheService.getScriptCache(), fails = Number(cache.get('adm_fail') || 0);
-  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
-  if (String(d.pin) !== c.pin || !c.pin) { cache.put('adm_fail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  var pe = qsecPin_(d.pin, c.pin); if (pe) return pe;
   var op = d.op;
   try {
     if (op === 'load') return admLoad_(c);
@@ -892,7 +895,7 @@ function admQuestions_() {
 function admGameActive_() { var st = getState_(); return ['question', 'reveal', 'ranking', 'break'].indexOf(st.phase) >= 0; }
 function admHeaders_() {
   var s = sh_('Pytania'), h = s.getRange(1, 12, 1, QHEAD.length).getValues()[0];
-  if (h.some(function (x) { return x === ''; })) s.getRange(1, 12, 1, QHEAD.length).setValues([QHEAD]);
+  if (h.some(function (x) { return x === ''; })) s.getRange(1, 12, 1, QHEAD.length).setValues(qsecRows_([QHEAD]));
 }
 function admLoad_(c) {
   try { admHeaders_(); } catch (e) {}
@@ -901,7 +904,7 @@ function admLoad_(c) {
   return { ok: 1, settings: admSettings_(), categories: admCategories_(), questions: admQuestions_(), media: media,
     topics: admPTopics_(), pgame: (function (ps) { return { phase: ps.phase, i: ps.i, n: ps.ids.length }; })(getP_()), puse: ptopics_(c.pset).map(function (t) { return t.id; }),
     game: { phase: st.phase, i: st.i, n: st.ids.length, active: admGameActive_() },
-    use: pick_(c, 'g' + Date.now()).map(function (q) { return q.id; }), random: c.random, title: c.title, sub: c.sub, swieta: seasonOn_() };
+    use: pick_(c, 'g' + Date.now()).map(function (q) { return q.id; }), random: c.random, title: c.title, sub: c.sub, swieta: seasonOn_(), weakPin: String(c.pin).trim().length < 8 };
 }
 
 function admSet_(changes) {
@@ -912,10 +915,10 @@ function admSet_(changes) {
     var ch = changes[i], o = by[ch.label], v = String(ch.value === undefined ? '' : ch.value).trim();
     if (!o || o.readonly) return { ok: 0, error: 'Nie można zmienić ustawienia: ' + ch.label };
     if (o.strict && o.opts && o.opts.indexOf(v) < 0) return { ok: 0, error: 'Niedozwolona wartość „' + v + '” dla: ' + ch.label };
-    if (o.label === 'PIN prowadzącego' && !/^\d{4,8}$/.test(v)) return { ok: 0, error: 'PIN musi mieć od 4 do 8 cyfr.' };
+    if (o.label === 'PIN prowadzącego' && !/^\d{4,12}$/.test(v)) return { ok: 0, error: 'PIN musi mieć od 4 do 12 cyfr (zalecane co najmniej 8).' };
     if (o.kind === 'datetime' && v && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(v)) return { ok: 0, error: 'Data w formacie RRRR-MM-DD GG:MM: ' + ch.label };
   }
-  changes.forEach(function (ch) { s.getRange(by[ch.label].row, 2).setValue(String(ch.value === undefined ? '' : ch.value).trim()); });
+  changes.forEach(function (ch) { s.getRange(by[ch.label].row, 2).setValue(qsecCell_(String(ch.value === undefined ? '' : ch.value).trim())); });
   CacheService.getScriptCache().removeAll(['rk', 'st', 'stfull', 'fm']);
   return { ok: 1 };
 }
@@ -959,19 +962,19 @@ function admQSave_(d) {
     } else row = s.getLastRow() + 1;
   }
   // tekst zaczynający się od = lub + nie może zostać potraktowany jak formuła
-  s.getRange(row, 1, 1, ADM_FIELDS).setValues([v.map(function (x) { return /^[=+]/.test(x) ? "'" + x : x; })]);
+  s.getRange(row, 1, 1, ADM_FIELDS).setValues(qsecRows_([v.map(function (x) { return /^[=+]/.test(x) ? "'" + x : x; })]));
   admAddCategory_(v[0]);
   return { ok: 1, row: row };
 }
 function admAddCategory_(cat) {
   if (admCategories_().indexOf(cat) >= 0) return;
   var k = sh_('Kategorie'); if (!k) return;
-  if (k.getLastRow() < 20) k.getRange(k.getLastRow() + 1, 1).setValue(cat);   // walidacja w arkuszu sięga A20
+  if (k.getLastRow() < 20) k.getRange(k.getLastRow() + 1, 1).setValue(qsecCell_(cat));   // walidacja w arkuszu sięga A20
 }
 function admQActive_(d) {
   var s = sh_('Pytania'), items = d.items || [], val = String(d.value).toUpperCase() === 'NIE' ? 'NIE' : 'TAK';
   for (var i = 0; i < items.length; i++) { var e = admCheckRow_(s, items[i].row, items[i].orig); if (e) return { ok: 0, error: e }; }
-  items.forEach(function (it) { s.getRange(Number(it.row), 8).setValue(val); });
+  items.forEach(function (it) { s.getRange(Number(it.row), 8).setValue(qsecCell_(val)); });
   return { ok: 1 };
 }
 // Usuwanie i przesuwanie zmienia numery wierszy (= id pytań), więc jest zablokowane w trakcie gry na żywo.
@@ -985,7 +988,7 @@ function admQShift_(d, kind) {
   if (to < 2 || to > s.getLastRow() || to === row) return { ok: 1 };
   var lo = Math.min(row, to), n = Math.abs(to - row) + 1, rg = s.getRange(lo, 1, n, ADM_FIELDS), b = rg.getValues();
   if (row < to) b.push(b.shift()); else b.unshift(b.pop());
-  rg.setValues(b);
+  rg.setValues(qsecRows_(b));
   return { ok: 1 };
 }
 
@@ -999,7 +1002,7 @@ var PHEAD = ['Zestaw', 'Rodzaj (Głosowanie / Głosowanie jawne / Opinia)', 'Tem
 
 function pSheet_() {
   var s = sh_(PTOP);
-  if (!s) { s = SpreadsheetApp.getActive().insertSheet(PTOP); s.getRange(1, 1, 1, PCOLS).setValues([PHEAD]); s.setFrozenRows(1); }
+  if (!s) { s = SpreadsheetApp.getActive().insertSheet(PTOP); s.getRange(1, 1, 1, PCOLS).setValues(qsecRows_([PHEAD])); s.setFrozenRows(1); }
   return s;
 }
 // vote = głosowanie anonimowe, open = głosowanie jawne (z imieniem i nazwiskiem), opin = opinie
@@ -1085,9 +1088,9 @@ function pAnswer_(d, c) {
   lk.waitLock(10000);
   try {
     var s = sh_(PANS);
-    if (!s) { s = SpreadsheetApp.getActive().insertSheet(PANS); s.appendRow(['Czas', 'Sesja', 'Temat (nr)', 'Kod urządzenia', 'Rodzaj', 'Wartość', 'Id opinii', 'Ukryta', 'Głosujący (głosowanie jawne)']); s.setFrozenRows(1); }
-    else if (s.getRange(1, 9).getValue() === '') s.getRange(1, 9).setValue('Głosujący (głosowanie jawne)');
-    s.appendRow(row);
+    if (!s) { s = SpreadsheetApp.getActive().insertSheet(PANS); s.appendRow(qsecRow_(['Czas', 'Sesja', 'Temat (nr)', 'Kod urządzenia', 'Rodzaj', 'Wartość', 'Id opinii', 'Ukryta', 'Głosujący (głosowanie jawne)'])); s.setFrozenRows(1); }
+    else if (s.getRange(1, 9).getValue() === '') s.getRange(1, 9).setValue(qsecCell_('Głosujący (głosowanie jawne)'));
+    s.appendRow(qsecRow_(row));
     SpreadsheetApp.flush();
     if (d.type === 'popin') cache.put('pc|' + row[6], '1', 21600);
     cache.remove('pr|' + ps.sid + '|' + ps.i);
@@ -1095,7 +1098,7 @@ function pAnswer_(d, c) {
   return { ok: 1 };
 }
 function pHost_(d, c) {
-  if (c.pin && String(d.pin) !== c.pin) return { ok: 0, error: 'pin' };
+  var pe = qsecPin_(d.pin, c.pin); if (pe) return pe;
   var ps = getP_(), cmd = d.cmd, lk = LockService.getScriptLock(); lk.waitLock(5000);
   try {
     if (cmd === 'pstart') {
@@ -1111,7 +1114,7 @@ function pHost_(d, c) {
       var s = sh_(PANS), oid = String(d.oid || '');
       if (s && oid && s.getLastRow() >= 2) {
         var col = s.getRange(2, 7, s.getLastRow() - 1, 1).getValues();
-        for (var k = 0; k < col.length; k++) if (String(col[k][0]) === oid) { s.getRange(k + 2, 8).setValue('TAK'); break; }
+        for (var k = 0; k < col.length; k++) if (String(col[k][0]) === oid) { s.getRange(k + 2, 8).setValue(qsecCell_('TAK')); break; }
       }
       CacheService.getScriptCache().remove('pr|' + ps.sid + '|' + ps.i);
       return { ok: 1 };
@@ -1126,7 +1129,7 @@ function pHost_(d, c) {
 var PHIST = 'Historia głosowań', PHHEAD = ['Sesja', 'Rozpoczęta', 'Nazwa', 'Zestaw', 'Nr', 'Rodzaj', 'Temat', 'Opcje (oddzielone |)'];
 function pHistSheet_() {
   var s = sh_(PHIST);
-  if (!s) { s = SpreadsheetApp.getActive().insertSheet(PHIST); s.getRange(1, 1, 1, PHHEAD.length).setValues([PHHEAD]); s.setFrozenRows(1); }
+  if (!s) { s = SpreadsheetApp.getActive().insertSheet(PHIST); s.getRange(1, 1, 1, PHHEAD.length).setValues(qsecRows_([PHHEAD])); s.setFrozenRows(1); }
   return s;
 }
 function pLogSession_(ps, set) {
@@ -1135,7 +1138,7 @@ function pLogSession_(ps, set) {
     return [ps.sid, now, '', set, i + 1, { opin: 'Opinia', open: 'Głosowanie jawne', vote: 'Głosowanie' }[t.kind], t.t, t.o.join(' | ')];
   });
   if (!rows.length) return;
-  var s = pHistSheet_(); s.getRange(s.getLastRow() + 1, 1, rows.length, PHHEAD.length).setValues(rows);
+  var s = pHistSheet_(); s.getRange(s.getLastRow() + 1, 1, rows.length, PHHEAD.length).setValues(qsecRows_(rows));
 }
 // Wszystkie sesje: spis z karty historii + sesje z odpowiedzi, których nie ma w spisie (sprzed wprowadzenia historii)
 function pHistAll_() {
@@ -1194,7 +1197,7 @@ function admPHistName_(d) {
   var s = sh_(PHIST), sid = String(d.sid || ''), name = String(d.name || '').replace(/\s+/g, ' ').trim().slice(0, 80), n = 0;
   if (!s || s.getLastRow() < 2) return { ok: 0, error: 'Tej sesji nie ma w karcie „' + PHIST + '” (sesja sprzed zapisu historii).' };
   var col = s.getRange(2, 1, s.getLastRow() - 1, 1).getValues();
-  col.forEach(function (r, k) { if (String(r[0]) === sid) { s.getRange(k + 2, 3).setValue(/^[=+\-@]/.test(name) ? "'" + name : name); n++; } });
+  col.forEach(function (r, k) { if (String(r[0]) === sid) { s.getRange(k + 2, 3).setValue(qsecCell_(/^[=+\-@]/.test(name) ? "'" + name : name)); n++; } });
   return n ? { ok: 1 } : { ok: 0, error: 'Tej sesji nie ma w karcie „' + PHIST + '” (sesja sprzed zapisu historii).' };
 }
 // Eksport do nowego arkusza Google (w tym samym folderze co arkusz quizu): dane w układzie długim + tabele z wykresami
@@ -1215,16 +1218,16 @@ function admPExport_(d) {
     });
   });
   var sh = ss.getSheets()[0]; sh.setName('Dane');
-  sh.getRange(1, 1, data.length, data[0].length).setValues(data); sh.setFrozenRows(1);
-  var so = ss.insertSheet('Opinie'); so.getRange(1, 1, ops.length, ops[0].length).setValues(ops); so.setFrozenRows(1);
-  if (open.length > 1) { var sj = ss.insertSheet('Głosy jawne'); sj.getRange(1, 1, open.length, open[0].length).setValues(open); sj.setFrozenRows(1); }
+  sh.getRange(1, 1, data.length, data[0].length).setValues(qsecRows_(data)); sh.setFrozenRows(1);
+  var so = ss.insertSheet('Opinie'); so.getRange(1, 1, ops.length, ops[0].length).setValues(qsecRows_(ops)); so.setFrozenRows(1);
+  if (open.length > 1) { var sj = ss.insertSheet('Głosy jawne'); sj.getRange(1, 1, open.length, open[0].length).setValues(qsecRows_(open)); sj.setFrozenRows(1); }
   if (want.length === 1) {   // jedna sesja: tabela i wykres słupkowy dla każdego głosowania
     var sw = ss.insertSheet('Wykresy', 0), row = 1;
     want[0].topics.forEach(function (t) {
       if (t.kind === 'opin') return;
-      sw.getRange(row, 1).setValue((t.i + 1) + '. ' + t.t + ' (głosujących: ' + t.voters + ')').setFontWeight('bold');
+      sw.getRange(row, 1).setValue(qsecCell_((t.i + 1) + '. ' + t.t + ' (głosujących: ' + t.voters + ')')).setFontWeight('bold');
       var tb = [['Opcja', 'Głosy']].concat(t.o.map(function (op, k) { return [op, t.counts[k]]; }));
-      sw.getRange(row + 1, 1, tb.length, 2).setValues(tb);
+      sw.getRange(row + 1, 1, tb.length, 2).setValues(qsecRows_(tb));
       try { sw.insertChart(sw.newChart().setChartType(Charts.ChartType.BAR).addRange(sw.getRange(row + 1, 1, tb.length, 2)).setOption('legend', { position: 'none' }).setOption('title', t.t).setPosition(row, 4, 0, 0).build()); } catch (e) {}
       row += Math.max(tb.length + 2, 18);
     });
@@ -1248,7 +1251,7 @@ function admPTicket_(d) {
   if (!have) {
     if (pActive_()) return { ok: 0, error: 'Trwa sesja głosowania. Szablon można dodać przed startem albo po zakończeniu sesji.' };
     var rows = PTICKET_TOPICS.map(function (t) { var v = [PTICKET, t[0], t[1]].concat(t.slice(2)); while (v.length < PCOLS - 1) v.push(''); v.push('TAK'); return v; });
-    s.getRange(s.getLastRow() + 1, 1, rows.length, PCOLS).setValues(rows);
+    s.getRange(s.getLastRow() + 1, 1, rows.length, PCOLS).setValues(qsecRows_(rows));
   }
   if (d.activate) { var r = admSet_([{ label: 'Zestaw głosowań i opinii', value: PTICKET }]); if (!r.ok) return r; }
   return { ok: 1 };
@@ -1292,13 +1295,13 @@ function admPSave_(d) {
       s.insertRowAfter(after); row = after + 1;
     } else row = s.getLastRow() + 1;
   }
-  s.getRange(row, 1, 1, PCOLS).setValues([v.map(function (x) { return /^[=+]/.test(x) ? "'" + x : x; })]);
+  s.getRange(row, 1, 1, PCOLS).setValues(qsecRows_([v.map(function (x) { return /^[=+]/.test(x) ? "'" + x : x; })]));
   return { ok: 1 };
 }
 function admPActive_(d) {
   var s = pSheet_(), e = admPCheck_(s, d.row, d.orig);
   if (e) return { ok: 0, error: e };
-  s.getRange(Number(d.row), 10).setValue(String(d.value).toUpperCase() === 'NIE' ? 'NIE' : 'TAK');
+  s.getRange(Number(d.row), 10).setValue(qsecCell_(String(d.value).toUpperCase() === 'NIE' ? 'NIE' : 'TAK'));
   return { ok: 1 };
 }
 function admPShift_(d, kind) {
@@ -1310,7 +1313,7 @@ function admPShift_(d, kind) {
   if (to < 2 || to > s.getLastRow() || to === row) return { ok: 1 };
   var lo = Math.min(row, to), rg = s.getRange(lo, 1, Math.abs(to - row) + 1, PCOLS), b = rg.getValues();
   if (row < to) b.push(b.shift()); else b.unshift(b.pop());
-  rg.setValues(b);
+  rg.setValues(qsecRows_(b));
   return { ok: 1 };
 }
 
@@ -1338,3 +1341,34 @@ function backupOn() {
 }
 function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
 function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
+
+// ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
+// Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach
+// na własny serwer staje się zwykłym middleware: limit żądań, neutralizacja formuł przy zapisie i sprawdzanie PIN-u.
+// 1) qsecGate_  – odrzuca zbyt duże żądania i ogranicza liczbę zapisów na minutę dla całego modułu (ochrona przed botami
+//                 zalewającymi arkusz; Google ma limit 10 mln komórek na plik). Zwykłe zajęcia mieszczą się z dużym zapasem.
+// 2) qsecCell_  – tekst zaczynający się od = + - @ zapisuje jako tekst, nie formułę (wstrzykiwanie formuł do arkusza).
+// 3) qsecPin_   – PIN z blokadą po 10 błędach w ciągu 10 minut; pusty PIN w Sterowaniu oznacza zamknięty panel.
+var QSEC = { maxBody: 250000, writesPerMin: 900 };
+function qsecGate_(e) {
+  var n = e && e.postData && e.postData.contents ? e.postData.contents.length : 0;
+  if (n > QSEC.maxBody) return { ok: 0, error: 'Żądanie jest zbyt duże.' };
+  try {
+    var cache = CacheService.getScriptCache(), k = 'qsec_w_' + Math.floor(Date.now() / 60000), v = Number(cache.get(k) || 0) + 1;
+    cache.put(k, String(v), 120);
+    if (v > QSEC.writesPerMin) return { ok: 0, busy: 1, error: 'Serwer jest chwilowo przeciążony. Spróbuj ponownie za minutę.' };
+  } catch (x) {}
+  return null;
+}
+function qsecCell_(v) { return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) && !/^[+\-]?\d[\d\s.,]*$/.test(v)) ? "'" + v : v; }
+function qsecRow_(a) { return Array.isArray(a) ? a.map(qsecCell_) : a; }
+function qsecRows_(a) { return Array.isArray(a) ? a.map(qsecRow_) : a; }
+function qsecPin_(given, real) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('qsec_pinfail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  real = String(real === undefined || real === null ? '' : real).trim();
+  if (!real) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(given === undefined || given === null ? '' : given).trim() !== real) { cache.put('qsec_pinfail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+// ===== koniec QSEC =====

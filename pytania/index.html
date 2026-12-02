@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin"><script src="../quoz-config.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#0F2A43">
@@ -121,10 +121,10 @@ body.busy{cursor:progress}
 </head>
 <body>
 <div id="app"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../vendor/qrcode.min.js"></script>
 <script>
 /* Adres wdrożenia Apps Script z pliku pytania/apps_script.gs (osobny projekt, nie quizowy). */
-var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxefczXBt_lKY2pGEVSKfvMLq0zBJPhKro_jVaGeOjUSgk9eg5gnGO90efuGxSrRvQNag/exec";
+var SCRIPT_URL="https://script.google.com/macros/s/AKfycbxefczXBt_lKY2pGEVSKfvMLq0zBJPhKro_jVaGeOjUSgk9eg5gnGO90efuGxSrRvQNag/exec";if(window.QUOZ_API&&QUOZ_API.pytania)SCRIPT_URL=QUOZ_API.pytania;
 var BRAND="Q Pytania",QT=BRAND;
 var PAL={"Morska":{},"Jasna":{bg:"#F6F4EF",card:"#FFFFFF",text:"#1B2A3A",muted:"#4A5B6C",accent:"#C2571A",btn:"#C2571A",btntext:"#FFFFFF",border:"#B8C2CC",bar:"#BFD4E8",hostbar:"#E4E0D6",ok:"#1E7B46",bad:"#B3261E"},
 "Grafit i limonka":{bg:"#1C1F22",card:"#2A2E33",text:"#F2F4F5",muted:"#B9C0C6",accent:"#C6F135",btn:"#C6F135",btntext:"#1C1F22",border:"#555C63",bar:"#4A5A2A",hostbar:"#111315",ok:"#7BE08F",bad:"#FF9A8A"},
@@ -138,7 +138,7 @@ var IMARK='<svg class="amark" role="img" aria-label="Logo Q Pytania" xmlns="http
 var app=document.getElementById("app");
 
 /* ---------- Narzędzia ---------- */
-function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s===undefined||s===null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function $(id){return document.getElementById(id)}
 function show(h){app.innerHTML='<div class="wrap">'+h+'</div>'}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem("qp_"+k)||"";localStorage.setItem("qp_"+k,v)}catch(e){return ""}}
@@ -229,7 +229,7 @@ function hostPage(code){
    $("new").onclick=function(){this.disabled=true;api({cmd:"create",name:$("nn").value,mod:$("nmod").checked,sig:$("nsig").checked}).then(function(r){if(!r.ok){toast(r.error||"Błąd",1);home();return}location.hash="host/"+r.code}).catch(function(){toast("Brak połączenia z serwerem.",1);home()})}
   }).catch(function(){show(brand("Prowadzący")+'<div class="msg bad">Brak połączenia z serwerem.</div>')})}
  /* eksport: plik XLSX tworzony w przeglądarce (biblioteka SheetJS z CDN) albo nowy arkusz Google tworzony przez serwer */
- function lib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
+ function lib(){return window.XLSX?Promise.resolve(window.XLSX):new Promise(function(ok,no){var sc=document.createElement("script");sc.src="../vendor/xlsx.full.min.js";sc.onload=function(){window.XLSX?ok(window.XLSX):no()};sc.onerror=no;document.head.appendChild(sc)})}
  function xlsx(c){document.body.classList.add("busy");Promise.all([lib(),api({cmd:"export",s:c})]).then(function(r){document.body.classList.remove("busy");var X=r[0],d=r[1];if(!d.ok){if(d.error!=="pin")toast(d.error||"Nie udało się pobrać danych.",1);return}
    if(!d.sessions.length){toast("Brak danych do eksportu.",1);return}
    var a=[["Sesja","Kod","Data sesji","Pytanie","Głosy","Status","Podpis","Czas"]],b=[["Sesja","Kod","Data","Pytania","Odpowiedziane","Ukryte","Głosy"]],dt=function(t){return t?new Date(t):""};

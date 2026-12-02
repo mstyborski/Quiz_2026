@@ -1,0 +1,116 @@
+# QUOZ: architektura, bezpieczeństwo i migracja
+
+Dokument dla osoby, która rozwija QUOZ albo przenosi go na własny hosting i szybszą bazę danych. Zasada nadrzędna:
+**strony nie wiedzą, gdzie i na czym działa serwer**. Znają tylko adres i kontrakt API, więc każdy moduł można przenieść
+osobno, bez zmian w interfejsie.
+
+## 1. Obecny układ
+
+| Warstwa | Teraz | Docelowo (przykład) |
+|---|---|---|
+| Strony (HTML, JS, CSS) | GitHub Pages, `mstyborski.github.io/quoz/` | dowolny serwer plików statycznych (nginx, Caddy) pod własną domeną |
+| Serwery modułów | Google Apps Script, po jednym projekcie na moduł | jedna aplikacja (np. Node.js + Fastify) z trasami `/v2`, `/impo`, `/pytania`, `/fiszki`, `/test`, `/matura` |
+| Dane trwałe | arkusze Google w folderze Q | PostgreSQL (na start wystarczy SQLite) |
+| Stan na żywo (gra, sesja, liczniki) | CacheService i PropertiesService | Redis albo pamięć procesu |
+| Biblioteki | `vendor/` w repozytorium | bez zmian |
+
+Każdy moduł ma własny serwer i arkusz: v2 (Quiz oraz Głosowanie i opinie), impo, pytania, fiszki, test, matura.
+Adresy serwerów są w modułach (`var SCRIPT_URL=…`), a **`quoz-config.js` pozwala je nadpisać w jednym miejscu**
+(`QUOZ_API.v2`, `QUOZ_API.impo`, …). Przeniesienie modułu sprowadza się do uruchomienia nowego serwera z tym samym
+kontraktem i wpisania jego adresu w `quoz-config.js`.
+
+## 2. Kontrakt API (wspólny dla wszystkich modułów)
+
+- `GET <adres>?action=<nazwa>&…`: odczyty (konfiguracja, stan gry), odpowiedź JSON.
+- `POST <adres>`: treść JSON z polem `type` (np. `join`, `answer`, `admin`), wysyłana jako
+  `Content-Type: text/plain;charset=utf-8`. Celowo nie jako `application/json`, żeby przeglądarka nie wysyłała
+  zapytania wstępnego CORS. Nowy serwer musi przyjąć `text/plain` i sparsować JSON samodzielnie.
+- Odpowiedź zawsze JSON. Sukces: `{ ok: 1, … }`. Błąd: `{ ok: 0, error: '…' }`, gdzie `error: 'pin'` oznacza błędny
+  PIN, a `busy: 1` przeciążenie (strona może ponowić).
+- Operacje prowadzącego: `type: 'admin'` (lub `host`) z polami `pin` i `op`. PIN jest sprawdzany przy każdym
+  żądaniu, bez sesji i ciasteczek.
+- Nagłówek `Access-Control-Allow-Origin` musi wskazywać domenę stron (Apps Script robi to sam).
+
+| Moduł | GET `action` | POST `type` | `op` panelu |
+|---|---|---|---|
+| v2 | `config`, `questions`, `state`, `freerank`, `pstate`, `gp`, `gpquestions`, `gpsubmit`*, `claim`*, `season` | `result`, `join`, `answer`, `host`, `pvote`, `popin`, `admin` | `load`, `set`, `season`, `qsave`, `qactive`, `qdelete`, `qmove`, `psave`, `pactive`, `pdelete`, `pmove`, `pticket`, `phist`, `phname`, `pexport` |
+| impo | `config`, `state`, `hstate`, `cats` | `join`, `leave`, `host`, `next`, `vote`, `clue`, `guess`, `admin` | `load`, `set`, `wsave`, `wactive`, `wdelete`, `wbulk`, `catrename` |
+| pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
+| fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
+| test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
+| matura | `config` | `login`, `sync`, `admin` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `addTeacher`, `setTeacher`, `stats` |
+
+\* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
+także jako POST, a GET wycofać po zmianie stron.
+
+Szczegóły pól są w kodzie: `doGet`/`doPostApp_` w `*/apps_script.gs` i funkcje `get()`/`postJ()` w `*/index.html`.
+Najpewniejszą specyfikacją są testy `tests/e2e_*.py`, które przechodzą przez cały kontrakt na lokalnym mocku
+(`tests/server.js`). Ten sam zestaw testów można skierować na nowy serwer i porównać wyniki.
+
+## 3. Model danych: arkusze → tabele
+
+Każda karta arkusza to w praktyce tabela z nagłówkiem w wierszu 1. Przy migracji:
+
+- karta **Sterowanie** (etykieta → wartość) staje się tabelą `settings(module, label, value)`;
+- karty z wierszami zdarzeń (np. Odpowiedzi live, Odpowiedzi ankiet, Próby, Zgłoszenia) stają się tabelami
+  z kluczem głównym, znacznikiem czasu i indeksami po identyfikatorze gry/sesji/ucznia;
+- identyfikatory, które dziś są numerem wiersza (`row` w panelach), zastępuje stały klucz (`id`). W kontrakcie API
+  pole może nadal nazywać się `row`, ale wartością jest `id`;
+- karty liczone (Ranking, Klasyfikacja GP, Wyniki, Statystyki) nie są danymi źródłowymi: na nowym serwerze to
+  widoki SQL albo raporty generowane na żądanie;
+- stan na żywo (PropertiesService: `state`, `pstate`, gry Impo, sesje Pytań) przechodzi do Redis z czasem wygaśnięcia.
+
+Eksport danych: każdy arkusz można pobrać jako XLSX/CSV (Plik → Pobierz). Skrypt importu na nowym serwerze czyta
+karty po nazwach nagłówków, nie po pozycjach kolumn.
+
+## 4. Kolejność migracji (proponowana)
+
+1. **Strony:** skopiować repozytorium na własny serwer statyczny pod własną domeną i ustawić nagłówki (sekcja 6).
+   Serwery nadal w Apps Script, nic poza adresem się nie zmienia.
+2. **Pierwszy moduł:** najlepiej Q Test albo quiz, bo te moduły najbardziej odczuwają limit Apps Script przy dużej
+   grupie (około 30 jednoczesnych wykonań na konto). Nowy serwer z tym samym kontraktem, import danych, testy e2e,
+   wpis adresu w `quoz-config.js`.
+3. Kolejne moduły tak samo. Arkusze mogą zostać jako kopia i raport (eksport nocny z bazy), jeśli prowadzący
+   chce dalej oglądać dane w Google.
+
+## 5. Model bezpieczeństwa
+
+Strony są publiczne, a wszystkie decyzje zapadają na serwerze. Zasady obowiązujące przy każdej zmianie:
+
+1. **Telefon nie dostaje nic, czego nie wolno mu wiedzieć** (np. poprawnych odpowiedzi w Q Test, hasła impostora).
+2. **Każda operacja prowadzącego sprawdza PIN na serwerze** przez `qsecPin_`: blokada po 10 błędach w 10 minut,
+   pusty PIN oznacza zamknięty panel. PIN prowadzącego: co najmniej 8 cyfr. Na nowym serwerze warto przejść na
+   hasło z kontem i sesją (np. ciasteczko HttpOnly), zachowując `pin` w kontrakcie dla zgodności.
+3. **Dane od uczestników są niezaufane.** Na stronach wyświetla się je wyłącznie przez `esc()` (neutralizacja HTML,
+   łącznie z apostrofem). Na serwerze wszystko, co trafia do arkusza, przechodzi przez `qsecCell_`/`qsecRow_`/
+   `qsecRows_` (tekst zaczynający się od `= + - @` nie staje się formułą). Na nowym serwerze: zapytania
+   parametryzowane do bazy i ta sama neutralizacja przy eksporcie do CSV/XLSX.
+4. **Limity:** `qsecGate_` ogranicza rozmiar żądania (250 kB) i liczbę zapisów na minutę dla całego modułu (900),
+   a moduły mają własne limity (pytania z urządzenia, próby logowania, odstęp między pytaniami). Na nowym serwerze:
+   limit na adres IP i na urządzenie (np. w reverse proxy) zamiast jednego globalnego licznika.
+5. **Biblioteki z `vendor/`**, nie z CDN. Nowe biblioteki dodaje się tak samo (vendor/README.md).
+6. **Panele nie dają się osadzić w cudzej stronie** (`quoz-config.js`; docelowo nagłówek, sekcja 6) i nie są
+   indeksowane (`<meta name="robots" content="noindex">`, `robots.txt`; ten ostatni zacznie działać dopiero pod
+   własną domeną, bo na GitHub Pages liczy się plik w katalogu głównym konta).
+7. **Dane osobowe** (Q Matura, dane uczestnika w quizie, numery albumów w Q Test) są tylko w arkuszach i nie trafiają
+   do publicznych odpowiedzi. Arkusze udostępnia się wyłącznie prowadzącemu.
+
+Wspólna warstwa `QSEC` jest identyczna we wszystkich `apps_script.gs` (koniec pliku). Zmieniając ją, trzeba zmienić
+wszystkie kopie.
+
+## 6. Nagłówki na własnym hostingu
+
+GitHub Pages nie pozwala ich ustawić; na własnym serwerze należy dodać (przykład dla nginx):
+
+```
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header X-Frame-Options "DENY" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
+add_header X-Robots-Tag "noindex, nofollow" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.quoz.pl; frame-ancestors 'none'" always;
+```
+
+`'unsafe-inline'` jest potrzebne, dopóki skrypty stron są w plikach HTML. Docelowo warto je wydzielić do plików `.js`
+i usunąć tę zgodę. Czcionki Google można też przenieść do `vendor/`, wtedy z CSP znikają domeny Google.

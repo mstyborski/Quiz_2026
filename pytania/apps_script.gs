@@ -38,12 +38,12 @@ function ensure_() {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
       s = ss.insertSheet(SET);
-      s.getRange(1, 1, 1, 2).setValues([['Ustawienie', 'Wartość']]);
-      s.getRange(2, 1, SETDEF.length, 2).setValues(SETDEF.map(function (o) { return [o.label, o.def]; }));
+      s.getRange(1, 1, 1, 2).setValues(qsecRows_([['Ustawienie', 'Wartość']]));
+      s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
-    if (!sh_(SES)) { s = ss.insertSheet(SES); s.getRange(1, 1, 1, SHEAD.length).setValues([SHEAD]); s.setFrozenRows(1); }
-    if (!sh_(QS)) { s = ss.insertSheet(QS); s.getRange(1, 1, 1, QHEAD.length).setValues([QHEAD]); s.setFrozenRows(1); }
+    if (!sh_(SES)) { s = ss.insertSheet(SES); s.getRange(1, 1, 1, SHEAD.length).setValues(qsecRows_([SHEAD])); s.setFrozenRows(1); }
+    if (!sh_(QS)) { s = ss.insertSheet(QS); s.getRange(1, 1, 1, QHEAD.length).setValues(qsecRows_([QHEAD])); s.setFrozenRows(1); }
   });
 }
 function cfg_() {
@@ -101,7 +101,7 @@ function writeS_(S) {
     S.row = 0; col.forEach(function (r, i) { if (code_(r[0]) === S.code) S.row = i + 2; });
     if (!S.row) S.row = last + 1;
   }
-  sh.getRange(S.row, 1, 1, SHEAD.length).setValues([[S.code, S.name, new Date(S.created), tn_(S.open), tn_(S.mod), tn_(S.sig), S.hl || '', tn_(S.ended)]]);
+  sh.getRange(S.row, 1, 1, SHEAD.length).setValues(qsecRows_([[S.code, S.name, new Date(S.created), tn_(S.open), tn_(S.mod), tn_(S.sig), S.hl || '', tn_(S.ended)]]));
 }
 function qrow_(q, code) { return [new Date(q.t), code, q.id, q.txt, q.sig, ST[q.st], q.vs.length, q.a, q.vs.join(',')]; }
 // Zapis wiersza pytania; jeśli ktoś przestawił wiersze w arkuszu, wiersz jest odszukiwany po Id
@@ -110,9 +110,9 @@ function writeQ_(S, q) {
   if (String(s.getRange(q.r, 3).getValue()) !== q.id) {
     var last = s.getLastRow(), ids = last >= 2 ? s.getRange(2, 3, last - 1, 1).getValues() : [];
     q.r = 0; ids.forEach(function (x, i) { if (String(x[0]) === q.id) q.r = i + 2; });
-    if (!q.r) { s.appendRow(qrow_(q, S.code)); q.r = s.getLastRow(); return; }
+    if (!q.r) { s.appendRow(qsecRow_(qrow_(q, S.code))); q.r = s.getLastRow(); return; }
   }
-  s.getRange(q.r, 1, 1, QHEAD.length).setValues([qrow_(q, S.code)]);
+  s.getRange(q.r, 1, 1, QHEAD.length).setValues(qsecRows_([qrow_(q, S.code)]));
 }
 function findQ_(S, id) { for (var i = 0; i < S.qs.length; i++) if (S.qs[i].id === id) return S.qs[i]; return null; }
 function newCode_() {
@@ -161,6 +161,10 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  var qg = qsecGate_(e); if (qg) return json_(qg);
+  return doPostApp_(e);
+}
+function doPostApp_(e) {
   var d = JSON.parse(e.postData.contents), c = cfg_();
   try {
     if (d.type === 'ask') return json_(ask_(d, c));
@@ -196,7 +200,7 @@ function ask_(d, c) {
     if (wait > 0) return { ok: 0, error: 'Kolejne pytanie możesz wysłać za ' + wait + ' s.' };
     S.n = (S.n || S.qs.length) + 1;
     var q = { id: S.code + '-' + S.n, r: 0, t: Date.now(), txt: txt, sig: S.sig ? one_(d.sig, 30) : '', st: S.mod ? 'pend' : 'pub', a: me, vs: [] };
-    var sh = sh_(QS); sh.appendRow(qrow_(q, S.code)); q.r = sh.getLastRow();
+    var sh = sh_(QS); sh.appendRow(qsecRow_(qrow_(q, S.code))); q.r = sh.getLastRow();
     S.qs.push(q); touch_(S);
     if (cid) cache.put('cid_' + cid, '1', 3600);
     var o = pub_(S, c, tok); o.sent = q.st; return o;
@@ -317,8 +321,8 @@ function exportSheet_(d, c) {
     x.qs.forEach(function (q) { a.push([x.name, x.code, f(x.created), q.txt, q.v, q.st, q.sig, f(q.t)]); });
     b.push([x.name, x.code, f(x.created), x.qs.length, x.qs.filter(function (q) { return q.st === ST.ans; }).length, x.qs.filter(function (q) { return q.st === ST.hid; }).length, x.qs.reduce(function (m, q) { return m + q.v; }, 0)]);
   });
-  var s1 = ss.getSheets()[0]; s1.setName('Pytania'); s1.getRange(1, 1, a.length, a[0].length).setValues(a); s1.setFrozenRows(1);
-  var s2 = ss.insertSheet('Sesje'); s2.getRange(1, 1, b.length, b[0].length).setValues(b); s2.setFrozenRows(1);
+  var s1 = ss.getSheets()[0]; s1.setName('Pytania'); s1.getRange(1, 1, a.length, a[0].length).setValues(qsecRows_(a)); s1.setFrozenRows(1);
+  var s2 = ss.insertSheet('Sesje'); s2.getRange(1, 1, b.length, b[0].length).setValues(qsecRows_(b)); s2.setFrozenRows(1);
   try { s1.setColumnWidth(4, 520); } catch (e) {}
   try { var ps = DriveApp.getFileById(SpreadsheetApp.getActive().getId()).getParents(); if (ps.hasNext()) DriveApp.getFileById(ss.getId()).moveTo(ps.next()); } catch (e) {}
   return { ok: 1, url: ss.getUrl(), xlsx: 'https://docs.google.com/spreadsheets/d/' + ss.getId() + '/export?format=xlsx', title: title };
@@ -355,7 +359,7 @@ function setup() {
   if (r.getSelectedButton() !== ui.Button.OK || !one_(r.getResponseText(), 20)) return;
   var pin = one_(r.getResponseText(), 20), s = sh_(SET), rows = s.getRange(2, 1, Math.max(1, s.getLastRow() - 1), 1).getValues(), at = -1;
   rows.forEach(function (x, i) { if (String(x[0]).trim() === 'PIN prowadzącego') at = i + 2; });
-  if (at < 0) s.appendRow(['PIN prowadzącego', pin]); else s.getRange(at, 2).setValue(pin);
+  if (at < 0) s.appendRow(qsecRow_(['PIN prowadzącego', pin])); else s.getRange(at, 2).setValue(qsecCell_(pin));
   ui.alert('Gotowe. Arkusz ma karty Sterowanie, Sesje i Pytania, PIN jest zapisany.');
 }
 // Ręczne zmiany w kartach Sesje i Pytania trafiają do aplikacji po wyczyszczeniu pamięci podręcznej
@@ -381,7 +385,7 @@ function summary() {
     out.push([k, r[1], r[2], b.n, b.ans, b.votes, Object.keys(b.auth).length, b.qs.slice(0, 5).map(function (x) { return '(' + x[0] + ') ' + x[1]; }).join('\n')]);
   });
   var s = sh_('Podsumowanie') || SpreadsheetApp.getActive().insertSheet('Podsumowanie');
-  s.clear(); s.getRange(1, 1, out.length, out[0].length).setValues(out); s.setFrozenRows(1);
+  s.clear(); s.getRange(1, 1, out.length, out[0].length).setValues(qsecRows_(out)); s.setFrozenRows(1);
 }
 
 // ---------- kopia zapasowa (wspólna dla rodziny QUOZ) ----------
@@ -408,3 +412,34 @@ function backupOn() {
 }
 function backupOff() { SpreadsheetApp.getUi().alert(backupStop_() ? 'Cotygodniowa kopia wyłączona.' : 'Cotygodniowa kopia nie była włączona.'); }
 function backupStop_() { var n = 0; ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'backupNow') { ScriptApp.deleteTrigger(t); n++; } }); return n; }
+
+// ===== QSEC: wspólna warstwa bezpieczeństwa QUOZ =====
+// Ten sam blok jest w każdym module (v2, impo, pytania, fiszki, test, matura). Nie zależy od arkuszy, więc przy przenosinach
+// na własny serwer staje się zwykłym middleware: limit żądań, neutralizacja formuł przy zapisie i sprawdzanie PIN-u.
+// 1) qsecGate_  – odrzuca zbyt duże żądania i ogranicza liczbę zapisów na minutę dla całego modułu (ochrona przed botami
+//                 zalewającymi arkusz; Google ma limit 10 mln komórek na plik). Zwykłe zajęcia mieszczą się z dużym zapasem.
+// 2) qsecCell_  – tekst zaczynający się od = + - @ zapisuje jako tekst, nie formułę (wstrzykiwanie formuł do arkusza).
+// 3) qsecPin_   – PIN z blokadą po 10 błędach w ciągu 10 minut; pusty PIN w Sterowaniu oznacza zamknięty panel.
+var QSEC = { maxBody: 250000, writesPerMin: 900 };
+function qsecGate_(e) {
+  var n = e && e.postData && e.postData.contents ? e.postData.contents.length : 0;
+  if (n > QSEC.maxBody) return { ok: 0, error: 'Żądanie jest zbyt duże.' };
+  try {
+    var cache = CacheService.getScriptCache(), k = 'qsec_w_' + Math.floor(Date.now() / 60000), v = Number(cache.get(k) || 0) + 1;
+    cache.put(k, String(v), 120);
+    if (v > QSEC.writesPerMin) return { ok: 0, busy: 1, error: 'Serwer jest chwilowo przeciążony. Spróbuj ponownie za minutę.' };
+  } catch (x) {}
+  return null;
+}
+function qsecCell_(v) { return (typeof v === 'string' && /^[=+\-@\t\r]/.test(v) && !/^[+\-]?\d[\d\s.,]*$/.test(v)) ? "'" + v : v; }
+function qsecRow_(a) { return Array.isArray(a) ? a.map(qsecCell_) : a; }
+function qsecRows_(a) { return Array.isArray(a) ? a.map(qsecRow_) : a; }
+function qsecPin_(given, real) {
+  var cache = CacheService.getScriptCache(), fails = Number(cache.get('qsec_pinfail') || 0);
+  if (fails >= 10) return { ok: 0, error: 'Zbyt wiele błędnych PIN-ów. Spróbuj ponownie za 10 minut.' };
+  real = String(real === undefined || real === null ? '' : real).trim();
+  if (!real) return { ok: 0, error: 'Nie ustawiono PIN-u prowadzącego (arkusz, karta Sterowanie).' };
+  if (String(given === undefined || given === null ? '' : given).trim() !== real) { cache.put('qsec_pinfail', String(fails + 1), 600); return { ok: 0, error: 'pin' }; }
+  return null;
+}
+// ===== koniec QSEC =====
