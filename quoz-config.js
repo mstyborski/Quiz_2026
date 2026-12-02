@@ -51,6 +51,37 @@
   hit();
   window.addEventListener('hashchange', hit);
 
+  // 4) Prawa autorskie: skromna linijka na końcu treści każdej strony (strona główna ma własną stopkę).
+  //    Ukryta na ekranach na rzutnik (#tv, #host w Q Impo i Q Pytaniach) i przy wydruku.
+  function copyright() {
+    if (!document.body || document.querySelector('.qcopy') || document.querySelector('footer')) return;
+    var st = document.createElement('style');
+    st.textContent = '.qcopy{text-align:center;font-size:12px;line-height:1.4;color:var(--muted,var(--mut,#8a8a8a));opacity:.85;padding:22px 12px calc(18px + env(safe-area-inset-bottom));clear:both;width:100%;box-sizing:border-box}' +
+      'html.qcopy-off .qcopy{display:none}@media print{.qcopy{display:none}}' +
+      'html.qn-has .qcopy:not(.fix){padding-bottom:calc(84px + env(safe-area-inset-bottom))}' +
+      '.qcopy.fix{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0}';
+    document.head.appendChild(st);
+    var d = document.createElement('div'); d.className = 'qcopy'; var y = new Date().getFullYear(); d.textContent = '© 2026' + (y > 2026 ? '–' + y : '') + ' Marcin Styborski';
+    document.body.appendChild(d);
+    // krótka strona: linijka przy dolnej krawędzi ekranu; długa: na końcu treści
+    function place() {
+      if (!d.isConnected) document.body.appendChild(d);
+      d.classList.remove('fix');
+      if (document.documentElement.scrollHeight <= innerHeight + 1) {
+        var off = 0;   // nad dolnymi paskami (menu QUOZ na telefonie, zakładki Q Matury)
+        ['.qn-bar', '#tabbar', '.hostbar', '.hbar'].forEach(function (q) {
+          var e = document.querySelector(q); if (!e || getComputedStyle(e).position !== 'fixed' || getComputedStyle(e).display === 'none') return;
+          var r = e.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom >= innerHeight - 2) off = Math.max(off, r.height);
+        });
+        d.style.bottom = off + 'px'; d.classList.add('fix');
+      }
+    }
+    place(); window.addEventListener('resize', place); setInterval(place, 1500);
+  }
+  function copyVis() { document.documentElement.classList.toggle('qcopy-off', /:ekran$/.test(hitKey())); }
+  copyVis(); window.addEventListener('hashchange', copyVis);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', copyright); else copyright();
+
   function framed() { try { return window.top !== window.self; } catch (e) { return true; } }
   function guard() {
     if (!framed() || !/^#(admin|host|tv|gp|historia)/.test(location.hash)) return;
