@@ -60,6 +60,12 @@ na start aplikacji. Narzędzie sprawdza każde zadanie (pola wg typu, klucz, wym
 wzory w KaTeX). Przy migracji pliki arkuszy wczytuje się do tabeli `tasks(id, arkusz, poziom, dane JSONB)`,
 a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katalog + arkusz na żądanie) zostaje.
 
+**Pomoce dydaktyczne Q Matury.** `matura/pomoce.html` to samodzielna strona statyczna (bez backendu i bibliotek):
+trójkąt Pascala, układ kartezjański, funkcja liniowa, funkcja kwadratowa, przesuwanie o wektor. Q Matura ładuje ją
+dopiero po kliknięciu, w ramce z tego samego źródła (`#<narzędzie>`, `?emb=1`), i przekazuje jej kolory skórki.
+Przypisanie do zadań to stała `POM` w `matura/index.html` (kody wymagań i wzorzec w treści). Nowe narzędzie to nowa
+funkcja w `pomoce.html` i wpis w `POM`. Na własnym hostingu ramki muszą być dozwolone dla tego samego źródła.
+
 ## 3. Model danych: arkusze → tabele
 
 Każda karta arkusza to w praktyce tabela z nagłówkiem w wierszu 1. Przy migracji:
@@ -118,11 +124,11 @@ GitHub Pages nie pozwala ich ustawić; na własnym serwerze należy dodać (przy
 ```
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 add_header X-Content-Type-Options "nosniff" always;
-add_header X-Frame-Options "DENY" always;
+add_header X-Frame-Options "SAMEORIGIN" always;   # Q Matura osadza własne pomoce dydaktyczne (pomoce.html) w ramce
 add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 add_header Permissions-Policy "camera=(), microphone=(), geolocation=()" always;
 add_header X-Robots-Tag "noindex, nofollow" always;
-add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.quoz.pl; frame-ancestors 'none'" always;
+add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://api.quoz.pl; frame-ancestors 'self'" always;
 ```
 
 `'unsafe-inline'` jest potrzebne, dopóki skrypty stron są w plikach HTML. Docelowo warto je wydzielić do plików `.js`

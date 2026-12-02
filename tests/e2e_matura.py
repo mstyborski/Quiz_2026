@@ -168,6 +168,16 @@ with sync_playwright() as p:
     ok(pg.evaluate("SES.list.length===1&&SES.list[0].poziom==='PR'"), 'wyzwanie PR: jedno zadanie z poziomu rozszerzonego')
     pg.goto(BASE + '/matura/#temat=logarytmy'); pg.wait_for_selector('#tc')
     ok(pg.evaluate("SES.title")=='Logarytmy', 'link #temat= otwiera zestaw tematyczny')
+    # --- pomoce dydaktyczne ---
+    ok('kwadratowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))).map(o=>o.id)") and 'liniowa' in pg.evaluate("pomFor(TASKS.find(t=>t.wym_szczegolowe.includes('V.5'))).map(o=>o.id)"), 'pomoce przypisane do zadań według wymagań')
+    pg.evaluate("session([TASKS.find(t=>t.wym_szczegolowe.includes('V.8'))],'x')"); pg.wait_for_selector('#tc .pomb[data-pom="kwadratowa"]')
+    pg.click('#tc .pomb[data-pom="kwadratowa"]'); pg.wait_for_selector('.sheet.pom iframe'); fr = pg.frame_locator('.sheet.pom iframe')
+    fr.locator('#p').wait_for(); fr.locator('#p').fill('-2'); fr.locator('#p').dispatch_event('input')
+    ok('(x + 2)²' in fr.locator('#info').inner_text() and fr.locator('svg.pl path.c1').count() == 1, 'animacja funkcji kwadratowej: suwak p zmienia wzór i wykres')
+    fr.locator('header [data-t="pascal"]').click(); fr.locator('#tri .pc').first.wait_for()
+    ok(fr.locator('#tri .pc').count() == 66 and fr.locator('#tri .pc.cur').count() == 1, 'trójkąt Pascala z podświetlonym symbolem Newtona')
+    pg.click('#pomx'); ok(pg.locator('.sheet.pom').count() == 0, 'okno pomocy zamyka się, zadanie zostaje')
+    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 5, 'zakładka Pomoce: pięć narzędzi')
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate("go('ust')"); pg.click('#rst'); pg.wait_for_selector('#code')
     ok(pg.evaluate("localStorage.getItem('qm_code')") is None, 'uczeń wylogowuje się z urządzenia')
     # --- nauczyciel w panelu ---
