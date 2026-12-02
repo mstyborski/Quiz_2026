@@ -7,6 +7,7 @@
 <link rel="icon" href="../test/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<script src="../quoz-swieta.js"></script>
 <script src="../quoz-profil.js"></script>
 <style>
 :root{--bg:#0F2A43;--card:#17395A;--text:#F4F1EA;--muted:#C9D6E2;--accent:#F09A5E;--btn:#E8742B;--btntext:#0F2A43;--border:#4A6A8A;--bar:#2C5C8A;--ok:#6FD08C;--bad:#FF9A8A;--mid:#F2C94C}
@@ -61,6 +62,7 @@ h2{font-size:19px;margin:26px 0 10px}
  <h2>Zachowanie</h2>
  <div class="card">
   <label class="row"><span>Spokojny tryb<br><small style="color:var(--muted)">bez animacji i przejść</small></span><input type="checkbox" id="calm"></label>
+  <label class="row" id="xrow" hidden><span>Ozdoby świąteczne<br><small style="color:var(--muted)">wioska, choinka, girlanda i śnieg</small></span><input type="checkbox" id="xmas"></label>
   <label class="row"><span>Wyczuwalne kliknięcia<br><small style="color:var(--muted)">wibracja lub haptyka telefonu</small></span><input type="checkbox" id="hap"></label>
  </div>
 
@@ -87,7 +89,8 @@ h2{font-size:19px;margin:26px 0 10px}
  var t0=0;function said(){var e=$('saved');e.textContent='Zapisano na tym telefonie.';clearTimeout(t0);t0=setTimeout(function(){e.textContent=''},1800)}
  function draw(){
   var pr=QProfil.apply({map:MAP,base:BASE});
-  $('skins').innerHTML=Object.keys(S).map(function(k){var s=S[k],p=s.p||BASE;
+  var xm=QProfil.season();$('xrow').hidden=!xm;$('xmas').checked=pr.xmas!==false;
+  $('skins').innerHTML=Object.keys(S).filter(function(k){return !S[k].season}).map(function(k){var s=S[k],p=s.p||BASE;if(k===''&&xm){s={n:'Świąteczna',d:'Na święta, włączona przez prowadzącego'};p=Object.assign({},S.swieta.p,{ok:S.swieta.p.btn})}
    return '<button class="sk'+(pr.skin===k?' on':'')+'" data-k="'+k+'" aria-pressed="'+(pr.skin===k)+'"><span class="sw"><i style="background:'+p.bg+'"></i><i style="background:'+p.card+'"></i><i style="background:'+p.accent+'"></i><i style="background:'+p.ok+'"></i></span><b>'+esc(s.n)+'</b><small>'+esc(s.d)+'</small></button>'}).join('');
   [].forEach.call(document.querySelectorAll('#font button'),function(b){b.classList.toggle('on',b.dataset.v===(pr.font||''))});
   [].forEach.call(document.querySelectorAll('#size button'),function(b){b.classList.toggle('on',Math.abs(+b.dataset.v-(pr.size||1))<.01)});
@@ -97,6 +100,7 @@ h2{font-size:19px;margin:26px 0 10px}
  $('skins').onclick=function(e){var b=e.target.closest('.sk');if(!b)return;QProfil.set({skin:b.dataset.k});draw();said()};
  $('font').onclick=function(e){var b=e.target.closest('button');if(!b)return;QProfil.set({font:b.dataset.v});draw();said()};
  $('size').onclick=function(e){var b=e.target.closest('button');if(!b)return;QProfil.set({size:+b.dataset.v});draw();said()};
+ $('xmas').onchange=function(){QProfil.set({xmas:this.checked});draw();said()};
  $('calm').onchange=function(){QProfil.set({calm:this.checked});draw();said()};
  $('hap').onchange=function(){try{localStorage.setItem('quoz_haptyka',this.checked?'1':'0')}catch(e){}said()};
  var w=new URLSearchParams(location.search).get('wroc');

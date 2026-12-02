@@ -130,6 +130,7 @@ input.name{width:100%;padding:16px;border-radius:12px;border:2px solid var(--bor
 .atab.on{color:var(--text);border-bottom-color:var(--accent)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 .acard{background:var(--card);border-radius:16px;padding:18px 18px 8px}
+.aseason{margin-bottom:18px;padding-bottom:16px}
 .asec{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
 .afield{margin:0 0 12px;border-left:3px solid transparent;padding-left:8px;margin-left:-11px}
 .afield.chg{border-left-color:var(--accent)}
@@ -198,6 +199,7 @@ body.busy{cursor:progress}body.busy .wrap{opacity:.85}
 @media(max-width:720px){.abar{grid-template-columns:1fr 1fr}.abar #fq{grid-column:1/-1}.qrow{grid-template-columns:auto 1fr;}.qpos{display:none}.qact2{grid-column:1/-1;justify-content:flex-end}.aform{grid-template-columns:1fr}.agrid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Inter:wght@400;600&display=swap">
+<script src="../quoz-swieta.js"></script>
 <script src="../quoz-profil.js"></script>
 <script src="../quoz-nav.js" defer></script>
 </head>
@@ -528,7 +530,7 @@ function adminPage(){
  function login(msg){show('<div class="alogin">'+QMARK.replace('amark','amark big')+'<div><p class="eyebrow">'+QT+'</p><h1 class="big">Panel prowadzącego</h1></div></div><div class="acard" style="max-width:420px;margin-top:24px"><label class="alab" for="apin">PIN prowadzącego</label><input class="ain" id="apin" type="password" inputmode="numeric" autocomplete="current-password" value=""><button class="btn" id="ago" style="margin-top:14px;width:100%">Zaloguj</button>'+(msg?'<p class="bad" style="margin:12px 0 0">'+esc(msg)+'</p>':'')+'</div>');
   var i=document.getElementById("apin");i.focus();function go(){pin=i.value.trim();if(!pin)return;load(true)}document.getElementById("ago").onclick=go;i.onkeydown=function(e){if(e.key==="Enter")go()}}
  function load(fromLogin){if(!D)show('<p class="sub">Ładowanie panelu…</p>');api({op:"load"}).then(function(d){if(!d.ok){if(d.error==="pin"){ls("pin","");login(fromLogin?"Nieprawidłowy PIN.":"")}else login(d.error);return}ls("pin",pin);take(d);draw()}).catch(function(){if(D)toast("Brak połączenia z serwerem.",1);else login("Brak połączenia z serwerem. Spróbuj ponownie.")})}
- function take(d){D=d;dirty={};if(String(setting("Tryb gry")).indexOf("Głosowanie")===0)d.title=PT;own={};applyPal(setting("Paleta kolorów"));if(d.title){QT=d.title;QS=d.sub||""}}
+ function take(d){D=d;dirty={};if(window.QSwieta&&"swieta" in d)QSwieta.set(!!d.swieta);if(String(setting("Tryb gry")).indexOf("Głosowanie")===0)d.title=PT;own={};applyPal(setting("Paleta kolorów"));if(d.title){QT=d.title;QS=d.sub||""}}
  function run(o,okMsg){if(busy)return Promise.resolve(false);busy=true;document.body.classList.add("busy");
   return api(o).then(function(d){busy=false;document.body.classList.remove("busy");if(!d.ok){if(d.error==="pin"){login("Sesja wygasła lub PIN został zmieniony. Zaloguj się ponownie.");return false}toast(d.error||"Nie udało się zapisać.",1);return false}take(d);draw();toast(okMsg||"Zapisano.");return true})
   .catch(function(){busy=false;document.body.classList.remove("busy");toast("Brak połączenia z serwerem. Zmiany nie zostały zapisane.",1);return false})}
@@ -551,7 +553,10 @@ function adminPage(){
   var dl="";
   var pinF=o.label==="PIN prowadzącego";
   return '<input class="ain" id="'+id+'" value="'+esc(v)+'"'+(pinF?' inputmode="numeric" maxlength="8"':"")+(/\(s\)|Liczba|Limit/.test(o.label)&&!o.opts?' inputmode="numeric"':"")+'>'+dl}
- function settingsHtml(){var h='<div class="agrid">',open=false,n=0;
+ /* motyw świąteczny całego QUOZ: osobny przełącznik, zapisywany od razu (nie w karcie Sterowanie) */
+ function seasonHtml(){var on=!!D.swieta,pv=window.QSwieta&&QSwieta.forced()!==null;
+  return '<div class="acard aseason"><h3 class="asec">🎄 Motyw świąteczny całego QUOZ</h3><p class="sub" style="margin:0 0 12px;font-size:15px">Zimowa wioska z Mikołajem, choinka, girlanda i delikatny śnieg we wszystkich modułach. Uczestnicy bez własnej skórki dostają paletę czerwieni i zieleni; każdy może wyłączyć ozdoby w „Mój wygląd”. Zmiana dociera do telefonów w ciągu ok. 30 minut (od razu po ponownym otwarciu strony na tym urządzeniu). Działa od listopada do stycznia.</p><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="chip">Teraz: <b>'+(on?"włączony":"wyłączony")+'</b></span><button class="btn'+(on?" ghost":"")+'" id="xmas">'+(on?"Wyłącz motyw":"Włącz motyw")+'</button><a class="btn ghost" href="../?swieta=1" target="_blank">Podgląd ↗</a></div>'+(pv?'<p class="sub" style="font-size:14px">Ta karta jest otwarta z podglądem (?swieta=…) i pokazuje go niezależnie od ustawienia.</p>':'')+'</div>'}
+ function settingsHtml(){var h=seasonHtml()+'<div class="agrid">',open=false,n=0;
   D.settings.forEach(function(o,k){if(o.section){if(open)h+='</div>';h+='<div class="acard"><h3 class="asec">'+esc(o.section)+'</h3>';open=true;return}
    if(!open){h+='<div class="acard">';open=true}
    var id="f"+k,ch=dirty.hasOwnProperty(o.label);h+='<div class="afield'+(ch?" chg":"")+'"><label class="alab" for="'+id+'">'+esc(dispLabel(o.label))+'</label>'+ctl(o,id)+'</div>'});
@@ -665,6 +670,7 @@ function adminPage(){
   document.getElementById("arf").onclick=function(){if(Object.keys(dirty).length&&!confirm("Odrzucić niezapisane zmiany i pobrać stan z arkusza?"))return;load()};
   document.getElementById("aout").onclick=function(){ls("pin","");pin="";D=null;login("")};
   if(tab==="set"){D.settings.forEach(function(o,k){var el=document.getElementById("f"+k);if(el){el.oninput=el.onchange=function(){if(el.value==="__own__"){own[o.label]=1;draw();var n=document.getElementById("f"+k);if(n){n.focus();n.select()}return}onField(o,el)}}});
+   document.getElementById("xmas").onclick=function(){var v=!D.swieta;run({op:"season",on:v},v?"Motyw świąteczny włączony.":"Motyw świąteczny wyłączony.").then(function(ok){if(ok&&window.QSwieta)QSwieta.set(!!D.swieta)})};
    document.getElementById("ssave").onclick=saveSettings;document.getElementById("sdrop").onclick=function(){dirty={};own={};applyPal(setting("Paleta kolorów"));draw()};return}
   if(tab==="p"){wireP();return}
   document.getElementById("fcat").onchange=function(){F.cat=this.value;draw()};document.getElementById("fst").onchange=function(){F.st=this.value;draw()};

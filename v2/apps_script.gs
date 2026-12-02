@@ -680,8 +680,13 @@ function releaseCore_(name) {
   return cnt;
 }
 
+// Motyw świąteczny całego QUOZ (quoz-swieta.js): włącza go prowadzący w panelu #admin, strony pytają o stan akcją „season”.
+function seasonOn_() { return PropertiesService.getScriptProperties().getProperty('quoz_swieta') === '1'; }
+
 function doGet(e) {
-  var p = e.parameter || {}, action = p.action || '', c = cfg_();
+  var p = e.parameter || {}, action = p.action || '';
+  if (action === 'season') return json_({ ok: 1, swieta: seasonOn_() });   // przed cfg_(): bez czytania arkusza
+  var c = cfg_();
   if (action === '') return json_({ open: c.open });                        // zgodność ze starą wersją quizu
   if (action === 'config') return json_(withMeta_({ win: freeWindow_(c, 0), mode: c.mode, open: c.open, time: c.time, phone: c.phone, category: c.category, change: c.change, flimit: c.freeLimit, fbest: c.freeBest, frank: c.freeRank, streak: c.streak, teams: c.teams.length ? c.teams : null }, c));
   if (action === 'questions') {
@@ -834,6 +839,7 @@ function admin_(d, c) {
       else if (op === 'pdelete') r = admPShift_(d, 'delete');
       else if (op === 'pmove') r = admPShift_(d, 'move');
       else if (op === 'pticket') r = admPTicket_(d);
+      else if (op === 'season') { PropertiesService.getScriptProperties().setProperty('quoz_swieta', d.on ? '1' : '0'); r = { ok: 1 }; }
       else return { ok: 0, error: 'Nieznana operacja' };
       if (!r.ok) return r;
     } finally { lock.releaseLock(); }
@@ -895,7 +901,7 @@ function admLoad_(c) {
   return { ok: 1, settings: admSettings_(), categories: admCategories_(), questions: admQuestions_(), media: media,
     topics: admPTopics_(), pgame: (function (ps) { return { phase: ps.phase, i: ps.i, n: ps.ids.length }; })(getP_()), puse: ptopics_(c.pset).map(function (t) { return t.id; }),
     game: { phase: st.phase, i: st.i, n: st.ids.length, active: admGameActive_() },
-    use: pick_(c, 'g' + Date.now()).map(function (q) { return q.id; }), random: c.random, title: c.title, sub: c.sub };
+    use: pick_(c, 'g' + Date.now()).map(function (q) { return q.id; }), random: c.random, title: c.title, sub: c.sub, swieta: seasonOn_() };
 }
 
 function admSet_(changes) {
