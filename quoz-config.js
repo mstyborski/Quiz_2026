@@ -61,7 +61,7 @@
       'html.qn-has .qcopy:not(.fix){padding-bottom:calc(84px + env(safe-area-inset-bottom))}' +
       '.qcopy.fix{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0}';
     document.head.appendChild(st);
-    var d = document.createElement('div'); d.className = 'qcopy'; var y = new Date().getFullYear(); d.textContent = '© 2026' + (y > 2026 ? '–' + y : '') + ' Marcin Styborski';
+    var d = document.createElement('div'); d.className = 'qcopy'; var y = new Date().getFullYear(); d.textContent = '© 2026' + (y > 2026 ? '–' + y : '') + ' QUOZ · MSt';
     document.body.appendChild(d);
     // krótka strona: linijka przy dolnej krawędzi ekranu; długa: na końcu treści
     function place() {

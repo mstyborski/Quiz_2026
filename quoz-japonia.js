@@ -113,10 +113,71 @@
     });
     document.documentElement.style.setProperty('--qj-off', off + 'px');
   }
+
+  // małe japońskie podpisy pod polskimi tytułami (tylko w skórce Japonia)
+  var JP = {
+    'QUOZ': 'クオズ', 'Narzędzia dla grup i do celów dydaktycznych.': 'グループと教育のためのツール',
+    'Quiz': 'クイズ', 'Impostor': 'インポスター', 'Głosowanie i opinie': '投票と意見', 'Fiszki': '単語カード',
+    'Matura z matematyki': '数学の高校卒業試験', 'Pytania z sali': '会場からの質問', 'Sprawdzian': '小テスト',
+    'Q Matura': 'Q マトゥラ', 'Ćwicz': '練習', 'Czego chcesz poćwiczyć?': '何を練習しますか', 'Wybierz dział': '分野を選ぶ',
+    'Spis działów': '分野一覧', 'Mapa umiejętności': 'スキルマップ', 'Opanowanie działów': '分野の習熟度',
+    'Pomoce dydaktyczne': '学習ツール', 'Wybrane wzory matematyczne': '数学の公式', 'Czy wiesz, że…': 'ご存じですか',
+    'Nowość: ciekawostki matematyczne': '新着：数学の豆知識', 'Trochę historii': '少し歴史を', 'Profil': 'プロフィール',
+    'Wygląd': '外観', 'Dostępność i komfort': 'アクセシビリティと快適さ', 'Jak to działa': '使い方',
+    'O maturze z matematyki': '数学の卒業試験について', 'Terminy 2027': '2027年の日程', 'Masz chwilę?': '少しお時間ありますか',
+    'Matura podstawowa 2026 w liczbach': '2026年基礎レベル試験の数字', 'Matura rozszerzona 2026': '2026年発展レベル試験',
+    'Zmierz się z poziomem rozszerzonym': '発展レベルに挑戦', 'Pula tygodnia': '今週の問題', 'Sesja zakończona': 'セッション終了',
+    'Rozumiesz, tylko się pomyliłeś?': '分かっていたのに、うっかり？', 'Spotkania': '面談', 'Spotkania i konsultacje': '面談と相談',
+    'Statystyki zbiorcze': '統計', 'Aktywność tygodniowa': '週間の活動', 'Najtrudniejsze zadania': '最も難しい問題',
+    'Czego uczniowie potrzebują': '生徒に必要なこと', 'Agenda (wg priorytetu)': '議題（優先順）', 'Baza zadań CKE': 'CKE問題集',
+    'Błędy bez zgłoszenia': '未報告のミス', 'Dodaj ucznia': '生徒を追加', 'Nauczyciele': '先生', 'Grupy nauczycieli': '先生のグループ',
+    'Załóż konto nauczyciela': '先生のアカウントを作成', 'Tryb konsultacji': '相談モード', 'Ustawienia domyślne': '初期設定',
+    'Ustawienia puli tygodnia': '今週の問題の設定', 'Sygnały nanodydaktyczne': 'ナノ教育のシグナル',
+    'Q Matura · prowadzący': 'Q マトゥラ・講師', 'Q Matura · uczniowie': 'Q マトゥラ・生徒',
+    'Przedziały': '区間', 'Schemat Hornera': 'ホーナー法', 'Twierdzenie Bézouta': '剰余の定理', 'Trójkąt Pascala': 'パスカルの三角形',
+    'Dwumian Newtona': '二項定理', 'Układ kartezjański': 'デカルト座標', 'Funkcja liniowa': '一次関数', 'Funkcja kwadratowa': '二次関数',
+    'Twierdzenie sinusów': '正弦定理', 'Twierdzenie kosinusów': '余弦定理', 'Pochodna': '導関数', 'Prawdopodobieństwo': '確率',
+    'Wartość oczekiwana': '期待値', 'Ciągi': '数列', 'Średnie': '平均', 'Równanie okręgu': '円の方程式'
+  };
+  function jkey(t) { return (t || '').replace(/[\u{1F000}-\u{1FFFF}☀-➿️]/gu, '').replace(/\s+/g, ' ').trim(); }
+  function jpOn() {
+    document.querySelectorAll('h1, h2, h1 + p').forEach(function (h) {
+      if (h.closest('.qj-scene, svg, #pomFrame')) return;
+      var c = h.querySelector(':scope > .qj-jp'), txt = jkey(Array.prototype.filter.call(h.childNodes, function (n) { return n !== c; }).map(function (n) { return n.textContent; }).join(''));
+      var j = JP[txt];
+      if (!j && /· uczniowie$/.test(txt)) j = JP['Q Matura · uczniowie'];
+      if (!j && /^Cześć, /.test(txt)) j = 'こんにちは';
+      if (!j) { if (c) c.remove(); return; }
+      if (c) { if (c.textContent !== j) c.textContent = j; return; }
+      c = document.createElement('span'); c.className = 'qj-jp'; c.lang = 'ja'; c.setAttribute('aria-hidden', 'true'); c.textContent = j; h.appendChild(c);
+    });
+  }
+  function jpOff() { document.querySelectorAll('.qj-jp').forEach(function (e) { e.remove(); }); }
+  var jpCss = null, jpMo = null, jpT = 0;
+  function jpStyle() {
+    if (jpCss && jpCss.isConnected) return;
+    jpCss = document.createElement('style'); jpCss.id = 'qj-jp-css';
+    jpCss.textContent = '.qj-jp{display:block;font-size:.5em;font-weight:400;letter-spacing:.18em;line-height:1.5;margin-top:.15em;opacity:.62;' +
+      'font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;text-transform:none;font-style:normal}' +
+      'h1 + p > .qj-jp{font-size:.82em;margin-top:.1em}h2 .qj-jp{font-size:max(11px,.5em)}';
+    document.head.appendChild(jpCss);
+  }
+  function jpSync() {
+    if (!on()) { jpOff(); if (jpMo) { jpMo.disconnect(); jpMo = null; } return; }
+    jpStyle(); jpOn();
+    if (!jpMo && document.body) {
+      jpMo = new MutationObserver(function (m) {
+        if (m.every(function (r) { return r.target.classList && r.target.classList.contains('qj-jp'); })) return;
+        clearTimeout(jpT); jpT = setTimeout(jpOn, 60);
+      });
+      jpMo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
   function sync() {
     if (!document.body) return;
     document.documentElement.classList.toggle('qj-calm', calm());
     if (on()) { if (els && !els[0].isConnected) els = null; build(); offset(); } else remove();
+    jpSync();
   }
   window.QJaponia = { sync: sync };
   function start() {
