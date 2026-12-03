@@ -60,8 +60,10 @@ na start aplikacji. Narzędzie sprawdza każde zadanie (pola wg typu, klucz, wym
 wzory w KaTeX). Przy migracji pliki arkuszy wczytuje się do tabeli `tasks(id, arkusz, poziom, dane JSONB)`,
 a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katalog + arkusz na żądanie) zostaje.
 
+**Quiz ABCD Q Matury.** Wyniki quizu leżą wyłącznie w `localStorage` urządzenia ucznia (`qm_quiz_<kod>`): rekord, liczba gier, błędy (identyfikator → znacznik czasu) do powtórek. Serwer o quizie nic nie wie – przy migracji nie ma tu czego przenosić.
+
 **Pomoce dydaktyczne Q Matury.** `matura/pomoce.html` to samodzielna strona statyczna (bez backendu i bibliotek):
-przedziały, schemat Hornera, twierdzenie Bézouta, trójkąt Pascala, dwumian Newtona, schematy kombinatoryczne, schemat Bernoulliego, średnie, układ kartezjański, funkcja liniowa i kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów, funkcje trygonometryczne, wzory redukcyjne, twierdzenia sinusów i cosinusów, pochodna, ciągi, prawdopodobieństwo klasyczne i warunkowe, prawdopodobieństwo całkowite, wartość oczekiwana. Korzystanie z nich trafia do karty „Pomoce” (narzędzie, czas, skąd otwarte) i do statystyk właściciela. Q Matura ładuje ją
+przedziały, schemat Hornera, twierdzenie Bézouta, trójkąt Pascala, dwumian Newtona, schematy kombinatoryczne, schemat Bernoulliego, średnie, układ kartezjański, funkcja liniowa i kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów, funkcje trygonometryczne, wzory redukcyjne, twierdzenia sinusów i cosinusów, pochodna, ciągi, prawdopodobieństwo klasyczne i warunkowe, prawdopodobieństwo całkowite, wartość oczekiwana, granica funkcji (Heine i ε–δ), bryły (objętości i pola), zasada Cavalieriego (objętość kuli), kule n-wymiarowe. Korzystanie z nich trafia do karty „Pomoce” (narzędzie, czas, skąd otwarte) i do statystyk właściciela. Q Matura ładuje ją
 dopiero po kliknięciu, w ramce z tego samego źródła (`#<narzędzie>`, `?emb=1`), i przekazuje jej kolory skórki.
 Przypisanie do zadań to stała `POM` w `matura/index.html` (kody wymagań i wzorzec w treści). Nowe narzędzie to nowa
 funkcja w `pomoce.html` i wpis w `POM`. Na własnym hostingu ramki muszą być dozwolone dla tego samego źródła.

@@ -231,12 +231,22 @@ with sync_playwright() as p:
     ok('= −2' in fr.locator('#info').evaluate('e=>plainText(e)'), 'wartość oczekiwana: loteria, E = −2')
     fr.locator('header [data-t="kwadratowa"]').click(); fr.locator('#km [data-k="il"]').click()
     ok('(x + 1)(x − 3)' in fr.locator('#info').evaluate('e=>plainText(e)'), 'funkcja kwadratowa: postać iloczynowa')
+    fr.locator('header [data-t="granica"]').click(); fr.locator('#an').wait_for()
+    fr.locator('#n').evaluate("e=>{e.value=40;e.oninput()}")
+    ok('4,025' in fr.locator('#info').inner_text(), 'granica funkcji: ciąg Heinego xₙ = 2 + 1/n, f(x₄₀) = 4,025 → 4')
+    fr.locator('#gm [data-m="eps"]').click(); ok('δ' in fr.locator('#info').inner_text(), 'granica funkcji: tryb ε–δ wyznacza δ')
+    fr.locator('#gf [data-f="skok"]').click(); ok('nie istnieje' in fr.locator('#info').inner_text(), 'granica funkcji: |x|/x w zerze – granica nie istnieje')
+    fr.locator('header [data-t="cavalieri"]').click(); fr.locator('#t').evaluate("e=>{e.value=0.6;e.oninput()}")
+    ok('2,011' in fr.locator('#info').inner_text() and 'Cavalier' in fr.locator('main').inner_text(), 'zasada Cavalieriego: równe przekroje π(1 − 0,36) ≈ 2,011')
+    fr.locator('header [data-t="kulen"]').click(); fr.locator('#n').evaluate("e=>{e.value=5;e.oninput()}")
+    ok('5,2638' in fr.locator('#info').inner_text(), 'kule n-wymiarowe: V₅(1) ≈ 5,2638')
+    fr.locator('header [data-t="bryly"]').click(); fr.locator('#bk [data-k="stozek"]').click(); ok('trzy razy' in fr.locator('#info').inner_text(), 'bryły: stożek a walec – czynnik ⅓')
     pg.wait_for_timeout(2300)
     pg.click('#pomx'); ok(pg.locator('.sheet.pom').count() == 0, 'okno pomocy zamyka się, zadanie zostaje')
     pg.evaluate("flush()"); pg.wait_for_timeout(1500)
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
-    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 24, 'zakładka Pomoce: 24 narzędzia')
+    pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 28, 'zakładka Pomoce: 28 narzędzi')
     # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
     m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
@@ -252,6 +262,23 @@ with sync_playwright() as p:
     pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')
     pg.evaluate("go('start')"); ok('działa inaczej' in pg.inner_text('main'), 'start: zaproszenie do poznania metody')
     pg.click('#metNo'); pg.wait_for_timeout(300); ok('działa inaczej' not in pg.inner_text('main'), 'zaproszenie można odłożyć')
+    # --- quiz ABCD: wyniki wyłącznie w pamięci urządzenia ---
+    pg.evaluate('flush()'); pg.wait_for_timeout(800); nP, nF, nE = len(sheet('Próby')), len(sheet('Zgłoszenia')), len(sheet('Zdarzenia'))
+    sent = []; pg.on('request', lambda r: sent.append(r.post_data or '') if r.method == 'POST' and '/exec' in r.url else None)
+    pg.evaluate("go('quiz')"); pg.wait_for_selector('#qzok')
+    ok('nie trafiają do prowadzącego' in pg.inner_text('main') and 'nie wpływają na prognozę' in pg.inner_text('main'), 'quiz: komunikat, że wyniki zostają na telefonie i nie trafiają do prowadzącego')
+    pg.click('#qzok'); pg.click('#qzgo'); pg.wait_for_selector('#qzc button.o')
+    for i in range(10):
+        t = pg.evaluate('QZ.list[QZ.i]'); pg.click('#qzc button.o[data-k="%s"]' % ('A' if t['poprawna'] != 'A' else 'B') if i < 3 else '#qzc button.o[data-k="%s"]' % t['poprawna'])
+        pg.wait_for_selector('#qzn'); pg.click('#qzn'); pg.wait_for_timeout(150)
+    pg.wait_for_selector('#qza'); q = pg.evaluate("JSON.parse(localStorage.getItem('qm_quiz_ABC234'))")
+    ok('Koniec quizu' in pg.inner_text('main') or 'rekord' in pg.inner_text('main'), 'quiz: ekran wyniku')
+    ok(q['games'] == 1 and len(q['err']) == 3 and q['best'] >= 700, 'quiz: wynik, rekord i 3 błędy zapisane w pamięci telefonu')
+    pg.wait_for_timeout(1500); pg.evaluate('flush()'); pg.wait_for_timeout(800)
+    ok(not any('quiz' in x or '"attempt"' in x for x in sent) and (len(sheet('Próby')), len(sheet('Zgłoszenia')), len(sheet('Zdarzenia'))) == (nP, nF, nE), 'quiz: nic nie trafia na serwer (brak prób, zgłoszeń i zdarzeń)')
+    due = pg.evaluate('''()=>{const q=JSON.parse(localStorage.getItem('qm_quiz_ABC234'));const t=Date.now()-3*864e5;Object.keys(q.err).forEach(k=>q.err[k]=t);localStorage.setItem('qm_quiz_ABC234',JSON.stringify(q));
+      const fresh=reviews().filter(x=>x.quiz).map(x=>x.t.id);const exp=Object.keys(q.err).filter(k=>!(S.attempts[k]||[]).some(a=>a.ts>t));return [fresh.length,exp.length]}''')
+    ok(due[0] == due[1] >= 1, 'quiz: błędy z quizu wracają po dwóch dniach w powtórkach (%d)' % due[0])
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate("go('ust')"); pg.click('#rst'); pg.wait_for_selector('#code')
     ok(pg.evaluate("localStorage.getItem('qm_code')") is None, 'uczeń wylogowuje się z urządzenia')
     # --- nauczyciel w panelu ---

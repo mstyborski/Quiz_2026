@@ -300,6 +300,18 @@ System motywacji ma budować regularność i poczucie kompetencji, a nie walczy�
 
 **Przerywniki** co trzy zadania: cytaty ze źródłem, dobierane do sytuacji, oraz karty „Metoda, która działa” z badaniami nad uczeniem się (Roediger i Karpicke 2006; Cepeda i in. 2006; Rohrer i Taylor 2007; Chi [czyt. czi] i in. 1989; Gollwitzer [czyt. golwicer] i Sheeran [czyt. szirin] 2006; Jamieson [czyt. dżejmison] i in. 2010; Ramirez i Beilock [czyt. bajlok] 2011; Walker [czyt. łoker] i Stickgold 2006).
 
+**Quiz ABCD.** Quiz z zadań zamkniętych (10 pytań, punkty za poprawność i szybkość, seria poprawnych odpowiedzi) służy rozluźnieniu i przypominaniu wiedzy w sytuacji niskiej stawki. Jego wyniki są celowo **oddzielone od pomiaru**: zapisują się wyłącznie w pamięci urządzenia ucznia, nie trafiają do arkusza ani do raportu i nie wpływają na prognozę. Powód jest metodologiczny: odpowiedzi udzielane szybko i „na wyczucie” zaburzyłyby kalibrację pewności, sygnały tempa i oszacowanie $\theta$. Powód dydaktyczny: efekt testowania jest najsilniejszy wtedy, gdy błąd nic nie kosztuje, więc uczeń ma o tym wiedzieć wprost (komunikat przy pierwszym uruchomieniu). Błędne odpowiedzi z quizu wracają po dwóch dniach do powtórek na tym urządzeniu – już jako zwykłe zadania, które trafiają do pomiaru. Komunikat dla ucznia unika słowa „ocenianie”, bo Q Matura nie wystawia ocen w ogóle.
+
+:::uczen quiz
+### Quiz ABCD – dlaczego wyniki zostają na Twoim telefonie
+
+Quiz to zabawa i trening jednocześnie. Jego wyniki **nie trafiają do prowadzącego i nie wpływają na prognozę** – zostają tylko na Twoim telefonie. Dzięki temu możesz śmiało strzelać, ryzykować i grać na czas.
+
+Dlaczego tak? Badania nad uczeniem się pokazują, że przypominanie sobie wiedzy działa najlepiej wtedy, gdy pomyłka nic nie kosztuje (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006). A szybkie odpowiedzi „na wyczucie” zaburzyłyby pomiar, na którym opierają się Twoja prognoza i przygotowanie lekcji.
+
+Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach – już na spokojnie, jako zwykłe zadania.
+:::
+
 **Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Metoda”). Sygnał nie jest oceną szkolną i nie trafia do nikogo poza prowadzącym (i właścicielem w statystykach zbiorczych).
 
 :::uczen motywacja

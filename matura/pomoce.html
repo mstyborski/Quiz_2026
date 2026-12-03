@@ -89,6 +89,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;padding:10px 0 18px}
 body.emb footer{display:none}
 .quad{fill:var(--acc);opacity:.07}
 .score{font-weight:700;color:var(--acc)}
+.sol{fill:none;stroke:var(--ink);stroke-width:1.8} .dim{stroke:var(--lv4);stroke-width:1.6;stroke-dasharray:4 3}
 </style></head>
 <body>
 <header id="tabs"></header>
@@ -101,7 +102,7 @@ if(Q.get('emb'))document.body.classList.add('emb');
 if(Q.get('calm')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
 const CALM=()=>document.body.classList.contains('calm');
 const M=document.getElementById('M');
-const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['pochodna','Pochodna']];
+const TOOLS=[['przedzialy','Przedziały'],['horner','Schemat Hornera'],['bezout','Tw. Bézouta'],['pascal','Trójkąt Pascala'],['newton','Dwumian Newtona'],['kombi','Kombinatoryka'],['bernoulli','Schemat Bernoulliego'],['srednie','Średnie'],['prawd','Prawdopodobieństwo'],['calk','Prawd. całkowite'],['oczek','Wartość oczekiwana'],['ciagi','Ciągi'],['kartezjusz','Układ kartezjański'],['liniowa','Funkcja liniowa'],['kwadratowa','Funkcja kwadratowa'],['wektor','Przesuwanie o wektor'],['symetrie','Symetrie'],['okrag','Równanie okręgu'],['okregi','Położenie okręgów'],['tryg','Funkcje trygonometryczne'],['sinusy','Tw. sinusów'],['kosinusy','Tw. cosinusów'],['redukcyjne','Wzory redukcyjne'],['granica','Granica funkcji'],['pochodna','Pochodna'],['bryly','Bryły'],['cavalieri','Zasada Cavalieriego'],['kulen','Kule n-wymiarowe']];
 let timers=[];const clearT=()=>{timers.forEach(t=>{clearInterval(t);cancelAnimationFrame(t)});timers=[]};
 
 // ---------- liczby ----------
@@ -880,8 +881,120 @@ function tOczek(){let rows=EPR.gra.map(r=>r.slice()),pr='gra';
  document.querySelectorAll('[data-pr]').forEach(b=>b.onclick=()=>{pr=b.dataset.pr;rows=EPR[pr].map(r=>r.slice());table();draw()});document.getElementById('add').onclick=()=>{rows.push(['0','0']);pr='';table();draw()};
  table();draw()}
 
+// =================== GRANICA FUNKCJI (Heine, Cauchy) ===================
+const KX=(t,d)=>window.katex?katex.renderToString(t,{throwOnError:false,displayMode:!!d}):t;
+const GFUN={
+ dziura:{t:'\\frac{x^2-4}{x-2}',a:2,g:4,f:x=>Math.abs(x-2)<1e-12?NaN:(x*x-4)/(x-2),P:{x0:-2,x1:6,y0:-1,y1:7},hole:[2,4],opis:'Funkcja nie jest określona w punkcie 2, a jednak jej wartości zbliżają się do 4: po skróceniu ułamka f(x) = x + 2 dla x ≠ 2.'},
+ skok:{t:'\\frac{|x|}{x}',a:0,g:null,gl:-1,gp:1,f:x=>x===0?NaN:Math.abs(x)/x,P:{x0:-4,x1:4,y0:-3,y1:3},opis:'Z lewej strony wartości są równe −1, z prawej 1. Granice jednostronne są różne, więc granica w zerze nie istnieje.'},
+ niew:{t:'\\frac{1}{x^2}',a:0,g:Infinity,f:x=>1/(x*x),P:{x0:-4,x1:4,y0:-1,y1:9},opis:'Wartości rosną nieograniczenie z obu stron: granica niewłaściwa +∞, prosta x = 0 jest asymptotą pionową.'},
+ nies:{t:'\\frac{2x+1}{x-1}',a:Infinity,g:2,f:x=>(2*x+1)/(x-1),P:{x0:-2,x1:14,y0:-2,y1:6},opis:'Dla x → +∞ wartości zbliżają się do 2: prosta y = 2 jest asymptotą poziomą. Podziel licznik i mianownik przez x.'}};
+function tGranica(){const S={fn:'dziura',mode:'heine',n:3,side:'p',eps:1};
+ M.innerHTML=`<div class="card"><h1>Granica funkcji</h1><div class="mut">Granica w punkcie a to liczba g, do której zbliżają się wartości f(x), gdy x zbliża się do a (ale x ≠ a). Sprawdzamy to na dwa sposoby: ciągami argumentów (Heine [czyt. hajne]) albo „pasem” wokół g (Cauchy [czyt. koszi]).</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" id="gf">${Object.entries(GFUN).map(([k,o])=>`<button class="chip" data-f="${k}">${KX('f(x)='+o.t)}${o.a===Infinity?' , x → +∞':', x → '+o.a}</button>`).join('')}</div>
+  <div class="chips" id="gm"><button class="chip" data-m="heine">ciągi argumentów (Heine)</button><button class="chip" data-m="eps">ε i δ (Cauchy)</button></div><div id="ctl"></div><div id="info"></div></div></div>`;
+ function ctls(){const o=GFUN[S.fn],c=document.getElementById('ctl');
+  if(S.mode==='heine'){c.innerHTML=(o.a===Infinity?'':`<div class="chips" id="sd"><button class="chip" data-s="l">z lewej: a − 1/n</button><button class="chip" data-s="p">z prawej: a + 1/n</button></div>`)+ctl('n','n',1,40,1,S.n,'ca')+`<div class="chips"><button class="btn" id="an">▶ n → ∞</button></div>`;
+   c.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.side=b.dataset.s;draw()});document.getElementById('an').onclick=anim}
+  else c.innerHTML=ctl('eps','ε',0.1,2,0.05,S.eps,'cp');
+  bindCtl(c,S,draw)}
+ function xn(k){const o=GFUN[S.fn];return o.a===Infinity?1+k:o.a+(S.side==='l'?-1:1)/k}
+ function draw(){const o=GFUN[S.fn],P=plane(Object.assign({W:480},o.P));let g='';
+  document.querySelectorAll('#gf .chip').forEach(b=>b.classList.toggle('on',b.dataset.f===S.fn));document.querySelectorAll('#gm .chip').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  document.querySelectorAll('#sd .chip').forEach(b=>b.classList.toggle('on',b.dataset.s===S.side));
+  if(S.fn==='skok'){g+=P.fn(x=>x<0?-1:NaN,'c1',P.x0,-1e-9)+P.fn(x=>x>0?1:NaN,'c1',1e-9,P.x1)+P.dot([0,-1],'var(--acc)',5,true)+P.dot([0,1],'var(--acc)',5,true)}else g+=P.fn(o.f,'c1');
+  if(o.hole)g+=P.dot(o.hole,'var(--acc)',5.5,true);
+  if(o.a===Infinity&&o.g!=null)g+=P.seg([P.x0,o.g],[P.x1,o.g],'dsh');if(o.g===Infinity)g+=P.seg([0,P.y0],[0,P.y1],'dsh');if(S.fn==='nies')g+=P.seg([1,P.y0],[1,P.y1],'dsh');
+  let inf='';
+  if(S.mode==='heine'){const rows=[];for(let k=1;k<=S.n;k++){const x=xn(k),y=o.f(x);if(k>S.n-6)rows.push([k,x,y]);const op=k===S.n?1:.25+.5*k/S.n;
+    if(P.inside([x,Math.max(P.y0,Math.min(P.y1,y))])){g+=`<circle cx="${P.X(x)}" cy="${P.Y(0)}" r="3.2" style="fill:var(--lv4);opacity:${op}"/>`;if(isFinite(y)&&y<=P.y1&&y>=P.y0)g+=`<circle cx="${P.X(x)}" cy="${P.Y(y)}" r="4" style="fill:var(--lv3);opacity:${op}"/>`}}
+   const x=xn(S.n),y=o.f(x);if(isFinite(y)&&y<=P.y1)g+=P.seg([x,0],[x,y],'dsh')+P.seg([x,y],[o.a===Infinity?P.x0:Math.min(0,P.x1),y],'dsh');
+   const lim=o.g===null?(S.side==='l'?o.gl:o.gp):o.g;
+   inf=`<div class="fx">${KX(`x_n=${o.a===Infinity?'n+1':o.a+(S.side==='l'?'-':'+')+'\\tfrac1n'}\\to${o.a===Infinity?'+\\infty':o.a}`)}</div>
+   <table class="props" style="width:100%;font-variant-numeric:tabular-nums"><tr><th style="text-align:left">n</th><th style="text-align:left">xₙ</th><th style="text-align:left">f(xₙ)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${F(r[1],4)}</td><td class="cq"><b>${F(r[2],4)}</b></td></tr>`).join('')}</table>
+   <div class="note">Dla <b>każdego</b> ciągu xₙ → ${o.a===Infinity?'+∞':o.a} (xₙ ≠ ${o.a===Infinity?'':o.a}) ciąg wartości f(xₙ) dąży do ${lim===Infinity?'+∞':F(lim)}${o.g===null?' – ale tylko dla ciągów z tej strony. Przełącz stronę: dostaniesz inną granicę, więc granica w zerze nie istnieje.':'. To definicja granicy według Heinego – sprowadza granicę funkcji do granicy ciągu, którą już umiesz liczyć.'}</div>`}
+  else{if(o.g===null||o.g===Infinity){inf=`<div class="nom">${o.g===null?'Granica nie istnieje: dla ε &lt; 1 żaden przedział wokół 0 nie mieści wartości −1 i 1 jednocześnie w pasie o szerokości 2ε.':'Granica jest niewłaściwa: zamiast pasa wokół g wybieramy dowolnie duże M i szukamy δ, dla którego f(x) &gt; M.'}</div>`;
+    if(o.g===Infinity){const Mv=4/S.eps,d=1/Math.sqrt(Mv);g+=`<rect x="0" y="0" width="${P.W}" height="${P.Y(Math.min(P.y1,Mv))}" style="fill:var(--lv4);opacity:.12"/>`+`<rect x="${P.X(-d)}" y="0" width="${P.X(d)-P.X(-d)}" height="${P.H}" style="fill:var(--acc);opacity:.12"/>`;inf+=`<div class="fx">${KX(`M=${F(Mv)},\\ \\delta=\\tfrac{1}{\\sqrt M}\\approx${F(d,3)}`)}</div>`}}
+   else{const e=S.eps;g+=`<rect x="0" y="${P.Y(o.g+e)}" width="${P.W}" height="${P.Y(o.g-e)-P.Y(o.g+e)}" style="fill:var(--lv4);opacity:.14"/>`;
+    if(o.a===Infinity){let Mx=P.x1;for(let x=P.x1;x>1.01;x-=0.01){if(Math.abs(o.f(x)-o.g)>=e){Mx=x;break}if(x<=1.02)Mx=1}g+=`<rect x="${P.X(Mx)}" y="0" width="${P.W-P.X(Mx)}" height="${P.H}" style="fill:var(--acc);opacity:.12"/>`;
+     inf=`<div class="fx">${KX(`|f(x)-${o.g}|<${F(e)}\\ \\text{dla}\\ x>M\\approx${F(Mx,2)}`)}</div><div class="note">Dla każdego ε &gt; 0 istnieje M, za którym wykres nie wychodzi z pasa – stąd granica 2 w +∞. Mniejsze ε wymaga większego M.</div>`}
+    else{let d=0;for(let t=0.001;t<3;t+=0.001){const ok=[o.a-t,o.a+t].every(x=>!isFinite(o.f(x))||Math.abs(o.f(x)-o.g)<e);if(!ok)break;d=t}
+     g+=`<rect x="${P.X(o.a-d)}" y="0" width="${P.X(o.a+d)-P.X(o.a-d)}" height="${P.H}" style="fill:var(--acc);opacity:.12"/>`;
+     inf=`<div class="fx">${KX(`0<|x-${o.a}|<\\delta\\approx${F(d,3)}\\ \\Rightarrow\\ |f(x)-${o.g}|<${F(e)}`)}</div><div class="note">Jakkolwiek wąski pas wokół g wybierzesz (zmniejszaj ε), znajdzie się przedział wokół a, w którym wykres z niego nie wychodzi. To definicja Cauchy’ego. Na maturze granice się oblicza, a ta animacja pokazuje, co oznacza zapis lim.</div>`}}}
+  document.getElementById('pl').innerHTML=P.svg(g);document.getElementById('info').innerHTML=inf+`<div class="mut" style="margin-top:6px">${o.opis}</div>`}
+ function anim(){clearT();if(CALM()){setCtl('n',40,S);draw();return}let k=S.n>=40?1:S.n;const st=()=>{k++;setCtl('n',k,S);draw();if(k<40)timers.push(setTimeout(st,120))};timers.push(setTimeout(st,120))}
+ document.querySelectorAll('#gf .chip').forEach(b=>b.onclick=()=>{S.fn=b.dataset.f;S.n=3;ctls();draw()});document.querySelectorAll('#gm .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;ctls();draw()});
+ ctls();draw()}
+
+// =================== BRYŁY I ZASADA CAVALIERIEGO ===================
+const BR={walec:{n:'Walec',v:'V=\\pi r^2H',p:'P_c=2\\pi r^2+2\\pi rH',V:(r,h)=>Math.PI*r*r*h,Pc:(r,h)=>2*Math.PI*r*r+2*Math.PI*r*h},
+ stozek:{n:'Stożek',v:'V=\\tfrac13\\pi r^2H',p:'P_c=\\pi r^2+\\pi rl,\\ l=\\sqrt{r^2+H^2}',V:(r,h)=>Math.PI*r*r*h/3,Pc:(r,h)=>Math.PI*r*r+Math.PI*r*Math.hypot(r,h)},
+ kula:{n:'Kula',v:'V=\\tfrac43\\pi r^3',p:'P=4\\pi r^2',V:r=>4/3*Math.PI*r**3,Pc:r=>4*Math.PI*r*r},
+ ostr:{n:'Ostrosłup prawidłowy czworokątny',v:'V=\\tfrac13a^2H',p:'P_c=a^2+2a\\,h_s,\\ h_s=\\sqrt{H^2+\\left(\\tfrac a2\\right)^2}',V:(a,h)=>a*a*h/3,Pc:(a,h)=>a*a+2*a*Math.hypot(h,a/2)},
+ gran:{n:'Graniastosłup prawidłowy czworokątny',v:'V=a^2H',p:'P_c=2a^2+4aH',V:(a,h)=>a*a*h,Pc:(a,h)=>2*a*a+4*a*h}};
+function solidSVG(k,r,h){const W=300,H=260,cx=150,base=225,u=Math.min(26,170/Math.max(2*r,h,1)),R=r*u,HH=h*u,ry=R*.32;let s='';
+ const el=(y,rx,ryy,cls,dash)=>`<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="${ryy}" class="${cls}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ if(k==='walec'){s+=`<path d="M${cx-R} ${base} A${R} ${ry} 0 0 0 ${cx+R} ${base}" class="sol"/><path d="M${cx-R} ${base} A${R} ${ry} 0 0 1 ${cx+R} ${base}" class="sol" stroke-dasharray="5 4"/>`+el(base-HH,R,ry,'sol')+`<line x1="${cx-R}" y1="${base}" x2="${cx-R}" y2="${base-HH}" class="sol"/><line x1="${cx+R}" y1="${base}" x2="${cx+R}" y2="${base-HH}" class="sol"/><line x1="${cx}" y1="${base}" x2="${cx+R}" y2="${base}" class="dim"/><text class="lbl" x="${cx+R/2}" y="${base+16}">r</text><line x1="${cx}" y1="${base}" x2="${cx}" y2="${base-HH}" class="dim"/><text class="lbl" x="${cx+6}" y="${base-HH/2}">H</text>`}
+ if(k==='stozek'){s+=`<path d="M${cx-R} ${base} A${R} ${ry} 0 0 0 ${cx+R} ${base}" class="sol"/><path d="M${cx-R} ${base} A${R} ${ry} 0 0 1 ${cx+R} ${base}" class="sol" stroke-dasharray="5 4"/><line x1="${cx-R}" y1="${base}" x2="${cx}" y2="${base-HH}" class="sol"/><line x1="${cx+R}" y1="${base}" x2="${cx}" y2="${base-HH}" class="sol"/><line x1="${cx}" y1="${base}" x2="${cx+R}" y2="${base}" class="dim"/><text class="lbl" x="${cx+R/2}" y="${base+16}">r</text><line x1="${cx}" y1="${base}" x2="${cx}" y2="${base-HH}" class="dim"/><text class="lbl" x="${cx+6}" y="${base-HH/2}">H</text><text class="lbl" x="${cx+R/2+8}" y="${base-HH/2-4}">l</text>`}
+ if(k==='kula'){const c=base-R;s+=`<circle cx="${cx}" cy="${c}" r="${R}" class="sol"/><path d="M${cx-R} ${c} A${R} ${ry} 0 0 0 ${cx+R} ${c}" class="sol"/><path d="M${cx-R} ${c} A${R} ${ry} 0 0 1 ${cx+R} ${c}" class="sol" stroke-dasharray="5 4"/><line x1="${cx}" y1="${c}" x2="${cx+R}" y2="${c}" class="dim"/><text class="lbl" x="${cx+R/2}" y="${c-6}">r</text>`}
+ if(k==='ostr'||k==='gran'){const a=R,dx=a*.45,dy=a*.3,p=[[cx-a/2-dx/2,base],[cx+a/2-dx/2,base],[cx+a/2+dx/2,base-dy],[cx-a/2+dx/2,base-dy]];
+  const L=(A,B,d)=>`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="sol" ${d?'stroke-dasharray="5 4"':''}/>`;
+  s+=L(p[0],p[1])+L(p[1],p[2])+L(p[2],p[3],1)+L(p[3],p[0],1);
+  if(k==='ostr'){const top=[cx,base-dy/2-HH];s+=L(p[0],top)+L(p[1],top)+L(p[2],top)+L(p[3],top,1)+`<line x1="${cx}" y1="${base-dy/2}" x2="${top[0]}" y2="${top[1]}" class="dim"/><text class="lbl" x="${cx+6}" y="${base-dy/2-HH/2}">H</text>`}
+  else{const q=p.map(([x,y])=>[x,y-HH]);s+=L(q[0],q[1])+L(q[1],q[2])+L(q[2],q[3])+L(q[3],q[0])+L(p[0],q[0])+L(p[1],q[1])+L(p[2],q[2])+L(p[3],q[3],1)+`<text class="lbl" x="${p[1][0]+6}" y="${base-HH/2}">H</text>`}
+  s+=`<text class="lbl" x="${cx-dx/2}" y="${base+16}">a</text>`}
+ return `<svg class="pl" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`}
+function tBryly(){const S={k:'walec',r:2,h:4};
+ M.innerHTML=`<div class="card"><h1>Bryły: objętości i pola</h1><div class="mut">Wybierz bryłę i zmieniaj wymiary. Zwróć uwagę na czynnik ⅓: stożek ma objętość trzy razy mniejszą niż walec o tej samej podstawie i wysokości, a ostrosłup – niż graniastosłup. Skąd się bierze? Zobacz zakładkę „Zasada Cavalieriego”.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div></div><div class="card"><div class="chips" id="bk">${Object.entries(BR).map(([k,o])=>`<button class="chip" data-k="${k}">${o.n}</button>`).join('')}</div><div id="ctl"></div><div id="info"></div></div></div>`;
+ function ctls(){const o=S.k==='ostr'||S.k==='gran';document.getElementById('ctl').innerHTML=ctl('r',o?'a':'r',0.5,5,0.5,S.r,'ca')+(S.k==='kula'?'':ctl('h','H',0.5,8,0.5,S.h,'cp'));bindCtl(document.getElementById('ctl'),S,draw)}
+ function draw(){const o=BR[S.k];document.querySelectorAll('#bk .chip').forEach(b=>b.classList.toggle('on',b.dataset.k===S.k));document.getElementById('pl').innerHTML=solidSVG(S.k,S.r,S.h);
+  const V=o.V(S.r,S.h),P=o.Pc(S.r,S.h),pi=S.k!=='ostr'&&S.k!=='gran';const vp=pi?V/Math.PI:V,pp=pi?P/Math.PI:P;
+  const cmp=S.k==='stozek'?`Walec o tej samej podstawie i wysokości: V = ${F(Math.PI*S.r*S.r*S.h,2)} – trzy razy więcej.`:S.k==='ostr'?`Graniastosłup o tej samej podstawie i wysokości: V = ${F(S.r*S.r*S.h,2)} – trzy razy więcej.`:S.k==='kula'?`Walec opisany na kuli (r, H = 2r) ma objętość ${F(2*Math.PI*S.r**3,2)}; kula zajmuje dokładnie ⅔ walca (Archimedes).`:'';
+  document.getElementById('info').innerHTML=`<div class="fx">${KX(o.v)}</div><div class="fx">${KX(o.p)}</div><ul class="props"><li>V ${pi?'= '+F(vp,3)+'π ':''}≈ <b class="ca">${F(V,2)}</b></li><li>P ${pi?'= '+F(pp,3)+'π ':''}≈ <b class="cp">${F(P,2)}</b></li></ul>${cmp?`<div class="note">${cmp}</div>`:''}`}
+ document.querySelectorAll('#bk .chip').forEach(b=>b.onclick=()=>{S.k=b.dataset.k;ctls();draw()});ctls();draw()}
+function tCavalieri(){const S={t:0.5};
+ M.innerHTML=`<div class="card"><h1>Zasada Cavalieriego i objętość kuli</h1><div class="mut">Bonaventura Cavalieri [czyt. bonawentura kawaljeri], uczeń Galileusza, 1635: jeśli dwie bryły mają równe wysokości i każda płaszczyzna równoległa do podstaw tnie je wzdłuż figur o równych polach, to bryły mają równe objętości. Archimedes użył tego pomysłu prawie 2000 lat wcześniej, by obliczyć objętość kuli.</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div>${ctl('t','h / R',0,1,0.01,S.t,'cp')}<div class="chips"><button class="btn" id="an">▶ przesuwaj płaszczyznę</button></div></div><div class="card" id="info"></div></div>`;
+ const R=90,ry=26,b=210;
+ function draw(){const t=S.t,h=t*R,yy=b-h,r1=Math.sqrt(Math.max(0,R*R-h*h)),r2=h;let s='';
+  // półkula
+  const c1=95;s+=`<path d="M${c1-R} ${b} A${R} ${R} 0 0 1 ${c1+R} ${b}" class="sol"/><path d="M${c1-R} ${b} A${R} ${ry} 0 0 0 ${c1+R} ${b}" class="sol"/><path d="M${c1-R} ${b} A${R} ${ry} 0 0 1 ${c1+R} ${b}" class="sol" stroke-dasharray="5 4"/>`;
+  s+=`<ellipse cx="${c1}" cy="${yy}" rx="${r1}" ry="${r1*ry/R}" style="fill:var(--lv4);opacity:.45;stroke:var(--lv4);stroke-width:2"/>`;
+  // walec bez stożka (wierzchołek stożka w środku dolnej podstawy)
+  const c2=310;s+=`<path d="M${c2-R} ${b} A${R} ${ry} 0 0 0 ${c2+R} ${b}" class="sol"/><path d="M${c2-R} ${b} A${R} ${ry} 0 0 1 ${c2+R} ${b}" class="sol" stroke-dasharray="5 4"/><ellipse cx="${c2}" cy="${b-R}" rx="${R}" ry="${ry}" class="sol"/><line x1="${c2-R}" y1="${b}" x2="${c2-R}" y2="${b-R}" class="sol"/><line x1="${c2+R}" y1="${b}" x2="${c2+R}" y2="${b-R}" class="sol"/><line x1="${c2}" y1="${b}" x2="${c2-R}" y2="${b-R}" class="sol" stroke-dasharray="5 4"/><line x1="${c2}" y1="${b}" x2="${c2+R}" y2="${b-R}" class="sol" stroke-dasharray="5 4"/>`;
+  const e=(rx)=>`M${c2-rx} ${yy} a${rx} ${rx*ry/R} 0 1 0 ${2*rx} 0 a${rx} ${rx*ry/R} 0 1 0 ${-2*rx} 0 Z`;
+  s+=`<path d="${e(R)} ${r2>0.5?e(r2):''}" fill-rule="evenodd" style="fill:var(--lv3);opacity:.5;stroke:var(--lv3);stroke-width:2"/>`;
+  s+=`<line x1="0" y1="${yy}" x2="420" y2="${yy}" class="dsh"/><text class="lbl" x="6" y="${yy-6}">h</text><text class="lbl" x="${c1-12}" y="${b+38}">półkula</text><text class="lbl" x="${c2-68}" y="${b+38}">walec bez stożka</text>`;
+  document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 420 260" role="img">${s}</svg>`;
+  const A=Math.PI*(1-t*t);document.getElementById('info').innerHTML=`<h2>Przekroje na wysokości h</h2>
+   <div class="fx"><span class="cp">${KX('\\pi\\left(R^2-h^2\\right)')}</span> ${KX('=')} <span class="cq">${KX('\\pi R^2-\\pi h^2')}</span></div>
+   <ul class="props"><li><b class="cp">Koło</b> w półkuli: promień ${KX('\\sqrt{R^2-h^2}')} (twierdzenie Pitagorasa).</li><li><b class="cq">Pierścień</b> w walcu: koło o promieniu ${KX('R')} minus koło o promieniu ${KX('h')} (przekrój stożka: kąt 45°, więc promień równy wysokości).</li><li>Dla R = 1 i h = ${F(t)}: oba pola ≈ <b>${F(A,3)}</b>.</li></ul>
+   <div class="okm">Przekroje są równe na każdej wysokości, więc z zasady Cavalieriego objętości też:<div class="fx">${KX('V_{\\text{półkuli}}=\\pi R^3-\\tfrac13\\pi R^3=\\tfrac23\\pi R^3\\ \\Rightarrow\\ V_{\\text{kuli}}=\\tfrac43\\pi R^3')}</div></div>
+   <div class="note">Archimedes uważał to odkrycie za swoje największe: kazał wyryć na nagrobku kulę wpisaną w walec. Ta sama zasada wyjaśnia czynnik ⅓ w objętości ostrosłupa i działa w dowolnym wymiarze – zobacz „Kule n-wymiarowe”.</div>`}
+ bindCtl(M,S,draw);document.getElementById('an').onclick=()=>{clearT();if(CALM()){setCtl('t',0.7,S);draw();return}const t0=performance.now();const st=now=>{const f=((now-t0)/5000)%2,v=f<1?f:2-f;setCtl('t',Math.round(v*100)/100,S);draw();if(now-t0<10000)timers.push(requestAnimationFrame(st))};timers.push(requestAnimationFrame(st))};
+ draw()}
+
+// =================== KULE N-WYMIAROWE ===================
+function vball(n){let v=n%2?2:1;for(let k=n%2?3:2;k<=n;k+=2)v*=2*Math.PI/k;return v}   // V_n(1): V_0 = 1, V_1 = 2, V_n = 2π/n · V_{n−2}
+function vballTex(n){const pw=e=>e===1?'\\pi ':`\\pi^{${e}} `,Rn=`R${n>1?`^{${n}}`:''}`;let num,den;
+ if(n%2===0){const k=n/2;let f=1;for(let i=2;i<=k;i++)f*=i;num=pw(k);den=f}else{const k=(n-1)/2;let df=1;for(let i=3;i<=n;i+=2)df*=i;num=String(2**(k+1))+(k?pw(k):'');den=df}
+ return `V_{${n}}=`+(den===1?num.trim()+(num.trim().endsWith(' ')?'':' '):`\\frac{${num.trim()}}{${den}}`)+Rn}
+function tKulen(){const S={n:5};
+ M.innerHTML=`<div class="card"><h1>Kule w wyższych wymiarach</h1><div class="mut">Kula w wymiarze n to zbiór punktów odległych od środka o co najwyżej R. W wymiarze 2 to koło, w 3 – zwykła kula. Kroimy ją na plasterki jak w zasadzie Cavalieriego: każdy plasterek to kula wymiaru n − 1. Stąd zależność rekurencyjna:</div><div class="fx">${KX('V_n=\\frac{2\\pi R^2}{n}\\,V_{n-2},\\qquad V_1=2R,\\quad V_2=\\pi R^2',1)}</div></div>
+ <div class="lay"><div class="card"><div id="pl"></div>${ctl('n','n',1,20,1,S.n,'ca')}</div><div class="card" id="info"></div></div>`;
+ function draw(){const n=S.n,W=460,H=240,l=40,bt=210,mx=5.6,bw=(W-l-10)/20;let s='';
+  for(let j=0;j<=5;j++){const y=bt-j/mx*(bt-15);s+=`<line x1="${l}" y1="${y}" x2="${W-6}" y2="${y}" class="gr"/><text class="tk" x="${l-6}" y="${y+4}" text-anchor="end">${j}</text>`}
+  for(let k=1;k<=20;k++){const v=vball(k),x=l+(k-1)*bw+bw*.15,hh=v/mx*(bt-15);s+=`<rect x="${x}" y="${bt-hh}" width="${bw*.7}" height="${hh}" style="fill:${k===n?'var(--lv4)':'var(--acc)'};opacity:${k===n?1:.55}"/>`;if(k%2||k===n)s+=`<text class="tk" x="${x+bw*.35}" y="${bt+14}" text-anchor="middle">${k}</text>`}
+  s+=`<text class="lbl" x="${W-8}" y="${bt+30}" text-anchor="end">wymiar n</text><text class="lbl" x="${l}" y="12">objętość kuli o promieniu 1</text>`;
+  document.getElementById('pl').innerHTML=`<svg class="pl" viewBox="0 0 ${W} ${H+20}" role="img">${s}</svg>`;
+  const v=vball(n),q=v/2**n;let tab='';for(let k=1;k<=8;k++)tab+=`<div class="${k===n?'ca':''}" style="margin:2px 0">${KX(vballTex(k))}</div>`;
+  document.getElementById('info').innerHTML=`<div class="fx">${KX(vballTex(n))}</div><ul class="props"><li>Dla R = 1: V<sub>${n}</sub> ≈ <b class="cp">${F(v,4)}</b></li><li>Kula zajmuje ≈ <b>${q<0.001?q.toExponential(2).replace('.',','):F(q*100,2)+'%'}</b> sześcianu o boku 2 opisanego na niej.</li><li>Warstwa przy brzegu (od 0,9R do R) to ${F((1-0.9**n)*100,1)}% objętości kuli.</li></ul>
+   <div class="note"><b>Zaskoczenia:</b> objętość kuli jednostkowej rośnie tylko do wymiaru 5 (≈ 5,26), potem maleje do zera. W wysokich wymiarach kula to „prawie sama skórka”, a w sześcianie prawie całe miejsce zajmują rogi.</div>
+   <details><summary>Wzory dla n = 1…8</summary>${tab}<div class="mut">Ogólnie: ${KX('V_{2k}=\\frac{\\pi^k}{k!}R^{2k}')}, ${KX('V_{2k+1}=\\frac{2^{k+1}\\pi^k}{(2k+1)!!}R^{2k+1}')}, gdzie ${KX('(2k+1)!!=1\\cdot3\\cdot5\\cdots(2k+1)')}.</div></details>`}
+ bindCtl(M,S,draw);draw()}
+
 // ---------- nawigacja ----------
-const VIEWS={prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
+const VIEWS={prawd:tPrawd,calk:tCalk,oczek:tOczek,ciagi:tCiagi,redukcyjne:tRedukcyjne,przedzialy:tPrzedzialy,horner:tHorner,bezout:tBezout,kombi:tKombi,bernoulli:tBernoulli,srednie:tSrednie,tryg:tTryg,sinusy:tSinusy,kosinusy:tKosinusy,pochodna:tPochodna,granica:tGranica,bryly:tBryly,cavalieri:tCavalieri,kulen:tKulen,pascal:tPascal,newton:tNewton,kartezjusz:tKartezjusz,liniowa:tLiniowa,kwadratowa:tKwadratowa,wektor:tWektor,symetrie:tSymetrie,okrag:tOkrag,okregi:tOkregi};
 function route(){clearT();const k=(location.hash||'#pascal').slice(1);const v=VIEWS[k]?k:'pascal';
  document.getElementById('tabs').innerHTML=TOOLS.map(([id,n])=>`<button class="${id===v?'on':''}" data-t="${id}">${n}</button>`).join('');
  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});VIEWS[v]();scrollTo(0,0);try{if(parent!==window)parent.postMessage({pomTab:v},location.origin)}catch(e){}}
