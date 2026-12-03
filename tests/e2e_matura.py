@@ -108,6 +108,30 @@ ok(api(dict(T, pin=TPIN, op='meetSet', id=ma['id'], paid=False))['ok'] == 0, 'na
 mt = api(dict(T, pin=TPIN, op='meetAdd', code=nt['code'], date='2026-12-12', dur=15))
 ok(mt['ok'] and len(mt['meetings']) == 1 and len(api(dict(OW, op='load'))['meetings']) == 2, 'nauczyciel planuje spotkania swoich uczniów, właściciel widzi wszystkie')
 ok(api(dict(OW, op='meetSet', id=mt['id'], **{'del': 1}))['ok'] and len(api(dict(OW, op='meetings'))['meetings']) == 1, 'usunięcie spotkania')
+# --- ustalanie terminów z uczniem ---
+import datetime as _dt
+D = lambda k: (_dt.date.today() + _dt.timedelta(days=k)).isoformat()
+ok(api({'type': 'meet', 'code': 'ABC-234', 'op': 'ask', 'opts': [D(3) + ' 17:00']})['ok'] == 0, 'uczeń bez widoczności nie ustala spotkań')
+ok(api(dict(OW, op='set', code='ABC-234', mv=True))['ok'] and [u for u in api(dict(OW, op='load'))['students'] if u['code'] == 'ABC-234'][0]['mv'], 'prowadzący włącza widoczność spotkań')
+mf = api(dict(OW, op='meetAdd', code='ABC-234', date=D(4), time='16:00', dur=60, opts=[D(5) + ' 17:00', D(6) + ' 18:15']))
+sm = [m for m in api({'type': 'login', 'code': 'ABC-234'})['state']['meet'] if m['id'] == mf['id']][0]
+ok(sm['st'] == 'do wyboru' and sm['opts'] == [D(5) + ' 17:00', D(6) + ' 18:15'] and 'paid' not in sm and 'note' not in sm, 'uczeń widzi spotkanie z terminami do wyboru, bez płatności i notatek')
+ok(api({'type': 'meet', 'code': 'ABC-234', 'op': 'pick', 'id': mf['id'], 'slot': D(9) + ' 10:00'})['ok'] == 0, 'nie można wybrać terminu spoza listy')
+pk = api({'type': 'meet', 'code': 'ABC234', 'op': 'pick', 'id': mf['id'], 'slot': D(6) + ' 18:15'})
+m1 = [m for m in pk['meet'] if m['id'] == mf['id']][0]
+ok(m1['date'] == D(6) and m1['time'] == '18:15' and m1['st'] == 'pasuje', 'uczeń wybiera termin – spotkanie przeniesione i potwierdzone')
+no = api({'type': 'meet', 'code': 'ABC-234', 'op': 'no', 'id': mf['id'], 'opts': [D(7) + ' 15:30', D(7) + ' 15:30', D(8)], 'note': 'Mam trening'})
+m2 = [m for m in api(dict(OW, op='meetings'))['meetings'] if m['id'] == mf['id']][0]
+ok(m2['st'] == 'nie pasuje' and m2['opts'] == [D(7) + ' 15:30', D(8)] and m2['snote'] == 'Mam trening', 'uczeń pisze, że termin nie pasuje, z propozycjami (bez powtórzeń)')
+ac = api(dict(OW, op='meetSet', id=mf['id'], accept=D(7) + ' 15:30'))
+m3 = [m for m in ac['meetings'] if m['id'] == mf['id']][0]
+ok(m3['date'] == D(7) and m3['time'] == '15:30' and m3['st'] == '' and m3['opts'] == [], 'prowadzący przyjmuje propozycję ucznia')
+ok(api({'type': 'meet', 'code': 'ABC-234', 'op': 'ok', 'id': mf['id']})['ok'] and [m for m in api(dict(OW, op='meetings'))['meetings'] if m['id'] == mf['id']][0]['st'] == 'pasuje', 'uczeń potwierdza termin')
+ak = api({'type': 'meet', 'code': 'ABC-234', 'op': 'ask', 'opts': [D(10) + ' 17:00'], 'note': 'Przed sprawdzianem'})
+pr = [m for m in ak['meet'] if m['st'] == 'prośba']
+ok(len(pr) == 1 and pr[0]['date'] == D(10) and pr[0]['dur'] == 60, 'uczeń prosi o spotkanie (czas jak ostatnio)')
+ok(api({'type': 'meet', 'code': 'ABC-234', 'op': 'cancel', 'id': pr[0]['id']})['ok'] and not [m for m in api(dict(OW, op='meetings'))['meetings'] if m['st'] == 'prośba'], 'uczeń wycofuje prośbę')
+api(dict(OW, op='set', code='ABC-234', mv=False)); api(dict(OW, op='meetSet', id=mf['id'], **{'del': 1}))
 
 if not MARKED:
     print('pominięto test interfejsu (brak MARKED)'); sys.exit(0)
@@ -176,7 +200,7 @@ with sync_playwright() as p:
     pg.click('#mc .mdate.unpaid'); pg.wait_for_timeout(800)
     ok(pg.locator('#mc .mdate.unpaid').count() == 0 and sheet('Spotkania')[-1][5] == 'TAK', 'odhaczenie płatności: data zmienia kolor na zielony')
     pg.evaluate("go('spot')"); pg.wait_for_selector('#mc .mdate')
-    ok(pg.locator('#mc [data-mf]').count() == 3, 'zakładka Spotkania z filtrami')
+    ok(pg.locator('#mc [data-mf]').count() == 4, 'zakładka Spotkania z filtrami')
     # --- podgląd ucznia z panelu (bez konta, bez zapisu) ---
     nAtt = len(sheet('Próby'))
     pg.evaluate("go('podglad')"); pg.wait_for_selector('#pvbar'); pg.wait_for_selector('#tabbar button')
@@ -292,6 +316,34 @@ with sync_playwright() as p:
     due = pg.evaluate('''()=>{const q=JSON.parse(localStorage.getItem('qm_quiz_ABC234'));const t=Date.now()-3*864e5;Object.keys(q.err).forEach(k=>q.err[k]=t);localStorage.setItem('qm_quiz_ABC234',JSON.stringify(q));
       const fresh=reviews().filter(x=>x.quiz).map(x=>x.t.id);const exp=Object.keys(q.err).filter(k=>!(S.attempts[k]||[]).some(a=>a.ts>t));return [fresh.length,exp.length]}''')
     ok(due[0] == due[1] >= 1, 'quiz: błędy z quizu wracają po dwóch dniach w powtórkach (%d)' % due[0])
+    # --- spotkania widoczne dla ucznia ---
+    OW = {'type': 'admin', 'pin': '1213'}
+    api(dict(OW, op='set', code='ABC-234', mv=True)); mu = api(dict(OW, op='meetAdd', code='ABC-234', date=D(4), time='16:00', dur=60))
+    pg.goto(BASE + '/matura/'); pg.wait_for_selector('#smc [data-sk]')
+    ok('Spotkanie:' in pg.inner_text('#smc') and 'opłac' not in pg.inner_text('#smc'), 'uczeń widzi najbliższe spotkanie na starcie, bez płatności')
+    pg.click('#smc [data-sn="%s"]' % mu['id']); pg.wait_for_selector('#smc [data-so="0"]')
+    pg.fill('#smc [data-so="0"]', D(5) + 'T17:30'); pg.fill('#smn', 'Mam dodatkowy angielski'); pg.click('#smc [data-ss="%s"]' % mu['id'])
+    pg.wait_for_function("document.querySelector('#smc').innerText.includes('Twoje propozycje')")
+    ok('Prowadzący odpowie' in pg.inner_text('#smc'), 'uczeń pisze, że termin nie pasuje, i proponuje inny')
+    m = [x for x in api(dict(OW, op='meetings'))['meetings'] if x['id'] == mu['id']][0]
+    ok(m['st'] == 'nie pasuje' and m['opts'] == [D(5) + ' 17:30'], 'propozycja ucznia zapisana przy spotkaniu')
+    api(dict(OW, op='meetSet', id=mu['id'], accept=D(5) + ' 17:30'))
+    pg.goto(BASE + '/matura/'); pg.wait_for_selector('#smc [data-sk="%s"]' % mu['id']); pg.click('#smc [data-sk="%s"]' % mu['id'])
+    pg.wait_for_function("document.querySelector('#smc').innerText.includes('Potwierdzone')")
+    ok(True, 'uczeń potwierdza przyjęty termin')
+    # --- skórki, dźwięk ---
+    pg.evaluate("go('ust')"); pg.wait_for_selector('[data-s="snd"]')
+    ok(pg.is_checked('[data-s="snd"]'), 'dźwięk dobrej odpowiedzi domyślnie włączony, z wyłącznikiem w Ustawieniach')
+    ok(pg.evaluate("typeof chime==='function'&&(chime(true),true)"), 'dźwięk dobrej odpowiedzi działa bez błędu')
+    for th in ['swieta', 'brazylia']:
+        ok(pg.locator('[data-t="%s"]' % th).count() == 1, 'skórka %s do wyboru' % th)
+    pg.click('[data-t="swieta"]'); pg.wait_for_selector('.qx-vil', state='attached', timeout=4000)
+    ok(pg.evaluate("document.documentElement.dataset.theme") == 'swieta', 'skórka „Święta” z ozdobami niezależnie od przełącznika prowadzącego')
+    pg.screenshot(path='/tmp/sk_swieta.png')
+    pg.click('[data-t="brazylia"]'); pg.wait_for_timeout(2500)
+    ok(pg.locator('.qx-vil').count() == 0 or pg.evaluate("QSwieta.on()"), 'po zmianie skórki ozdoby znikają (gdy motyw sezonowy wyłączony)')
+    pg.evaluate("go('start')"); pg.wait_for_timeout(300); pg.screenshot(path='/tmp/sk_brazylia.png')
+    pg.evaluate("go('ust')"); pg.click('[data-t="morze"]')
     # --- ankieta schowana w Ustawieniach ---
     pg.evaluate("go('ust')"); pg.wait_for_selector('#ankgo')
     ok('Twoja opinia' in pg.inner_text('main'), 'ankieta: karta na dole Ustawień, bez wyskakującej prośby')

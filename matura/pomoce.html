@@ -226,7 +226,8 @@ function tPascal(){const S={n:5,k:3,mode:'suma',built:99};
  function fixK(){const kr=document.getElementById('k');kr.max=S.n;if(S.k>S.n){S.k=S.n;setCtl('k',S.k,S)}}
  bindCtl(M,S,()=>{fixK();S.anim=false;draw()});
  document.querySelectorAll('#modes .chip').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;S.anim=false;draw()});
- document.getElementById('build').onclick=()=>{clearT();if(CALM()){S.built=99;draw();return}S.built=0;S.anim=true;draw();const id=setInterval(()=>{S.built++;draw();if(S.built>=R()){clearInterval(id);S.anim=false}},420);timers.push(id)};
+ // spokojny tryb (także systemowe „Ogranicz ruch”): wiersze nadal pojawiają się po kolei, tylko bez animacji „wyskakiwania”
+ document.getElementById('build').onclick=()=>{clearT();S.built=0;S.anim=!CALM();draw();const id=setInterval(()=>{S.built++;draw();if(S.built>=R()){clearInterval(id);S.anim=false}},CALM()?600:420);timers.push(id)};
  fixK();draw()}
 
 // =================== UKŁAD KARTEZJAŃSKI ===================

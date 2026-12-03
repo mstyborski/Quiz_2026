@@ -270,6 +270,12 @@ Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się
 
 Realny limit spotkania to 2–3 wymagania. Reszta trafia do puli na kolejny tydzień jako zadania bliźniacze.
 
+### 8.1 Wspólne ustalanie terminu
+
+Prowadzący może włączyć uczniowi widoczność spotkań (lista uczniów, kolumna „Spotkania”, albo przełącznik w raporcie ucznia). Uczeń widzi wtedy na stronie startowej najbliższe spotkania: datę, godzinę i czas trwania, bez płatności i notatek prowadzącego. Może potwierdzić termin, napisać, że nie pasuje, i zaproponować do trzech innych, albo sam poprosić o spotkanie. Prowadzący może też od razu dać kilka terminów do wyboru; uczeń wybiera jeden i spotkanie przenosi się na ten termin. Odpowiedzi ucznia widać w zakładce „Spotkania” (filtr „Do odpowiedzi”); kliknięcie propozycji ucznia przyjmuje ją jako nowy termin.
+
+Widoczność jest wyróżnieniem, a nie obowiązkiem: warto ją włączać uczniom, którzy sami pilnują kalendarza. Dla pozostałych termin ustala się jak dotąd, w rozmowie.
+
 ## 9. Repertuar interwencji
 
 Każdemu typowi trudności odpowiada inna technika.

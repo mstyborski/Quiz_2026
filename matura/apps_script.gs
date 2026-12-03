@@ -9,7 +9,7 @@
 // Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
 var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce', ANK = 'Ankieta';
-var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
+var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)', 'Widzi spotkania (TAK/NIE)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)'];
 // Pewność dopisana za kolumną Id (zgodność ze starszymi arkuszami): 1 = zgaduję, 2 = raczej tak, 3 = na pewno, puste = nie pytano
@@ -21,7 +21,11 @@ var PHEAD = ['Kod', 'Data', 'Narzędzie', 'Czas (s)', 'Skąd', 'Zadanie', 'Id (n
 // Anonimowa ankieta o aplikacji: bez kodu, imienia, nauczyciela i daty (tylko miesiąc); wiersz trafia w losowe miejsce karty,
 // więc kolejność wierszy nie zdradza kolejności wysłania. S1–S10: skala SUS, W1–W3: pytania własne (1–5).
 var ANKHEAD = ['Miesiąc', 'Wersja ankiety', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'W1', 'W2', 'W3', 'Co pomaga', 'Co zmienić', 'Id (nie zmieniaj)'], ANKN = 13;
-var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)'];
+// Status ustalania terminu: puste = ustalone przez prowadzącego, „pasuje” = uczeń potwierdził, „nie pasuje” = uczeń prosi o inny termin,
+// „do wyboru” = prowadzący dał kilka terminów, „prośba” = uczeń sam proponuje spotkanie. Terminy: „RRRR-MM-DD GG:MM; …”
+// (przy „do wyboru” to propozycje prowadzącego, przy „nie pasuje” i „prośba” – ucznia).
+var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)', 'Status', 'Terminy', 'Uwaga ucznia', 'Odpowiedź ucznia'];
+var MST = { 'pasuje': 1, 'nie pasuje': 1, 'do wyboru': 1, 'prośba': 1 };
 var DURS = [15, 30, 45, 60, 90];
 var SETDEF = [
   { label: 'Nazwa', def: 'Q Matura' },
@@ -52,7 +56,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(ANK) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(ANK) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue() && sh_(MEET).getRange(1, MHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -64,10 +68,11 @@ function ensure_() {
     [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD], [ANK, ANKHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
-    // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
-    if (!sh_(USERS).getRange(1, UHEAD.length).getValue()) sh_(USERS).getRange(1, UHEAD.length).setValue(qsecCell_(UHEAD[UHEAD.length - 1]));
-    // starsze arkusze: dopisz nagłówek kolumny z pewnością deklarowaną przed sprawdzeniem
-    if (!sh_(ATT).getRange(1, AHEAD.length).getValue()) sh_(ATT).getRange(1, AHEAD.length).setValue(qsecCell_(AHEAD[AHEAD.length - 1]));
+    // starsze arkusze: dopisz brakujące nagłówki nowych kolumn (nauczyciel, pewność, widoczność i ustalanie spotkań)
+    [[USERS, UHEAD], [ATT, AHEAD], [MEET, MHEAD]].forEach(function (x) {
+      var g = sh_(x[0]).getRange(1, 1, 1, x[1].length), v = g.getValues()[0];
+      if (v.some(function (c) { return !c; })) g.setValues(qsecRows_([x[1].map(function (h, i) { return v[i] || h; })]));
+    });
   });
 }
 function cfg_() {
@@ -98,7 +103,7 @@ function users_() {
     var st = {}; try { st = JSON.parse(r[11] || '{}'); } catch (e) { st = {}; }
     out.push({ row: i + 2, code: String(r[0]).trim(), key: ckey_(r[0]), name: clean_(r[1], 60), level: String(r[2]).toUpperCase() === 'PR' ? 'PR' : 'PP',
       mode: String(r[3]).toLowerCase().indexOf('konsult') === 0 ? 'konsultacje' : 'kurs', on: String(r[4]).toUpperCase() !== 'NIE',
-      email: clean_(r[5], 120), created: r[6], last: r[7], lesson: day_(r[8]), pool: String(r[9] || '').split(/[;,\s]+/).filter(tid_), since: day_(r[10]), settings: st, note: String(r[12] || ''), teacher: String(r[13] || '').trim().toLowerCase() });
+      email: clean_(r[5], 120), created: r[6], last: r[7], lesson: day_(r[8]), pool: String(r[9] || '').split(/[;,\s]+/).filter(tid_), since: day_(r[10]), settings: st, note: String(r[12] || ''), teacher: String(r[13] || '').trim().toLowerCase(), mv: String(r[14]).toUpperCase() === 'TAK' });
   });
   return out;
 }
@@ -138,7 +143,7 @@ function state_(u, c) {
     if (r[1] === 'pominięcie') skips.push({ id: tid_(r[2]), d: day_(r[3]), typ: String(r[4]) }); else if (r[1] === 'przerwana sesja') early++;
   });
   return { name: u.name, code: u.code, level: u.level, mode: u.mode, attempts: attempts, feel: feel, skips: skips, early: early, days: Object.keys(days).filter(String),
-    lesson: u.lesson || c.lesson, poolN: c.poolN, pool: u.pool.length ? { ids: u.pool, since: u.since, lesson: u.lesson || c.lesson } : null, settings: u.settings, last: stamp_(u.last) };
+    lesson: u.lesson || c.lesson, poolN: c.poolN, pool: u.pool.length ? { ids: u.pool, since: u.since, lesson: u.lesson || c.lesson } : null, settings: u.settings, last: stamp_(u.last), mv: u.mv, meet: u.mv ? smeets_(u) : [] };
 }
 
 function login_(d, c) {
@@ -226,7 +231,7 @@ function roster_(c, me) {
   var us = users_().filter(function (u) { return mine_(me, u); }), att = rows_(ATT, AHEAD), fl = rows_(FEEL, FHEAD), n = {}, f = {};
   att.forEach(function (r) { var k = ckey_(r[0]); n[k] = (n[k] || 0) + 1; });
   fl.forEach(function (r) { var k = ckey_(r[0]); if (!quiet_(r[3]) && String(r[9]).toUpperCase() !== 'TAK') f[k] = (f[k] || 0) + 1; });
-  return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || tcfg_(u.teacher, c).lesson, note: u.note, teacher: u.teacher }; });
+  return us.map(function (u) { return { code: u.code, name: u.name, level: u.level, mode: u.mode, on: u.on, last: stamp_(u.last), attempts: n[u.key] || 0, open: f[u.key] || 0, lesson: u.lesson || tcfg_(u.teacher, c).lesson, note: u.note, teacher: u.teacher, mv: u.mv }; });
 }
 function tlist_() { return teachers_().map(function (t) { return { login: t.login, name: t.name, on: t.on, email: t.email, created: t.created, last: t.last }; }); }
 function newPin_() { var p = ''; for (var i = 0; i < 6; i++) p += Math.floor(Math.random() * 10); return p; }
@@ -274,8 +279,57 @@ function meets_(me, key) {
   var mineK = {}; users_().forEach(function (u) { if (mine_(me, u)) mineK[u.key] = u.name; });
   return rows_(MEET, MHEAD, key).filter(function (r) { return ckey_(r[0]) in mineK && r[9]; }).map(function (r) {
     return { id: String(r[9]), code: String(r[0]).trim(), name: mineK[ckey_(r[0])], date: day_(r[1]), time: hhmm_(r[2]), dur: Number(r[3]) || 0,
-      kind: String(r[4]) === 'konsultacje' ? 'konsultacje' : 'spotkanie', paid: String(r[5]).toUpperCase() === 'TAK', note: String(r[6] || ''), teacher: String(r[7] || '') };
+      kind: String(r[4]) === 'konsultacje' ? 'konsultacje' : 'spotkanie', paid: String(r[5]).toUpperCase() === 'TAK', note: String(r[6] || ''), teacher: String(r[7] || ''),
+      st: mst_(r[10]), opts: opts_(r[11]), snote: String(r[12] || ''), sat: stamp_(r[13]) };
   }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+}
+function mst_(v) { v = String(v || '').trim().toLowerCase(); return MST[v] ? v : ''; }
+// termin „RRRR-MM-DD GG:MM” (godzina może być pusta); lista najwyżej 3 terminów, bez powtórzeń
+function slot_(x) {
+  var t = String(x || '').trim(), o = typeof x === 'object' && x ? x : { date: t.slice(0, 10), time: t.slice(11) };
+  var d = day_(o.date), t = hhmm_(o.time); return d ? (d + (t ? ' ' + t : '')) : '';
+}
+function opts_(v) {
+  var seen = {}; return (Array.isArray(v) ? v : String(v || '').split(';')).map(slot_).filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }).slice(0, 3);
+}
+// spotkania widoczne dla ucznia: od dziś w przód oraz otwarte prośby; bez płatności i notatek prowadzącego
+function smeets_(u) {
+  var t0 = today_();
+  return rows_(MEET, MHEAD, u.key).filter(function (r) { return r[9] && (day_(r[1]) >= t0 || mst_(r[10]) === 'prośba' || mst_(r[10]) === 'nie pasuje'); }).map(function (r) {
+    return { id: String(r[9]), date: day_(r[1]), time: hhmm_(r[2]), dur: Number(r[3]) || 0, kind: String(r[4]) === 'konsultacje' ? 'konsultacje' : 'spotkanie', st: mst_(r[10]), opts: opts_(r[11]), snote: String(r[12] || '') };
+  }).sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+}
+// uczeń odpowiada na termin: ok (pasuje), pick (wybiera jeden z terminów), no (nie pasuje + własne propozycje), ask (prosi o spotkanie)
+function smeet_(d) {
+  var u = auth_(d); if (u.error) return { ok: 0, error: u.error };
+  if (!u.mv) return { ok: 0, error: 'Spotkania ustala z Tobą prowadzący.' };
+  var op = String(d.op || ''), note = clean_(d.note, 300);
+  return withLock_(function () {
+    var s = sh_(MEET);
+    if (op === 'ask') {
+      var o = opts_(d.opts); if (!o.length) return { ok: 0, error: 'Podaj przynajmniej jeden termin.' };
+      if (smeets_(u).filter(function (m) { return m.st === 'prośba'; }).length >= 2) return { ok: 0, error: 'Masz już dwie prośby czekające na odpowiedź.' };
+      var prev = rows_(MEET, MHEAD, u.key).filter(function (r) { return r[9]; }).pop(), dur = prev && DURS.indexOf(Number(prev[3])) >= 0 ? Number(prev[3]) : 60;
+      var mid = 'M' + new Date().getTime().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
+      s.appendRow(qsecRow_([u.code, "'" + o[0].slice(0, 10), "'" + o[0].slice(11), dur, u.mode === 'konsultacje' ? 'konsultacje' : 'spotkanie', 'NIE', '', u.teacher, new Date(), mid, 'prośba', o.join('; '), note, new Date()]));
+      return { ok: 1, meet: smeets_(u) };
+    }
+    var r = rows_(MEET, MHEAD, u.key).filter(function (x) { return String(x[9]) === String(d.id); })[0];
+    if (!r) return { ok: 0, error: 'Nie ma takiego spotkania.' };
+    var set = function (col, v) { s.getRange(r.row, col).setValue(qsecCell_(v)); };
+    if (op === 'ok') { set(11, 'pasuje'); set(12, ''); set(13, note); }
+    else if (op === 'pick') {
+      var all = [slot_({ date: day_(r[1]), time: hhmm_(r[2]) })].concat(mst_(r[10]) === 'do wyboru' ? opts_(r[11]) : []), p = slot_(d.slot);
+      if (all.indexOf(p) < 0) return { ok: 0, error: 'Tego terminu nie ma na liście.' };
+      set(2, "'" + p.slice(0, 10)); set(3, "'" + p.slice(11)); set(11, 'pasuje'); set(12, ''); set(13, note);
+    } else if (op === 'no') {
+      var o2 = opts_(d.opts); if (!o2.length && !note) return { ok: 0, error: 'Podaj termin, który Ci pasuje, albo napisz kilka słów.' };
+      set(11, 'nie pasuje'); set(12, o2.join('; ')); set(13, note);
+    } else if (op === 'cancel' && mst_(r[10]) === 'prośba') s.deleteRow(r.row);
+    else return { ok: 0, error: 'Nieznana operacja.' };
+    if (op !== 'cancel') s.getRange(r.row, 14).setValue(new Date());
+    return { ok: 1, meet: smeets_(u) };
+  });
 }
 function meetRow_(me, id) { return rows_(MEET, MHEAD).filter(function (r) { return String(r[9]) === String(id); })[0]; }
 function admin_(d, c) {
@@ -308,6 +362,7 @@ function admin_(d, c) {
       if (d.pool !== undefined) s.getRange(u2.row, 10, 1, 2).setValues(qsecRows_([[(d.pool || []).map(tid_).filter(String).slice(0, 20).join('; '), today_()]]));
       if (d.note !== undefined) s.getRange(u2.row, 13).setValue(qsecCell_(String(d.note).slice(0, 1000)));
       if (d.teacher !== undefined && owner) s.getRange(u2.row, 14).setValue(qsecCell_(clean_(d.teacher, 40).toLowerCase()));
+      if (d.mv !== undefined) s.getRange(u2.row, 15).setValue(qsecCell_(d.mv ? 'TAK' : 'NIE'));
       return { ok: 1, students: roster_(c, me) };
     }
     if (op === 'defaults') {
@@ -341,7 +396,8 @@ function admin_(d, c) {
       var md = day_(d.date); if (!md) return { ok: 0, error: 'Podaj datę spotkania.' };
       var dur = Number(d.dur); if (DURS.indexOf(dur) < 0) return { ok: 0, error: 'Czas spotkania: 15, 30, 45, 60 albo 90 minut.' };
       var mid = 'M' + new Date().getTime().toString(36) + Math.floor(Math.random() * 1e4).toString(36);
-      sh_(MEET).appendRow(qsecRow_([um.code, "'" + md, "'" + hhmm_(d.time), dur, d.kind === 'konsultacje' ? 'konsultacje' : 'spotkanie', d.paid ? 'TAK' : 'NIE', clean_(d.note, 300), um.teacher, new Date(), mid]));
+      var mo = opts_(d.opts).filter(function (x) { return x !== slot_({ date: md, time: d.time }); });
+      sh_(MEET).appendRow(qsecRow_([um.code, "'" + md, "'" + hhmm_(d.time), dur, d.kind === 'konsultacje' ? 'konsultacje' : 'spotkanie', d.paid ? 'TAK' : 'NIE', clean_(d.note, 300), um.teacher, new Date(), mid, mo.length ? 'do wyboru' : '', mo.join('; '), '', '']));
       return { ok: 1, id: mid, meetings: meets_(me) };
     }
     if (op === 'meetSet') {
@@ -354,6 +410,9 @@ function admin_(d, c) {
         if (d.time !== undefined) sh_(MEET).getRange(mr.row, 3).setValue(qsecCell_("'" + hhmm_(d.time)));
         if (d.dur !== undefined && DURS.indexOf(Number(d.dur)) >= 0) sh_(MEET).getRange(mr.row, 4).setValue(Number(d.dur));
         if (d.note !== undefined) sh_(MEET).getRange(mr.row, 7).setValue(qsecCell_(clean_(d.note, 300)));
+        // prowadzący przyjmuje termin zaproponowany przez ucznia albo zmienia datę: ustalone, propozycje znikają
+        if (d.accept !== undefined) { var ac = slot_(d.accept); if (ac) { sh_(MEET).getRange(mr.row, 2, 1, 2).setValues(qsecRows_([["'" + ac.slice(0, 10), "'" + ac.slice(11)]])); d.clearSt = 1; } }
+        if (d.clearSt || (d.date !== undefined && mst_(mr[10]) !== 'do wyboru')) sh_(MEET).getRange(mr.row, 11, 1, 2).setValues(qsecRows_([['', '']]));
       }
       return { ok: 1, meetings: meets_(me) };
     }
@@ -420,6 +479,7 @@ function doPostApp_(e) {
     if (d.type === 'sync') return json_(sync_(d, c));
     if (d.type === 'admin') return json_(admin_(d, c));
     if (d.type === 'survey') return json_(survey_(d));
+    if (d.type === 'meet') return json_(smeet_(d));
   } catch (err) { return json_({ ok: 0, error: String(err && err.message || err) }); }
   return json_({ ok: 0, error: 'unknown type' });
 }
