@@ -10,7 +10,7 @@ Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Met
 
 ## 1. Idea i co jest nowe
 
-Typowa aplikacja maturalna to zbiór zadań z kluczem i licznikiem punktów. Taki zbiór odpowiada na pytanie „czy uczeń umie?”, ale nie mówi, *dlaczego* nie umie ani *co z tym zrobić*. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Łączy cztery elementy, które w kursach maturalnych rzadko występują razem:
+Typowa aplikacja maturalna to zbiór zadań z kluczem i licznikiem punktów. Taki zbiór odpowiada na pytanie „czy uczeń umie?”, ale nie mówi, *dlaczego* nie umie ani *co z tym zrobić*. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Łączy cztery elementy:
 
 1. **Nanodydaktyka** – diagnoza na poziomie jednego zadania i jednego wymagania podstawy programowej, z sygnałów takich jak czas, użyte podpowiedzi, typ błędu i samoocena (rozdz. 2–3).
 2. **Kalibracja pewności** – uczeń deklaruje pewność *przed* sprawdzeniem odpowiedzi, co pozwala mierzyć jego metawiedzę, a nie tylko wiedzę (rozdz. 4).
@@ -22,16 +22,14 @@ Wszystkie te elementy służą jednemu celowi: prowadzący przychodzi na spotkan
 :::uczen idea
 ### Czym Q Matura różni się od zbioru zadań
 
-Zwykły zbiór zadań mówi Ci tylko, ile punktów zdobyłeś. Q Matura patrzy na więcej: jak długo myślałeś, czy potrzebowałeś podpowiedzi, jaki błąd popełniłeś i jak pewnie oceniałeś swoją odpowiedź. Z tych drobnych sygnałów powstaje obraz tego, *jak* się uczysz.
+Zbiór zadań pokazuje, ile punktów zdobyłeś. Q Matura zapisuje przy każdym zadaniu także czas rozwiązywania, użyte podpowiedzi, rodzaj błędu i to, jak pewnie oceniałeś swoją odpowiedź. Na tej podstawie aplikacja:
 
-Dzięki temu:
+- dobiera kolejne zadania do Twojego poziomu;
+- przypomina zadania, w których się pomyliłeś, po 2, 5 i 12 dniach;
+- pokazuje prognozę wyniku razem z zakresem, w którym prawdopodobnie się mieści;
+- przygotowuje prowadzącemu listę tematów na najbliższą lekcję.
 
-- dostajesz zadania dobrane do Twojego poziomu – trudne, ale nie zniechęcające;
-- zadania, w których się pomyliłeś, wracają w odstępach, w których pamięć najlepiej się utrwala;
-- Twoja prognoza wyniku ma uczciwy zakres niepewności, a nie jedną „magiczną” liczbę;
-- prowadzący przed spotkaniem wie, nad czym pracować, więc lekcja nie zaczyna się od zgadywania.
-
-To połączenie metod z badań nad uczeniem się (psychologii poznawczej i psychometrii) jest w kursach maturalnych nowością. Nie musisz niczego dodatkowo robić – wystarczy rozwiązywać zadania i szczerze odpowiadać na krótkie pytania.
+Te rozwiązania pochodzą z badań nad uczeniem się oraz z psychometrii, czyli nauki o pomiarze wiedzy i umiejętności. Od Ciebie wymagają tylko dwóch kliknięć przy zadaniu: oceny pewności i krótkiej samooceny.
 :::
 
 ## 2. Nanodydaktyka: źródła danych
@@ -58,14 +56,14 @@ Do tego dochodzą sygnały wyprowadzane z historii: wykryty typ błędu (dystrak
 :::uczen sygnaly
 ### Co aplikacja zapisuje i po co
 
-Przy każdym zadaniu zapisywane są: wynik, czas, użyte podpowiedzi, Twoja pewność przed sprawdzeniem i samoocena po rozwiązaniu. Każdy z tych sygnałów mówi coś innego:
+Przy każdym zadaniu aplikacja zapisuje wynik, czas, użyte podpowiedzi, Twoją pewność przed sprawdzeniem i samoocenę po rozwiązaniu. Zestawienie tych informacji pozwala zauważyć na przykład takie sytuacje:
 
-- **szybko i błędnie** – zwykle pośpiech albo nieuważne czytanie treści;
-- **poprawnie, ale bardzo wolno** – wiedza jest, ale jeszcze nie automatyczna, a na maturze liczy się czas;
-- **wystarczyła pierwsza podpowiedź** – umiesz, ale nie rozpoznajesz, „o czym” jest zadanie;
-- **ten sam błąd kilka razy** – utrwalone błędne przekonanie, które warto rozbroić na lekcji.
+- **szybko i błędnie** – często pośpiech albo nieuważne czytanie treści;
+- **poprawnie, ale bardzo wolno** – umiesz, ale jeszcze nie płynnie, a czas na maturze jest ograniczony;
+- **wystarczyła pierwsza podpowiedź** – wiedza jest, ale nie od razu rozpoznajesz, czego dotyczy zadanie;
+- **ten sam błąd kilka razy** – prawdopodobnie utrwalone błędne przekonanie, które warto omówić na lekcji.
 
-Dlatego **korzystanie z podpowiedzi nie jest porażką** – to informacja, która pozwala dobrać właściwą pomoc. Gorzej, gdy siłujesz się z zadaniem w milczeniu albo je pomijasz.
+Korzystanie z podpowiedzi nie jest więc porażką: pokazuje, czego zabrakło, i pomaga dobrać właściwą pomoc. Trudniej ustalić przyczynę kłopotu, gdy długo zmagasz się z zadaniem bez podpowiedzi albo je pomijasz.
 :::
 
 ## 3. Katalog sygnałów
@@ -106,7 +104,7 @@ Normy czasu: zadanie zamknięte 120 s, krótka odpowiedź 150 s, uzupełnianie 6
 
 Kalibracja to zgodność subiektywnej pewności z obiektywną trafnością. Osoba dobrze skalibrowana, deklarując 90% pewności, ma rację w około 90% przypadków. Badania nad kalibracją sądów prowadzili m.in. Lichtenstein [czyt. lihtensztajn] i Fischhoff [czyt. fiszhof]. Pokazują one, że ludzie są zwykle nadmiernie pewni przy zadaniach trudnych, a niedostatecznie pewni przy łatwych. Ocenę prognoz probabilistycznych sformalizował Brier [czyt. brajer] w 1950 r. na potrzeby meteorologii. Szerszą ramą jest metapoznanie w ujęciu Flavella [czyt. flawela]: wiedza o własnej wiedzy i kontrola własnych procesów poznawczych.
 
-Na maturze kalibracja ma bezpośrednie konsekwencje. Uczeń nadmiernie pewny nie sprawdza odpowiedzi, które powinien sprawdzić. Uczeń niedostatecznie pewny zmienia dobre odpowiedzi i traci czas na zadaniach, które już rozwiązał.
+Na maturze kalibracja ma bezpośrednie konsekwencje. Uczeń nadmiernie pewny nie sprawdza odpowiedzi, które powinien sprawdzić. Uczeń niedostatecznie pewny porzuca poprawnie rozpoczęte rozwiązania albo traci czas na ponowne sprawdzanie zadań, które już rozwiązał.
 
 ### 4.2. Pomiar
 
@@ -142,16 +140,16 @@ Komunikaty dla ucznia pojawiają się od 4 deklaracji danego typu: przy „na pe
 :::uczen kalibracja
 ### Dlaczego pytamy o pewność przed sprawdzeniem
 
-Zanim zobaczysz, czy odpowiedź jest dobra, zaznaczasz: **zgaduję**, **raczej tak** albo **na pewno**. To jedno kliknięcie, ale daje coś, czego nie da żaden wynik punktowy: obraz Twojej **kalibracji**, czyli tego, czy Twoje poczucie pewności zgadza się z rzeczywistością.
+Zanim zobaczysz, czy odpowiedź jest dobra, zaznaczasz: **zgaduję**, **raczej tak** albo **na pewno**. Porównanie tych deklaracji z wynikami pokazuje Twoją **kalibrację**, czyli to, na ile Twoje poczucie pewności zgadza się z rzeczywistością.
 
-Na Mapie zobaczysz, ile punktów zdobywasz przy każdej deklaracji. Idealnie: przy „zgaduję” ok. 25%, przy „raczej tak” ok. 60%, przy „na pewno” ok. 90%.
+Na Mapie widać, ile punktów zdobywasz przy każdej deklaracji. Przy dobrej kalibracji jest to około 25% przy „zgaduję”, 60% przy „raczej tak” i 90% przy „na pewno”.
 
-Po co to na maturze?
+Co z tego wynika na maturze?
 
-- Jeśli Twoje „na pewno” często okazuje się błędem, warto przy takich odpowiedziach robić szybkie sprawdzenie (podstawić wynik, oszacować, sprawdzić przypadek szczególny).
-- Jeśli przy „zgaduję” często masz rację, wiesz więcej, niż myślisz – na egzaminie nie zmieniaj pochopnie pierwszej odpowiedzi.
+- Jeśli Twoje „na pewno” często okazuje się błędem, przy takich odpowiedziach warto zrobić szybkie sprawdzenie: podstawić wynik, oszacować go albo sprawdzić przypadek szczególny.
+- Jeśli przy „zgaduję” często masz rację, umiesz więcej, niż sądzisz. Warto wtedy doprowadzić rozwiązanie do końca, zamiast je porzucać.
 
-Badacze nazywają tę umiejętność **metapoznaniem** – wiedzą o własnej wiedzy. Da się ją trenować, a ćwiczysz ją przy każdym zadaniu. Pytanie można wyłączyć w Ustawieniach, ale wtedy kalibracja nie będzie liczona.
+Wiedzę o własnej wiedzy psychologowie nazywają **metapoznaniem**. Można ją ćwiczyć i robisz to przy każdym zadaniu. Pytanie o pewność da się wyłączyć w Ustawieniach, ale wtedy kalibracja nie będzie liczona.
 :::
 
 ## 5. Model pomiaru: Rasch
@@ -212,11 +210,11 @@ gdzie $\theta_{30}$ wyznacza się metodą bisekcji. Tej liczby **nie pokazujemy 
 :::uczen prognoza
 ### Skąd prognoza i dlaczego ma zakres
 
-Prognoza na ekranie startowym pokazuje, jaki wynik prawdopodobnie uzyskasz, gdyby matura była dziś. Korzysta z danych CKE: wiadomo, jaki odsetek maturzystów rozwiązał każde zadanie. Gdy rozwiązujesz zadanie trudne dla rocznika, prognoza rośnie bardziej niż przy zadaniu łatwym.
+Prognoza na ekranie startowym szacuje, jaki wynik prawdopodobnie uzyskasz na maturze przy obecnym stanie wiedzy. Opiera się na Twoich rozwiązaniach i na danych CKE o tym, jaki odsetek maturzystów rozwiązał każde zadanie. Rozwiązanie zadania, z którym rocznik miał kłopot, podnosi prognozę bardziej niż rozwiązanie zadania łatwego.
 
-Pod prognozą widzisz **prawdopodobny zakres**, np. „52–64%”. To uczciwa informacja o niepewności: po kilku zadaniach aplikacja wie o Tobie niewiele, więc zakres jest szeroki. Każde kolejne zadanie go zwęża. Do obliczeń używamy **modelu Rascha** [czyt. rasz], tego samego typu modelu, na którym opierają się międzynarodowe badania PISA.
+Pod prognozą widzisz **prawdopodobny zakres**, np. „52–64%”. Po kilku zadaniach jest on szeroki, bo danych jest jeszcze mało. Każde kolejne zadanie go zawęża. Zakres liczymy za pomocą **modelu Rascha** [czyt. rasz]. Modele z tej samej rodziny stosuje się w badaniach międzynarodowych, takich jak PISA.
 
-Pamiętaj: prognoza to pomiar, a nie wyrok. Mówi, gdzie jesteś dziś, a każdy tydzień pracy ją zmienia.
+Prognoza opisuje stan na dziś i zmienia się razem z Twoją pracą.
 :::
 
 ## 6. Dobór zadań
@@ -234,11 +232,11 @@ Zadania nie są losowane na ślepo. Częściej trafiasz na:
 
 - tematy, w których masz najsłabsze wyniki albo których jeszcze nie ćwiczyłeś;
 - zadania, przy których zgłosiłeś wątpliwość;
-- zadania o trudności dopasowanej do Ciebie – takie, które rozwiązujesz z szansą około 70%.
+- zadania, które według modelu rozwiązujesz z szansą około 70%.
 
-Dlaczego nie łatwiejsze? Badania pokazują, że nauka jest najskuteczniejsza, gdy wymaga wysiłku, ale nie przekracza możliwości. Psycholog Lew Wygotski nazwał ten obszar **strefą najbliższego rozwoju**. Jeśli więc czasem się mylisz, to znaczy, że system działa: ćwiczysz na granicy swoich możliwości, bo tam przesuwa się ona najszybciej.
+Dlaczego nie łatwiejsze? Zadania wymagające wysiłku uczą trwalej niż te, które rozwiązuje się bez namysłu, a zbyt trudne zniechęcają. Podobną ideę psycholog Lew Wygotski opisał jako **strefę najbliższego rozwoju**: to zadania, których uczeń jeszcze nie rozwiązuje samodzielnie, ale rozwiąże z niewielką pomocą. W Q Maturze tę pomoc dają podpowiedzi. Pomyłki są przy takim doborze czymś zwyczajnym.
 
-Zadania z różnych działów są przemieszane celowo. Na maturze też nikt nie mówi, z jakiego działu jest zadanie, a rozpoznanie metody to połowa sukcesu.
+Zadania z różnych działów są celowo przemieszane. Na maturze nikt nie podpowiada, z jakiego działu jest zadanie, więc warto ćwiczyć rozpoznawanie metody.
 :::
 
 ## 7. Powtórki rozłożone w czasie
@@ -252,11 +250,11 @@ Ograniczenie: w zadaniach zamkniętych uczeń może pamiętać poprawną literę
 :::uczen powtorki
 ### Dlaczego zadania wracają
 
-Zadanie, w którym się pomyliłeś, wróci do Ciebie po 2 dniach, potem po 5, a potem po 12. Jeśli trzy razy rozwiążesz je dobrze, znika z powtórek.
+Zadanie, w którym się pomyliłeś, wróci po 2 dniach, potem po 5 i po 12. Gdy rozwiążesz je poprawnie trzy razy, w różne dni, zniknie z powtórek.
 
-To nie przypadek. Już w XIX wieku Hermann Ebbinghaus [czyt. ebinghaus] odkrył **krzywą zapominania**: większość nowej wiedzy ulatuje w ciągu kilku dni, ale każde przypomnienie po przerwie spowalnia to zapominanie. Współczesne badania potwierdzają, że powtórki rozłożone w czasie działają znacznie lepiej niż jedna długa sesja „na ostatnią chwilę”.
+Ten rytm ma uzasadnienie w badaniach. Hermann Ebbinghaus [czyt. ebinghaus] już w XIX wieku zauważył, że najwięcej zapominamy w pierwszych dniach po nauce, a powtórka po przerwie spowalnia zapominanie. Późniejsze badania potwierdziły, że nauka rozłożona na kilka krótszych sesji daje trwalsze efekty niż ta sama ilość nauki w jednym bloku.
 
-Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje próba przypomnienia sobie, nawet nieudana.
+Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzielna próba przypomnienia sobie, nawet nieudana.
 :::
 
 ## 8. Przygotowanie do spotkania
@@ -300,16 +298,16 @@ System motywacji ma budować regularność i poczucie kompetencji, a nie walczy�
 
 **Przerywniki** co trzy zadania: cytaty ze źródłem, dobierane do sytuacji, oraz karty „Metoda, która działa” z badaniami nad uczeniem się (Roediger i Karpicke 2006; Cepeda i in. 2006; Rohrer i Taylor 2007; Chi [czyt. czi] i in. 1989; Gollwitzer [czyt. golwicer] i Sheeran [czyt. szirin] 2006; Jamieson [czyt. dżejmison] i in. 2010; Ramirez i Beilock [czyt. bajlok] 2011; Walker [czyt. łoker] i Stickgold 2006).
 
-**Quiz ABCD.** Quiz z zadań zamkniętych (10 pytań, punkty za poprawność i szybkość, seria poprawnych odpowiedzi) służy rozluźnieniu i przypominaniu wiedzy w sytuacji niskiej stawki. Jego wyniki są celowo **oddzielone od pomiaru**: zapisują się wyłącznie w pamięci urządzenia ucznia, nie trafiają do arkusza ani do raportu i nie wpływają na prognozę. Powód jest metodologiczny: odpowiedzi udzielane szybko i „na wyczucie” zaburzyłyby kalibrację pewności, sygnały tempa i oszacowanie $\theta$. Powód dydaktyczny: efekt testowania jest najsilniejszy wtedy, gdy błąd nic nie kosztuje, więc uczeń ma o tym wiedzieć wprost (komunikat przy pierwszym uruchomieniu). Błędne odpowiedzi z quizu wracają po dwóch dniach do powtórek na tym urządzeniu – już jako zwykłe zadania, które trafiają do pomiaru. Komunikat dla ucznia unika słowa „ocenianie”, bo Q Matura nie wystawia ocen w ogóle.
+**Quiz ABCD.** Quiz z zadań zamkniętych (10 pytań, punkty za poprawność i szybkość, seria poprawnych odpowiedzi) służy rozluźnieniu i przypominaniu wiedzy w sytuacji niskiej stawki. Jego wyniki są celowo **oddzielone od pomiaru**: zapisują się wyłącznie w pamięci urządzenia ucznia, nie trafiają do arkusza ani do raportu i nie wpływają na prognozę. Powód jest metodologiczny: odpowiedzi udzielane szybko i „na wyczucie” zaburzyłyby kalibrację pewności, sygnały tempa i oszacowanie $\theta$. Powód dydaktyczny: przypominanie wiedzy działa niezależnie od stawki (efekt testowania), a w sytuacji, w której błąd nic nie kosztuje, uczeń odpowiada odważniej i chętniej wraca po porażce. Dlatego uczeń dowiaduje się o tym wprost przy pierwszym uruchomieniu quizu. Błędne odpowiedzi z quizu wracają po dwóch dniach do powtórek na tym urządzeniu – już jako zwykłe zadania, które trafiają do pomiaru. Komunikat dla ucznia unika słowa „ocenianie”, bo Q Matura nie wystawia ocen w ogóle.
 
 :::uczen quiz
 ### Quiz ABCD – dlaczego wyniki zostają na Twoim telefonie
 
-Quiz to zabawa i trening jednocześnie. Jego wyniki **nie trafiają do prowadzącego i nie wpływają na prognozę** – zostają tylko na Twoim telefonie. Dzięki temu możesz śmiało strzelać, ryzykować i grać na czas.
+Wyniki quizu **nie trafiają do prowadzącego i nie wpływają na prognozę**. Zostają tylko na Twoim telefonie, więc możesz odpowiadać szybko i ryzykować.
 
-Dlaczego tak? Badania nad uczeniem się pokazują, że przypominanie sobie wiedzy działa najlepiej wtedy, gdy pomyłka nic nie kosztuje (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006). A szybkie odpowiedzi „na wyczucie” zaburzyłyby pomiar, na którym opierają się Twoja prognoza i przygotowanie lekcji.
+Są dwa powody. Pierwszy: quiz ma być ćwiczeniem bez stresu, a samo przypominanie sobie wiedzy, na przykład przez rozwiązywanie zadań, utrwala ją lepiej niż ponowne czytanie notatek (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006). Drugi: szybkie odpowiedzi na wyczucie zniekształciłyby pomiar, na którym opierają się prognoza i przygotowanie lekcji.
 
-Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach – już na spokojnie, jako zwykłe zadania.
+Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.
 :::
 
 **Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Metoda”). Sygnał nie jest oceną szkolną i nie trafia do nikogo poza prowadzącym (i właścicielem w statystykach zbiorczych).
@@ -317,9 +315,9 @@ Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach – ju
 :::uczen motywacja
 ### Dlaczego nie ma rankingu
 
-Nie porównujemy Cię z innymi uczniami. Porównania w grupie motywują tylko najlepszych, a pozostałych zniechęcają. Mierzymy Twój postęp względem Ciebie samego i względem całego rocznika maturzystów (dane CKE). Wtedy każdy tydzień pracy jest widoczny.
+Aplikacja nie porównuje Cię z innymi uczniami. Rankingi w grupie częściej zniechęcają osoby z dalszych miejsc, niż je mobilizują. Postęp mierzymy względem Twoich wcześniejszych wyników i względem wyników wszystkich maturzystów (dane CKE).
 
-Twoje dane widzi tylko prowadzący i służą jednemu: żeby lekcja była o tym, czego naprawdę potrzebujesz. Sygnały z aplikacji nie są ocenami – to wskazówki do rozmowy.
+Twoje wyniki widzą tylko Twój prowadzący i autor Q Matury. Służą do przygotowania lekcji pod to, czego potrzebujesz. Sygnały z aplikacji nie są ocenami, tylko punktem wyjścia do rozmowy.
 :::
 
 ## 11. Rozwój metody i plan badawczy
