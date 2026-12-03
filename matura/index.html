@@ -11,6 +11,8 @@
 [data-theme=daltonizm]{--acc:#0072b2;--acc2:#e6f1f8;--fig:#0072b2;--hero:#00466e;--ok:#0072b2;--okb:#e6f1f8;--no:#d55e00;--nob:#fcefe6;--lv1:#56b4e9;--lv2:#009e73;--lv3:#e69f00;--lv4:#cc79a7}
 [data-theme=kontrast]{--bg:#fff;--ink:#000;--mut:#222;--acc:#003d99;--acc2:#e8eefc;--fig:#000;--hero:#000;--line:#000;--ok:#005a00;--okb:#e5f5e5;--no:#9e0000;--nob:#fde8e8;--lv1:#003d99;--lv2:#005a00;--lv3:#7a4b00;--lv4:#6b007a}
 [data-theme=noc]{--bg:#12191b;--card:#1b2427;--ink:#e6eeef;--mut:#9fb0b3;--acc:#5cc3d6;--acc2:#1f3338;--fig:#7fd3e2;--hero:#0d2a30;--line:#2c3b3f;--ok:#5ccf8f;--okb:#17332a;--no:#ff8a7a;--nob:#3a1f1c;--lv1:#5cc3d6;--lv2:#5ccf8f;--lv3:#f2c14e;--lv4:#e78fb3}
+/* linki w kolorze akcentu skórki (domyślny granat przeglądarki ginie w skórce Nocnej) */
+a:link,a:visited{color:var(--acc)} a:hover{color:var(--fig)}
 body.font-a{font-family:"Atkinson Hyperlegible",Arial,sans-serif} body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:var(--lh);letter-spacing:var(--ls)}
 body.big{--fs:19px} body.space{--lh:1.85;--ls:.03em}
@@ -97,6 +99,8 @@ details{margin-top:8px} table{border-collapse:collapse} td,th{border:1px solid v
 .steps{margin:.3em 0 .2em 1.2em;padding:0}.steps li{margin:.25em 0}.steps li:last-child{list-style:none;margin-left:-1.2em;margin-top:.5em}
 .crop img{position:absolute;left:0;top:0;width:100%;max-width:none;display:block}
 [data-theme=noc] .crop{filter:invert(.92) hue-rotate(180deg)}
+/* Nocna: jasny turkus przycisków wymaga ciemnego napisu (biały ma kontrast 2:1) */
+[data-theme=noc] :is(.btn:not(.sec),.chip.on){color:#0b1719}
 .wzl{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 4px;font:inherit;color:inherit;cursor:pointer}
 .wzl:hover,.wzl.on{background:var(--acc2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
