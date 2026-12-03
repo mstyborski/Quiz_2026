@@ -38,7 +38,7 @@ kontraktem i wpisania jego adresu w `quoz-config.js`.
 | pytania | `config`, `state` | `ask`, `vote`, `withdraw`, `host`, `pub`, `ans`, `hid`, `pend`, `del` | (polecenia prowadzącego jako `type`) |
 | fiszki | `config` | `login`, `load`, `sync`, `admin` | `load`, `access`, `uset`, `gadd`, `gset`, `import`, `quizcats`, `stats` |
 | test | `config` | `start`, `resume`, `save`, `ping`, `host` | (polecenia jako `cmd` w `host`) |
-| matura | `config` | `login`, `sync`, `admin` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `addTeacher`, `setTeacher`, `stats` |
+| matura | `config` | `login`, `sync`, `admin`, `survey` | `load`, `student`, `add`, `set`, `defaults`, `discussed`, `addTeacher`, `setTeacher`, `meetAdd`, `meetSet`, `stats`, `survey` |
 
 \* `gpsubmit` i `claim` zapisują dane mimo metody GET (zgodność wsteczna). Na nowym serwerze warto przyjmować je
 także jako POST, a GET wycofać po zmianie stron.
@@ -61,6 +61,8 @@ wzory w KaTeX). Przy migracji pliki arkuszy wczytuje się do tabeli `tasks(id, a
 a katalog staje się zapytaniem o kolumny metadanych; kontrakt dla strony (katalog + arkusz na żądanie) zostaje.
 
 **Quiz ABCD Q Matury.** Wyniki quizu leżą wyłącznie w `localStorage` urządzenia ucznia (`qm_quiz_<kod>`): rekord, liczba gier, błędy (identyfikator → znacznik czasu) do powtórek. Serwer o quizie nic nie wie – przy migracji nie ma tu czego przenosić.
+
+**Ankieta Q Matury.** Żądanie `survey` (kod ucznia tylko do weryfikacji, niezapisywany) dopisuje wiersz w losowym miejscu karty `Ankieta`: miesiąc, wersja, 13 odpowiedzi 1–5 (S1–S10 to skala SUS), dwa teksty. Ochrona przed powtórzeniem: lista skrótów „kod + miesiąc” we właściwościach skryptu (`ank_RRRR-MM`). Wyniki: `admin`/`survey`, tylko właściciel, od 3 odpowiedzi. Przy migracji tabela bez klucza obcego do uczniów.
 
 **Pomoce dydaktyczne Q Matury.** `matura/pomoce.html` to samodzielna strona statyczna (bez backendu i bibliotek):
 przedziały, schemat Hornera, twierdzenie Bézouta, trójkąt Pascala, dwumian Newtona, schematy kombinatoryczne, schemat Bernoulliego, średnie, układ kartezjański, funkcja liniowa i kwadratowa, przesuwanie o wektor, symetrie, równanie okręgu, położenie dwóch okręgów, funkcje trygonometryczne, wzory redukcyjne, twierdzenia sinusów i cosinusów, pochodna, ciągi, prawdopodobieństwo klasyczne i warunkowe, prawdopodobieństwo całkowite, wartość oczekiwana, granica funkcji (Heine i ε–δ), bryły (objętości i pola), zasada Cavalieriego (objętość kuli), kule n-wymiarowe. Korzystanie z nich trafia do karty „Pomoce” (narzędzie, czas, skąd otwarte) i do statystyk właściciela. Q Matura ładuje ją

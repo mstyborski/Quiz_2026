@@ -71,6 +71,19 @@ api(dict(T, op='defaults', lesson='2026-12-20', poolN=5))
 st2 = api({'type': 'login', 'code': nt['code']})['state']
 ok(st2['lesson'] == '2026-12-20' and st2['poolN'] == 5, 'domyślna data lekcji i pula nauczyciela obowiązują jego uczniów')
 O = api({'type': 'admin', 'pin': '1213', 'op': 'load'})
+# --- anonimowa ankieta ---
+A13 = [4, 2, 5, 1, 4, 2, 5, 1, 5, 2, 5, 5, 4]
+ok(api({'type': 'survey', 'code': 'ZZZ-999', 'a': A13})['ok'] == 0, 'ankieta: nieznany kod odrzucony')
+ok(api({'type': 'survey', 'code': n['code'], 'a': A13[:12]})['ok'] == 0, 'ankieta: niepełne odpowiedzi odrzucone')
+ok(api({'type': 'survey', 'code': n['code'], 'v': '1', 'a': A13, 't1': 'Podpowiedzi krok po kroku', 't2': ''})['ok'] == 1, 'ankieta: wysłana')
+ok(api({'type': 'survey', 'code': n['code'], 'a': A13}).get('again') == 1, 'ankieta: druga w tym samym miesiącu nie jest liczona')
+api({'type': 'survey', 'code': nt['code'], 'v': '1', 'a': [3] * 13, 't1': '', 't2': 'Ciemny motyw'})
+ank = sheet('Ankieta')
+flat = json.dumps(ank, ensure_ascii=False)
+ok(len([r for r in ank[1:] if r and r[0]]) == 2 and n['code'] not in flat and nt['code'] not in flat and 'Nowy' not in flat and str(ank[1][0]).startswith("'20"), 'ankieta: dwa wiersze bez kodu i imienia, tylko miesiąc')
+sv = api({'type': 'admin', 'pin': '1213', 'op': 'survey'})['survey']
+ok(sv == {'n': 2}, 'ankieta: poniżej trzech odpowiedzi właściciel widzi tylko liczbę')
+ok(api(dict(T, op='survey'))['ok'] == 0, 'ankieta: nauczyciel nie widzi wyników')
 ok(len(O['students']) == 4 and O['me']['role'] == 'owner' and O['teachers'][0]['login'] == 'akowalska', 'właściciel widzi wszystkich uczniów i listę nauczycieli')
 api({'type': 'sync', 'code': nt['code'].replace('-', ''), 'items': [{'k': 'attempt', 'uid': 'n1', 'id': 'PP-2025-05-1', 'p': 1, 'pkt': 1, 'd': '2026-12-01'}]})
 ok(api({'type': 'sync', 'code': 'ABC234', 'items': [{'k': 'pom', 'uid': 'pm1', 't': 'pochodna', 's': 95, 'src': 'zadanie', 'id': 'PP-2026-05-4'}, {'k': 'pom', 'uid': 'pm2', 't': 'X<script>', 's': 5}]})['saved'] == 1, 'użycie pomocy zapisane (zła nazwa narzędzia odrzucona)')
@@ -279,6 +292,24 @@ with sync_playwright() as p:
     due = pg.evaluate('''()=>{const q=JSON.parse(localStorage.getItem('qm_quiz_ABC234'));const t=Date.now()-3*864e5;Object.keys(q.err).forEach(k=>q.err[k]=t);localStorage.setItem('qm_quiz_ABC234',JSON.stringify(q));
       const fresh=reviews().filter(x=>x.quiz).map(x=>x.t.id);const exp=Object.keys(q.err).filter(k=>!(S.attempts[k]||[]).some(a=>a.ts>t));return [fresh.length,exp.length]}''')
     ok(due[0] == due[1] >= 1, 'quiz: błędy z quizu wracają po dwóch dniach w powtórkach (%d)' % due[0])
+    # --- ankieta schowana w Ustawieniach ---
+    pg.evaluate("go('ust')"); pg.wait_for_selector('#ankgo')
+    ok('Twoja opinia' in pg.inner_text('main'), 'ankieta: karta na dole Ustawień, bez wyskakującej prośby')
+    pg.click('#ankgo'); pg.wait_for_selector('.ankr')
+    ok(pg.locator('.ankr').count() == 13 and pg.is_disabled('#anks'), 'ankieta: 13 stwierdzeń, wysyłka zablokowana do pełnych odpowiedzi')
+    for i, v in enumerate([5, 1, 5, 1, 5, 1, 5, 1, 5, 1, 4, 5, 4]): pg.click('.ankr .chip[data-i="%d"][data-v="%d"]' % (i, v))
+    pg.fill('#ank1', 'Kalibracja pewności'); pg.click('#anks'); pg.wait_for_selector('#ankb')
+    ok('Dziękuję' in pg.inner_text('main') and pg.evaluate("localStorage.getItem('qm_qm_ank_ABC234')||localStorage.getItem('qm_ank_ABC234')") is not None, 'ankieta: podziękowanie i znacznik na urządzeniu')
+    pg.click('#ankb'); pg.wait_for_selector('#ankc')
+    ok(pg.locator('#ankgo').count() == 0 and 'następnym' in pg.inner_text('#ankc'), 'ankieta: w tym miesiącu zamiast przycisku podziękowanie')
+    ok(api({'type': 'admin', 'pin': '1213', 'op': 'survey'})['survey'] == {'n': 1}, 'ankieta: jedna odpowiedź – wyniki ukryte')
+    nc = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Drugi Uczeń'})['code']; nc2 = api({'type': 'admin', 'pin': '1213', 'op': 'add', 'name': 'Trzeci Uczeń'})['code']
+    api({'type': 'survey', 'code': nc, 'v': '1', 'a': [3] * 13, 't1': 'Pomoce dydaktyczne', 't2': 'Ciemny motyw'})
+    ok(api({'type': 'survey', 'code': nc.replace('-', '').lower(), 'v': '1', 'a': [3] * 13}).get('again') == 1, 'ankieta: kod bez myślnika rozpoznany jako ten sam uczeń')
+    ok(api({'type': 'admin', 'pin': '1213', 'op': 'survey'})['survey'] == {'n': 2}, 'ankieta: dwie odpowiedzi – nadal tylko liczba')
+    api({'type': 'survey', 'code': nc2, 'v': '1', 'a': [4] * 13})
+    sv = api({'type': 'admin', 'pin': '1213', 'op': 'survey'})['survey']
+    ok(sv['n'] == 3 and sv['sus'][-1] == 100 and len(sv['plus']) == 2 and len(sv['minus']) == 1, 'ankieta: zestawienie z wynikiem SUS (%s)' % sv.get('sus'))
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate("go('ust')"); pg.click('#rst'); pg.wait_for_selector('#code')
     ok(pg.evaluate("localStorage.getItem('qm_code')") is None, 'uczeń wylogowuje się z urządzenia')
     # --- nauczyciel w panelu ---
@@ -299,6 +330,8 @@ with sync_playwright() as p:
     pg.fill('#lg', ''); pg.fill('#pin', '1213'); pg.click('#go'); pg.wait_for_selector('[data-c]')
     pg.click('nav button[data-v="stat"]'); pg.wait_for_selector('.heat')
     ok('Grupy nauczycieli' in pg.inner_text('main') and pg.locator('svg rect').count() > 0, 'właściciel widzi statystyki zbiorcze z wykresami')
+    pg.wait_for_selector('#ankst table')
+    ok('średni wynik SUS' in pg.inner_text('#ankst') and 'Kalibracja pewności' in pg.inner_text('#ankst'), 'właściciel widzi wyniki ankiety w Statystykach')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_statystyki.png'), full_page=True)
     pg.click('nav button[data-v="naucz_t"]'); pg.wait_for_selector('#tadd')
     ok('akowalska' in pg.inner_text('main'), 'właściciel widzi konta nauczycieli')

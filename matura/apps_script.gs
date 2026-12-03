@@ -1,13 +1,14 @@
 // Q Matura: przygotowanie do matury z matematyki z rodziny Q (QUOZ). Osobny serwer Apps Script i osobny arkusz
 // (folder Q/Q Matura na Dysku – dane osobowe uczniów, udostępnianie niezależne od reszty Q).
-// Karty arkusza: Sterowanie, Uczniowie, Próby, Zgłoszenia, Zdarzenia, Nauczyciele, Spotkania (terminy i płatności).
+// Karty arkusza: Sterowanie, Uczniowie, Próby, Zgłoszenia, Zdarzenia, Nauczyciele, Spotkania (terminy i płatności),
+// Pomoce, Ankieta (anonimowa ocena aplikacji, bez kodu ucznia).
 // Treść zadań (arkusze CKE, podpowiedzi, baza wiedzy) leży w repozytorium (matura/data/content.json), a serwer
 // przechowuje wyłącznie dane uczniów: próby, samoocenę, pominięcia, pulę tygodnia i ustawienia.
 // Logowanie: osobisty kod ucznia nadany przez prowadzącego (karta Uczniowie). Logowanie Google przygotowane, domyślnie wyłączone.
 // Prowadzący: właściciel (PIN z karty Sterowanie, login pusty) oraz nauczyciele z karty Nauczyciele (login + PIN).
 // Nauczyciel widzi tylko swoich uczniów; właściciel widzi wszystkich, zakłada konta nauczycieli i ogląda statystyki zbiorcze.
 
-var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce';
+var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce', ANK = 'Ankieta';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
 var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)'];
@@ -17,6 +18,9 @@ var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', '
 var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
 // Korzystanie z pomocy dydaktycznych: narzędzie, czas oglądania, skąd otwarte (zadanie / menu / ciekawostka)
 var PHEAD = ['Kod', 'Data', 'Narzędzie', 'Czas (s)', 'Skąd', 'Zadanie', 'Id (nie zmieniaj)'], PSRC = { zadanie: 1, menu: 1, ciekawostka: 1 };
+// Anonimowa ankieta o aplikacji: bez kodu, imienia, nauczyciela i daty (tylko miesiąc); wiersz trafia w losowe miejsce karty,
+// więc kolejność wierszy nie zdradza kolejności wysłania. S1–S10: skala SUS, W1–W3: pytania własne (1–5).
+var ANKHEAD = ['Miesiąc', 'Wersja ankiety', 'S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9', 'S10', 'W1', 'W2', 'W3', 'Co pomaga', 'Co zmienić', 'Id (nie zmieniaj)'], ANKN = 13;
 var MHEAD = ['Kod ucznia', 'Data', 'Godzina', 'Czas (min)', 'Rodzaj', 'Opłacone', 'Notatka', 'Nauczyciel (login)', 'Utworzono', 'Id (nie zmieniaj)'];
 var DURS = [15, 30, 45, 60, 90];
 var SETDEF = [
@@ -48,7 +52,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(ANK) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -57,7 +61,7 @@ function ensure_() {
       s.getRange(2, 1, SETDEF.length, 2).setValues(qsecRows_(SETDEF.map(function (o) { return [o.label, o.def]; })));
       s.setFrozenRows(1);
     }
-    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD]].forEach(function (x) {
+    [[USERS, UHEAD], [ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [TCH, THEAD], [MEET, MHEAD], [POMS, PHEAD], [ANK, ANKHEAD]].forEach(function (x) {
       if (!sh_(x[0])) { s = ss.insertSheet(x[0]); s.getRange(1, 1, 1, x[1].length).setValues(qsecRows_([x[1]])); s.setFrozenRows(1); }
     });
     // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
@@ -284,6 +288,7 @@ function admin_(d, c) {
     return u && mine_(me, u) ? { ok: 1, today: today_(), state: state_(u, c), pom: rows_(POMS, PHEAD, u.key).map(function (r) { return { t: String(r[2]), d: day_(r[1]), s: Number(r[3]) || 0, src: String(r[4]), id: tid_(r[5]) }; }) } : { ok: 0, error: 'Nie ma ucznia o tym kodzie.' };
   }
   if (op === 'stats') return owner ? { ok: 1, stats: stats_(c) } : { ok: 0, error: 'Statystyki zbiorcze widzi tylko właściciel.' };
+  if (op === 'survey') return owner ? { ok: 1, survey: surveyStats_() } : { ok: 0, error: 'Wyniki ankiety widzi tylko właściciel.' };
   return withLock_(function () {
     if (op === 'add') {
       var name = clean_(d.name, 60); if (name.length < 2) return { ok: 0, error: 'Podaj imię ucznia.' };
@@ -367,6 +372,43 @@ function doGet(e) {
   if (p.action === 'config') return json_({ ok: 1, title: c.title, google: c.google });
   return json_({ ok: 0, error: 'unknown action' });
 }
+// ---------- ankieta ----------
+// Kod ucznia służy tylko do sprawdzenia, że ankietę wypełnia uczestnik kursu; nie jest zapisywany przy odpowiedziach.
+// Jedna ankieta na ucznia w miesiącu: we właściwościach skryptu leży lista skrótów (kod + miesiąc), niepowiązana z wierszami.
+function hsh_(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; } return h.toString(36); }
+function month_() { return today_().slice(0, 7); }
+function survey_(d) {
+  var u = auth_(d); if (u.error) return { ok: 0, error: u.error };
+  var a = (d.a || []).slice(0, ANKN).map(function (x) { return Math.round(Number(x)); });
+  if (a.length !== ANKN || a.some(function (x) { return !(x >= 1 && x <= 5); })) return { ok: 0, error: 'Zaznacz odpowiedź przy każdym stwierdzeniu.' };
+  var cache = CacheService.getScriptCache(), hk = 'ank_h_' + Math.floor(Date.now() / 3600000), hn = Number(cache.get(hk) || 0);
+  if (hn >= 40) return { ok: 0, error: 'Teraz wpływa wiele ankiet. Spróbuj za godzinę.' };
+  return withLock_(function () {
+    var m = month_(), P = PropertiesService.getScriptProperties(), pk = 'ank_' + m, done = String(P.getProperty(pk) || '').split(',').filter(String), me = hsh_(u.key + '|' + m);
+    if (done.indexOf(me) >= 0) return { ok: 1, again: 1 };
+    var s = sh_(ANK), last = s.getLastRow(), at = last + 1;
+    if (last >= 2) { var r = 1 + Math.floor(Math.random() * last); s.insertRowAfter(r); at = r + 1; }
+    s.getRange(at, 1, 1, ANKHEAD.length).setValues(qsecRows_([["'" + m, clean_(d.v, 5)].concat(a, [clean_(d.t1, 500), clean_(d.t2, 500), Utilities.getUuid ? Utilities.getUuid() : String(Math.random()).slice(2)])]));
+    done.push(me); P.setProperty(pk, done.join(','));
+    cache.put(hk, String(hn + 1), 3600);
+    return { ok: 1 };
+  });
+}
+// Zestawienie dla właściciela: średnie, wynik SUS (0–100) i odpowiedzi otwarte w losowej kolejności; poniżej 3 ankiet – tylko liczba.
+function surveyStats_() {
+  var rows = rows_(ANK, ANKHEAD).filter(function (r) { return Number(r[2]) >= 1; }), n = rows.length;
+  if (n < 3) return { n: n };
+  var mean = [], sus = [], txt = [[], []], months = {};
+  for (var j = 0; j < ANKN; j++) mean.push(rows.reduce(function (t, r) { return t + (Number(r[2 + j]) || 0); }, 0) / n);
+  rows.forEach(function (r) {
+    var x = 0; for (var j = 0; j < 10; j++) { var v = Number(r[2 + j]) || 3; x += j % 2 === 0 ? v - 1 : 5 - v; } sus.push(x * 2.5);
+    var mo = r[0] instanceof Date ? Utilities.formatDate(r[0], Session.getScriptTimeZone(), 'yyyy-MM') : String(r[0]).replace(/^'/, '').slice(0, 7); months[mo] = (months[mo] || 0) + 1;
+    [15, 16].forEach(function (k, i) { var t = String(r[k] || '').trim(); if (t) txt[i].push(t); });
+  });
+  txt.forEach(function (L) { for (var i = L.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[k]; L[k] = t; } });
+  return { n: n, mean: mean, sus: sus.sort(function (a, b) { return a - b; }), months: months, plus: txt[0], minus: txt[1] };
+}
+
 function doPost(e) {
   var qg = qsecGate_(e); if (qg) return json_(qg);
   return doPostApp_(e);
@@ -377,6 +419,7 @@ function doPostApp_(e) {
     if (d.type === 'login') return json_(login_(d, c));
     if (d.type === 'sync') return json_(sync_(d, c));
     if (d.type === 'admin') return json_(admin_(d, c));
+    if (d.type === 'survey') return json_(survey_(d));
   } catch (err) { return json_({ ok: 0, error: String(err && err.message || err) }); }
   return json_({ ok: 0, error: 'unknown type' });
 }

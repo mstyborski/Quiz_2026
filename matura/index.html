@@ -39,6 +39,7 @@ h2{font-size:1.15em;margin:0 0 8px} h3{font-size:1em;margin:12px 0 6px}
 .bar{height:12px;background:var(--acc2);border-radius:99px;overflow:hidden;position:relative}
 .bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .6s}
 .bar .tk{position:absolute;top:-3px;width:2px;height:18px;background:var(--ink);opacity:.35}
+.ank{padding:8px 0;border-bottom:1px solid var(--line)}.ankr{display:flex;gap:4px;margin-top:4px}.ankr .chip{flex:1;text-align:center;margin:0;padding:8px 0}.ankt{width:100%;box-sizing:border-box;padding:8px;border-radius:9px;border:1.5px solid var(--line);font:inherit;margin:4px 0 8px}
 .chip{display:inline-block;border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 4px 0 0;cursor:pointer;background:var(--card);font:inherit;font-size:.9em;color:var(--ink)}
 .chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .tag{font-size:.72em;background:var(--acc2);color:var(--acc);border-radius:10px;padding:2px 8px;margin-left:4px;white-space:nowrap}
@@ -357,7 +358,7 @@ function drawer(){const d=document.createElement('div');d.className='drawer';con
  d.querySelectorAll('[data-at]').forEach(b=>b.onclick=()=>{ls('adminTheme',b.dataset.at);document.documentElement.dataset.theme=b.dataset.at;close();drawer()});
  document.getElementById('dout').onclick=()=>{close();PREVIEW?(location.hash='admin'):ADMIN?adminOut():studentOut()};const da=document.getElementById('dadm');if(da)da.onclick=()=>{location.hash='admin'}}
 function adminTheme(){return ls('adminTheme')||'morze'}
-function go(v){view=v;nav();(document.querySelector('.drawer')||{remove(){}}).remove();({start:vStart,cwicz:vCwicz,wzory:vWzory,mapa:vMapa,omat:vOmat,ust:vUst,naucz:vNaucz,lista:vLista,naucz_t:vTeachers,stat:vStats,guide:vGuide,metoda:()=>vMetoda(),quiz:vQuiz,pomoce:vPomoce,spot:vSpot,podglad:()=>{location.hash='podglad'}})[v]();window.scrollTo(0,0)}
+function go(v){view=v;nav();(document.querySelector('.drawer')||{remove(){}}).remove();({start:vStart,cwicz:vCwicz,wzory:vWzory,mapa:vMapa,omat:vOmat,ust:vUst,naucz:vNaucz,lista:vLista,naucz_t:vTeachers,stat:vStats,guide:vGuide,metoda:()=>vMetoda(),quiz:vQuiz,ankieta:vAnk,pomoce:vPomoce,spot:vSpot,podglad:()=>{location.hash='podglad'}})[v]();window.scrollTo(0,0)}
 function ringSVG(pct,size=170){const r=size/2-12,C=2*Math.PI*r;let ticks='';LEVELS.forEach(L=>{const a=L.p/100*2*Math.PI;const x1=size/2+(r-9)*Math.cos(a),y1=size/2+(r-9)*Math.sin(a),x2=size/2+(r+9)*Math.cos(a),y2=size/2+(r+9)*Math.sin(a);ticks+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="currentColor" stroke-width="2" opacity=".55"/>`});
  const lv=LEVELS.filter(L=>pct>=L.p).pop();const col=lv?`var(--${lv.k})`:'var(--rfg,rgba(255,255,255,.9))';
  return `<svg width="${size}" height="${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" style="stroke:var(--rtrack,rgba(255,255,255,.22))" stroke-width="14"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C*pct/100} ${C}"/>${ticks}</svg>`}
@@ -516,11 +517,42 @@ function vUst_(){const s=S.settings;const themes=[['morze','Morski spokój','#1f
  <div class="card"><h2>Profil</h2><div class="sw"><span>Uczeń</span><b>${esc(S.name)}</b></div><div class="sw"><span>Poziom</span><b>${S.level==='PR'?'rozszerzony':'podstawowy'}</b></div>
  <div class="sw"><span>Tryb pracy</span><b>${S.mode==='kurs'?'kurs z pulą tygodnia':'tylko konsultacje'}</b></div><div class="mut">Poziom i tryb ustawia prowadzący.</div>
  <div class="sw"><span>Zwracaj się do mnie<br><span class="mut">np. „Rozumiem, ale się pomyliłem/pomyliłam”</span></span><span style="display:flex;gap:6px"><button class="chip ${fem()?'':'on'}" data-g="m">pomyliłem</button><button class="chip ${fem()?'on':''}" data-g="f">pomyliłam</button></span></div>
- <div class="sw"><span>Wyloguj z tego urządzenia</span><button class="btn sec" id="rst">Wyloguj</button></div></div>`;
+ <div class="sw"><span>Wyloguj z tego urządzenia</span><button class="btn sec" id="rst">Wyloguj</button></div></div>
+ <div class="card" id="ankc"><h2>Twoja opinia o Q Maturze</h2>${ankDone()?`<p class="mut" style="margin:0">Dziękuję za wypełnienie ankiety w tym miesiącu. Jeśli zechcesz, możesz to zrobić znowu w następnym.</p>`:`<p class="mut">Anonimowa ankieta, około minuty. Pomaga ulepszać aplikację. <button class="lnk" data-met="ankieta">Jak dbamy o anonimowość?</button></p><button class="btn sec" id="ankgo">Wypełnij ankietę</button>`}</div>`;
+ const ag=document.getElementById('ankgo');if(ag)ag.onclick=()=>go('ankieta');metLinks();
  M.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{s.theme=b.dataset.t;syncSettings();applySettings();vUst()});
  M.querySelectorAll('[data-s]').forEach(b=>b.onchange=()=>{s[b.dataset.s]=b.checked;syncSettings();applySettings()});
  M.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{s.g=b.dataset.g;syncSettings();vUst()});
  document.getElementById('rst').onclick=()=>logout();}
+// ---------- ankieta (anonimowa, schowana w Ustawieniach) ----------
+// S1–S10: System Usability Scale (Brooke 1996), nasze tłumaczenie w formie bezosobowej; W1–W3: pytania własne Q Matury.
+const ANK_V='1',ANK=['Chcę często korzystać z Q Matury.','Q Matura jest niepotrzebnie skomplikowana.','Q Matura jest łatwa w użyciu.','Aby korzystać z Q Matury, potrzebuję pomocy kogoś, kto dobrze zna się na technice.','Poszczególne części Q Matury dobrze ze sobą współgrają.','W Q Maturze jest zbyt wiele niespójności.','Większość osób bardzo szybko nauczy się korzystać z Q Matury.','Korzystanie z Q Matury jest bardzo uciążliwe.','Korzystając z Q Matury, czuję się pewnie.','Zanim zacznie się korzystać z Q Matury, trzeba się nauczyć wielu rzeczy.','Q Matura pomaga mi się uczyć matematyki.','Komunikaty w Q Maturze są jasne i życzliwe.','Dzięki Q Maturze czuję się pewniej przed maturą.'];
+const ankMonth=()=>ymd(new Date()).slice(0,7),ankDone=()=>ls2('qm_ank_'+CODE)===ankMonth();
+function vAnk(){nav();const A=new Array(ANK.length).fill(0);
+ const row=(t,i)=>`<div class="ank"><div>${i+1}. ${t}</div><div class="ankr">${[1,2,3,4,5].map(v=>`<button class="chip" data-i="${i}" data-v="${v}" aria-label="${v} z 5">${v}</button>`).join('')}</div></div>`;
+ M.innerHTML=`<div class="card"><h2>Twoja opinia o Q Maturze</h2><p style="margin:0">Przy każdym zdaniu zaznacz, na ile się z nim zgadzasz: <b>1</b> – zdecydowanie się nie zgadzam, <b>5</b> – zdecydowanie się zgadzam. Nie ma dobrych ani złych odpowiedzi. Część zdań jest sformułowana pozytywnie, część negatywnie, więc czytaj je uważnie.</p></div>
+ <div class="card">${ANK.slice(0,10).map(row).join('')}</div><div class="card"><h2>O nauce</h2>${ANK.slice(10).map((t,j)=>row(t,j+10)).join('')}</div>
+ <div class="card"><h2>Własnymi słowami <span class="mut" style="font-weight:normal">(nieobowiązkowo)</span></h2><label class="mut">Co w Q Maturze pomaga Ci najbardziej?</label><textarea id="ank1" maxlength="500" rows="3" class="ankt"></textarea><label class="mut">Co warto zmienić lub dodać?</label><textarea id="ank2" maxlength="500" rows="3" class="ankt"></textarea><p class="mut">Nie wpisuj imienia ani szczegółów, po których można Cię rozpoznać.</p>
+ <button class="btn" id="anks" disabled>Wyślij</button> <span class="mut" id="ankl"></span> <button class="lnk" id="ankx">Wróć bez wysyłania</button></div>`;
+ const upd=()=>{const left=A.filter(x=>!x).length,b=document.getElementById('anks');b.disabled=!!left;document.getElementById('ankl').textContent=left?'Zostało stwierdzeń: '+left:''};upd();
+ M.querySelectorAll('.ankr .chip').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;A[i]=+b.dataset.v;M.querySelectorAll(`.ankr .chip[data-i="${i}"]`).forEach(x=>x.classList.toggle('on',x===b));upd()});
+ document.getElementById('ankx').onclick=()=>go('ust');
+ document.getElementById('anks').onclick=()=>{const b=document.getElementById('anks');if(PREVIEW){document.getElementById('ankl').textContent='W podglądzie ankieta nie jest wysyłana.';return}b.disabled=true;document.getElementById('ankl').textContent='Wysyłam…';
+  postJ({type:'survey',code:CODE,v:ANK_V,a:A,t1:document.getElementById('ank1').value,t2:document.getElementById('ank2').value}).then(d=>{
+   if(!d||!d.ok){document.getElementById('ankl').textContent=(d&&d.error)||'Nie udało się wysłać.';b.disabled=false;return}
+   ls2('qm_ank_'+CODE,ankMonth());M.innerHTML=`<div class="card hero"><h2>Dziękuję</h2><p style="margin:0">${d.again?'Ankieta z tego miesiąca już do mnie dotarła, więc tej nie liczę drugi raz.':'Twoje odpowiedzi dotarły. Każda z nich pomaga zrobić Q Maturę lepszą.'}</p><button class="btn sec" id="ankb" style="margin-top:10px">Wróć do ustawień</button></div>`;document.getElementById('ankb').onclick=()=>go('ust')})
+  .catch(()=>{document.getElementById('ankl').textContent='Brak połączenia. Twoje odpowiedzi są nadal zaznaczone – spróbuj za chwilę.';b.disabled=false})}}
+// wyniki dla właściciela (karta w Statystykach)
+function ankStats(){adm({op:'survey'}).then(d=>{const el=document.getElementById('ankst');if(!el||!d.ok)return;const v=d.survey,n=v.n;
+ if(n<3){el.innerHTML=`<h2>Ankieta uczniów</h2><div class="mut">${n?`Wypełnione ankiety: ${n}. Wyniki pojawią się od trzech – przy mniejszej liczbie łatwo byłoby rozpoznać autora odpowiedzi.`:'Nikt jeszcze nie wypełnił ankiety. Jest w Ustawieniach ucznia, na samym dole.'}</div>`;return}
+ const sus=v.sus,mean=sus.reduce((a,b)=>a+b,0)/n,med=n%2?sus[(n-1)/2]:(sus[n/2-1]+sus[n/2])/2,f1=x=>String(Math.round(x*10)/10).replace('.',',');
+ const ms=Object.keys(v.months).sort().map(m=>`${m.slice(5)}.${m.slice(0,4)}: ${v.months[m]}`).join(', ');
+ el.innerHTML=`<h2>Ankieta uczniów</h2><p class="mut">Anonimowe odpowiedzi (${n}; wg miesięcy: ${ms}). Skala 1–5.</p>
+ <div class="map"><div class="tile" style="text-align:center"><b style="font-size:1.5em">${f1(mean)}</b><span class="mut">średni wynik SUS (0–100)</span></div><div class="tile" style="text-align:center"><b style="font-size:1.5em">${f1(med)}</b><span class="mut">mediana SUS</span></div><div class="tile" style="text-align:center"><b style="font-size:1.5em">${f1(sus[0])}–${f1(sus[n-1])}</b><span class="mut">zakres SUS</span></div></div>
+ <p class="mut">Punkt odniesienia: średnia z wielu badań SUS to około 68 (Sauro i Lewis). Przy kilkunastu odpowiedziach wynik jest orientacyjny.</p>
+ <table style="width:100%;font-size:.9em">${ANK.map((t,i)=>`<tr><td>${i<10?'S'+(i+1):'W'+(i-9)}</td><td>${t}</td><td style="text-align:right"><b>${f1(v.mean[i])}</b></td></tr>`).join('')}</table>
+ <p class="mut">W stwierdzeniach S2, S4, S6, S8 i S10 lepiej, gdy średnia jest niska.</p>
+ ${[['Co pomaga',v.plus],['Co zmienić',v.minus]].map(([h,L])=>`<h3>${h} (${L.length})</h3>${L.length?L.map(t=>`<p style="border-left:3px solid var(--line);padding-left:8px">${esc(t)}</p>`).join(''):'<p class="mut">Brak wpisów.</p>'}`).join('')}<p class="mut">Odpowiedzi otwarte są wyświetlane w losowej kolejności.</p>`})}
 // ---------- sesja ----------
 // karta kalibracji: uczeń (prosty język) albo prowadzący (z miarą Briera i indeksem nadmiernej pewności)
 function calHTML(T){const K=calib();const lab=c=>CONF[c-1][1];let h=`<div class="card"><h2>${T?'Kalibracja pewności':'Twoja kalibracja'}</h2>`;
@@ -799,7 +831,7 @@ function vStats(){S=null;nav();M.innerHTML='<div class="card">Liczę statystyki�
  const pa={};Object.entries(st.pom||{}).forEach(([kk,v])=>{const t=kk.split('|')[0],a=(pa[t]=pa[t]||{n:0,s:0,st:0,zadanie:0,menu:0,ciekawostka:0,d7:0});Object.keys(a).forEach(f=>a[f]+=v[f]||0)});
  const pk=Object.keys(pa).sort((a,b)=>pa[b].n-pa[a].n),pn=t=>{const o=POM.find(x=>x.id===t);return o?o.e+' '+o.n:t},mm=s=>s<60?Math.round(s)+' s':Math.round(s/60)+' min';
  h+=`<div class="card" id="pomst"><h2>Pomoce dydaktyczne</h2>${pk.length?`<p class="mut">Ile razy uczniowie otwierali animacje, ilu uczniów z nich skorzystało i jak długo je oglądali. „Z zadania” – z przycisku przy zadaniu, „z menu” – z zakładki Pomoce.</p><div style="overflow-x:auto"><table style="width:100%;font-size:.9em"><tr><th style="text-align:left">Narzędzie</th><th>Otwarcia</th><th>Uczniowie</th><th>Łączny czas</th><th>Średnio</th><th>Z zadania</th><th>Z menu</th><th>Z ciekawostki</th><th>Ostatnie 7 dni</th></tr>${pk.map(t=>{const a=pa[t];return `<tr><td>${pn(t)}</td><td style="text-align:center"><b>${a.n}</b></td><td style="text-align:center">${a.st}</td><td style="text-align:center">${mm(a.s)}</td><td style="text-align:center">${mm(a.s/a.n)}</td><td style="text-align:center">${a.zadanie}</td><td style="text-align:center">${a.menu}</td><td style="text-align:center">${a.ciekawostka}</td><td style="text-align:center">${a.d7}</td></tr>`}).join('')}</table></div>${bars(pk.slice(0,12).map(t=>({l:pn(t).replace(/^\S+ /,''),v:[pa[t].zadanie,pa[t].menu,pa[t].ciekawostka]})),{names:['z zadania','z menu','z ciekawostki'],lw:150})}`:'<p class="mut">Nikt jeszcze nie otwierał pomocy dydaktycznych. Liczą się otwarcia trwające co najmniej 2 sekundy.</p>'}</div>`;
- M.innerHTML=h})}
+ M.innerHTML=h+'<div class="card" id="ankst"><h2>Ankieta uczniów</h2><div class="mut">Wczytuję…</div></div>';ankStats()})}
 // ---------- podręcznik metodologiczny (prowadzący) i zakładka „Metoda” (uczeń) ----------
 // jedno źródło: data/podrecznik.md; bloki „:::uczen <id>” … „:::” trafiają też do zakładki ucznia
 let BOOK='';const UCZ=/^:::uczen[ \t]*([\w-]*)[ \t]*\n([\s\S]*?)^:::[ \t]*$/gm;

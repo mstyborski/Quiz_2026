@@ -349,11 +349,34 @@ Progi i parametry są robocze. Metoda powstaje z porównania tego, co pokazuje p
 
 Otwarte pytania: czy uczniowie w trybie konsultacji zgłaszają trudności częściej niż uczniowie z pulą tygodnia; czy deklaracja pewności zmienia samą skuteczność nauki (efekt reaktywności pomiaru); jaki odstęp pierwszej powtórki jest optymalny dla zadań maturalnych.
 
+### 11.1 Ankieta uczniów
+
+Ankieta jest schowana na dole Ustawień ucznia. Aplikacja nigdy o nią nie prosi ani nie przypomina; prowadzący prosi o nią osobiście, gdy uzna to za stosowne. Wypełnienie zajmuje około minuty, a celem jest wyłącznie ulepszanie aplikacji, nie ocena ucznia ani prowadzącego.
+
+**Budowa.** Dziesięć pierwszych stwierdzeń to skala SUS (*System Usability Scale*, Brooke [czyt. bruk], 1996), najczęściej stosowana krótka miara użyteczności. Stwierdzenia nieparzyste są sformułowane pozytywnie, parzyste negatywnie; zmusza to do czytania każdego zdania i ogranicza odpowiadanie „na jedno kopyto”. Wynik: dla stwierdzeń nieparzystych liczy się odpowiedź minus 1, dla parzystych 5 minus odpowiedź, sumę mnoży się przez 2,5, co daje skalę 0–100. Średnia z kilkuset badań wynosi około 68 (Sauro [czyt. sałro] i Lewis [czyt. luis], 2016); wynik SUS nie jest procentem. Tłumaczenie jest nasze, w formie bezosobowej (bez końcówek rodzajowych); nie jest to zwalidowana polska adaptacja, więc porównanie z normami jest orientacyjne. Trzy kolejne stwierdzenia są własne: czy aplikacja pomaga się uczyć, czy komunikaty są jasne i życzliwe, czy uczeń czuje się pewniej przed maturą. Dwa pytania otwarte są nieobowiązkowe.
+
+**Anonimowość.** Kod ucznia służy tylko do sprawdzenia, że ankietę wypełnia uczestnik kursu, i nie jest zapisywany przy odpowiedziach. Karta „Ankieta” przechowuje miesiąc (bez dnia), wersję ankiety i odpowiedzi. Nowy wiersz trafia w losowe miejsce karty, więc kolejność wierszy nie zdradza kolejności wysłania. Aby jeden uczeń nie liczył się wielokrotnie, serwer zapamiętuje we właściwościach skryptu skrót „kod + miesiąc”; lista skrótów nie jest powiązana z wierszami odpowiedzi. Wyniki widzi tylko autor Q Matury, i to dopiero od trzech ankiet; odpowiedzi otwarte wyświetlają się w losowej kolejności.
+
+Granice tej anonimowości trzeba znać i uczciwie o nich mówić. Przy kilku uczniach odpowiedź otwartą da się czasem rozpoznać po stylu albo treści. Historia wersji arkusza Google zapisuje czas każdej zmiany; autor zobowiązuje się nie używać jej do ustalania, kto co napisał. Skrót kodu można w zasadzie odtworzyć, znając listę kodów, ale ujawnia on tylko to, kto ankietę wypełnił, a nie co odpowiedział.
+
+**Jak czytać wyniki.** Przy kilkunastu odpowiedziach liczy się kierunek, nie dziesiąte części punktu. Najwięcej wnoszą odpowiedzi otwarte i stwierdzenia z wyraźnie słabym wynikiem. Ankietę warto powtarzać co kilka miesięcy i porównywać wyniki po większych zmianach w aplikacji.
+
+:::uczen ankieta
+### Ankieta – jak dbamy o anonimowość
+
+Na dole Ustawień znajdziesz krótką ankietę o Q Maturze. Służy wyłącznie do ulepszania aplikacji.
+
+Twój kod jest potrzebny tylko do sprawdzenia, że ankietę wypełnia uczestnik kursu. Nie zapisujemy go przy odpowiedziach, tak samo jak imienia i dokładnej daty. Wyniki widzi tylko autor Q Matury, i to dopiero wtedy, gdy ankiet jest co najmniej trzy. Odpowiedzi otwarte czyta w losowej kolejności.
+
+Przy małej grupie odpowiedź otwartą da się czasem rozpoznać po treści, dlatego nie wpisuj w niej imienia ani szczegółów, po których można Cię rozpoznać. Ankietę możesz wypełnić raz w miesiącu. Nie musisz jej wypełniać wcale.
+:::
+
 ## 12. Bibliografia
 
 - Bjork, R. A. (1994). Memory and metamemory considerations in the training of human beings. W: J. Metcalfe, A. Shimamura (red.), *Metacognition: Knowing about knowing* (s. 185–205). MIT Press.
 - Black, P., Wiliam, D. (1998). Assessment and classroom learning. *Assessment in Education*, 5(1), 7–74.
 - Brier, G. W. (1950). Verification of forecasts expressed in terms of probability. *Monthly Weather Review*, 78(1), 1–3.
+- Brooke, J. (1996). SUS: A „quick and dirty” usability scale. W: P. W. Jordan i in. (red.), *Usability Evaluation in Industry* (s. 189–194). Taylor & Francis.
 - Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. *Psychological Bulletin*, 132(3), 354–380.
 - Chi, M. T. H., Bassok, M., Lewis, M. W., Reimann, P., Glaser, R. (1989). Self-explanations: How students study and use examples in learning to solve problems. *Cognitive Science*, 13(2), 145–182.
 - Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J., Willingham, D. T. (2013). Improving students' learning with effective learning techniques. *Psychological Science in the Public Interest*, 14(1), 4–58.
@@ -362,10 +385,11 @@ Otwarte pytania: czy uczniowie w trybie konsultacji zgłaszają trudności czę�
 - Flavell, J. H. (1979). Metacognition and cognitive monitoring. *American Psychologist*, 34(10), 906–911.
 - Hattie, J., Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112.
 - Kruger, J., Dunning, D. (1999). Unskilled and unaware of it. *Journal of Personality and Social Psychology*, 77(6), 1121–1134.
-- Mueller, C. M., Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52.
 - Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. W: D. Kahneman, P. Slovic, A. Tversky (red.), *Judgment under Uncertainty: Heuristics and Biases*. Cambridge University Press.
+- Mueller, C. M., Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52.
 - Pólya, G. (1945). *How to Solve It*. Princeton University Press (wyd. pol. *Jak to rozwiązać?*, PWN).
 - Rasch, G. (1960). *Probabilistic Models for Some Intelligence and Attainment Tests*. Copenhagen: Danish Institute for Educational Research.
 - Roediger, H. L., Karpicke, J. D. (2006). Test-enhanced learning. *Psychological Science*, 17(3), 249–255.
 - Rohrer, D., Taylor, K. (2007). The shuffling of mathematics problems improves learning. *Instructional Science*, 35, 481–498.
+- Sauro, J., Lewis, J. R. (2016). *Quantifying the User Experience: Practical Statistics for User Research* (wyd. 2). Morgan Kaufmann.
 - Wygotski, L. S. (1978). *Mind in Society: The Development of Higher Psychological Processes*. Harvard University Press.
