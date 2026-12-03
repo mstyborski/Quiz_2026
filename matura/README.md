@@ -25,7 +25,7 @@ Indeks bazy CKE (`indeks` w content.json, 454 pozycje): arkusze 2026 (PP marzec/
 
 **Uczniowie**: Kod | Imię i nazwisko | Poziom (PP/PR) | Tryb (kurs / konsultacje) | Aktywny (NIE = blokada od razu) | E-mail Google (na później) | daty | własna data lekcji | pula tygodnia | ustawienia ucznia (motyw, dostępność) | Uwagi. Reset dostępu: zmień kod w kolumnie Kod (historia ucznia jest przypisana do kodu, więc zmień go też w pozostałych kartach albo dodaj ucznia od nowa).
 
-**Próby**: wiersz na każde rozwiązanie: punkty, czas rozwiązywania (s), liczba podpowiedzi, wykryty typ błędu.
+**Próby**: wiersz na każde rozwiązanie: punkty, czas rozwiązywania (s), liczba podpowiedzi, wykryty typ błędu, pewność zadeklarowana przed sprawdzeniem (1 zgaduję, 2 raczej tak, 3 na pewno; kolumna za Id, starsze arkusze dostają ją automatycznie).
 
 **Zgłoszenia**: samoocena ucznia przy zadaniu (Rozumiem / Mam wątpliwość / Chcę omówić), powody, notatka, kolumna Omówione (prowadzący oznacza w panelu). Nowsza samoocena tego samego zadania zastępuje starszą.
 
@@ -35,7 +35,11 @@ Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami z identyfi
 
 ## Panel prowadzącego
 
-Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały nanodydaktyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Opis metody: dokument „Nanodydaktyka w Q Matura – przewodnik prowadzącego”.
+Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały nanodydaktyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Karta „Pomiar”: umiejętność θ z modelu Rascha z błędem standardowym, zakres prognozy 80%, szansa na ≥ 30% (tylko dla prowadzącego), zaległe powtórki, kalibracja pewności (krzywa, miara Briera, indeks pewności).
+
+## Metodologia
+
+`matura/data/podrecznik.md` to podręcznik metodologiczny prowadzącego (zakładka „Podręcznik” w panelu): nanodydaktyka i katalog sygnałów, kalibracja pewności, model pomiaru Rascha, dobór zadań w strefie najbliższego rozwoju, powtórki rozłożone (2/5/12 dni), interwencje, etyka danych, plan badawczy i bibliografia. Bloki `:::uczen <id>` … `:::` są jednocześnie treścią zakładki ucznia „Metoda” (jedno źródło); prowadzący widzi je w ramce i ma podgląd zakładki ucznia.
 
 ## Kopia zapasowa
 

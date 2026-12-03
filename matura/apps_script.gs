@@ -10,7 +10,9 @@
 var SET = 'Sterowanie', USERS = 'Uczniowie', ATT = 'Próby', FEEL = 'Zgłoszenia', EV = 'Zdarzenia', TCH = 'Nauczyciele', MEET = 'Spotkania', POMS = 'Pomoce';
 var UHEAD = ['Kod', 'Imię i nazwisko', 'Poziom', 'Tryb', 'Aktywny', 'E-mail Google (na później)', 'Utworzono', 'Ostatnia aktywność', 'Data lekcji (puste = domyślna)', 'Pula (nie edytuj)', 'Pula od', 'Ustawienia (nie edytuj)', 'Uwagi', 'Nauczyciel (login; puste = właściciel)'];
 var THEAD = ['Login', 'Imię i nazwisko', 'PIN', 'Aktywny', 'E-mail', 'Utworzono', 'Ostatnie logowanie', 'Data lekcji (domyślna)', 'Liczba zadań w puli', 'Uwagi'];
-var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)'];
+var AHEAD = ['Kod', 'Zadanie', 'Data', 'Znacznik czasu', 'Punkty', 'Maks.', 'Czas rozwiązywania (s)', 'Podpowiedzi', 'Wykryty błąd', 'Id (nie zmieniaj)', 'Pewność (1–3)'];
+// Pewność dopisana za kolumną Id (zgodność ze starszymi arkuszami): 1 = zgaduję, 2 = raczej tak, 3 = na pewno, puste = nie pytano
+var AUID = 9;
 var FHEAD = ['Kod', 'Zadanie', 'Data', 'Odczucie', 'Powody', 'Notatka ucznia', 'Punkty', 'Maks.', 'Wykryty błąd', 'Omówione', 'Id (nie zmieniaj)'];
 var EHEAD = ['Kod', 'Rodzaj', 'Zadanie', 'Data', 'Typ zadania', 'Id (nie zmieniaj)'];
 // Korzystanie z pomocy dydaktycznych: narzędzie, czas oglądania, skąd otwarte (zadanie / menu / ciekawostka)
@@ -46,7 +48,7 @@ function tid_(s) { return /^(P[PR]-\d{4}-\d{2}S?|ZB-P[PR])-\d+(\.\d+)?(-B\d?)?$/
 
 // ---------- arkusz ----------
 function ensure_() {
-  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(USERS).getRange(1, UHEAD.length).getValue()) return;
+  if (sh_(SET) && sh_(USERS) && sh_(ATT) && sh_(FEEL) && sh_(EV) && sh_(TCH) && sh_(MEET) && sh_(POMS) && sh_(USERS).getRange(1, UHEAD.length).getValue() && sh_(ATT).getRange(1, AHEAD.length).getValue()) return;
   withLock_(function () {
     var ss = SpreadsheetApp.getActive(), s;
     if (!sh_(SET)) {
@@ -60,6 +62,8 @@ function ensure_() {
     });
     // starsze arkusze: dopisz nagłówek kolumny z nauczycielem
     if (!sh_(USERS).getRange(1, UHEAD.length).getValue()) sh_(USERS).getRange(1, UHEAD.length).setValue(qsecCell_(UHEAD[UHEAD.length - 1]));
+    // starsze arkusze: dopisz nagłówek kolumny z pewnością deklarowaną przed sprawdzeniem
+    if (!sh_(ATT).getRange(1, AHEAD.length).getValue()) sh_(ATT).getRange(1, AHEAD.length).setValue(qsecCell_(AHEAD[AHEAD.length - 1]));
   });
 }
 function cfg_() {
@@ -117,7 +121,7 @@ function state_(u, c) {
   rows_(ATT, AHEAD, u.key).forEach(function (r) {
     var id = tid_(r[1]); if (!id) return;
     var d = day_(r[2]); days[d] = 1;
-    (attempts[id] = attempts[id] || []).push({ p: Number(r[4]) || 0, d: d, ts: Number(r[3]) || 0, dt: Number(r[6]) || null, h: Number(r[7]) || 0, diag: String(r[8] || '') || null });
+    (attempts[id] = attempts[id] || []).push({ p: Number(r[4]) || 0, d: d, ts: Number(r[3]) || 0, dt: Number(r[6]) || null, h: Number(r[7]) || 0, diag: String(r[8] || '') || null, c: Number(r[10]) || 0 });
   });
   Object.keys(attempts).forEach(function (k) { attempts[k].sort(function (a, b) { return a.ts - b.ts; }); });
   rows_(FEEL, FHEAD, u.key).forEach(function (r) {
@@ -145,7 +149,7 @@ function sync_(d, c) {
   var items = (d.items || []).slice(0, 300);
   return withLock_(function () {
     var seen = {}, now = new Date(), today = today_(), saved = 0, A = [], F = [], E = [], PM = [];
-    [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [POMS, PHEAD]].forEach(function (x) { rows_(x[0], x[1], u.key).forEach(function (r) { seen[String(r[x[1].length - 1])] = 1; }); });
+    [[ATT, AHEAD], [FEEL, FHEAD], [EV, EHEAD], [POMS, PHEAD]].forEach(function (x) { rows_(x[0], x[1], u.key).forEach(function (r) { seen[String(r[x[0] === ATT ? AUID : x[1].length - 1])] = 1; }); });
     var fs = sh_(FEEL), frows = rows_(FEEL, FHEAD, u.key);
     var cache = CacheService.getScriptCache(); // pula i ustawienia nie mają własnego wiersza: ich identyfikatory pamięta pamięć podręczna
     items.forEach(function (it) { if ((it.k === 'pool' || it.k === 'settings') && cache.get('uid_' + clean_(it.uid, 40))) seen[clean_(it.uid, 40)] = 1; });
@@ -153,7 +157,7 @@ function sync_(d, c) {
       var uid = clean_(it.uid, 40), id = tid_(it.id), day = day_(it.d) || today;
       if (!uid || seen[uid]) return;
       if (it.k === 'attempt' && id) {
-        A.push([u.code, id, day, Number(it.ts) || now.getTime(), Math.max(0, Number(it.p) || 0), Math.max(1, Number(it.pkt) || 1), Number(it.dt) || '', Math.max(0, Math.min(3, Number(it.h) || 0)), clean_(it.diag, 300), uid]);
+        A.push([u.code, id, day, Number(it.ts) || now.getTime(), Math.max(0, Number(it.p) || 0), Math.max(1, Number(it.pkt) || 1), Number(it.dt) || '', Math.max(0, Math.min(3, Number(it.h) || 0)), clean_(it.diag, 300), uid, Math.max(0, Math.min(3, Math.round(Number(it.c) || 0))) || '']);
       } else if (it.k === 'feel' && id && FEELS[it.f]) {
         var row = [u.code, id, day, FEELS[it.f], (it.r || []).map(function (x) { return clean_(x, 20); }).join('; '), clean_(it.note, 300), Number(it.p) || 0, Math.max(1, Number(it.pkt) || 1), clean_(it.diag, 300), 'NIE', uid];
         var old = frows.filter(function (r) { return tid_(r[1]) === id; })[0];

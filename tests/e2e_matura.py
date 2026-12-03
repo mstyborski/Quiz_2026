@@ -131,11 +131,15 @@ with sync_playwright() as p:
     else:
         for j, l in enumerate(t['luki']): pg.locator('.luka input').nth(j).fill(l['odpowiedz'])
         pg.click('.chk')
+    pg.wait_for_selector('.pewn .cf')
+    ok(pg.locator('#fb.fb').count() == 0, 'przed sprawdzeniem pytanie o pewność (odpowiedź jeszcze nieoceniona)')
+    pg.click('.cf[data-c="3"]'); pg.wait_for_selector('[data-f="talk"]')
     pg.click('[data-f="talk"]'); pg.click('[data-r="szczegol"]'); pg.fill('#note', 'skąd ten krok')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_zadanie.png'), full_page=True)
     pg.click('#nx'); pg.wait_for_timeout(1800)
     P = sheet('Próby'); F = sheet('Zgłoszenia')
     ok(len(P) == 2 and P[1][1] == t['id'] and P[1][4] == t['pkt'] and P[1][7] in (0, 1), 'próba zapisana z czasem i podpowiedziami')
+    ok(P[0][10] == 'Pewność (1–3)' and P[1][10] == 3 and P[1][9], 'pewność zapisana w kolumnie za identyfikatorem')
     ok(len(F) == 2 and F[1][3] == 'Chcę omówić' and F[1][5] == 'skąd ten krok', 'zgłoszenie do omówienia zapisane z notatką')
     # brak zasięgu: zdarzenia czekają w kolejce i dochodzą po powrocie połączenia
     pg.route('**/exec', lambda rt: rt.abort() if rt.request.method == 'POST' else rt.continue_())
@@ -150,6 +154,7 @@ with sync_playwright() as p:
     pg.wait_for_selector('[data-c="ABC-234"]'); pg.click('[data-c="ABC-234"]'); pg.wait_for_selector('#disc')
     txt = pg.inner_text('main')
     ok('Agenda' in txt and 'skąd ten krok' in txt, 'raport przed spotkaniem pokazuje zgłoszenie ucznia')
+    ok('Pomiar' in txt and 'Kalibracja pewności' in txt, 'raport: karta pomiaru i kalibracji pewności')
     if SHOTS: pg.screenshot(path=os.path.join(SHOTS, 'matura_raport.png'), full_page=True)
     pg.click('#disc'); pg.wait_for_timeout(500)
     ok(sheet('Zgłoszenia')[1][9] == 'TAK', 'prowadzący oznacza zgłoszenia jako omówione')
@@ -162,7 +167,7 @@ with sync_playwright() as p:
     # --- podgląd ucznia z panelu (bez konta, bez zapisu) ---
     nAtt = len(sheet('Próby'))
     pg.evaluate("go('podglad')"); pg.wait_for_selector('#pvbar'); pg.wait_for_selector('#tabbar button')
-    pg.evaluate("session([TASKS.find(t=>t.id==='PP-2025-05-1')],'x')"); pg.wait_for_selector('button.o'); pg.click('button.o[data-k="B"]'); pg.wait_for_timeout(1800)
+    pg.evaluate("session([TASKS.find(t=>t.id==='PP-2025-05-1')],'x')"); pg.wait_for_selector('button.o'); pg.click('button.o[data-k="B"]'); pg.click('.cf[data-c="2"]'); pg.wait_for_timeout(1800)
     ok(len(sheet('Próby')) == nAtt and pg.evaluate("localStorage.getItem('qm_q_')===null&&localStorage.getItem('qm_cache_')===null"), 'podgląd ucznia: zadanie można rozwiązać, nic nie trafia na serwer ani do pamięci urządzenia')
     pg.click('#pvbar a'); pg.wait_for_selector('#nav.adm'); ok(pg.locator('#pvbar').count() == 0, 'z podglądu wracam do panelu')
     # --- menu ucznia, pomyłka z potwierdzeniem ---
@@ -170,7 +175,8 @@ with sync_playwright() as p:
     ok(pg.locator('.drawer [data-v="omat"]').count() == 1 and pg.locator('#dout').count() == 1, 'dolny pasek i szuflada menu ucznia (z wylogowaniem)')
     pg.click('.drawer [data-v="cwicz"]'); pg.wait_for_selector('#tq')
     pg.evaluate("session([TASKS.find(t=>t.id==='PP-2025-05-1')],'x')"); pg.wait_for_selector('button.o')
-    pg.click('button.o[data-k="A"]'); pg.wait_for_selector('[data-f="slip"]')
+    pg.click('button.o[data-k="A"]'); pg.click('.cf[data-c="3"]'); pg.wait_for_selector('[data-f="slip"]')
+    ok('Byłaś pewna, a to błąd' in pg.inner_text('#fb'), 'informacja zwrotna o kalibracji („pewna, a błąd”, forma żeńska)')
     ok(pg.locator('[data-f="ok"]').count() == 0, 'po błędnej odpowiedzi zamiast „Rozumiem” jest „Rozumiem, ale pomyliłem się”')
     pg.click('[data-f="slip"]'); pg.wait_for_selector('.sheet .hold')
     ok('gałęzi' in pg.inner_text('.sheet') and pg.locator('#hold').is_disabled(), 'arkusz potwierdzenia: komunikat i blokada do wyboru rodzaju pomyłki')
@@ -231,6 +237,21 @@ with sync_playwright() as p:
     pr = sheet('Pomoce')[1:]
     ok(any(r[3] >= 2 and r[4] == 'zadanie' and str(r[5]).startswith('P') for r in pr) and not any(r[3] < 2 for r in pr), 'statystyki pomocy: czas na ostatnim narzędziu, źródło „zadanie”, numer zadania; krótkie otwarcia (<2 s) pominięte')
     pg.evaluate("go('pomoce')"); ok(pg.locator('.ptile').count() == 24, 'zakładka Pomoce: 24 narzędzia')
+    # --- pomiar: Rasch, kalibracja, powtórki, zakładka Metoda (dane syntetyczne w pamięci strony, bez zapisu) ---
+    pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]')
+    m = pg.evaluate('''()=>{const keep=S.attempts;const ref=REF().slice(0,30);const d=ymd(new Date(Date.now()-3*864e5));
+      const fill=q=>{S.attempts={};ref.forEach((t,i)=>{S.attempts[t.id]=[{p:(i%10)<q*10?t.pkt:0,d,ts:i,h:0,c:3}]});return rasch()};
+      const lo=fill(.2),hi=fill(.8),f=forecast(),K=calib(),rv=reviews().length,o={lo:lo.th,hi:hi.th,se:hi.se,f,K,rv,b:bOf({latwosc_cke:.5}),e:expPct(0,[{pkt:1,latwosc_cke:.5}])};
+      S.attempts={};ref.slice(0,12).forEach((t,i)=>S.attempts[t.id]=[{p:t.pkt,d,ts:i,h:0}]);o.few=rasch().se;S.attempts=keep;return o}''')
+    ok(m['hi'] > m['lo'] + 1 and abs(m['b']) < 1e-9 and abs(m['e'] - .5) < 1e-9, 'model Rascha: θ rośnie z wynikami; b = 0 i P = 0,5 przy łatwości 50%')
+    ok(m['se'] < m['few'] and m['f']['lo'] <= m['f']['pct'] <= m['f']['hi'] and 0 <= m['f']['pass'] <= 1, 'błąd standardowy maleje z liczbą zadań; zakres prognozy obejmuje prognozę')
+    ok(m['K']['n'] == 30 and abs(m['K']['L']['3'][1] / 30 - .8) < .05 and m['K']['over'] > 0, 'kalibracja: trafność przy „na pewno” i dodatni indeks pewności')
+    ok(m['rv'] >= 5, 'powtórki: zadania z błędem sprzed 3 dni czekają na powtórkę')
+    pg.evaluate("go('metoda')"); pg.wait_for_selector('#m-prognoza')
+    ok('modelu Rascha' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'zakładka „Metoda”: opis metod dla ucznia')
+    pg.evaluate("go('mapa')"); ok('Twoja kalibracja' in pg.inner_text('main'), 'mapa: karta kalibracji ucznia')
+    pg.evaluate("go('start')"); ok('działa inaczej' in pg.inner_text('main'), 'start: zaproszenie do poznania metody')
+    pg.click('#metNo'); pg.wait_for_timeout(300); ok('działa inaczej' not in pg.inner_text('main'), 'zaproszenie można odłożyć')
     pg.goto(BASE + '/matura/'); pg.wait_for_selector('[data-q="1"]'); pg.evaluate("go('ust')"); pg.click('#rst'); pg.wait_for_selector('#code')
     ok(pg.evaluate("localStorage.getItem('qm_code')") is None, 'uczeń wylogowuje się z urządzenia')
     # --- nauczyciel w panelu ---
@@ -238,11 +259,14 @@ with sync_playwright() as p:
     tt = api({'type': 'admin', 'pin': '1213', 'op': 'addTeacher', 'name': 'Anna Kowalska'}); api({'type': 'admin', 'login': tt['login'], 'pin': tt['pin'], 'op': 'add', 'name': 'Uczeń Anny'})
     pg.fill('#lg', tt['login']); pg.fill('#pin', tt['pin']); pg.click('#go'); pg.wait_for_selector('[data-c]')
     nv = pg.inner_text('nav')
-    ok('Statystyki' not in nv and 'Przewodnik' in nv and 'Anna Kowalska' in pg.inner_text('main'), 'nauczyciel widzi swoją listę i przewodnik, bez statystyk')
+    ok('Statystyki' not in nv and 'Podręcznik' in nv and 'Anna Kowalska' in pg.inner_text('main'), 'nauczyciel widzi swoją listę i podręcznik, bez statystyk')
     pg.click('#mb'); pg.wait_for_selector('.drawer [data-at="stokrotki"]'); pg.click('.drawer [data-at="stokrotki"]')
     ok(pg.evaluate("document.documentElement.dataset.theme") == 'stokrotki', 'prowadzący zmienia skórkę panelu w menu')
     pg.click('.drawer [data-v="guide"]'); pg.wait_for_selector('.guide h2')
-    ok('Katalog sygnałów' in pg.inner_text('main'), 'przewodnik nanodydaktyki dostępny w panelu')
+    ok('Katalog sygnałów' in pg.inner_text('main') and 'Model pomiaru' in pg.inner_text('main'), 'podręcznik metodologiczny dostępny w panelu')
+    ok(pg.locator('.guide .ucz').count() >= 7 and pg.locator('.toc a').count() >= 12 and pg.locator('.guide .katex').count() >= 5, 'podręcznik: spis treści, wzory LaTeX, oznaczone fragmenty dla ucznia')
+    pg.click('#gm'); pg.wait_for_selector('#m-kalibracja')
+    ok('Podgląd' in pg.inner_text('main') and pg.locator('.guide[id^="m-"]').count() >= 7, 'podgląd zakładki „Metoda” ucznia z podręcznika')
     pg.click('nav button[data-v="lista"]'); pg.click('#out'); pg.wait_for_selector('#pin')
     ok(pg.evaluate("localStorage.getItem('qm_pin')") is None, 'prowadzący wylogowuje się')
     pg.fill('#lg', ''); pg.fill('#pin', '1213'); pg.click('#go'); pg.wait_for_selector('[data-c]')
