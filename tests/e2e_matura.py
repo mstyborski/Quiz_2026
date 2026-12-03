@@ -176,7 +176,7 @@ with sync_playwright() as p:
     pg.click('.drawer [data-v="cwicz"]'); pg.wait_for_selector('#tq')
     pg.evaluate("session([TASKS.find(t=>t.id==='PP-2025-05-1')],'x')"); pg.wait_for_selector('button.o')
     pg.click('button.o[data-k="A"]'); pg.click('.cf[data-c="3"]'); pg.wait_for_selector('[data-f="slip"]')
-    ok('Byłaś pewna, a to błąd' in pg.inner_text('#fb'), 'informacja zwrotna o kalibracji („pewna, a błąd”, forma żeńska)')
+    ok('Byłaś pewna odpowiedzi, a pojawił się błąd' in pg.inner_text('#fb'), 'informacja zwrotna o kalibracji („pewna, a błąd”, forma żeńska)')
     ok(pg.locator('[data-f="ok"]').count() == 0, 'po błędnej odpowiedzi zamiast „Rozumiem” jest „Rozumiem, ale pomyliłem się”')
     pg.click('[data-f="slip"]'); pg.wait_for_selector('.sheet .hold')
     ok('gałęzi' in pg.inner_text('.sheet') and pg.locator('#hold').is_disabled(), 'arkusz potwierdzenia: komunikat i blokada do wyboru rodzaju pomyłki')

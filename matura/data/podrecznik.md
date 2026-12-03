@@ -6,18 +6,18 @@
 
 Podręcznik opisuje, na czym opiera się Q Matura: jakie dane zbiera, jak je przetwarza, jak interpretować wyniki i jakie interwencje dydaktyczne z nich wynikają. Rozdziały 1–3 przedstawiają ideę i katalog sygnałów, rozdziały 4–7 opisują metody ilościowe (kalibrację pewności, model pomiaru, dobór zadań i powtórki), rozdziały 8–10 dotyczą pracy z uczniem, a rozdział 11 opisuje plan rozwoju metody jako przedsięwzięcia badawczego.
 
-Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Metoda«” są jednocześnie treścią zakładki ucznia. Są napisane prostszym językiem i w drugiej osobie. Zasada jest celowa: uczeń ma wiedzieć, że pracuje z narzędziem nowego typu, i rozumieć, po co odpowiada na dodatkowe pytania. Przejrzystość wzmacnia zaangażowanie, a świadomość własnego uczenia się (metapoznanie) jest jednym z najsilniej udokumentowanych czynników skuteczności nauki.
+Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Metoda«” są jednocześnie treścią zakładki ucznia. Są napisane prostszym językiem i w drugiej osobie. Uczeń powinien wiedzieć, jakie dane zbiera aplikacja i po co zadaje mu dodatkowe pytania. Taka przejrzystość jest uczciwa wobec ucznia, a refleksja nad własnym uczeniem się (metapoznanie) sprzyja skuteczności nauki.
 
-## 1. Idea i co jest nowe
+## 1. Idea
 
-Typowa aplikacja maturalna to zbiór zadań z kluczem i licznikiem punktów. Taki zbiór odpowiada na pytanie „czy uczeń umie?”, ale nie mówi, *dlaczego* nie umie ani *co z tym zrobić*. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Łączy cztery elementy:
+Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny i łączy cztery elementy:
 
 1. **Nanodydaktyka** – diagnoza na poziomie jednego zadania i jednego wymagania podstawy programowej, z sygnałów takich jak czas, użyte podpowiedzi, typ błędu i samoocena (rozdz. 2–3).
 2. **Kalibracja pewności** – uczeń deklaruje pewność *przed* sprawdzeniem odpowiedzi, co pozwala mierzyć jego metawiedzę, a nie tylko wiedzę (rozdz. 4).
 3. **Pomiar psychometryczny** – umiejętność ucznia jest szacowana modelem Rascha [czyt. rasz] z trudnościami zadań wyznaczonymi z łatwości podanych przez CKE. Prognoza wyniku ma jawny przedział niepewności (rozdz. 5).
 4. **Adaptacja i powtórki** – zadania są dobierane w strefie najbliższego rozwoju, a błędy wracają w rosnących odstępach czasu (rozdz. 6–7).
 
-Wszystkie te elementy służą jednemu celowi: prowadzący przychodzi na spotkanie z hipotezą, a nie z pytaniem „z czym masz problem?”.
+Celem jest to, by prowadzący przychodził na spotkanie z konkretną hipotezą o trudnościach ucznia, którą sprawdza w rozmowie.
 
 :::uczen idea
 ### Czym Q Matura różni się od zbioru zadań
@@ -36,8 +36,8 @@ Te rozwiązania pochodzą z badań nad uczeniem się oraz z psychometrii, czyli 
 
 Trzy zasady:
 
-- **Sygnał to hipoteza, nie wyrok.** Panel podpowiada, co sprawdzić w rozmowie; rozstrzyga rozmowa.
-- **Interwencja zależy od typu trudności, nie od działu.** Ten sam błąd w ciągach może wynikać z braku pojęcia, z kłopotu ze startem albo z niepewności – i każdy z tych przypadków wymaga czegoś innego.
+- **Sygnał jest hipotezą.** Panel podpowiada, co sprawdzić w rozmowie, a rozstrzyga dopiero rozmowa z uczniem.
+- **Interwencję dobiera się do rodzaju trudności.** Ten sam błąd w ciągach może wynikać z braku pojęcia, z kłopotu ze startem albo z niepewności, a każdy z tych przypadków wymaga innej pomocy.
 - **Uczeń nie wysyła rozwiązań na kartce.** Zamiast tego wskazuje, czego potrzebuje (pojęcie, start, szczegół, pewność, inna metoda). Rozmowa służy temu, czego aplikacja nie rozstrzygnie.
 
 Każde zadanie rozwiązane w aplikacji zapisuje sześć informacji. Uczeń nie wykonuje przy tym dodatkowej pracy poza dwoma kliknięciami: deklaracją pewności i samooceną.
@@ -79,22 +79,22 @@ Piętnaście sygnałów tworzy pięć rodzin: kalibrację (co uczeń wie o swoje
 
 | Sygnał | Kiedy się zapala | Co może znaczyć | Co zrobić |
 | --- | --- | --- | --- |
-| Luka nieuświadomiona | utrata punktów bez zgłoszenia | uczeń nie wie, czego nie wie; najgroźniejsze przed egzaminem | głośne rozwiązanie zadania bez komentarza prowadzącego, potem zadanie bliźniacze |
+| Luka nieuświadomiona | utrata punktów bez zgłoszenia | uczeń nie wie, czego nie wie; najważniejsze do wychwycenia przed egzaminem | głośne rozwiązanie zadania bez komentarza prowadzącego, potem zadanie bliźniacze |
 | Pewny, a błędnie | deklaracja „na pewno”, utrata punktów | najczystszy pomiar luki nieuświadomionej: błędne przekonanie, nie zgadywanie | konflikt poznawczy; pytanie „co dawało pewność?”; rutyna sprawdzania |
 | Zgadywał, a trafił | deklaracja „zgaduję”, pełne punkty (≥ 2 razy) | wiedza niepewna albo szczęście; prognoza może ją przeszacować | prośba o uzasadnienie; jeśli poprawne – kryterium pewności |
-| Niedoszacowanie siebie | pełne punkty, zgłoszona wątpliwość | brak pewności, nie wiedzy; na egzaminie zmiana dobrych odpowiedzi | nie tłumaczyć od nowa; poprosić o uzasadnienie kroków |
+| Niedoszacowanie siebie | pełne punkty, zgłoszona wątpliwość | brak pewności, nie wiedzy; na egzaminie porzucanie dobrych rozwiązań i strata czasu | nie tłumaczyć od nowa; poprosić o uzasadnienie kroków |
 | Luka uświadomiona | utrata punktów, zgłoszony problem | najlepszy punkt startu: motywacja jest, brakuje klucza | zacząć od powodu wskazanego przez ucznia |
 | Deklarowana pomyłka | utrata punktów, „rozumiem, ale pomyliłem się” | pojedynczo – przypadek; powtarzalnie – wzorzec | reagować dopiero przy powtórzeniu tego samego rodzaju |
 | Szybko i błędnie | czas < 25% normy, utrata punktów | zgadywanie, pobieżne czytanie, fałszywy schemat | przed odpowiedzią jedno zdanie: „o co pytają?” |
 | Poprawnie, ale wolno | czas > 200% normy, pełne punkty | wiedza nieautomatyczna | 2–3 krótkie powtórki dziennie przez tydzień |
-| Długo i błędnie | czas > 200% normy, utrata punktów | brak jednego ogniwa: pojęcia albo pierwszego kroku | nauczyć korzystania z podpowiedzi zamiast siłowania się |
+| Długo i błędnie | czas > 200% normy, utrata punktów | brak jednego ogniwa: pojęcia albo pierwszego kroku | pokazać, że po podpowiedź warto sięgać wcześniej |
 | Wystarczył kierunek | pełne punkty po podpowiedzi 1 | wiedza nie uruchamia się na widok treści | klasyfikacja: „z jakiego działu, jaką metodą?” bez rozwiązywania |
 | Potrzebny pierwszy krok | pełne punkty po podpowiedzi 2 | uczeń wie, o co chodzi, ale nie umie zacząć | repertuar pierwszych ruchów (rozdz. 9) |
 | Podpowiedzi nie pomogły | utrata punktów mimo podpowiedzi | luka w pojęciu lub w wymaganiu wcześniejszym | cofnąć się do fundamentów, zadanie o poziom prostsze |
 | Powtarzający się błąd | ta sama diagnoza ≥ 2 razy | utrwalone błędne przekonanie | konflikt poznawczy |
 | Umiał, zapomniał | wcześniej pełne punkty, teraz utrata | wiedza nauczona „na raz” | powtórki rozłożone (rozdz. 7) |
 | Rozpoznaje, ale nie konstruuje | w jednym wymaganiu zamknięte ✓, otwarte ✗ | wiedza rozpoznawcza bez umiejętności budowy rozumowania | pisemne uzasadnienie zadania zamkniętego |
-| Unikanie | ≥ 2 pominięcia lub ≥ 2 przerwane sesje | częściej lęk lub przeciążenie niż lenistwo | mniejsza porcja, start od zadania wykonalnego, rozmowa |
+| Unikanie | ≥ 2 pominięcia lub ≥ 2 przerwane sesje | częściej lęk lub przeciążenie niż brak chęci | mniejsza porcja, start od zadania wykonalnego, życzliwa rozmowa |
 
 Normy czasu: zadanie zamknięte 120 s, krótka odpowiedź 150 s, uzupełnianie 60 s + 90 s za punkt, zadanie otwarte 240 s za punkt. Czas jest mierzony do chwili udzielenia odpowiedzi, bez czasu deklaracji pewności.
 
@@ -194,11 +194,11 @@ Mianownik w punkcie optimum to informacja Fishera $I(\hat\theta)$ powiększona o
 
 Prognoza procentowa na ekranie startowym pochodzi z metody empirycznej. Bierze rzeczywiste wyniki ucznia na zadaniach z arkuszy referencyjnych, a dla zadań jeszcze nierozwiązanych – łatwości CKE skorygowane o wyniki ucznia i opanowanie wymagań. Model Rascha dostarcza **niepewności** tej prognozy. Oczekiwany odsetek punktów na arkuszu referencyjnym to
 $$E(\theta)=\frac{\sum_j p_j\,\sigma(\theta-b_j)}{\sum_j p_j},$$
-gdzie $p_j$ to punkty za zadanie $j$. Przedział 80% wyznaczają wartości $E$ w punktach $\hat\theta\pm1{,}2816\cdot SE$, przesunięte tak, by środkiem była prognoza empiryczna. Przedział zwęża się w miarę rozwiązywania zadań, co uczniowie dobrze rozumieją jako „im więcej danych, tym pewniejsza prognoza”.
+gdzie $p_j$ to punkty za zadanie $j$. Przedział 80% wyznaczają wartości $E$ w punktach $\hat\theta\pm1{,}2816\cdot SE$, przesunięte tak, by środkiem była prognoza empiryczna. Przedział zwęża się w miarę rozwiązywania zadań. Uczniowi łatwo to wyjaśnić: im więcej danych, tym pewniejsza prognoza.
 
 Prowadzący widzi dodatkowo **szansę na wynik co najmniej 30%** (próg zdania na poziomie podstawowym):
 $$P(\text{zdanie})\approx\Phi\!\left(\frac{\hat\theta-\theta_{30}}{SE}\right), \qquad E(\theta_{30})=0{,}30,$$
-gdzie $\theta_{30}$ wyznacza się metodą bisekcji. Tej liczby **nie pokazujemy uczniowi**: przy niskich wartościach mogłaby zniechęcać, a jej sens dydaktyczny realizuje już zakres prognozy.
+gdzie $\theta_{30}$ wyznacza się metodą bisekcji. Tej liczby **nie pokazujemy uczniowi**. Przy niskich wartościach mogłaby odebrać mu nadzieję, a informację o niepewności przekazuje już zakres prognozy. W rozmowie warto o niej mówić ostrożnie i zawsze razem z planem, co można poprawić.
 
 ### 5.6. Ograniczenia
 
@@ -223,7 +223,7 @@ Zadania do puli tygodnia i szybkich sesji są losowane z wagami. Waga rośnie dl
 
 Od 5 zadań w pomiarze waga uwzględnia **strefę najbliższego rozwoju** w ujęciu Wygotskiego: obszar zadań, których uczeń jeszcze nie wykonuje samodzielnie bez trudu, ale może wykonać z wysiłkiem lub niewielkim wsparciem. Operacjonalizujemy ją przez przewidywaną szansę sukcesu $P=\sigma(\hat\theta-b)$ i mnożnik
 $$w \leftarrow w\cdot\Big(0{,}5+\exp\!\big(-\big(\tfrac{P-0{,}7}{0{,}2}\big)^2\big)\Big).$$
-Zadania z szansą około 70% są wybierane trzykrotnie częściej niż zadania bardzo łatwe lub bardzo trudne, ale żadne zadanie nie jest wykluczone. Cel 70% łączy dwa wnioski z badań. Pierwszy to „pożądane trudności” Bjorka [czyt. bjorka]: wysiłek przy wydobywaniu wiedzy z pamięci wzmacnia jej utrwalenie. Drugi dotyczy motywacji: seria porażek zniechęca, a seria łatwych sukcesów nie uczy. Mieszanie zadań z różnych działów odpowiada przeplataniu (Rohrer [czyt. rorer] i Taylor), które uczy rozpoznawania metody.
+Zadania z szansą około 70% są wybierane trzykrotnie częściej niż zadania bardzo łatwe lub bardzo trudne, ale żadne zadanie nie jest wykluczone. Wartość 70% to decyzja projektowa, nie wynik konkretnego badania. Opiera się na dwóch obserwacjach. Pierwsza to „pożądane trudności” Bjorka [czyt. bjorka]: wysiłek przy wydobywaniu wiedzy z pamięci wzmacnia jej utrwalenie. Druga dotyczy motywacji: seria porażek zniechęca, a same łatwe sukcesy uczą niewiele. Mieszanie zadań z różnych działów odpowiada przeplataniu (Rohrer [czyt. rorer] i Taylor), które uczy rozpoznawania metody.
 
 :::uczen dobor
 ### Jak dobierane są zadania
@@ -241,7 +241,7 @@ Zadania z różnych działów są celowo przemieszane. Na maturze nikt nie podpo
 
 ## 7. Powtórki rozłożone w czasie
 
-Krzywa zapominania Ebbinghausa [czyt. ebinghausa] (1885) i liczne późniejsze badania (metaanaliza Cepedy [czyt. sepedy] i współpracowników, 2006) pokazują, że rozłożenie powtórek w czasie daje trwalsze zapamiętanie niż ta sama liczba powtórek zgrupowana. Drugim filarem jest efekt testowania (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006): samodzielne odtworzenie wiedzy utrwala ją silniej niż ponowne czytanie.
+Krzywa zapominania Ebbinghausa [czyt. ebinghausa] (1885) i liczne późniejsze badania (metaanaliza Cepedy [czyt. sepedy] i współpracowników, 2006) pokazują, że rozłożenie powtórek w czasie daje trwalsze zapamiętanie niż ta sama liczba powtórek zgrupowana. Drugą podstawą jest efekt testowania (Roediger [czyt. rodiger] i Karpicke [czyt. karpiki], 2006): samodzielne odtworzenie wiedzy utrwala ją silniej niż ponowne czytanie.
 
 Reguła w Q Maturze: zadanie, w którym uczeń stracił punkty, wraca po **2 dniach**. Po poprawnej powtórce wraca po **5 dniach**, a po kolejnej – po **12 dniach**. Trzy poprawne powtórki w różne dni kończą cykl, a ponowny błąd zaczyna go od początku. Odstępy liczone są od ostatniej próby. Zaległe powtórki pojawiają się na ekranie startowym (najwyżej 5 na sesję, od najbardziej zaległych), a prowadzący widzi ich liczbę w raporcie.
 
@@ -274,7 +274,7 @@ Realny limit spotkania to 2–3 wymagania. Reszta trafia do puli na kolejny tydz
 
 Każdemu typowi trudności odpowiada inna technika.
 
-- **Głośne myślenie** (luka nieuświadomiona, „pewny, a błędnie”). Uczeń rozwiązuje i mówi, co robi. Prowadzący milczy do pierwszego błędu, potem pyta „skąd ten krok?”. Błąd zwykle wychodzi w 2–3 minuty.
+- **Głośne myślenie** (luka nieuświadomiona, „pewny, a błędnie”). Uczeń rozwiązuje i mówi, co robi. Prowadzący nie przerywa do pierwszego błędu, potem spokojnie pyta „skąd ten krok?”. Źródło błędu często widać już po kilku minutach.
 - **Konflikt poznawczy** (powtarzający się błąd). Zadanie, w którym błędna reguła prowadzi do jawnej sprzeczności, np. $(a+b)^2=a^2+b^2$ sprawdzone dla $a=b=1$. Uczeń sam wyjaśnia, skąd sprzeczność.
 - **Rutyna sprawdzania** (nadmierna pewność). Trzy szybkie testy: podstawienie wyniku, oszacowanie rzędu wielkości, przypadek szczególny. Ćwiczona na zadaniach, przy których uczeń deklarował „na pewno”.
 - **Pierwsze ruchy** (potrzebny pierwszy krok, za Pólyą [czyt. poją]): oznacz niewiadome; narysuj; zapisz dane wzorem; rozwiąż przypadek szczególny lub z mniejszymi liczbami; zacznij od końca.
@@ -287,14 +287,28 @@ Każdemu typowi trudności odpowiada inna technika.
 
 ## 10. Motywacja, dobrostan i etyka danych
 
-System motywacji ma budować regularność i poczucie kompetencji, a nie walczyć z mediami społecznościowymi na ich warunkach.
+System motywacji ma budować regularność i poczucie kompetencji. Nie korzysta z mechanizmów, które przyciągają uwagę kosztem spokoju ucznia.
 
 - **Małe porcje.** 1, 3 lub 5 zadań (ok. 3, 10, 15–20 min); tryb „bez kartki” na telefon.
 - **Pula tygodnia z terminem lekcji.** Konkretny, osiągalny cel zamiast ogólnego „ucz się”.
 - **Wyrozumiała seria.** Jeden dzień przerwy w tygodniu nie zrywa serii.
 - **Prognoza z progami 30% / 50% / 70% / 90%** i z zakresem niepewności. Przekroczenie progu daje medal; animacje można wyłączyć.
-- **Bez publicznego rankingu.** Porównanie społeczne demotywuje słabszych, a Q Matura mierzy postęp względem siebie i względem populacji CKE, nie względem kolegów.
+- **Bez publicznego rankingu.** Porównania w grupie częściej zniechęcają słabszych uczniów, niż ich mobilizują. Q Matura mierzy postęp względem wcześniejszych wyników ucznia i względem populacji CKE.
 - **Dostępność.** Kilka motywów (w tym bezpieczny dla daltonistów i wysoki kontrast), czytelna czcionka, większe odstępy, brak animacji, tryb skupienia, możliwość wyłączenia odliczania i pytania o pewność.
+
+### 10.1. Język i emocje
+
+Troska o język i emocje ucznia jest wyróżnikiem Q Matury, a nie dodatkiem. Matura budzi lęk, a komunikat aplikacji pojawia się zwykle w chwili, gdy uczeń właśnie się pomylił. Dlatego każdy tekst, który uczeń widzi, piszemy według kilku zasad.
+
+1. **Opisujemy zadanie, a nie ucznia.** Piszemy „to zadanie sprawiło kłopot połowie rocznika”, a nie „nie umiesz”. Błąd jest informacją o tym, co jeszcze poćwiczyć.
+2. **Chwalimy pracę i sposób działania, a nie talent.** Pochwała za wysiłek i strategię lepiej podtrzymuje motywację po porażce niż pochwała za zdolności (Mueller i Dweck [czyt. miuler i dłek], 1998).
+3. **Nie porównujemy z innymi uczniami.** Dane o roczniku służą do pokazania, że zadanie było trudne dla wielu osób, a nie do rywalizacji („wyprzedziłeś”).
+4. **Uznajemy emocje, zamiast je unieważniać.** Nie piszemy, że stres „bierze się z tego, co sobie opowiadamy”. Piszemy, że jest zrozumiały, i proponujemy mały krok.
+5. **Mówimy prawdę bez dramatyzowania.** Bez superlatywów („najcenniejsza informacja”), bez obietnic, których nie umiemy spełnić, bez presji („każdy procent to przewaga w rekrutacji”).
+6. **Zawsze proponujemy następny mały krok:** jedno zadanie, powtórkę, podpowiedź albo rozmowę na lekcji.
+7. **Piszemy prosto i po polsku.** Krótkie zdania, zwykłe słowa, formy zgodne z płcią ucznia (aplikacja dobiera je automatycznie). Unikamy sloganów, metafor i efektownych przeciwstawień typowych dla tekstów generowanych maszynowo.
+
+Te same zasady obowiązują prowadzącego w rozmowie. Sygnały z panelu, takie jak „luka nieuświadomiona” albo „unikanie”, są nazwami roboczymi dla prowadzącego. W rozmowie z uczniem lepiej opisać konkretną sytuację: „przy tym zadaniu byłeś pewny odpowiedzi – zobaczmy razem, co cię zmyliło”.
 
 **Przerywniki** co trzy zadania: cytaty ze źródłem, dobierane do sytuacji, oraz karty „Metoda, która działa” z badaniami nad uczeniem się (Roediger i Karpicke 2006; Cepeda i in. 2006; Rohrer i Taylor 2007; Chi [czyt. czi] i in. 1989; Gollwitzer [czyt. golwicer] i Sheeran [czyt. szirin] 2006; Jamieson [czyt. dżejmison] i in. 2010; Ramirez i Beilock [czyt. bajlok] 2011; Walker [czyt. łoker] i Stickgold 2006).
 
@@ -310,7 +324,7 @@ Są dwa powody. Pierwszy: quiz ma być ćwiczeniem bez stresu, a samo przypomina
 Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako zwykłe zadania.
 :::
 
-**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Metoda”). Sygnał nie jest oceną szkolną i nie trafia do nikogo poza prowadzącym (i właścicielem w statystykach zbiorczych).
+**Dane i przejrzystość.** Arkusz przechowuje wyłącznie próby, samooceny, pominięcia, pulę i ustawienia ucznia. Treść zadań jest publiczna w repozytorium. Uczeń zna wszystkie zbierane sygnały i ich cel (zakładka „Metoda”). Sygnał nie jest oceną szkolną. Dane ucznia widzą tylko jego prowadzący i autor Q Matury.
 
 :::uczen motywacja
 ### Dlaczego nie ma rankingu
@@ -348,6 +362,7 @@ Otwarte pytania: czy uczniowie w trybie konsultacji zgłaszają trudności czę�
 - Flavell, J. H. (1979). Metacognition and cognitive monitoring. *American Psychologist*, 34(10), 906–911.
 - Hattie, J., Timperley, H. (2007). The power of feedback. *Review of Educational Research*, 77(1), 81–112.
 - Kruger, J., Dunning, D. (1999). Unskilled and unaware of it. *Journal of Personality and Social Psychology*, 77(6), 1121–1134.
+- Mueller, C. M., Dweck, C. S. (1998). Praise for intelligence can undermine children's motivation and performance. *Journal of Personality and Social Psychology*, 75(1), 33–52.
 - Lichtenstein, S., Fischhoff, B., Phillips, L. D. (1982). Calibration of probabilities: The state of the art to 1980. W: D. Kahneman, P. Slovic, A. Tversky (red.), *Judgment under Uncertainty: Heuristics and Biases*. Cambridge University Press.
 - Pólya, G. (1945). *How to Solve It*. Princeton University Press (wyd. pol. *Jak to rozwiązać?*, PWN).
 - Rasch, G. (1960). *Probabilistic Models for Some Intelligence and Attainment Tests*. Copenhagen: Danish Institute for Educational Research.
