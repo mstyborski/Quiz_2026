@@ -130,6 +130,8 @@ document.addEventListener("contextmenu",function(e){if(watching)e.preventDefault
 function winText(w){if(!w)return"";if(w.status==="before")return"Test zostanie otwarty "+esc(w.from)+".";if(w.status==="after")return"Test został zamknięty"+(w.to?" ("+esc(w.to)+")":"")+".";if(w.status==="closed")return"Test nie jest jeszcze otwarty. Prowadzący otworzy go na sali.";return""}
 function startScreen(err){
  var c=CFG,w=c.win;
+ if(w.status!=="open"&&w.status!=="before"){QT="Q Test";document.title="Q Test – testy i sprawdziany online";show(brand("Testy i sprawdziany online")+'<h1 class="big">Teraz nie trwa żaden test</h1><div class="msg">Gdy prowadzący otworzy test, na tej stronie pojawi się formularz startu. Jeśli masz link do konkretnego testu, otwórz go.</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
+ QT=c.title||"Q Test";document.title=QT;
  if(w.status!=="open"){show(brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1><div class="msg">'+winText(w)+'</div><p class="sub">Strona sprawdza to sama co kilka sekund.</p>'+skinLink()+'<p><button class="btn ghost" id="rf">Odśwież</button></p>');$("rf").onclick=boot;clearTimeout(tmr);tmr=setTimeout(boot,8000);return}
  var h=brand(c.sub)+'<h1 class="big">'+esc(c.title)+'</h1>'+
   '<div class="facts"><div><b>'+c.n+'</b>pytań</div><div><b>'+minTxt(c.time)+'</b>na cały test</div><div><b>'+c.max+'</b>pkt</div></div>'+
@@ -206,7 +208,7 @@ function finish(f){
 }
 
 /* ===================== PROWADZĄCY (#host) ===================== */
-var PIN=ls("pin"),HS=null,showP=false,showT=false,htm=null,hbusy=false;
+var PIN=ls("pin"),HS=null,HJS="",showP=false,showT=false,htm=null,hbusy=false;
 // Lista testów z rejestru i instrukcja zakładania skoroszytu dla nowego przedmiotu (widoczne tylko po zalogowaniu PIN-em).
 function testsHelp(){
  var rows=[["",{n:"Test domyślny (link bez ?t=)"}]].concat(Object.keys(TREG).map(function(k){return[k,TREG[k]]}));
@@ -229,8 +231,11 @@ function testsHelp(){
 function hostLogin(err){document.body.className="host";show(brand("Panel prowadzącego")+'<h1 class="big">Panel prowadzącego</h1><label class="lab" for="pn">PIN</label><input class="in" id="pn" type="password" inputmode="numeric" style="max-width:240px"><br><button class="btn" id="pg">Wejdź</button><div class="err">'+(err||"")+'</div>');
  function go(){PIN=$("pn").value.trim();ls("pin",PIN);hcmd("state")}$("pg").onclick=go;$("pn").onkeydown=function(e){if(e.key==="Enter")go()};$("pn").focus()}
 function hcmd(cmd,extra){if(hbusy&&cmd==="state")return;hbusy=true;var o={type:"host",pin:PIN,cmd:cmd};for(var k in extra||{})o[k]=extra[k];
- return postJ(o).then(function(r){hbusy=false;if(!r.ok){clearInterval(htm);if(r.error==="pin"){ls("pin",null);hostLogin("Nieprawidłowy PIN (po 10 błędach panel blokuje się na 10 minut).")}return}HS=r;hostDraw()}).catch(function(){hbusy=false;var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem, ponawiam…"})}
-function hostDraw(){
+ return postJ(o).then(function(r){hbusy=false;if(!r.ok){clearInterval(htm);if(r.error==="pin"){ls("pin",null);hostLogin("Nieprawidłowy PIN (po 10 błędach panel blokuje się na 10 minut).")}return}
+  // odświeżanie w tle: bez zmian danych nic nie przerysowujemy; przy zmianie zostaje miejsce na stronie, a pole w trakcie pisania nie traci fokusu
+  var js=JSON.stringify(r);if(cmd==="state"&&HS&&js===HJS)return;var ae=document.activeElement;if(cmd==="state"&&HS&&ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.type!=="checkbox")return;HJS=js;HS=r;hostDraw(true)}).catch(function(){hbusy=false;var e=$("hnet");if(e)e.textContent="Brak połączenia z serwerem, ponawiam…"})}
+function hostDraw(keep){
+ var y=keep?window.scrollY:0;
  var s=HS,w=s.win,L=s.list,run=L.filter(function(a){return a.state==="run"}).length,done=L.filter(function(a){return a.state==="done"}).length,lv=L.filter(function(a){return a.lv>0}).length;
  var st=w.status==="open"?'<span class="ok">otwarty'+(w.to?" do "+esc(w.to.slice(11)):"")+'</span>':w.status==="before"?'zaplanowany od '+esc(w.from):'<span class="bad">zamknięty</span>';
  var h=brand("Panel prowadzącego")+'<div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end"><div><h1 class="big">'+esc(s.title)+'</h1><p class="sub">'+esc(s.sub)+(s.sub?' · ':'')+s.sum.n+' pytań, '+minTxt(s.sum.time)+', '+s.sum.max+' pkt · start testu: '+st+'</p></div>'+
@@ -247,15 +252,15 @@ function hostDraw(){
    '<td class="n"><span class="lv'+(a.lv?' y':'')+'">'+a.lv+'</span>'+(a.lms?'<div class="pp">'+a.lms+' s</div>':'')+'</td><td>'+({run:'w trakcie',done:'<span class="ok">zakończony</span>','void':'anulowany'}[a.state]||a.state)+'</td>'+
    '<td>'+(a.state!=="void"?'<button class="lnk" data-r="'+esc(a.alb)+'" data-n="'+esc(a.name)+'">zezwól na ponowny start</button>':'')+'</td></tr>'}).join(""):'<tr><td colspan="7" class="pp" style="padding:18px 8px">Nikt jeszcze nie rozpoczął testu.</td></tr>')+
   '</tbody></table><div class="net" id="hnet"></div>';
- show(h);
+ show(h);if(keep&&y)window.scrollTo(0,y);
  $("hop").onclick=function(){var m=$("hmin").value;ls("hmin",m);hcmd("open",{min:m})};
  $("hcl").onclick=function(){hcmd("close")};
  $("hcd").onclick=function(){hcmd("code")};if($("hcx"))$("hcx").onclick=function(){hcmd("code",{off:1})};
  $("hres").onclick=function(){hcmd("results").then(function(){var e=$("hnet");if(e)e.textContent="Karta Wyniki w arkuszu jest aktualna."})};
  $("hcsv").onclick=csv;
  $("hnew").onclick=function(){if(confirm("Nowy termin: zaczynamy od pustej listy prób, a test zostaje zamknięty. Dotychczasowe próby i odpowiedzi zostają w arkuszu (karty Próby i Odpowiedzi). Kontynuować?"))hcmd("session")};
- $("hsp").onchange=function(){showP=this.checked;hostDraw()};
- $("htst").onclick=function(){showT=!showT;hostDraw()};
+ $("hsp").onchange=function(){showP=this.checked;hostDraw(true)};
+ $("htst").onclick=function(){showT=!showT;hostDraw(true)};
  Array.prototype.forEach.call(document.querySelectorAll("[data-r]"),function(b){b.onclick=function(){if(confirm("Zezwolić na ponowny start dla: "+b.getAttribute("data-n")+"? Bieżąca próba zostanie anulowana (zostaje w arkuszu), a uczestnik zacznie test od początku z nowym losowaniem."))hcmd("reset",{alb:b.getAttribute("data-r")})}});
 }
 function csv(){var s=HS,n=s.sum.n,rows=[["Nr albumu","Imię i nazwisko","Start","Punkty","Maks.","Wyjścia z aplikacji","Czas poza aplikacją (s)","Stan"]];for(var k=1;k<=n;k++)rows[0].push("P"+k);
@@ -274,7 +279,7 @@ function boot(){
  if(!SCRIPT_URL){show(brand()+'<h1 class="big">Q Test nie jest jeszcze podłączony</h1><div class="msg">Brak adresu serwera (SCRIPT_URL w pliku test/index.html).</div>');return}
  if(TBAD){show(brand()+'<h1 class="big">Nie ma takiego testu</h1><div class="msg">Link zawiera nieznany skrót testu („'+esc(TK)+'”). Sprawdź link od prowadzącego.</div>');return}
  if(location.hash.indexOf("#host")===0){document.body.className="host";if(!PIN)hostLogin();else{hcmd("state");clearInterval(htm);htm=setInterval(function(){if(!document.hidden)hcmd("state")},8000)}return}
- get("action=config").then(function(c){ls("cfg",JSON.stringify(c));CFG=c;QT=c.title||QT;document.title=QT;applyPal(c.palette);
+ get("action=config").then(function(c){ls("cfg",JSON.stringify(c));CFG=c;applyPal(c.palette);
   if(ATT)resumeOrCache();
   else startScreen()}).catch(function(){if(ATT&&cachedRun()){try{CFG=JSON.parse(ls("cfg"))}catch(e){}resumeOrCache();return}show(brand()+'<h1 class="big">Brak połączenia</h1><div class="msg">Nie udało się połączyć z serwerem testu.</div><p><button class="btn" onclick="boot()">Spróbuj ponownie</button></p>')});
 }

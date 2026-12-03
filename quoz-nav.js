@@ -40,7 +40,11 @@
   function wanted() { var c = current(); return c === 'home' || c === 'profil' || (hostView() && c !== 'matura'); }
   function go(href) {
     var u = new URL(ROOT + href, location.href);
-    if (u.pathname === location.pathname && u.search === location.search) { location.href = u.href; location.reload(); }
+    // ten sam moduł z innym testem (?t=…): link bez parametru zostaje przy bieżącym teście
+    if (u.pathname === location.pathname && !u.search && location.search) u.search = location.search;
+    // ta sama strona, inna kotwica (np. z #host na stronę uczestnika): adres zmieniamy od razu i przeładowujemy;
+    // samo location.href bez kotwicy rusza nawigację, którą natychmiastowe reload() anulowało (wracał panel)
+    if (u.pathname === location.pathname && u.search === location.search) { try { history.pushState(null, '', u.href); } catch (e) { location.href = u.href; return; } location.reload(); }
     else location.href = u.href;
   }
   var css = document.createElement('style');
@@ -68,7 +72,7 @@
     '@keyframes qnf{from{opacity:0}}@keyframes qns{from{transform:translateX(-100%)}}',
     '@media print{.qn-fab,.qn-bar{display:none}}'
   ].join('\n');
-  function here(href) { var u = new URL(ROOT + href, location.href); return u.pathname === location.pathname && u.search === location.search && u.hash === location.hash; }
+  function here(href) { var u = new URL(ROOT + href, location.href); if (u.pathname === location.pathname && !u.search && location.search) u.search = location.search; return u.pathname === location.pathname && u.search === location.search && u.hash === location.hash; }
   function open() {
     if (document.querySelector('.qn-dr')) return;
     var cur = current(), d = document.createElement('div'); d.className = 'qn-dr';
