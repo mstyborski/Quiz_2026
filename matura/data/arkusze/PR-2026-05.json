@@ -548,6 +548,564 @@
     "$P'(x)=\\frac{2x^2(x^2-48)}{(x^2-16)^2}$."
    ],
    "rozwiazanie": "$P'\\lt 0$ dla $x\\in(4,4\\sqrt3)$, $P'\\gt 0$ dla $x\\in(4\\sqrt3,10]$; $P(4\\sqrt3)=\\frac{2\\cdot192\\sqrt3}{32}=12\\sqrt3$."
+  },
+  {
+   "id": "PR-2026-05-1-B",
+   "blizniak_od": "PR-2026-05-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.R2",
+    "VI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz granicę** $$\\lim_{n\\to+\\infty}\\frac{\\binom{n+1}{n-2}}{2n^3+5n-1}.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawna metoda i wynik $\\frac1{12}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie $\\binom{n+1}{n-2}=\\frac{(n-1)n(n+1)}{6}$."
+    }
+   ],
+   "uwagi": [
+    "Błędny zapis symbolu Newtona, ale iloraz wielomianów stopnia trzeciego i konsekwentna granica – 1 pkt."
+   ],
+   "odpowiedz": "$\\frac1{12}$",
+   "hint": [
+    "$\\binom{n+1}{n-2}=\\binom{n+1}{3}$.",
+    "Licznik to wielomian stopnia trzeciego o współczynniku wiodącym $\\frac16$; podziel przez $n^3$."
+   ],
+   "rozwiazanie": "$\\dfrac{(n-1)n(n+1)/6}{2n^3+5n-1}\\to\\dfrac{1/6}{2}=\\dfrac1{12}$."
+  },
+  {
+   "id": "PR-2026-05-2-B",
+   "blizniak_od": "PR-2026-05-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Ze zbioru $\\{1,2,3,4,5,6,7,8\\}$ losujemy bez zwracania osiem razy po jednej liczbie i ustawiamy je w ciąg w kolejności losowania.\n\n**Oblicz prawdopodobieństwo zdarzenia $A$ polegającego na tym, że iloczyn każdych dwóch kolejnych wyrazów otrzymanego ciągu będzie liczbą parzystą.** Wynik podaj jako ułamek nieskracalny. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawna metoda i wynik $\\frac1{14}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|\\Omega|=8!$ oraz $|A|=5\\cdot4!\\cdot4!$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\Omega|=8!$ albo spostrzeżenie, że żadne dwie liczby nieparzyste nie mogą stać obok siebie, albo liczba ustawień pozycji liczb nieparzystych równa $5$."
+    }
+   ],
+   "odpowiedz": "$\\frac1{14}$",
+   "hint": [
+    "Iloczyn dwóch liczb jest nieparzysty tylko wtedy, gdy obie są nieparzyste – nieparzyste nie mogą sąsiadować.",
+    "Cztery nieparzyste na ośmiu miejscach bez sąsiadowania: między nimi muszą stać parzyste. Ile jest takich układów miejsc?"
+   ],
+   "rozwiazanie": "Miejsca liczb nieparzystych: $\\{1,3,5,7\\},\\{1,3,5,8\\},\\{1,3,6,8\\},\\{1,4,6,8\\},\\{2,4,6,8\\}$ – $5$ układów. $|A|=5\\cdot4!\\cdot4!=2880$, $P(A)=\\frac{2880}{40320}=\\frac1{14}$."
+  },
+  {
+   "id": "PR-2026-05-3-B",
+   "blizniak_od": "PR-2026-05-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że dla każdej dodatniej liczby rzeczywistej $x$ i każdej dodatniej liczby rzeczywistej $y$ prawdziwa jest nierówność** $$\\frac{x^2}{y}+\\frac{y^2}{x}\\ge x+y.$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie, np. doprowadzenie do $(x+y)(x-y)^2\\ge0$ z uzasadnieniem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do $(x+y)(x-y)^2\\ge0$ (lub $(x-y)^2\\ge0$ po podzieleniu przez $x+y$) bez pełnego uzasadnienia."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przekształcenie do postaci $W(x,y)\\ge0$, np. $x^3+y^3-x^2y-xy^2\\ge0$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Pomnóż obie strony przez $xy\\gt 0$.",
+    "$x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2$."
+   ],
+   "rozwiazanie": "$x^3+y^3\\ge x^2y+xy^2\\iff x^2(x-y)-y^2(x-y)\\ge0\\iff(x+y)(x-y)^2\\ge0$ – prawda dla $x,y\\gt 0$."
+  },
+  {
+   "id": "PR-2026-05-4-B",
+   "blizniak_od": "PR-2026-05-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Punkty $K$ i $L$ są środkami boków $AB$ i $BC$ kwadratu $ABCD$ o boku $a$. Odcinki $AL$ i $DK$ przecinają się w punkcie $P$ (zobacz rysunek).\n\n**Wykaż, że odcinki $AL$ i $DK$ są prostopadłe oraz $|DP|=\\frac45\\cdot|DK|$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 260\" width=\"260\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"35,225 225,225 225,35 35,35\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"35\" y1=\"225\" x2=\"225\" y2=\"130\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"35\" y1=\"35\" x2=\"130\" y2=\"225\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"111\" cy=\"187\" r=\"2.4\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"25\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"235\" y=\"239\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"235\" y=\"31\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"25\" y=\"31\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"130\" y=\"241\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"237\" y=\"134\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text><text x=\"109\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">P</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie $AL\\perp DK$ oraz równanie z niewiadomą $|DP|$ (np. z podobieństwa trójkątów) albo współrzędne $P=\\left(\\frac25a,\\frac15a\\right)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uzasadnienie $AL\\perp DK$ albo obliczenie jednego z odcinków $AP$, $DP$, $PK$, albo współrzędne $P$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Trójkąty $DAK$ i $ABL$ są przystające (cecha bkb) – porównaj ich kąty.",
+    "W trójkącie prostokątnym $DAK$ odcinek $AP$ jest wysokością: $|DP|\\cdot|DK|=|DA|^2$."
+   ],
+   "rozwiazanie": "$\\triangle DAK\\cong\\triangle ABL$, więc $|\\sphericalangle ADK|=|\\sphericalangle BAL|$ i $|\\sphericalangle APD|=90^\\circ$. $|DK|=\\frac{\\sqrt5}2a$, $|DP|=\\frac{a^2}{|DK|}=\\frac{2a}{\\sqrt5}=\\frac45|DK|$."
+  },
+  {
+   "id": "PR-2026-05-5-B",
+   "blizniak_od": "PR-2026-05-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż nierówność** $$|3x-6|-|x^2-4|\\lt 0.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik $x\\in(-\\infty,-5)\\cup(1,2)\\cup(2,+\\infty)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w dwóch z trzech przedziałów albo nierówność $3-|x+2|\\lt 0$ z warunkiem $x\\ne2$, albo postać $(x-2)^2(x-1)(x+5)\\gt 0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne rozpisanie przypadków i rozwiązanie w jednym z nich."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podział na przedziały i zapis nierówności bez wartości bezwzględnej w jednym z nich."
+    }
+   ],
+   "odpowiedz": "$(-\\infty,-5)\\cup(1,2)\\cup(2,+\\infty)$",
+   "hint": [
+    "$|3x-6|=3|x-2|$, $|x^2-4|=|x-2|\\cdot|x+2|$.",
+    "Dla $x\\ne2$ podziel przez $|x-2|\\gt 0$."
+   ],
+   "rozwiazanie": "$|x-2|(3-|x+2|)\\lt 0\\iff x\\ne2\\ \\wedge\\ |x+2|\\gt 3\\iff x\\ne2\\ \\wedge\\ (x\\lt -5\\ \\vee\\ x\\gt 1)$."
+  },
+  {
+   "id": "PR-2026-05-6-B",
+   "blizniak_od": "PR-2026-05-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Ciąg arytmetyczny $(a_n)$ ma skończenie wiele wyrazów, więcej niż $6$. Pierwszy wyraz to $2$, ostatni to $(-2022)$. Drugi, trzeci i szósty wyraz tworzą – w tej kolejności – ciąg geometryczny.\n\n**Oblicz sumę wszystkich wyrazów ciągu $(a_n)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik $-512\\,070$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie liczby wyrazów $n=507$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie równania: $r=0$ lub $r=-4$ (albo $r=-4$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $(2+2r)^2=(2+r)(2+5r)$."
+    }
+   ],
+   "odpowiedz": "$-512\\,070$",
+   "hint": [
+    "$a_2=2+r$, $a_3=2+2r$, $a_6=2+5r$.",
+    "$(2+2r)^2=(2+r)(2+5r)$; odrzuć $r=0$ (ciąg stały nie kończy się na $-2022$), potem $2+(n-1)r=-2022$."
+   ],
+   "rozwiazanie": "$r^2+4r=0$, $r=-4$. $2-4(n-1)=-2022\\Rightarrow n=507$. $S=\\frac{2-2022}{2}\\cdot507=-512\\,070$."
+  },
+  {
+   "id": "PR-2026-05-7-B",
+   "blizniak_od": "PR-2026-05-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $$\\sin(6x)-\\sin(2x)=0.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac{\\pi k}{2}$ lub $x=\\frac{\\pi}{8}+\\frac{\\pi k}{4}$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Alternatywa prostszych równań i rozwiązanie jednego z nich."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Przekształcenie do alternatywy, np. $\\sin2x=0$ lub $\\cos4x=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na różnicę sinusów (albo sinus potrojonego kąta)."
+    }
+   ],
+   "odpowiedz": "$x=\\frac{\\pi k}2$ lub $x=\\frac{\\pi}{8}+\\frac{\\pi k}{4}$",
+   "hint": [
+    "Różnica sinusów: $\\sin\\alpha-\\sin\\beta=2\\cos\\frac{\\alpha+\\beta}2\\sin\\frac{\\alpha-\\beta}2$.",
+    "$2\\cos4x\\sin2x=0$."
+   ],
+   "rozwiazanie": "$2\\cos4x\\sin2x=0$: $\\sin2x=0\\Rightarrow x=\\frac{\\pi k}2$; $\\cos4x=0\\Rightarrow4x=\\frac\\pi2+\\pi k\\Rightarrow x=\\frac\\pi8+\\frac{\\pi k}4$."
+  },
+  {
+   "id": "PR-2026-05-8-B",
+   "blizniak_od": "PR-2026-05-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W ostrosłupie prawidłowym trójkątnym $ABCS$ długość okręgu opisanego na podstawie $ABC$ jest równa $4\\sqrt3\\pi$, a cosinus kąta między krawędziami bocznymi $SB$ i $SC$ jest równy $\\frac13$.\n\n**Oblicz długość krawędzi podstawy oraz cosinus kąta między ścianami bocznymi $SAC$ i $SBC$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$a=6$ oraz cosinus kąta między ścianami równy $\\frac14$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wysokość ściany opuszczona na krawędź boczną $2\\sqrt6$ albo $\\sin\\frac\\beta2$, albo $a$ i zależność między kątami."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a=6$ i długość krawędzi bocznej $b=3\\sqrt3$ (albo $\\sin\\alpha=\\frac{2\\sqrt2}3$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a=6$."
+    }
+   ],
+   "odpowiedz": "$a=6$, $\\cos\\beta=\\frac14$",
+   "hint": [
+    "$R=2\\sqrt3$, a w trójkącie równobocznym $a=R\\sqrt3$.",
+    "Z twierdzenia cosinusów w ścianie: $a^2=2b^2\\left(1-\\frac13\\right)$; potem wysokość $h$ ściany opuszczona na krawędź $SC$."
+   ],
+   "rozwiazanie": "$R=2\\sqrt3$, $a=6$. $36=2b^2\\cdot\\frac23\\Rightarrow b^2=27$. Wysokości ścian $SAC$ i $SBC$ opuszczone na $SC$: $h=b\\sin\\alpha=3\\sqrt3\\cdot\\frac{2\\sqrt2}3=2\\sqrt6$; spotykają się w jednym punkcie krawędzi $SC$. Twierdzenie cosinusów: $36=24+24-48\\cos\\beta\\Rightarrow\\cos\\beta=\\frac14$."
+  },
+  {
+   "id": "PR-2026-05-9-B",
+   "blizniak_od": "PR-2026-05-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.R3",
+    "IX.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Punkty $A=(1,-1)$ oraz $B=(5,1)$ są wierzchołkami trójkąta $ABC$, w którym $|CA|=|CB|$. Jedno z ramion trójkąta zawiera się w prostej $x+3y-8=0$. Na boku $AC$ obrano punkt $M$ taki, że $|AM|:|MC|=1:3$.\n\n**Wyznacz równanie okręgu o środku w punkcie $M$, przechodzącego przez punkt $C$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$\\left(x-\\frac54\\right)^2+\\left(y+\\frac14\\right)^2=\\frac{45}8$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$C=(2,2)$ i $M=\\left(\\frac54,-\\frac14\\right)$ albo $C$ i $|MC|=\\frac34\\sqrt{10}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$C=(2,2)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z jedną niewiadomą (współrzędna $C$) albo symetralna $AB$ i zależność $M$ od $C$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Symetralna $AB$: $2x+y-6=0$ albo $C$ w zależności od jednej zmiennej."
+    }
+   ],
+   "odpowiedz": "$\\left(x-\\frac54\\right)^2+\\left(y+\\frac14\\right)^2=\\frac{45}8$",
+   "hint": [
+    "Sprawdź, przez który z punktów $A$, $B$ przechodzi prosta $x+3y-8=0$ – to ramię wychodzące z tego wierzchołka.",
+    "$C$ leży na symetralnej odcinka $AB$; $M=A+\\frac14(C-A)$."
+   ],
+   "rozwiazanie": "Prosta przechodzi przez $B$, więc zawiera ramię $BC$. Symetralna $AB$: $2x+y-6=0$; z $x+3y-8=0$: $C=(2,2)$. $M=\\left(\\frac54,-\\frac14\\right)$, $|MC|^2=\\frac9{16}+\\frac{81}{16}=\\frac{45}8$."
+  },
+  {
+   "id": "PR-2026-05-10-B",
+   "blizniak_od": "PR-2026-05-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m\\ne0$, dla których funkcja kwadratowa** $$f(x)=m^2x^2-2mx-m+1$$ **ma dwa różne miejsca zerowe należące do przedziału $(-3,1)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Wynik $m\\in\\left(\\frac{3+\\sqrt5}2,+\\infty\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie wszystkich warunków: $\\Delta\\gt 0$, $-3\\lt p\\lt 1$, $f(-3)\\gt 0$, $f(1)\\gt 0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie trzech z tych warunków."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie dwóch z tych warunków."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapisanie wszystkich warunków albo rozwiązanie jednego z nich."
+    }
+   ],
+   "uwagi": [
+    "Warunek $\\Delta\\ge0$ zamiast $\\Delta\\gt 0$ – 0 pkt za tę część."
+   ],
+   "odpowiedz": "$m\\in\\left(\\frac{3+\\sqrt5}2,+\\infty\\right)$",
+   "hint": [
+    "Ramiona w górę ($m^2\\gt 0$): potrzebne $\\Delta\\gt 0$, $-3\\lt p\\lt 1$, $f(-3)\\gt 0$, $f(1)\\gt 0$.",
+    "$\\Delta=4m^3$, $p=\\frac1m$, $f(-3)=9m^2+5m+1$, $f(1)=m^2-3m+1$."
+   ],
+   "rozwiazanie": "$\\Delta\\gt 0\\iff m\\gt 0$; $p=\\frac1m\\lt 1\\iff m\\gt 1$ (dla $m\\gt 0$; $p\\gt -3$ zachodzi zawsze); $f(-3)=9m^2+5m+1\\gt 0$ zawsze ($\\Delta\\lt 0$); $f(1)=m^2-3m+1\\gt 0\\iff m\\lt \\frac{3-\\sqrt5}2\\vee m\\gt \\frac{3+\\sqrt5}2$. Razem $m\\gt \\frac{3+\\sqrt5}2$."
+  },
+  {
+   "id": "PR-2026-05-11-B",
+   "blizniak_od": "PR-2026-05-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "W czworokącie $ABCD$: $|AB|=6$, $|AD|=9$, $|\\sphericalangle BAD|=60^\\circ$. W ten czworokąt wpisano okrąg i na nim opisano okrąg (zobacz rysunek).\n\n**Oblicz długości boków $BC$ i $CD$ oraz pole czworokąta $ABCD$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 300\" width=\"320\" height=\"300\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><circle cx=\"137\" cy=\"175.4\" r=\"114.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><circle cx=\"174.5\" cy=\"197\" r=\"65\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><polygon points=\"62,262 212,262 249.5,197 174.5,67.1\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M62 262 L74 241.2 A24 24 0 0 1 86 262 Z\" fill=\"#d9d9d9\" stroke=\"#222\" stroke-width=\"0.9\"/><text x=\"96.6\" y=\"247\" text-anchor=\"middle\" font-size=\"13\">60°</text><text x=\"52\" y=\"276\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"222\" y=\"276\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"261.5\" y=\"197\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"170.5\" y=\"59.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"137\" y=\"280\" text-anchor=\"middle\" font-size=\"14\">6</text><text x=\"106.3\" y=\"164.6\" text-anchor=\"middle\" font-size=\"14\">9</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "$|BC|=3$, $|CD|=6$, $P=18\\sqrt3$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "$|BC|=3$ i $|CD|=6$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie z jedną niewiadomą (długość $BC$ lub $CD$)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Trzy warunki: $6+|CD|=9+|BC|$, $|\\sphericalangle BCD|=120^\\circ$, $|BD|^2=63$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dwa z tych warunków."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z tych warunków."
+    }
+   ],
+   "odpowiedz": "$|BC|=3$, $|CD|=6$, $P=18\\sqrt3$",
+   "hint": [
+    "Opisany na okręgu: $|AB|+|CD|=|AD|+|BC|$. Wpisany w okrąg: $|\\sphericalangle BCD|=120^\\circ$.",
+    "$|BD|^2=36+81-54=63$; twierdzenie cosinusów w trójkącie $BCD$."
+   ],
+   "rozwiazanie": "$|CD|=|BC|+3$; $63=c^2+(c+3)^2+c(c+3)\\Rightarrow3c^2+9c-54=0\\Rightarrow c=3$, $|CD|=6$. $P=\\frac12\\cdot6\\cdot9\\cdot\\frac{\\sqrt3}2+\\frac12\\cdot3\\cdot6\\cdot\\frac{\\sqrt3}2=\\frac{27\\sqrt3}2+\\frac{9\\sqrt3}2=18\\sqrt3$."
+  },
+  {
+   "id": "PR-2026-05-12.1-B",
+   "blizniak_od": "PR-2026-05-12.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.1 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II",
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.8"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "12.1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że pole $P$ (w m²) trawnika o podstawie $x$ metrów jest określone wzorem** $$P(x)=\\frac{3x^3}{x^2-36}.$$",
+   "wstep": "W projekcie parku zaplanowano trawnik w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $15$ metrów. Na trawniku ma znajdować się okrągły staw o średnicy $6$ metrów, styczny do każdego z boków trójkąta (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości stawu pole trawnika było najmniejsze.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 240\" width=\"300\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"42,220 258,220 150,76\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"166\" r=\"54\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"96\" y1=\"166\" x2=\"204\" y2=\"166\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"150\" y=\"160\" text-anchor=\"middle\" font-size=\"12\">6 m</text><text x=\"150\" y=\"236\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">x</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ równań pozwalający wyznaczyć wysokość $h$ w zależności od $x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Związek między $h$, $x$ i ramieniem $b$, np. $\\frac12xh=3\\left(\\frac12x+b\\right)$ lub $b^2=\\frac{x^2}4+h^2$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Pole trójkąta: $P=r\\cdot p$, gdzie $p$ – połowa obwodu, $r=3$.",
+    "$P=\\frac12xh$ i $P=3\\left(\\frac x2+b\\right)$, $b=\\sqrt{\\frac{x^2}4+h^2}$; wyznacz $h$."
+   ],
+   "rozwiazanie": "$\\frac12xh=\\frac32x+3b\\Rightarrow b=\\frac{x(h-3)}{6}$; z $b^2=\\frac{x^2}4+h^2$: $x^2(h^2-6h)=36h^2\\Rightarrow h=\\frac{6x^2}{x^2-36}$, więc $P=\\frac12xh=\\frac{3x^3}{x^2-36}$."
+  },
+  {
+   "id": "PR-2026-05-12.2-B",
+   "blizniak_od": "PR-2026-05-12.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.2 (matura PR, maj 2026)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2026-05",
+   "nr": "12.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pole trawnika o podstawie $x$ metrów jest określone wzorem $P(x)=\\dfrac{3x^3}{x^2-36}$ dla $x\\in(6,15]$.\n\n**Wyznacz długość $x$ podstawy, dla której pole trawnika jest najmniejsze. Oblicz to najmniejsze pole.** Zapisz obliczenia.",
+   "wstep": "W projekcie parku zaplanowano trawnik w kształcie trójkąta równoramiennego o podstawie długości $x$ metrów nieprzekraczającej $15$ metrów. Na trawniku ma znajdować się okrągły staw o średnicy $6$ metrów, styczny do każdego z boków trójkąta (zobacz rysunek). Projektantowi zależy, aby przy tak ustalonej wielkości stawu pole trawnika było najmniejsze.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$x=6\\sqrt3$ i $P(6\\sqrt3)=27\\sqrt3$ z uzasadnieniem."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie, że minimum jest dla $x=6\\sqrt3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Miejsce zerowe pochodnej: $x=6\\sqrt3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna $P'(x)=\\frac{9x^2(x^2-36)-6x^4}{(x^2-36)^2}$."
+    }
+   ],
+   "uwagi": [
+    "Pochodna ilorazu liczona jako iloraz pochodnych – 0 pkt."
+   ],
+   "odpowiedz": "$x=6\\sqrt3$ m, $P=27\\sqrt3$ m²",
+   "hint": [
+    "Pochodna ilorazu.",
+    "$P'(x)=\\frac{3x^2(x^2-108)}{(x^2-36)^2}$."
+   ],
+   "rozwiazanie": "$P'\\lt 0$ dla $x\\in(6,6\\sqrt3)$, $P'\\gt 0$ dla $x\\in(6\\sqrt3,15]$; $P(6\\sqrt3)=\\frac{3\\cdot648\\sqrt3}{72}=27\\sqrt3$ (trójkąt równoboczny)."
   }
  ]
 }
