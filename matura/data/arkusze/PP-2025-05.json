@@ -18,7 +18,7 @@
     "I.3",
     "I.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.71,
    "arkusz": "PP-2025-05",
    "nr": "1",
    "typ": "wybor",
@@ -51,7 +51,7 @@
    "wym_szczegolowe": [
     "I.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.67,
    "arkusz": "PP-2025-05",
    "nr": "2",
    "typ": "wybor",
@@ -84,7 +84,7 @@
    "wym_szczegolowe": [
     "I.9"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.8,
    "arkusz": "PP-2025-05",
    "nr": "3",
    "typ": "wybor",
@@ -119,7 +119,7 @@
     "II.1",
     "II.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.75,
    "arkusz": "PP-2025-05",
    "nr": "4",
    "typ": "wybor",
@@ -152,7 +152,7 @@
    "wym_szczegolowe": [
     "I.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.37,
    "arkusz": "PP-2025-05",
    "nr": "5",
    "typ": "otwarte",
@@ -188,7 +188,7 @@
     "III.3",
     "I.6"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.76,
    "arkusz": "PP-2025-05",
    "nr": "6",
    "typ": "wybor",
@@ -223,7 +223,7 @@
    "wym_szczegolowe": [
     "III.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.65,
    "arkusz": "PP-2025-05",
    "nr": "7",
    "typ": "wybor",
@@ -256,7 +256,7 @@
    "wym_szczegolowe": [
     "II.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.65,
    "arkusz": "PP-2025-05",
    "nr": "8",
    "typ": "wybor",
@@ -288,7 +288,7 @@
    "wym_szczegolowe": [
     "IV.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.37,
    "arkusz": "PP-2025-05",
    "nr": "9",
    "typ": "otwarte",
@@ -321,7 +321,7 @@
    "wym_szczegolowe": [
     "III.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.68,
    "arkusz": "PP-2025-05",
    "nr": "10",
    "typ": "otwarte",
@@ -355,7 +355,7 @@
     "V.4",
     "I.6"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.69,
    "arkusz": "PP-2025-05",
    "nr": "11",
    "typ": "uzupelnij",
@@ -438,7 +438,7 @@
    "wym_szczegolowe": [
     "V.9"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.65,
    "arkusz": "PP-2025-05",
    "nr": "12.1",
    "typ": "otwarte",
@@ -473,7 +473,7 @@
    "wym_szczegolowe": [
     "V.11"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.85,
    "arkusz": "PP-2025-05",
    "nr": "12.2",
    "typ": "wybor",
@@ -509,7 +509,7 @@
     "V.12",
     "V.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.51,
    "arkusz": "PP-2025-05",
    "nr": "12.3",
    "typ": "krotka",
@@ -543,7 +543,7 @@
     "V.5",
     "V.6"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.75,
    "arkusz": "PP-2025-05",
    "nr": "13",
    "typ": "wybor",
@@ -575,7 +575,7 @@
    "wym_szczegolowe": [
     "VI.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.77,
    "arkusz": "PP-2025-05",
    "nr": "14.1",
    "typ": "wybor",
@@ -608,7 +608,7 @@
    "wym_szczegolowe": [
     "VI.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.51,
    "arkusz": "PP-2025-05",
    "nr": "14.2",
    "typ": "pf",
@@ -636,7 +636,7 @@
    "wym_szczegolowe": [
     "VI.7"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.52,
    "arkusz": "PP-2025-05",
    "nr": "15",
    "typ": "otwarte",
@@ -673,7 +673,7 @@
    "wym_szczegolowe": [
     "VI.6"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.79,
    "arkusz": "PP-2025-05",
    "nr": "16",
    "typ": "wybor",
@@ -706,7 +706,7 @@
    "wym_szczegolowe": [
     "VII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.73,
    "arkusz": "PP-2025-05",
    "nr": "17",
    "typ": "wybor",
@@ -738,7 +738,7 @@
    "wym_szczegolowe": [
     "VII.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.81,
    "arkusz": "PP-2025-05",
    "nr": "18.1",
    "typ": "wybor",
@@ -773,7 +773,7 @@
    "wym_szczegolowe": [
     "VII.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.63,
    "arkusz": "PP-2025-05",
    "nr": "18.2",
    "typ": "wybor",
@@ -808,7 +808,7 @@
    "wym_szczegolowe": [
     "VIII.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.82,
    "arkusz": "PP-2025-05",
    "nr": "19",
    "typ": "wybor",
@@ -842,7 +842,7 @@
    "wym_szczegolowe": [
     "VIII.8"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.57,
    "arkusz": "PP-2025-05",
    "nr": "20",
    "typ": "wybor",
@@ -876,7 +876,7 @@
    "wym_szczegolowe": [
     "VII.3"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.56,
    "arkusz": "PP-2025-05",
    "nr": "21",
    "typ": "pf",
@@ -907,7 +907,7 @@
    "wym_szczegolowe": [
     "IX.3"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.72,
    "arkusz": "PP-2025-05",
    "nr": "22",
    "typ": "wybor",
@@ -939,7 +939,7 @@
    "wym_szczegolowe": [
     "IX.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.81,
    "arkusz": "PP-2025-05",
    "nr": "23",
    "typ": "wybor",
@@ -971,7 +971,7 @@
    "wym_szczegolowe": [
     "IX.4"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.63,
    "arkusz": "PP-2025-05",
    "nr": "24",
    "typ": "wybor",
@@ -1005,7 +1005,7 @@
     "X.4",
     "X.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.51,
    "arkusz": "PP-2025-05",
    "nr": "25",
    "typ": "otwarte",
@@ -1042,7 +1042,7 @@
    "wym_szczegolowe": [
     "X.5"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.66,
    "arkusz": "PP-2025-05",
    "nr": "26",
    "typ": "wybor",
@@ -1075,7 +1075,7 @@
    "wym_szczegolowe": [
     "XI.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.73,
    "arkusz": "PP-2025-05",
    "nr": "27",
    "typ": "wybor",
@@ -1107,7 +1107,7 @@
    "wym_szczegolowe": [
     "XII.1"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.84,
    "arkusz": "PP-2025-05",
    "nr": "28",
    "typ": "wybor",
@@ -1139,7 +1139,7 @@
    "wym_szczegolowe": [
     "XII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.91,
    "arkusz": "PP-2025-05",
    "nr": "29",
    "typ": "wybor",
@@ -1168,7 +1168,7 @@
    "wym_szczegolowe": [
     "XII.2"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.7,
    "arkusz": "PP-2025-05",
    "nr": "30",
    "typ": "uzupelnij",
@@ -1226,7 +1226,7 @@
    "wym_szczegolowe": [
     "XIII"
    ],
-   "latwosc_cke": null,
+   "latwosc_cke": 0.43,
    "arkusz": "PP-2025-05",
    "nr": "31",
    "typ": "otwarte",

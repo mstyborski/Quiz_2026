@@ -38,7 +38,8 @@
     "$|x-6|=4$ oznacza, że $x$ leży w odległości $4$ od liczby $6$.",
     "$x-6=4$ albo $x-6=-4$."
    ],
-   "rozwiazanie": "$x_1=10$, $x_2=2$, iloczyn $20$."
+   "rozwiazanie": "$x_1=10$, $x_2=2$, iloczyn $20$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2025-06-2",
@@ -71,7 +72,8 @@
     "Zapisz obie liczby jako potęgi dwójki.",
     "$256=2^8$, $\\sqrt[3]{8^2}=\\sqrt[3]{2^6}=2^2$."
    ],
-   "rozwiazanie": "$2^8\\cdot2^2=2^{10}$."
+   "rozwiazanie": "$2^8\\cdot2^2=2^{10}$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-06-3",
@@ -101,7 +103,8 @@
     "$k\\log_a b=\\log_a b^k$.",
     "Zapisz $2$ jako logarytm o podstawie $3$."
    ],
-   "rozwiazanie": "$2\\log_3 5=\\log_3 25$ – prawda; $2+\\log_3 5=\\log_3 9+\\log_3 5=\\log_3 45$ – fałsz."
+   "rozwiazanie": "$2\\log_3 5=\\log_3 25$ – prawda; $2+\\log_3 5=\\log_3 9+\\log_3 5=\\log_3 45$ – fałsz.",
+   "latwosc_est": 0.78
   },
   {
    "id": "PP-2025-06-4",
@@ -135,7 +138,8 @@
     "Rozwiń kwadrat sumy.",
     "$\\sqrt{12}=2\\sqrt3$."
    ],
-   "rozwiazanie": "$3+2\\sqrt3+1-2\\sqrt3=4$."
+   "rozwiazanie": "$3+2\\sqrt3+1-2\\sqrt3=4$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2025-06-5",
@@ -171,7 +175,8 @@
     "$a^2-b^2=(a-b)(a+b)$.",
     "Ile wynosi $a+b$ przy $a=5k+1$, $b=5l+4$?"
    ],
-   "rozwiazanie": "$a+b=5k+5l+5=5(k+l+1)$, więc $a^2-b^2=(a-b)(a+b)$ jest podzielne przez $5$."
+   "rozwiazanie": "$a+b=5k+5l+5=5(k+l+1)$, więc $a^2-b^2=(a-b)(a+b)$ jest podzielne przez $5$.",
+   "latwosc_est": 0.4
   },
   {
    "id": "PP-2025-06-6",
@@ -204,7 +209,8 @@
     "Pomnóż obie strony przez $2$.",
     "$16-(1-2x)\\ge6x$."
    ],
-   "rozwiazanie": "$15+2x\\ge6x\\Rightarrow x\\le\\frac{15}{4}$; największa liczba całkowita to $3$."
+   "rozwiazanie": "$15+2x\\ge6x\\Rightarrow x\\le\\frac{15}{4}$; największa liczba całkowita to $3$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2025-06-7",
@@ -238,7 +244,8 @@
     "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
     "$x^2-25=(x-5)(x+5)$."
    ],
-   "rozwiazanie": "$x\\in\\{1,5,-5\\}$ – trzy rozwiązania."
+   "rozwiazanie": "$x\\in\\{1,5,-5\\}$ – trzy rozwiązania.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2025-06-8",
@@ -271,7 +278,8 @@
     "Po roku w pierwszym sadzie zostało $0{,}8x$ drzew, w drugim $0{,}85y$.",
     "$0{,}85(1410-x)=0{,}7\\cdot0{,}8x$."
    ],
-   "rozwiazanie": "$1198{,}5-0{,}85x=0{,}56x\\Rightarrow 1{,}41x=1198{,}5\\Rightarrow x=850$."
+   "rozwiazanie": "$1198{,}5-0{,}85x=0{,}56x\\Rightarrow 1{,}41x=1198{,}5\\Rightarrow x=850$.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2025-06-9",
@@ -304,7 +312,8 @@
     "Przenieś wszystko na lewą stronę.",
     "$x^2+3x+2\\lt 0$."
    ],
-   "rozwiazanie": "$(x+2)(x+1)\\lt 0\\Rightarrow x\\in(-2,-1)$."
+   "rozwiazanie": "$(x+2)(x+1)\\lt 0\\Rightarrow x\\in(-2,-1)$.",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2025-06-10",
@@ -393,7 +402,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.59
   },
   {
    "id": "PP-2025-06-11",
@@ -425,7 +435,8 @@
     "Wyznacz miejsce zerowe w zależności od $k$.",
     "$\\frac12x-k=0\\Rightarrow x=2k$."
    ],
-   "rozwiazanie": "$2k\\gt 2\\Rightarrow k\\gt 1$."
+   "rozwiazanie": "$2k\\gt 2\\Rightarrow k\\gt 1$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2025-06-12",
@@ -458,7 +469,8 @@
     "Przesunięcie o $1$ w prawo: $g(x)=f(x-1)$.",
     "$5(x-1)$."
    ],
-   "rozwiazanie": "$g(x)=5(x-1)=5x-5$."
+   "rozwiazanie": "$g(x)=5(x-1)=5x-5$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2025-06-13",
@@ -495,7 +507,8 @@
     "Drugie miejsce zerowe jest symetryczne do $1$ względem $x=-1$.",
     "$f(x)=a(x-1)(x+3)$ i $f(2)=15$."
    ],
-   "rozwiazanie": "$f(2)=a\\cdot1\\cdot5=15\\Rightarrow a=3$; $f(-1)=3\\cdot(-2)\\cdot2=-12$, więc $f(x)=3(x+1)^2-12$."
+   "rozwiazanie": "$f(2)=a\\cdot1\\cdot5=15\\Rightarrow a=3$; $f(-1)=3\\cdot(-2)\\cdot2=-12$, więc $f(x)=3(x+1)^2-12$.",
+   "latwosc_est": 0.54
   },
   {
    "id": "PP-2025-06-14.1",
@@ -529,7 +542,8 @@
     "Oblicz $a_1$, $a_2$, $a_3$.",
     "$a_1=0$."
    ],
-   "rozwiazanie": "$0+6+18=24$."
+   "rozwiazanie": "$0+6+18=24$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2025-06-14.2",
@@ -561,7 +575,8 @@
     "Porównaj kolejne różnice.",
     "$a_n=3n(n-1)$, a $n(n-1)$ to iloczyn kolejnych liczb."
    ],
-   "rozwiazanie": "Różnice $6,12,\\dots$ – nie arytmetyczny; $n(n-1)$ parzyste, więc $a_n$ parzyste."
+   "rozwiazanie": "Różnice $6,12,\\dots$ – nie arytmetyczny; $n(n-1)$ parzyste, więc $a_n$ parzyste.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2025-06-15.1",
@@ -595,7 +610,8 @@
     "$a_{25}=a_1+24r$.",
     "$2=52+24r$."
    ],
-   "rozwiazanie": "$r=-\\frac{50}{24}=-\\frac{25}{12}$."
+   "rozwiazanie": "$r=-\\frac{50}{24}=-\\frac{25}{12}$.",
+   "latwosc_est": 0.81
   },
   {
    "id": "PP-2025-06-15.2",
@@ -628,7 +644,8 @@
     "$S_n=\\frac{a_1+a_n}{2}\\cdot n$.",
     "$\\frac{52+2}{2}\\cdot25$."
    ],
-   "rozwiazanie": "$27\\cdot25=675$."
+   "rozwiazanie": "$27\\cdot25=675$.",
+   "latwosc_est": 0.81
   },
   {
    "id": "PP-2025-06-16",
@@ -657,7 +674,8 @@
     "W ciągu geometrycznym kwadrat środkowego wyrazu to iloczyn skrajnych.",
     "$m^2=4(m-1)$."
    ],
-   "rozwiazanie": "$m^2-4m+4=0\\Rightarrow m=2$."
+   "rozwiazanie": "$m^2-4m+4=0\\Rightarrow m=2$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2025-06-17",
@@ -689,7 +707,8 @@
     "Wyłącz $\\sin25^\\circ$ przed nawias w liczniku.",
     "$\\sin^2\\alpha+\\cos^2\\alpha=1$."
    ],
-   "rozwiazanie": "$\\frac{\\sin25^\\circ(\\sin^2 25^\\circ+\\cos^2 25^\\circ)}{\\cos25^\\circ}=\\operatorname{tg}25^\\circ$."
+   "rozwiazanie": "$\\frac{\\sin25^\\circ(\\sin^2 25^\\circ+\\cos^2 25^\\circ)}{\\cos25^\\circ}=\\operatorname{tg}25^\\circ$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2025-06-18",
@@ -720,7 +739,8 @@
     "Jedynka trygonometryczna.",
     "Kąty ostre trójkąta prostokątnego: $\\cos\\beta=\\sin\\alpha$."
    ],
-   "rozwiazanie": "$\\cos\\alpha=\\frac{\\sqrt{33}}{7}$; $\\cos\\beta=\\sin\\alpha=\\frac47$."
+   "rozwiazanie": "$\\cos\\alpha=\\frac{\\sqrt{33}}{7}$; $\\cos\\beta=\\sin\\alpha=\\frac47$.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2025-06-19.1",
@@ -755,7 +775,8 @@
     "W trójkącie prostokątnym $r=\\frac{a+b-c}{2}$.",
     "Albo $r=\\frac{2P}{a+b+c}$."
    ],
-   "rozwiazanie": "$r=\\frac{10+24-26}{2}=4$."
+   "rozwiazanie": "$r=\\frac{10+24-26}{2}=4$.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2025-06-19.2",
@@ -790,7 +811,8 @@
     "Środek okręgu opisanego na trójkącie prostokątnym leży na przeciwprostokątnej.",
     "$R=\\frac c2$."
    ],
-   "rozwiazanie": "$R=13$."
+   "rozwiazanie": "$R=13$.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2025-06-20",
@@ -824,7 +846,8 @@
     "Każdy bok wyznacza łuk $36^\\circ$.",
     "Kąt $AGD$ jest oparty na łuku $AD$ złożonym z trzech takich łuków."
    ],
-   "rozwiazanie": "Łuk $AD$ ma $108^\\circ$, kąt wpisany $54^\\circ$."
+   "rozwiazanie": "Łuk $AD$ ma $108^\\circ$, kąt wpisany $54^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2025-06-21",
@@ -858,7 +881,8 @@
     "Pola figur podobnych mają się jak kwadrat skali.",
     "$a^2+25a^2=78$."
    ],
-   "rozwiazanie": "$26a^2=78\\Rightarrow a=\\sqrt3$."
+   "rozwiazanie": "$26a^2=78\\Rightarrow a=\\sqrt3$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2025-06-22",
@@ -891,7 +915,8 @@
     "Prosta równoległa ma ten sam współczynnik kierunkowy.",
     "$l:\\ y=5x-4$."
    ],
-   "rozwiazanie": "$2=5p-4\\Rightarrow p=\\frac65$."
+   "rozwiazanie": "$2=5p-4\\Rightarrow p=\\frac65$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2025-06-23",
@@ -925,7 +950,8 @@
     "Środek $\\mathcal O$ to $(-1,2)$.",
     "W symetrii względem $Oy$ zmienia się znak pierwszej współrzędnej."
    ],
-   "rozwiazanie": "Środek $(1,2)$, promień $3$."
+   "rozwiazanie": "Środek $(1,2)$, promień $3$.",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2025-06-24",
@@ -970,7 +996,8 @@
     "Krawędzie: $a$, $4a$, $16a$.",
     "$2(4a^2+16a^2+64a^2)=168a^2=94{,}5$."
    ],
-   "rozwiazanie": "$a^2=\\frac9{16}$, $a=\\frac34$, $V=64a^3=64\\cdot\\frac{27}{64}=27$."
+   "rozwiazanie": "$a^2=\\frac9{16}$, $a=\\frac34$, $V=64a^3=64\\cdot\\frac{27}{64}=27$.",
+   "latwosc_est": 0.5
   },
   {
    "id": "PP-2025-06-25",
@@ -1003,7 +1030,8 @@
     "$P_c=P_p+P_b=P_p+4P_p$.",
     "$5P_p=20$."
    ],
-   "rozwiazanie": "$P_p=4$, $a=2$."
+   "rozwiazanie": "$P_p=4$, $a=2$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2025-06-26",
@@ -1036,7 +1064,8 @@
     "Połowa kąta rozwarcia to $30^\\circ$.",
     "$H=6\\cos30^\\circ$."
    ],
-   "rozwiazanie": "$H=3\\sqrt3$."
+   "rozwiazanie": "$H=3\\sqrt3$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2025-06-27",
@@ -1069,7 +1098,8 @@
     "Iloczyn jest nieujemny, gdy któraś liczba to $0$ albo obie mają ten sam znak.",
     "Policz osobno: z zerem, obie ujemne, obie dodatnie."
    ],
-   "rozwiazanie": "$|\\Omega|=6\\cdot4=24$. Z zerem: $4+5=9$; obie ujemne: $3\\cdot2=6$; obie dodatnie: $2\\cdot1=2$. $P(A)=\\frac{17}{24}$."
+   "rozwiazanie": "$|\\Omega|=6\\cdot4=24$. Z zerem: $4+5=9$; obie ujemne: $3\\cdot2=6$; obie dodatnie: $2\\cdot1=2$. $P(A)=\\frac{17}{24}$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2025-06-28",
@@ -1101,7 +1131,8 @@
     "Zero może być na końcu albo w środku.",
     "Zero na końcu: $9\\cdot9$; zero w środku: ostatnia cyfra $2,4,6,8$."
    ],
-   "rozwiazanie": "$81+9\\cdot4=117$."
+   "rozwiazanie": "$81+9\\cdot4=117$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2025-06-29",
@@ -1133,7 +1164,8 @@
     "$a+b+c=36$.",
     "Suma sześciu liczb to $5(a+b+c)$."
    ],
-   "rozwiazanie": "$\\frac{5\\cdot36}{6}=30$."
+   "rozwiazanie": "$\\frac{5\\cdot36}{6}=30$.",
+   "latwosc_est": 0.79
   },
   {
    "id": "PP-2025-06-30",
@@ -1205,7 +1237,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-06-31",
@@ -1238,7 +1271,8 @@
     "Miejsca zerowe: $500+50x=0$ i $16-x=0$.",
     "Wierzchołek leży w środku między $-10$ a $16$."
    ],
-   "rozwiazanie": "$p=\\frac{-10+16}{2}=3$."
+   "rozwiazanie": "$p=\\frac{-10+16}{2}=3$.",
+   "latwosc_est": 0.67
   }
  ]
 }

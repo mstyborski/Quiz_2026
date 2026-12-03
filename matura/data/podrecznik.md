@@ -166,7 +166,15 @@ Umiejętność i trudność leżą na wspólnej skali logitowej. Gdy $\theta=b$,
 
 CKE publikuje dla każdego zadania współczynnik łatwości $\pi$ (średni odsetek punktów w populacji zdających). Trudność wyznaczamy z logitu:
 $$b=\ln\frac{1-\pi}{\pi}, \qquad \pi \in [0{,}03;\ 0{,}97] .$$
-Obcięcie chroni przed nieskończonymi wartościami. Zadanie bliźniacze dziedziczy łatwość oryginału. Zadania bez łatwości CKE nie wchodzą do pomiaru, ale nadal zasilają opanowanie wymagań.
+Obcięcie chroni przed nieskończonymi wartościami. Zadanie bliźniacze dziedziczy łatwość oryginału. Zadania bez łatwości CKE dostają łatwość szacowaną (5.2a).
+
+### 5.2a. Łatwości szacowane
+
+Łatwości dla poszczególnych zadań CKE publikuje tylko dla sesji majowych. W bazie mają je arkusze PP i PR z maja 2025 i maja 2026 (98 pozycji, łącznie z indeksem bazy CKE). Dla pozostałych zadań (sesje czerwcowe i sierpniowe, matury próbne, formuła 2015) narzędzie `latwosc.py` liczy szacunek $\hat\pi$ z modelu liniowego na skali logitowej:
+$$\operatorname{logit}\hat\pi=\beta_0+\beta_{\text{PR}}+\beta_{\text{otw}}+\beta_{\text{pkt}}(n-1)+\overline{\delta}_{\text{dział}}+\overline{\rho}_{\text{wymaganie}},$$
+dopasowanego do zadań z łatwością CKE metodą najmniejszych kwadratów z karą grzbietową (ridge) na efektach działów $\delta$ i wymagań szczegółowych $\rho$. Kara ściąga efekty do zera, więc wymaganie bez danych nie zmienia szacunku, a wymaganie z kilkoma zadaniami CKE przesuwa go w stronę ich łatwości. To jest formalna wersja oceny „na podstawie podobieństwa”. Walidacja krzyżowa leave-one-out daje średni błąd bezwzględny **10,5 pp** wobec **12,3 pp** dla naiwnego szacunku (średnia łatwość na danym poziomie). Poprawa jest realna, ale umiarkowana: szacunek rozróżnia zadania wyraźnie łatwe i wyraźnie trudne, a nie zadania o podobnej trudności.
+
+Konsekwencje w aplikacji: zadania z łatwością szacowaną wchodzą do estymacji $\theta$ z wagą $0{,}5$ (mnożnik logarytmu wiarygodności) i biorą udział w doborze zadań w strefie najbliższego rozwoju. Nie wchodzą do arkusza referencyjnego prognozy i nigdy nie są pokazywane uczniowi jako „odsetek maturzystów, którzy rozwiązali zadanie”. Gdy zbierze się wystarczająco dużo prób uczniów, szacunki należy zastąpić trudnościami wyestymowanymi z danych aplikacji (rozdz. 11).
 
 Jest to przybliżenie. Logit średniej łatwości nie jest dokładnie trudnością Rascha, bo zależy od rozkładu umiejętności w populacji, a średnia funkcji logistycznej nie jest funkcją logistyczną średniej. Przy umiarkowanym rozrzucie umiejętności błąd jest mały, a zysk istotny: trudności są skalibrowane na całej populacji zdających, a nie na kilku uczniach. Skala jest zakotwiczona tak, że $\theta=0$ odpowiada przeciętnemu maturzyście z 2026 r.
 

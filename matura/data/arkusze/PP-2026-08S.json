@@ -39,7 +39,8 @@
     "Pierwiastek nieparzystego stopnia z liczby ujemnej jest ujemny.",
     "$\\sqrt[3]{-27}=-3$, $\\sqrt[5]{-1}=-1$."
    ],
-   "rozwiazanie": "$-3+(-1)=-4$."
+   "rozwiazanie": "$-3+(-1)=-4$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08S-2",
@@ -74,7 +75,8 @@
     "$4^{0{,}5}=\\sqrt4=2$, $a^{-n}=\\tfrac1{a^n}$.",
     "Licznik $\\tfrac23$, mianownik $\\tfrac1{18}$."
    ],
-   "rozwiazanie": "$\\dfrac{\\tfrac13\\cdot2}{\\tfrac19\\cdot\\tfrac12}=\\dfrac{2/3}{1/18}=12$."
+   "rozwiazanie": "$\\dfrac{\\tfrac13\\cdot2}{\\tfrac19\\cdot\\tfrac12}=\\dfrac{2/3}{1/18}=12$.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2026-08S-3",
@@ -108,7 +110,8 @@
     "$\\log_a x+\\log_a y-\\log_a z=\\log_a\\tfrac{xy}{z}$.",
     "$\\tfrac{4\\cdot32}{2}=64$."
    ],
-   "rozwiazanie": "$\\log_8\\tfrac{4\\cdot32}{2}=\\log_8 64=2$."
+   "rozwiazanie": "$\\log_8\\tfrac{4\\cdot32}{2}=\\log_8 64=2$.",
+   "latwosc_est": 0.78
   },
   {
    "id": "PP-2026-08S-4",
@@ -142,7 +145,8 @@
     "Użyj wzoru $a^2-b^2=(a-b)(a+b)$.",
     "$a-b=2$, $a+b=2\\pi$."
    ],
-   "rozwiazanie": "$(\\pi+1-\\pi+1)(\\pi+1+\\pi-1)=2\\cdot2\\pi=4\\pi$."
+   "rozwiazanie": "$(\\pi+1-\\pi+1)(\\pi+1+\\pi-1)=2\\cdot2\\pi=4\\pi$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-08S-5",
@@ -176,7 +180,8 @@
     "Pomnóż obie strony przez $15$.",
     "$21+6x\\ge4$."
    ],
-   "rozwiazanie": "$3(7+2x)\\ge4\\Rightarrow6x\\ge-17\\Rightarrow x\\ge-\\tfrac{17}{6}\\approx-2{,}83$. Najmniejsza liczba całkowita: $-2$."
+   "rozwiazanie": "$3(7+2x)\\ge4\\Rightarrow6x\\ge-17\\Rightarrow x\\ge-\\tfrac{17}{6}\\approx-2{,}83$. Najmniejsza liczba całkowita: $-2$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2026-08S-6",
@@ -210,7 +215,8 @@
     "$x^2=4$ ma dwa rozwiązania.",
     "Rozwiązania: $-3,-2,2,3$."
    ],
-   "rozwiazanie": "Rozwiązania: $\\pm2$, $\\pm3$; suma $0$."
+   "rozwiazanie": "Rozwiązania: $\\pm2$, $\\pm3$; suma $0$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-08S-7",
@@ -247,7 +253,8 @@
     "Zbiór wartości – rzut wykresu na oś $Oy$.",
     "Czy wartość $1$ jest osiągana w jakimś zamalowanym punkcie?"
    ],
-   "rozwiazanie": "Najmniejsza wartość $-3$ (dla $x=1$), największa $1$ – osiągana np. dla $x=-3$. Zbiór wartości: $\\langle-3,1\\rangle$."
+   "rozwiazanie": "Najmniejsza wartość $-3$ (dla $x=1$), największa $1$ – osiągana np. dla $x=-3$. Zbiór wartości: $\\langle-3,1\\rangle$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-08S-8",
@@ -283,7 +290,8 @@
     "Szukaj części wykresu pod osią $Ox$.",
     "Miejsca zerowe to $-2$ i $4$."
    ],
-   "rozwiazanie": "Wykres leży pod osią $Ox$ między miejscami zerowymi: $x\\in(-2,4)$."
+   "rozwiazanie": "Wykres leży pod osią $Ox$ między miejscami zerowymi: $x\\in(-2,4)$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08S-9",
@@ -319,7 +327,8 @@
     "Największa wartość to $1$.",
     "Gdzie wykres jest na wysokości $1$? Sprawdź kółka na końcach."
    ],
-   "rozwiazanie": "$f(x)=1$ na odcinku od $-5$ (puste kółko) do $-3$ (włącznie): $(-5,-3\\rangle$."
+   "rozwiazanie": "$f(x)=1$ na odcinku od $-5$ (puste kółko) do $-3$ (włącznie): $(-5,-3\\rangle$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08S-10",
@@ -354,7 +363,8 @@
     "Postać kanoniczna $a(x-p)^2+q$: wierzchołek $(p,q)$.",
     "Oś symetrii przechodzi przez wierzchołek: $x=p$."
    ],
-   "rozwiazanie": "$W=(2,4)$, oś symetrii: $x=2$."
+   "rozwiazanie": "$W=(2,4)$, oś symetrii: $x=2$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08S-11",
@@ -390,7 +400,8 @@
     "$(x-2)^2=x^2-4x+4$.",
     "Pomnóż przez $2$ i dodaj $4$."
    ],
-   "rozwiazanie": "$2(x^2-4x+4)+4=2x^2-8x+12$."
+   "rozwiazanie": "$2(x^2-4x+4)+4=2x^2-8x+12$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2026-08S-12",
@@ -425,7 +436,8 @@
     "Podstaw $n=3$: wykładnik $-2$.",
     "$\\left(\\tfrac12\\right)^{-2}=2^2=4$."
    ],
-   "rozwiazanie": "$a_3=32\\cdot\\left(\\tfrac12\\right)^{-2}=32\\cdot4=128$."
+   "rozwiazanie": "$a_3=32\\cdot\\left(\\tfrac12\\right)^{-2}=32\\cdot4=128$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2026-08S-13",
@@ -460,7 +472,8 @@
     "Oblicz $\\tfrac{a_{n+1}}{a_n}$.",
     "$\\tfrac{a_{n+1}}{a_n}=\\left(\\tfrac12\\right)^{(n-4)-(n-5)}$."
    ],
-   "rozwiazanie": "$\\dfrac{a_{n+1}}{a_n}=\\left(\\tfrac12\\right)^1=\\tfrac12$ – ciąg geometryczny o ilorazie $\\tfrac12$."
+   "rozwiazanie": "$\\dfrac{a_{n+1}}{a_n}=\\left(\\tfrac12\\right)^1=\\tfrac12$ – ciąg geometryczny o ilorazie $\\tfrac12$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2026-08S-14",
@@ -495,7 +508,8 @@
     "Zauważ: $2x+8=2(x+4)$.",
     "Warunek: $(x+4)^2=x(2x+8)$."
    ],
-   "rozwiazanie": "$(x+4)^2=2x(x+4)\\Rightarrow x+4=2x\\Rightarrow x=4$. Ciąg $(4,8,16)$, iloraz $2$."
+   "rozwiazanie": "$(x+4)^2=2x(x+4)\\Rightarrow x+4=2x\\Rightarrow x=4$. Ciąg $(4,8,16)$, iloraz $2$.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2026-08S-15",
@@ -529,7 +543,8 @@
     "Użyj jedynki trygonometrycznej: $1-\\cos^2\\alpha=\\sin^2\\alpha$.",
     "Po redukcji: $\\sin\\alpha=\\cos\\alpha$."
    ],
-   "rozwiazanie": "Prawa strona to $\\cos\\alpha+\\sin^2\\alpha$, więc $\\sin\\alpha=\\cos\\alpha$ i $\\operatorname{tg}\\alpha=1$."
+   "rozwiazanie": "Prawa strona to $\\cos\\alpha+\\sin^2\\alpha$, więc $\\sin\\alpha=\\cos\\alpha$ i $\\operatorname{tg}\\alpha=1$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-08S-16",
@@ -564,7 +579,8 @@
     "Kąt $DBC$ jest oparty na tym samym łuku co kąt $DAC$.",
     "Kąt $ADC$ jest oparty na średnicy."
    ],
-   "rozwiazanie": "$|\\sphericalangle DAC|=\\beta$ (ten sam łuk $DC$), $|\\sphericalangle ADC|=90^\\circ$. W trójkącie $ADC$: $\\beta+\\gamma=90^\\circ$."
+   "rozwiazanie": "$|\\sphericalangle DAC|=\\beta$ (ten sam łuk $DC$), $|\\sphericalangle ADC|=90^\\circ$. W trójkącie $ADC$: $\\beta+\\gamma=90^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2026-08S-17",
@@ -599,7 +615,8 @@
     "Przeciwprostokątna $=a\\sqrt2$.",
     "$a=4\\sqrt2$; obwód $=2a+8$."
    ],
-   "rozwiazanie": "$a\\sqrt2=8\\Rightarrow a=4\\sqrt2$. Obwód $8\\sqrt2+8=8(\\sqrt2+1)$."
+   "rozwiazanie": "$a\\sqrt2=8\\Rightarrow a=4\\sqrt2$. Obwód $8\\sqrt2+8=8(\\sqrt2+1)$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-08S-18",
@@ -633,7 +650,8 @@
     "Obwód $ABC$ to $27$; skala podobieństwa $k=\\tfrac{36}{27}$.",
     "Najkrótszy bok: $6\\cdot k$."
    ],
-   "rozwiazanie": "$k=\\tfrac{36}{27}=\\tfrac43$, najkrótszy bok $6\\cdot\\tfrac43=8$."
+   "rozwiazanie": "$k=\\tfrac{36}{27}=\\tfrac43$, najkrótszy bok $6\\cdot\\tfrac43=8$.",
+   "latwosc_est": 0.52
   },
   {
    "id": "PP-2026-08S-19",
@@ -668,7 +686,8 @@
     "Środek okręgu jest środkiem średnicy.",
     "$\\tfrac{-15+y_B}{2}=-6$."
    ],
-   "rozwiazanie": "$\\tfrac{-15+y_B}{2}=-6\\Rightarrow y_B=3$."
+   "rozwiazanie": "$\\tfrac{-15+y_B}{2}=-6\\Rightarrow y_B=3$.",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2026-08S-20",
@@ -703,7 +722,8 @@
     "$a=\\dfrac{y_B-y_A}{x_B-x_A}$.",
     "$A$ leży na osi $Oy$, więc $b=-6$."
    ],
-   "rozwiazanie": "$a=\\tfrac{8}{4}=2$, $b=-6$: $y=2x-6$."
+   "rozwiazanie": "$a=\\tfrac{8}{4}=2$, $b=-6$: $y=2x-6$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08S-21",
@@ -739,7 +759,8 @@
     "Sprawdź, przy którym wierzchołku jest kąt prosty: $\\overrightarrow{BA}\\cdot\\overrightarrow{BC}$.",
     "Kąt prosty przy $B$: $\\operatorname{tg}\\sphericalangle CAB=\\tfrac{|BC|}{|AB|}$."
    ],
-   "rozwiazanie": "$|AB|=\\sqrt{80}=4\\sqrt5$, $|BC|=\\sqrt{20}=2\\sqrt5$, $|AC|=10$; $20+80=100$, więc kąt prosty jest przy $B$. $\\operatorname{tg}\\sphericalangle CAB=\\tfrac{2\\sqrt5}{4\\sqrt5}=\\tfrac12$."
+   "rozwiazanie": "$|AB|=\\sqrt{80}=4\\sqrt5$, $|BC|=\\sqrt{20}=2\\sqrt5$, $|AC|=10$; $20+80=100$, więc kąt prosty jest przy $B$. $\\operatorname{tg}\\sphericalangle CAB=\\tfrac{2\\sqrt5}{4\\sqrt5}=\\tfrac12$.",
+   "latwosc_est": 0.69
   },
   {
    "id": "PP-2026-08S-22",
@@ -774,7 +795,8 @@
     "Proste równoległe mają równe współczynniki kierunkowe.",
     "$m-3=-5$."
    ],
-   "rozwiazanie": "$m-3=-5\\Rightarrow m=-2$ (wyrazy wolne $2$ i $1$ są różne, więc proste się nie pokrywają)."
+   "rozwiazanie": "$m-3=-5\\Rightarrow m=-2$ (wyrazy wolne $2$ i $1$ są różne, więc proste się nie pokrywają).",
+   "latwosc_est": 0.69
   },
   {
    "id": "PP-2026-08S-23",
@@ -809,7 +831,8 @@
     "Pole podstawy: $6\\cdot\\tfrac{a^2\\sqrt3}{4}$.",
     "Objętość: pole podstawy razy wysokość $3$."
    ],
-   "rozwiazanie": "$P=6\\cdot\\tfrac{9\\sqrt3}{4}=\\tfrac{27\\sqrt3}{2}$, $V=3P=\\tfrac{81\\sqrt3}{2}$."
+   "rozwiazanie": "$P=6\\cdot\\tfrac{9\\sqrt3}{4}=\\tfrac{27\\sqrt3}{2}$, $V=3P=\\tfrac{81\\sqrt3}{2}$.",
+   "latwosc_est": 0.54
   },
   {
    "id": "PP-2026-08S-24",
@@ -844,7 +867,8 @@
     "Wysokość leży naprzeciw kąta $60^\\circ$.",
     "$H=12\\sin60^\\circ$."
    ],
-   "rozwiazanie": "$H=12\\cdot\\tfrac{\\sqrt3}{2}=6\\sqrt3$."
+   "rozwiazanie": "$H=12\\cdot\\tfrac{\\sqrt3}{2}=6\\sqrt3$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2026-08S-25",
@@ -878,7 +902,8 @@
     "Ostrosłup o podstawie $n$-kąta: krawędzie $2n$, wierzchołki $n+1$.",
     "$2n-(n+1)=9$."
    ],
-   "rozwiazanie": "$2n-(n+1)=9\\Rightarrow n=10$ – dziesięciokąt foremny."
+   "rozwiazanie": "$2n-(n+1)=9\\Rightarrow n=10$ – dziesięciokąt foremny.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2026-08S-26",
@@ -910,7 +935,8 @@
     "Nie rozwiązuj „czynnikami” – po prawej jest $1$. Przenieś: $3x^2-2x-1<0$.",
     "$\\Delta=16$."
    ],
-   "rozwiazanie": "$3x^2-2x-1<0$, $\\Delta=16$, $x_1=-\\tfrac13$, $x_2=1$. Ramiona w górę: $x\\in\\left(-\\tfrac13,1\\right)$."
+   "rozwiazanie": "$3x^2-2x-1<0$, $\\Delta=16$, $x_1=-\\tfrac13$, $x_2=1$. Ramiona w górę: $x\\in\\left(-\\tfrac13,1\\right)$.",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2026-08S-27",
@@ -943,7 +969,8 @@
     "Wymnóż i przenieś wszystko na lewą stronę: $x^2-2x+1+y^2>0$.",
     "Rozpoznaj $(x-1)^2$ i wykorzystaj założenie $x\\ne1$."
    ],
-   "rozwiazanie": "$x^2+y^2-1>2x-2\\Leftrightarrow(x-1)^2+y^2>0$. Dla $x\\ne1$ mamy $(x-1)^2>0$, a $y^2\\ge0$, więc suma jest dodatnia."
+   "rozwiazanie": "$x^2+y^2-1>2x-2\\Leftrightarrow(x-1)^2+y^2>0$. Dla $x\\ne1$ mamy $(x-1)^2>0$, a $y^2\\ge0$, więc suma jest dodatnia.",
+   "latwosc_est": 0.59
   },
   {
    "id": "PP-2026-08S-28",
@@ -975,7 +1002,8 @@
     "Ułóż układ: $8x+4y=82$, $3x+9y=60$.",
     "Z pierwszego: $y=20{,}5-2x$."
    ],
-   "rozwiazanie": "$y=20{,}5-2x$; $3x+9(20{,}5-2x)=60\\Rightarrow-15x=-124{,}5\\Rightarrow x=8{,}3$. Czekolada kosztuje $8{,}30$ zł."
+   "rozwiazanie": "$y=20{,}5-2x$; $3x+9(20{,}5-2x)=60\\Rightarrow-15x=-124{,}5\\Rightarrow x=8{,}3$. Czekolada kosztuje $8{,}30$ zł.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2026-08S-29",
@@ -1008,7 +1036,8 @@
     "Punkt przecięcia z osią $Oy$: $f(0)=m^2+6m$.",
     "$m^2+6m+9=0$ – kwadrat sumy."
    ],
-   "rozwiazanie": "$f(0)=m^2+6m=-9\\Rightarrow(m+3)^2=0\\Rightarrow m=-3$."
+   "rozwiazanie": "$f(0)=m^2+6m=-9\\Rightarrow(m+3)^2=0\\Rightarrow m=-3$.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2026-08S-30",
@@ -1040,7 +1069,8 @@
     "Średnia: $\\dfrac{\\sum(\\text{godziny}\\cdot\\text{liczba osób})}{100}$.",
     "Mediana przy $100$ odpowiedziach: średnia $50.$ i $51.$ wyniku."
    ],
-   "rozwiazanie": "Średnia: $\\tfrac{20+84+224+304+108}{100}=7{,}4$. Narastająco: $4,18,50,88$ – $50.$ wynik to $7$, $51.$ to $8$, mediana $7{,}5$."
+   "rozwiazanie": "Średnia: $\\tfrac{20+84+224+304+108}{100}=7{,}4$. Narastająco: $4,18,50,88$ – $50.$ wynik to $7$, $51.$ to $8$, mediana $7{,}5$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2026-08S-31",
@@ -1072,7 +1102,8 @@
     "$|\\Omega|=6\\cdot6=36$.",
     "Sumy $8$, $10$ i $12$ – policz pary dla każdej."
    ],
-   "rozwiazanie": "Suma $8$: $5$ par, $10$: $3$ pary, $12$: $1$ para. $|A|=9$, $P(A)=\\tfrac{9}{36}=\\tfrac14$."
+   "rozwiazanie": "Suma $8$: $5$ par, $10$: $3$ pary, $12$: $1$ para. $|A|=9$, $P(A)=\\tfrac{9}{36}=\\tfrac14$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2026-08S-32",
@@ -1113,7 +1144,8 @@
     "Poprowadź wysokość $DE$: trójkąt $BED$ jest prostokątny.",
     "W trapezie równoramiennym $|AE|=\\tfrac{|AB|-|CD|}{2}=20$."
    ],
-   "rozwiazanie": "$\\sin\\alpha=\\tfrac{5}{13}$, $h=39\\cdot\\tfrac5{13}=15$. $|AE|=\\tfrac{40}{2}=20$, więc $|AD|=\\sqrt{20^2+15^2}=25$."
+   "rozwiazanie": "$\\sin\\alpha=\\tfrac{5}{13}$, $h=39\\cdot\\tfrac5{13}=15$. $|AE|=\\tfrac{40}{2}=20$, więc $|AD|=\\sqrt{20^2+15^2}=25$.",
+   "latwosc_est": 0.45
   },
   {
    "id": "PP-2026-08S-33",
@@ -1155,7 +1187,8 @@
     "Pole podstawy $\\tfrac{80}{5}=16$, więc $a=4$; pole boczne $64$.",
     "Jedna ściana ma pole $16=\\tfrac12\\cdot4\\cdot h$; potem Pitagoras z połową krawędzi."
    ],
-   "rozwiazanie": "$P_p=16$, $a=4$, $P_b=64$, ściana: $\\tfrac12\\cdot4\\cdot h=16\\Rightarrow h=8$. $H=\\sqrt{8^2-2^2}=\\sqrt{60}=2\\sqrt{15}$."
+   "rozwiazanie": "$P_p=16$, $a=4$, $P_b=64$, ściana: $\\tfrac12\\cdot4\\cdot h=16\\Rightarrow h=8$. $H=\\sqrt{8^2-2^2}=\\sqrt{60}=2\\sqrt{15}$.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2026-08S-34",
@@ -1200,7 +1233,8 @@
     "$S_{10}=\\tfrac{2a_1+9r}{2}\\cdot10=90$ oraz $a_1+a_7+a_8=30$.",
     "Układ: $2a_1+9r=18$, $3a_1+13r=30$."
    ],
-   "rozwiazanie": "$2a_1+9r=18$, $3a_1+13r=30\\Rightarrow r=-6$, $a_1=36$. $36-6(k-1)=-1500\\Rightarrow k-1=256\\Rightarrow k=257$."
+   "rozwiazanie": "$2a_1+9r=18$, $3a_1+13r=30\\Rightarrow r=-6$, $a_1=36$. $36-6(k-1)=-1500\\Rightarrow k-1=256\\Rightarrow k=257$.",
+   "latwosc_est": 0.56
   }
  ]
 }

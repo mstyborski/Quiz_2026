@@ -39,7 +39,8 @@
     "Dzielenie z resztą: $x=\\text{iloraz}\\cdot y+\\text{reszta}$.",
     "$x=20y+26$ – podziel obie strony przez $y$."
    ],
-   "rozwiazanie": "$x=20y+26$, więc $\\dfrac{x}{y}=20+\\dfrac{26}{y}$."
+   "rozwiazanie": "$x=20y+26$, więc $\\dfrac{x}{y}=20+\\dfrac{26}{y}$.",
+   "latwosc_est": 0.76
   },
   {
    "id": "PP-2026-03-2",
@@ -73,7 +74,8 @@
     "Połącz wszystko pod jednym pierwiastkiem trzeciego stopnia.",
     "$\\dfrac{50\\cdot(-15)}{2\\cdot3}=-125$."
    ],
-   "rozwiazanie": "$\\sqrt[3]{\\dfrac{50\\cdot(-15)}{6}}=\\sqrt[3]{-125}=-5$."
+   "rozwiazanie": "$\\sqrt[3]{\\dfrac{50\\cdot(-15)}{6}}=\\sqrt[3]{-125}=-5$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-3",
@@ -107,7 +109,8 @@
     "Zapisz $9$ i $27$ jako potęgi liczby $3$.",
     "$\\dfrac{3^{10}\\cdot3^{40}}{3^{45}}$."
    ],
-   "rozwiazanie": "$\\dfrac{3^{10}\\cdot3^{40}}{3^{45}}=3^{50-45}=3^5$."
+   "rozwiazanie": "$\\dfrac{3^{10}\\cdot3^{40}}{3^{45}}=3^{50-45}=3^5$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2026-03-4",
@@ -142,7 +145,8 @@
     "Zapisz obie liczby jako potęgi liczby $2$: $8=2^3$, $\\sqrt[5]2=2^{1/5}$.",
     "Szukasz $x$: $2^{3x}=2^{1/5}$."
    ],
-   "rozwiazanie": "$8^x=2^{1/5}\\Rightarrow 3x=\\tfrac15\\Rightarrow x=\\tfrac1{15}$."
+   "rozwiazanie": "$8^x=2^{1/5}\\Rightarrow 3x=\\tfrac15\\Rightarrow x=\\tfrac1{15}$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2026-03-5",
@@ -175,7 +179,8 @@
     "Skorzystaj ze wzoru $a^2-b^2=(a-b)(a+b)$ dla $a=2501^2$, $b=2499^2$.",
     "Jeszcze raz ten sam wzór: $2501^2-2499^2=(2501-2499)(2501+2499)$."
    ],
-   "rozwiazanie": "$2501^4-2499^4=(2501^2-2499^2)(2501^2+2499^2)=(2501-2499)(2501+2499)(2501^2+2499^2)=2\\cdot5000\\cdot(2501^2+2499^2)=10\\,000\\cdot(2501^2+2499^2)$, a nawias jest liczbą całkowitą."
+   "rozwiazanie": "$2501^4-2499^4=(2501^2-2499^2)(2501^2+2499^2)=(2501-2499)(2501+2499)(2501^2+2499^2)=2\\cdot5000\\cdot(2501^2+2499^2)=10\\,000\\cdot(2501^2+2499^2)$, a nawias jest liczbą całkowitą.",
+   "latwosc_est": 0.51
   },
   {
    "id": "PP-2026-03-6",
@@ -209,7 +214,8 @@
     "$x^2+20x+100$ to kwadrat sumy.",
     "$\\dfrac{(x+10)^2}{x^3}\\cdot\\dfrac{x^2}{x+10}$ – skróć czynniki."
    ],
-   "rozwiazanie": "$\\dfrac{(x+10)^2\\cdot x^2}{x^3(x+10)}=\\dfrac{x+10}{x}$."
+   "rozwiazanie": "$\\dfrac{(x+10)^2\\cdot x^2}{x^3(x+10)}=\\dfrac{x+10}{x}$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-03-7",
@@ -243,7 +249,8 @@
     "Iloczyn jest zerem, gdy któryś czynnik jest zerem – zbadaj każdy osobno.",
     "Policz wyróżnik trójmianu $x^2+2x+3$."
    ],
-   "rozwiazanie": "$2x=0\\Rightarrow x=0$; $x^2=3\\Rightarrow x=\\pm\\sqrt3$; $x^2+2x+3$ ma $\\Delta=-8<0$. Razem trzy rozwiązania."
+   "rozwiazanie": "$2x=0\\Rightarrow x=0$; $x^2=3\\Rightarrow x=\\pm\\sqrt3$; $x^2+2x+3$ ma $\\Delta=-8<0$. Razem trzy rozwiązania.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-03-8",
@@ -275,7 +282,8 @@
     "Nie odczytuj pierwiastków z lewej strony – po prawej jest $9$, a nie $0$. Wymnóż i przenieś $9$.",
     "$x^2+2x-24>0$; pierwiastki to $-6$ i $4$."
    ],
-   "rozwiazanie": "$x^2+2x-15>9\\Rightarrow x^2+2x-24>0$, $\\Delta=100$, $x_1=-6$, $x_2=4$. Ramiona w górę, więc $x\\in(-\\infty,-6)\\cup(4,+\\infty)$."
+   "rozwiazanie": "$x^2+2x-15>9\\Rightarrow x^2+2x-24>0$, $\\Delta=100$, $x_1=-6$, $x_2=4$. Ramiona w górę, więc $x\\in(-\\infty,-6)\\cup(4,+\\infty)$.",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2026-03-9",
@@ -307,7 +315,8 @@
     "Podziel równania: $x+y=\\tfrac1{20}$, $x-y=\\tfrac1{26}$.",
     "Dodaj i odejmij równania, żeby wyznaczyć znaki $x_0$ i $y_0$."
    ],
-   "rozwiazanie": "$x_0+y_0=\\tfrac1{20}>0$ (P). $x_0=\\tfrac12\\left(\\tfrac1{20}+\\tfrac1{26}\\right)>0$, $y_0=\\tfrac12\\left(\\tfrac1{20}-\\tfrac1{26}\\right)>0$, więc iloczyn jest dodatni (P)."
+   "rozwiazanie": "$x_0+y_0=\\tfrac1{20}>0$ (P). $x_0=\\tfrac12\\left(\\tfrac1{20}+\\tfrac1{26}\\right)>0$, $y_0=\\tfrac12\\left(\\tfrac1{20}-\\tfrac1{26}\\right)>0$, więc iloczyn jest dodatni (P).",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2026-03-10",
@@ -339,7 +348,8 @@
     "Funkcja liniowa maleje, gdy współczynnik kierunkowy jest ujemny: $k+2<0$.",
     "Punkt $(0,1)$: sprawdź $f(0)=k-3$."
    ],
-   "rozwiazanie": "$f$ maleje dla $k<-2$, a nie dla każdego $k<2$ (F). Dla $k=4$: $f(0)=1$ (P)."
+   "rozwiazanie": "$f$ maleje dla $k<-2$, a nie dla każdego $k<2$ (F). Dla $k=4$: $f(0)=1$ (P).",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-11.1",
@@ -372,7 +382,8 @@
     "Sprawdź, czy przedział zawiera punkt, w którym wykres „skacze”.",
     "Porównaj $f(-2)$ z wartościami tuż przed $-2$, a $f(1)$ z wartościami tuż za $1$."
    ],
-   "rozwiazanie": "W $[-4,-2]$: $f(-3)=2>f(-2)=1$, więc nie jest rosnąca (F). W $[1,3]$: $f(1)=4$, a dalej wartości maleją od $3$ do $-1$ – funkcja jest malejąca (P)."
+   "rozwiazanie": "W $[-4,-2]$: $f(-3)=2>f(-2)=1$, więc nie jest rosnąca (F). W $[1,3]$: $f(1)=4$, a dalej wartości maleją od $3$ do $-1$ – funkcja jest malejąca (P).",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-11.2",
@@ -432,7 +443,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2026-03-11.3",
@@ -494,7 +506,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.61
   },
   {
    "id": "PP-2026-03-12",
@@ -531,7 +544,8 @@
     "Podstawa trójkąta to odcinek $AB$ między miejscami zerowymi, wysokość to $|q|$.",
     "$\\Delta=40^2+4\\cdot16\\cdot11=2304=48^2$; $p=\\tfrac{40}{32}$."
    ],
-   "rozwiazanie": "$\\Delta=2304$, $x_1=\\dfrac{-40+48}{-32}=-\\tfrac14$, $x_2=\\dfrac{-40-48}{-32}=\\tfrac{11}{4}$, $|AB|=3$. $p=\\tfrac54$, $q=f\\left(\\tfrac54\\right)=-25+50+11=36$. $P=\\tfrac12\\cdot3\\cdot36=54$."
+   "rozwiazanie": "$\\Delta=2304$, $x_1=\\dfrac{-40+48}{-32}=-\\tfrac14$, $x_2=\\dfrac{-40-48}{-32}=\\tfrac{11}{4}$, $|AB|=3$. $p=\\tfrac54$, $q=f\\left(\\tfrac54\\right)=-25+50+11=36$. $P=\\tfrac12\\cdot3\\cdot36=54$.",
+   "latwosc_est": 0.56
   },
   {
    "id": "PP-2026-03-13",
@@ -565,7 +579,8 @@
     "Odwrotna proporcjonalność: iloczyn $x\\cdot y$ jest stały.",
     "$18\\cdot9=24\\cdot a$."
    ],
-   "rozwiazanie": "$18\\cdot9=162=24a\\Rightarrow a=\\tfrac{162}{24}=6{,}75$."
+   "rozwiazanie": "$18\\cdot9=162=24a\\Rightarrow a=\\tfrac{162}{24}=6{,}75$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-14",
@@ -602,7 +617,8 @@
     "Oblicz $a_5$ ze wzoru.",
     "W ciągu arytmetycznym wyraz środkowy jest średnią arytmetyczną skrajnych."
    ],
-   "rozwiazanie": "$a_5=\\tfrac{24}{6}=4$. $2\\cdot2x^2=4+3x^2+5\\Rightarrow x^2=9\\Rightarrow x=-3$ lub $x=3$."
+   "rozwiazanie": "$a_5=\\tfrac{24}{6}=4$. $2\\cdot2x^2=4+3x^2+5\\Rightarrow x^2=9\\Rightarrow x=-3$ lub $x=3$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2026-03-15",
@@ -638,7 +654,8 @@
     "To ciąg arytmetyczny: $a_1=5$, $r=2$.",
     "$a_{100}=5+99\\cdot2$; $S_{100}=\\tfrac{a_1+a_{100}}{2}\\cdot100$."
    ],
-   "rozwiazanie": "$a_{100}=5+99\\cdot2=203$, $S_{100}=\\tfrac{5+203}{2}\\cdot100=10\\,400$."
+   "rozwiazanie": "$a_{100}=5+99\\cdot2=203$, $S_{100}=\\tfrac{5+203}{2}\\cdot100=10\\,400$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-16",
@@ -672,7 +689,8 @@
     "$a_8=a_6\\cdot q^2$.",
     "$q^2=\\tfrac1{25}$ – który znak daje ciąg malejący?"
    ],
-   "rozwiazanie": "$a_6=25a_6q^2\\Rightarrow q^2=\\tfrac1{25}$, $q=\\pm\\tfrac15$. Ciąg z $q=-\\tfrac15$ nie jest monotoniczny, więc $q=\\tfrac15$ (przy dodatnich wyrazach ciąg maleje)."
+   "rozwiazanie": "$a_6=25a_6q^2\\Rightarrow q^2=\\tfrac1{25}$, $q=\\pm\\tfrac15$. Ciąg z $q=-\\tfrac15$ nie jest monotoniczny, więc $q=\\tfrac15$ (przy dodatnich wyrazach ciąg maleje).",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2026-03-17",
@@ -704,7 +722,8 @@
     "$\\dfrac{\\sin\\alpha}{\\operatorname{tg}\\alpha}=\\cos\\alpha$, więc wyrażenie to $3\\cos\\alpha$.",
     "Kąt rozwarty ma ujemny cosinus: $\\cos^2\\alpha=1-\\tfrac13$."
    ],
-   "rozwiazanie": "$\\dfrac{3\\sin\\alpha}{\\operatorname{tg}\\alpha}=3\\cos\\alpha$. $\\cos^2\\alpha=\\tfrac23$, kąt rozwarty, więc $\\cos\\alpha=-\\tfrac{\\sqrt6}{3}$, a wyrażenie wynosi $-\\sqrt6$."
+   "rozwiazanie": "$\\dfrac{3\\sin\\alpha}{\\operatorname{tg}\\alpha}=3\\cos\\alpha$. $\\cos^2\\alpha=\\tfrac23$, kąt rozwarty, więc $\\cos\\alpha=-\\tfrac{\\sqrt6}{3}$, a wyrażenie wynosi $-\\sqrt6$.",
+   "latwosc_est": 0.47
   },
   {
    "id": "PP-2026-03-18",
@@ -738,7 +757,8 @@
     "Kąt prosty jest przy $A$; dla kąta $C$ przyprostokątna naprzeciw to $AB$, przyległa to $AC$.",
     "$\\tfrac{|AB|}{6}=\\tfrac32$."
    ],
-   "rozwiazanie": "$\\operatorname{tg}\\sphericalangle BCA=\\tfrac{|AB|}{|AC|}=\\tfrac32$, więc $|AB|=9$."
+   "rozwiazanie": "$\\operatorname{tg}\\sphericalangle BCA=\\tfrac{|AB|}{|AC|}=\\tfrac32$, więc $|AB|=9$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2026-03-19",
@@ -772,7 +792,8 @@
     "Środek okręgu wpisanego jest jednakowo odległy od wszystkich boków.",
     "Zbiór punktów jednakowo odległych od ramion kąta to dwusieczna."
    ],
-   "rozwiazanie": "Środek okręgu wpisanego jest równoodległy od boków, więc leży na dwusiecznych wszystkich kątów – w ich punkcie przecięcia."
+   "rozwiazanie": "Środek okręgu wpisanego jest równoodległy od boków, więc leży na dwusiecznych wszystkich kątów – w ich punkcie przecięcia.",
+   "latwosc_est": 0.52
   },
   {
    "id": "PP-2026-03-20",
@@ -807,7 +828,8 @@
     "W trójkącie $KOC$ znasz dwa kąty: $90^\\circ$ przy $O$ i $78^\\circ$ przy $K$ (kąty wierzchołkowe).",
     "Trójkąt $AOC$ jest równoramienny ($|OA|=|OC|$); kąt $BDA$ to połowa kąta środkowego $AOB$."
    ],
-   "rozwiazanie": "W trójkącie $KOC$: $|\\sphericalangle OKC|=78^\\circ$, $|\\sphericalangle KOC|=90^\\circ$, więc $|\\sphericalangle OCA|=12^\\circ=|\\sphericalangle OAC|$ i $|\\sphericalangle AOC|=156^\\circ$. Stąd $|\\sphericalangle AOD|=156^\\circ-90^\\circ=66^\\circ$, $|\\sphericalangle AOB|=114^\\circ$, a kąt wpisany $BDA$ ma $57^\\circ$."
+   "rozwiazanie": "W trójkącie $KOC$: $|\\sphericalangle OKC|=78^\\circ$, $|\\sphericalangle KOC|=90^\\circ$, więc $|\\sphericalangle OCA|=12^\\circ=|\\sphericalangle OAC|$ i $|\\sphericalangle AOC|=156^\\circ$. Stąd $|\\sphericalangle AOD|=156^\\circ-90^\\circ=66^\\circ$, $|\\sphericalangle AOB|=114^\\circ$, a kąt wpisany $BDA$ ma $57^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2026-03-21",
@@ -843,7 +865,8 @@
     "Kąty $CAB$ i $ACD$ są naprzemianległe ($AB\\parallel CD$), a $AC$ jest dwusieczną.",
     "Stąd $|AD|=|CD|=a$; rzut ramienia na podstawę $AB$ ma długość $\\tfrac{2a-a}{2}$."
    ],
-   "rozwiazanie": "$|\\sphericalangle DAC|=|\\sphericalangle CAB|$ (dwusieczna) i $|\\sphericalangle CAB|=|\\sphericalangle DCA|$ (naprzemianległe), więc trójkąt $ACD$ jest równoramienny: $|AD|=|CD|=a$, $|AB|=2a$. Rzut ramienia $AD$ na $AB$ ma długość $\\tfrac{2a-a}{2}=\\tfrac a2$, więc $\\cos\\sphericalangle DAB=\\tfrac{a/2}{a}=\\tfrac12$ i $|\\sphericalangle DAB|=60^\\circ$."
+   "rozwiazanie": "$|\\sphericalangle DAC|=|\\sphericalangle CAB|$ (dwusieczna) i $|\\sphericalangle CAB|=|\\sphericalangle DCA|$ (naprzemianległe), więc trójkąt $ACD$ jest równoramienny: $|AD|=|CD|=a$, $|AB|=2a$. Rzut ramienia $AD$ na $AB$ ma długość $\\tfrac{2a-a}{2}=\\tfrac a2$, więc $\\cos\\sphericalangle DAB=\\tfrac{a/2}{a}=\\tfrac12$ i $|\\sphericalangle DAB|=60^\\circ$.",
+   "latwosc_est": 0.39
   },
   {
    "id": "PP-2026-03-22",
@@ -878,7 +901,8 @@
     "Zacieniowana figura = koło minus sześciokąt.",
     "Sześciokąt foremny o boku $1$ to sześć trójkątów równobocznych o polu $\\tfrac{\\sqrt3}{4}$."
    ],
-   "rozwiazanie": "$P=\\pi\\cdot1^2-6\\cdot\\tfrac{\\sqrt3}{4}=\\pi-\\tfrac{3\\sqrt3}{2}$."
+   "rozwiazanie": "$P=\\pi\\cdot1^2-6\\cdot\\tfrac{\\sqrt3}{4}=\\pi-\\tfrac{3\\sqrt3}{2}$.",
+   "latwosc_est": 0.49
   },
   {
    "id": "PP-2026-03-23",
@@ -912,7 +936,8 @@
     "Zapisz obie proste w postaci kierunkowej $y=ax+b$.",
     "$k:\\ y=-\\tfrac{m-1}{3}x-\\tfrac53$, $l:\\ y=-6x-7$."
    ],
-   "rozwiazanie": "$-\\tfrac{m-1}{3}=-6\\Rightarrow m-1=18\\Rightarrow m=19$."
+   "rozwiazanie": "$-\\tfrac{m-1}{3}=-6\\Rightarrow m-1=18\\Rightarrow m=19$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-24",
@@ -954,7 +979,8 @@
     "Symetria względem osi $Oy$ zmienia znak pierwszej współrzędnej.",
     "Środek okręgu opisanego na kwadracie to środek przekątnej, a promień to połowa jej długości."
    ],
-   "rozwiazanie": "$A'=(3,0)$, $C'=(-5,6)$. Środek: $S'=(-1,3)$. $|A'C'|=\\sqrt{64+36}=10$, więc $r=5$. Równanie: $(x+1)^2+(y-3)^2=25$."
+   "rozwiazanie": "$A'=(3,0)$, $C'=(-5,6)$. Środek: $S'=(-1,3)$. $|A'C'|=\\sqrt{64+36}=10$, więc $r=5$. Równanie: $(x+1)^2+(y-3)^2=25$.",
+   "latwosc_est": 0.49
   },
   {
    "id": "PP-2026-03-25",
@@ -990,7 +1016,8 @@
     "Trójkąt $ACH$ jest równoboczny – jego boki to przekątne ścian $a\\sqrt2$.",
     "$\\tfrac{\\sqrt3}{4}\\cdot2a^2=4\\sqrt3$."
    ],
-   "rozwiazanie": "$\\tfrac{(a\\sqrt2)^2\\sqrt3}{4}=\\tfrac{\\sqrt3}{2}a^2=4\\sqrt3\\Rightarrow a^2=8\\Rightarrow a=2\\sqrt2$."
+   "rozwiazanie": "$\\tfrac{(a\\sqrt2)^2\\sqrt3}{4}=\\tfrac{\\sqrt3}{2}a^2=4\\sqrt3\\Rightarrow a^2=8\\Rightarrow a=2\\sqrt2$.",
+   "latwosc_est": 0.54
   },
   {
    "id": "PP-2026-03-26",
@@ -1023,7 +1050,8 @@
     "Kąt ściany bocznej z podstawą leży w trójkącie: wysokość ostrosłupa, wysokość ściany i odcinek od środka podstawy do środka krawędzi (długość $6$).",
     "$H=6\\operatorname{tg}30^\\circ$."
    ],
-   "rozwiazanie": "$H=6\\operatorname{tg}30^\\circ=6\\cdot\\tfrac{\\sqrt3}{3}=2\\sqrt3$. $V=\\tfrac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3$."
+   "rozwiazanie": "$H=6\\operatorname{tg}30^\\circ=6\\cdot\\tfrac{\\sqrt3}{3}=2\\sqrt3$. $V=\\tfrac13\\cdot144\\cdot2\\sqrt3=96\\sqrt3$.",
+   "latwosc_est": 0.42
   },
   {
    "id": "PP-2026-03-27",
@@ -1056,7 +1084,8 @@
     "Przy podobieństwie w skali $k$ pola mnożą się przez $k^2$.",
     "Objętości mnożą się przez $k^3$."
    ],
-   "rozwiazanie": "$P_2=k^2P_1=4\\cdot12\\pi=48\\pi$ (P). $V_2=k^3V_1=8\\cdot4\\pi=32\\pi$ (P)."
+   "rozwiazanie": "$P_2=k^2P_1=4\\cdot12\\pi=48\\pi$ (P). $V_2=k^3V_1=8\\cdot4\\pi=32\\pi$ (P).",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2026-03-28",
@@ -1091,7 +1120,8 @@
     "Koloruj po kolei: kapelusz, głowa, tułów, nogi, ręka, siekiera.",
     "Każdy kolejny obszar graniczy z dokładnie jednym już pokolorowanym – ma $6$ możliwości."
    ],
-   "rozwiazanie": "Kapelusz: $7$ kolorów; głowa (graniczy z kapeluszem): $6$; tułów (z głową): $6$; nogi (z tułowiem): $6$; ręka (z tułowiem): $6$; siekiera (z ręką): $6$. Razem $7\\cdot6^5$."
+   "rozwiazanie": "Kapelusz: $7$ kolorów; głowa (graniczy z kapeluszem): $6$; tułów (z głową): $6$; nogi (z tułowiem): $6$; ręka (z tułowiem): $6$; siekiera (z ręką): $6$. Razem $7\\cdot6^5$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-03-29",
@@ -1125,7 +1155,8 @@
     "Ile jest liczb od $10$ do $99$?",
     "Wypisz dwucyfrowe wielokrotności $34$."
    ],
-   "rozwiazanie": "$|\\Omega|=90$, $A=\\{34,68\\}$, więc $P(A)=\\tfrac2{90}$."
+   "rozwiazanie": "$|\\Omega|=90$, $A=\\{34,68\\}$, więc $P(A)=\\tfrac2{90}$.",
+   "latwosc_est": 0.76
   },
   {
    "id": "PP-2026-03-30",
@@ -1159,7 +1190,8 @@
     "Średnia ważona: $\\dfrac{\\sum(\\text{ocena}\\cdot\\text{waga})}{\\sum\\text{wag}}$; każda ocena liczy się osobno.",
     "Licznik: $2(4+4+3)+3(2+5)+4(5+4)$, mianownik: $3\\cdot2+2\\cdot3+2\\cdot4$."
    ],
-   "rozwiazanie": "$\\dfrac{2\\cdot11+3\\cdot7+4\\cdot9}{6+6+8}=\\dfrac{79}{20}=3{,}95$."
+   "rozwiazanie": "$\\dfrac{2\\cdot11+3\\cdot7+4\\cdot9}{6+6+8}=\\dfrac{79}{20}=3{,}95$.",
+   "latwosc_est": 0.79
   },
   {
    "id": "PP-2026-03-31",
@@ -1194,7 +1226,8 @@
     "Zamień procenty na liczby meczów: $4,21,16,6,3$.",
     "Mediana przy $50$ wynikach to średnia $25.$ i $26.$ po uporządkowaniu."
    ],
-   "rozwiazanie": "Meczów: $0$ goli – $4$, $1$ gol – $21$, $2$ gole – $16$, $3$ – $6$, $4$ – $3$. Narastająco: $4$, $25$, … – $25.$ mecz ma $1$ gola, $26.$ – $2$ gole. Mediana: $1{,}5$."
+   "rozwiazanie": "Meczów: $0$ goli – $4$, $1$ gol – $21$, $2$ gole – $16$, $3$ – $6$, $4$ – $3$. Narastająco: $4$, $25$, … – $25.$ mecz ma $1$ gola, $26.$ – $2$ gole. Mediana: $1{,}5$.",
+   "latwosc_est": 0.79
   },
   {
    "id": "PP-2026-03-32.1",
@@ -1229,7 +1262,8 @@
     "Odczytaj wierzchołek z postaci kanonicznej.",
     "Współczynnik $-5<0$: wierzchołek jest najwyższym punktem."
    ],
-   "rozwiazanie": "Wierzchołek $W=(\\pi,\\sqrt2)$, ramiona w dół, $\\pi\\in[0,6]$ – największa wartość jest dla $x=\\pi$."
+   "rozwiazanie": "Wierzchołek $W=(\\pi,\\sqrt2)$, ramiona w dół, $\\pi\\in[0,6]$ – największa wartość jest dla $x=\\pi$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-03-32.2",
@@ -1264,7 +1298,8 @@
     "Przy ramionach w dół najmniejsza wartość na przedziale domkniętym jest w jednym z końców.",
     "Który koniec, $0$ czy $6$, leży dalej od $\\pi\\approx3{,}14$?"
    ],
-   "rozwiazanie": "Najmniejsza wartość jest w końcu przedziału dalszym od $\\pi$: $|0-\\pi|\\approx3{,}14>|6-\\pi|\\approx2{,}86$, więc dla $x=0$."
+   "rozwiazanie": "Najmniejsza wartość jest w końcu przedziału dalszym od $\\pi$: $|0-\\pi|\\approx3{,}14>|6-\\pi|\\approx2{,}86$, więc dla $x=0$.",
+   "latwosc_est": 0.73
   }
  ]
 }

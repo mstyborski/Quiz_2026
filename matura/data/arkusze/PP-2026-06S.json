@@ -39,7 +39,8 @@
     "Pierwiastek nieparzystego stopnia z liczby ujemnej jest ujemny.",
     "$\\sqrt[3]{-64}=-4$, $\\sqrt[3]{27}=3$, $\\sqrt[5]{-32}=-2$."
    ],
-   "rozwiazanie": "$\\dfrac{-4+3}{-2}=\\dfrac{-1}{-2}=\\dfrac12$."
+   "rozwiazanie": "$\\dfrac{-4+3}{-2}=\\dfrac{-1}{-2}=\\dfrac12$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-2",
@@ -73,7 +74,8 @@
     "Sprowadź do jednej podstawy: $9=3^2$.",
     "$\\dfrac{3^8}{3^{-20}}=3^{28}$; zapisz jako potęgę $9$."
    ],
-   "rozwiazanie": "$\\dfrac{3^8}{3^{-20}}=3^{28}=9^{14}$."
+   "rozwiazanie": "$\\dfrac{3^8}{3^{-20}}=3^{28}=9^{14}$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2026-06S-3",
@@ -108,7 +110,8 @@
     "Zapisz $\\sqrt[3]{25}$ jako potęgę liczby $5$.",
     "$\\sqrt[3]{25}=5^{\\frac23}$, a $\\log_5 5^x=x$."
    ],
-   "rozwiazanie": "$\\sqrt[3]{25}=5^{\\frac23}$, więc $\\log_5\\sqrt[3]{25}=\\tfrac23$."
+   "rozwiazanie": "$\\sqrt[3]{25}=5^{\\frac23}$, więc $\\log_5\\sqrt[3]{25}=\\tfrac23$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2026-06S-4",
@@ -143,7 +146,8 @@
     "Wyłącz $x$ przed nawias.",
     "$x^2-2x+1$ to kwadrat różnicy."
    ],
-   "rozwiazanie": "$x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2$."
+   "rozwiazanie": "$x^3-2x^2+x=x(x^2-2x+1)=x(x-1)^2$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-5",
@@ -177,7 +181,8 @@
     "Pierwiastki: $x=-3$ i $x=2$; współczynnik przy $x^2$ to $-2$ (ramiona w dół).",
     "Trójmian jest dodatni między pierwiastkami."
    ],
-   "rozwiazanie": "Pierwiastki $-3$ i $2$, ramiona w dół, więc wartości dodatnie dla $x\\in(-3,2)$."
+   "rozwiazanie": "Pierwiastki $-3$ i $2$, ramiona w dół, więc wartości dodatnie dla $x\\in(-3,2)$.",
+   "latwosc_est": 0.8
   },
   {
    "id": "PP-2026-06S-6",
@@ -211,7 +216,8 @@
     "Po dosadzeniu iglastych będzie $x+18$.",
     "„Liściastych $3$ razy więcej niż iglastych” – $y=3\\cdot(\\text{iglaste})$."
    ],
-   "rozwiazanie": "Iglastych byłoby $x+18$, a liściastych $3$ razy więcej: $y=3(x+18)$; ponadto $x+y=198$."
+   "rozwiazanie": "Iglastych byłoby $x+18$, a liściastych $3$ razy więcej: $y=3(x+18)$; ponadto $x+y=198$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2026-06S-7",
@@ -247,7 +253,8 @@
     "Miejsce zerowe – punkt wspólny wykresu z osią $Ox$.",
     "Sprawdź każdy odcinek osobno i zwróć uwagę na kółka."
    ],
-   "rozwiazanie": "Wykres przecina oś $Ox$ w $x=-3{,}5$ (pierwszy odcinek), w $x=-2$ (zamalowany punkt $(-2,0)$) i w $x=3$ – trzy miejsca zerowe."
+   "rozwiazanie": "Wykres przecina oś $Ox$ w $x=-3{,}5$ (pierwszy odcinek), w $x=-2$ (zamalowany punkt $(-2,0)$) i w $x=3$ – trzy miejsca zerowe.",
+   "latwosc_est": 0.76
   },
   {
    "id": "PP-2026-06S-8",
@@ -283,7 +290,8 @@
     "Znajdź najwyżej położony punkt wykresu.",
     "Odczytaj jego pierwszą współrzędną."
    ],
-   "rozwiazanie": "Najwyższy punkt wykresu to $(2,3)$, więc największa wartość $3$ jest dla argumentu $2$."
+   "rozwiazanie": "Najwyższy punkt wykresu to $(2,3)$, więc największa wartość $3$ jest dla argumentu $2$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-9",
@@ -320,7 +328,8 @@
     "Dziedzina – rzut wykresu na oś $Ox$.",
     "Lewy koniec $x=-5$ (zamalowany), prawy $x=4$ (pusty)."
    ],
-   "rozwiazanie": "Argumenty od $-5$ (należy) do $4$ (nie należy): $\\langle-5,4)$."
+   "rozwiazanie": "Argumenty od $-5$ (należy) do $4$ (nie należy): $\\langle-5,4)$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-06S-10",
@@ -355,7 +364,8 @@
     "Monotoniczność: znak współczynnika przy $x$.",
     "Punkt przecięcia z osią $Oy$: $(0,f(0))$."
    ],
-   "rozwiazanie": "$a=3>0$ – funkcja rosnąca; $f(0)=-4$ – wykres przecina oś $Oy$ w $(0,-4)$."
+   "rozwiazanie": "$a=3>0$ – funkcja rosnąca; $f(0)=-4$ – wykres przecina oś $Oy$ w $(0,-4)$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-11",
@@ -389,7 +399,8 @@
     "Miejsce zerowe: $f(2)=0$.",
     "$2\\cdot4-2k+6=0$."
    ],
-   "rozwiazanie": "$f(2)=8-2k+6=0\\Rightarrow k=7$."
+   "rozwiazanie": "$f(2)=8-2k+6=0\\Rightarrow k=7$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-12",
@@ -423,7 +434,8 @@
     "Różnica kolejnych wyrazów to $r$: $r=-6$.",
     "$a_5=a_1+4r$."
    ],
-   "rozwiazanie": "$r=-6$, $a_5=2+4\\cdot(-6)=-22$."
+   "rozwiazanie": "$r=-6$, $a_5=2+4\\cdot(-6)=-22$.",
+   "latwosc_est": 0.81
   },
   {
    "id": "PP-2026-06S-13",
@@ -457,7 +469,8 @@
     "Zapisz wyrazy przez $a_3=2$ i $q$: $\\tfrac{2}{q^2},\\tfrac2q,2,2q,2q^2$.",
     "Iloraz $q$ się skraca."
    ],
-   "rozwiazanie": "$\\tfrac{2}{q^2}\\cdot\\tfrac2q\\cdot2\\cdot2q\\cdot2q^2=2^5=32$."
+   "rozwiazanie": "$\\tfrac{2}{q^2}\\cdot\\tfrac2q\\cdot2\\cdot2q\\cdot2q^2=2^5=32$.",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2026-06S-14",
@@ -491,7 +504,8 @@
     "$\\sin\\alpha=\\tfrac{\\text{przyprostokątna naprzeciw}}{\\text{przeciwprostokątna}}$.",
     "Druga przyprostokątna: $\\sqrt{64-4}=2\\sqrt{15}$ – porównaj."
    ],
-   "rozwiazanie": "Przyprostokątna naprzeciw $\\alpha$: $8\\cdot\\tfrac14=2$, druga: $\\sqrt{64-4}=2\\sqrt{15}>2$. Krótsza ma długość $2$."
+   "rozwiazanie": "Przyprostokątna naprzeciw $\\alpha$: $8\\cdot\\tfrac14=2$, druga: $\\sqrt{64-4}=2\\sqrt{15}>2$. Krótsza ma długość $2$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2026-06S-15",
@@ -525,7 +539,8 @@
     "$\\cos\\alpha=\\sqrt{1-\\sin^2\\alpha}$ (kąt ostry).",
     "$\\cos\\alpha=\\tfrac45$; $\\operatorname{tg}\\alpha=\\tfrac{\\sin\\alpha}{\\cos\\alpha}$."
    ],
-   "rozwiazanie": "$\\cos\\alpha=\\tfrac45$, $\\operatorname{tg}\\alpha=\\tfrac{3/5}{4/5}=\\tfrac34$."
+   "rozwiazanie": "$\\cos\\alpha=\\tfrac45$, $\\operatorname{tg}\\alpha=\\tfrac{3/5}{4/5}=\\tfrac34$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-06S-16",
@@ -560,7 +575,8 @@
     "Kąt wpisany oparty na średnicy jest prosty: $|\\sphericalangle BAD|=90^\\circ$.",
     "Kąty $BCA$ i $BDA$ są wpisane i oparte na tym samym łuku $AB$."
    ],
-   "rozwiazanie": "$|\\sphericalangle BAD|=90^\\circ$, więc $|\\sphericalangle BDA|=72^\\circ$. Kąt $BCA$ jest oparty na tym samym łuku, więc też ma $72^\\circ$."
+   "rozwiazanie": "$|\\sphericalangle BAD|=90^\\circ$, więc $|\\sphericalangle BDA|=72^\\circ$. Kąt $BCA$ jest oparty na tym samym łuku, więc też ma $72^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2026-06S-17",
@@ -595,7 +611,8 @@
     "$2\\pi R=16\\Rightarrow R=\\tfrac8\\pi$.",
     "W trójkącie równobocznym $R=\\tfrac23h$."
    ],
-   "rozwiazanie": "$R=\\tfrac{8}{\\pi}$, $h=\\tfrac32R=\\tfrac{12}{\\pi}$."
+   "rozwiazanie": "$R=\\tfrac{8}{\\pi}$, $h=\\tfrac32R=\\tfrac{12}{\\pi}$.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2026-06S-18",
@@ -630,7 +647,8 @@
     "Twierdzenie Talesa / podobieństwo trójkątów $ABC$ i $ADE$.",
     "$|AD|=6+2=8$; $\\tfrac{|DE|}{|BC|}=\\tfrac{|AD|}{|AB|}$."
    ],
-   "rozwiazanie": "$\\triangle ABC\\sim\\triangle ADE$: $\\tfrac{|DE|}{4}=\\tfrac86$, więc $|DE|=\\tfrac{16}{3}$."
+   "rozwiazanie": "$\\triangle ABC\\sim\\triangle ADE$: $\\tfrac{|DE|}{4}=\\tfrac86$, więc $|DE|=\\tfrac{16}{3}$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2026-06S-19",
@@ -664,7 +682,8 @@
     "$|AB|=\\sqrt{(x_B-x_A)^2+(y_B-y_A)^2}$.",
     "Obwód $=4|AB|$."
    ],
-   "rozwiazanie": "$|AB|=\\sqrt{16+16}=4\\sqrt2$, obwód $16\\sqrt2$."
+   "rozwiazanie": "$|AB|=\\sqrt{16+16}=4\\sqrt2$, obwód $16\\sqrt2$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-06S-20",
@@ -698,7 +717,8 @@
     "$a=\\dfrac{y_B-y_A}{x_B-x_A}$.",
     "$\\dfrac{y_B+4}{3}=3$."
    ],
-   "rozwiazanie": "$\\dfrac{y_B+4}{2+1}=3\\Rightarrow y_B=5$."
+   "rozwiazanie": "$\\dfrac{y_B+4}{2+1}=3\\Rightarrow y_B=5$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-06S-21",
@@ -732,7 +752,8 @@
     "Trójkąt prostokątny: wysokość, krawędź boczna i połowa przekątnej podstawy.",
     "Przekątna podstawy: $12\\sqrt2$."
    ],
-   "rozwiazanie": "$H^2=12^2-(6\\sqrt2)^2=144-72=72$, $H=6\\sqrt2$."
+   "rozwiazanie": "$H^2=12^2-(6\\sqrt2)^2=144-72=72$, $H=6\\sqrt2$.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2026-06S-22",
@@ -767,7 +788,8 @@
     "Łuk wycinka (promień $3$) ma długość równą obwodowi podstawy ($2\\pi$).",
     "$\\tfrac{\\alpha}{360^\\circ}\\cdot2\\pi\\cdot3=2\\pi$."
    ],
-   "rozwiazanie": "$\\tfrac{\\alpha}{360^\\circ}\\cdot6\\pi=2\\pi\\Rightarrow\\alpha=120^\\circ$."
+   "rozwiazanie": "$\\tfrac{\\alpha}{360^\\circ}\\cdot6\\pi=2\\pi\\Rightarrow\\alpha=120^\\circ$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2026-06S-23",
@@ -801,7 +823,8 @@
     "Cyfra jedności jest parzysta, a cyfra tysięcy jest jej równa i różna od zera.",
     "Cyfra tysięcy: $2,4,6,8$; środkowe dwie – dowolne."
    ],
-   "rozwiazanie": "Cyfra tysięcy (= jedności): $4$ możliwości, setki i dziesiątki: po $10$. Razem $4\\cdot10\\cdot10=400$."
+   "rozwiazanie": "Cyfra tysięcy (= jedności): $4$ możliwości, setki i dziesiątki: po $10$. Razem $4\\cdot10\\cdot10=400$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-06S-24",
@@ -835,7 +858,8 @@
     "Średnia ważona liczebnościami: $3n$ uczniów i $n$ uczniów.",
     "$\\dfrac{3n\\cdot9+n\\cdot13}{4n}$."
    ],
-   "rozwiazanie": "$\\dfrac{27n+13n}{4n}=10$."
+   "rozwiazanie": "$\\dfrac{27n+13n}{4n}=10$.",
+   "latwosc_est": 0.79
   },
   {
    "id": "PP-2026-06S-25",
@@ -870,7 +894,8 @@
     "Policz uczniów: $2+1+6+5+7+5=26$.",
     "Mediana to średnia $13.$ i $14.$ wyniku po uporządkowaniu."
    ],
-   "rozwiazanie": "Uczniów $26$. Narastająco: ocena $1$ – $2$, $2$ – $3$, $3$ – $9$, $4$ – $14$. Wyniki $13.$ i $14.$ to $4$, więc mediana $=4$."
+   "rozwiazanie": "Uczniów $26$. Narastająco: ocena $1$ – $2$, $2$ – $3$, $3$ – $9$, $4$ – $14$. Wyniki $13.$ i $14.$ to $4$, więc mediana $=4$.",
+   "latwosc_est": 0.79
   },
   {
    "id": "PP-2026-06S-26",
@@ -903,7 +928,8 @@
     "Iloczyn jest zerem, gdy któryś czynnik jest zerem.",
     "$27x^3=-1\\Rightarrow x^3=-\\tfrac1{27}$."
    ],
-   "rozwiazanie": "$27x^3+1=0\\Rightarrow x=-\\tfrac13$; $x^2-4=0\\Rightarrow x=-2$ lub $x=2$. Rozwiązania: $-2$, $-\\tfrac13$, $2$."
+   "rozwiazanie": "$27x^3+1=0\\Rightarrow x=-\\tfrac13$; $x^2-4=0\\Rightarrow x=-2$ lub $x=2$. Rozwiązania: $-2$, $-\\tfrac13$, $2$.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2026-06S-27",
@@ -936,7 +962,8 @@
     "Pomnóż na krzyż: $(3x+4)\\cdot3x=(x-1)(x+3)$.",
     "Otrzymasz $8x^2+10x+3=0$."
    ],
-   "rozwiazanie": "$9x^2+12x=x^2+2x-3\\Rightarrow8x^2+10x+3=0$, $\\Delta=4$, $x=\\tfrac{-10\\pm2}{16}$: $x=-\\tfrac34$ lub $x=-\\tfrac12$ (obie należą do dziedziny)."
+   "rozwiazanie": "$9x^2+12x=x^2+2x-3\\Rightarrow8x^2+10x+3=0$, $\\Delta=4$, $x=\\tfrac{-10\\pm2}{16}$: $x=-\\tfrac34$ lub $x=-\\tfrac12$ (obie należą do dziedziny).",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2026-06S-28",
@@ -969,7 +996,8 @@
     "Wyłącz $7^n$ przed nawias.",
     "$1+7+49=57=3\\cdot19$."
    ],
-   "rozwiazanie": "$7^n+7^{n+1}+7^{n+2}=7^n(1+7+49)=57\\cdot7^n=19\\cdot3\\cdot7^n$, a $3\\cdot7^n$ jest liczbą całkowitą."
+   "rozwiazanie": "$7^n+7^{n+1}+7^{n+2}=7^n(1+7+49)=57\\cdot7^n=19\\cdot3\\cdot7^n$, a $3\\cdot7^n$ jest liczbą całkowitą.",
+   "latwosc_est": 0.45
   },
   {
    "id": "PP-2026-06S-29",
@@ -1001,7 +1029,8 @@
     "Zapisz wyrazy przez $r$: $7$, $7+r$, $7+2r$, $7+3r$.",
     "$28+6r=54$."
    ],
-   "rozwiazanie": "$28+6r=54\\Rightarrow r=\\tfrac{13}{3}$, $a_2=7+\\tfrac{13}{3}=\\tfrac{34}{3}$."
+   "rozwiazanie": "$28+6r=54\\Rightarrow r=\\tfrac{13}{3}$, $a_2=7+\\tfrac{13}{3}=\\tfrac{34}{3}$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-06S-30",
@@ -1034,7 +1063,8 @@
     "Trójkąt $ADC$ jest prostokątny, a $E$ – środek przeciwprostokątnej: $|AE|=|DE|=|CE|$.",
     "Kąt $ADE$ jest zewnętrzny dla trójkąta równoramiennego $EDB$."
    ],
-   "rozwiazanie": "$E$ jest środkiem przeciwprostokątnej trójkąta $ADC$, więc $|DE|=|AE|$ i $|\\sphericalangle EDA|=|\\sphericalangle EAD|=\\alpha$. Trójkąt $EDB$ jest równoramienny ($|DE|=|DB|$): $|\\sphericalangle DEB|=|\\sphericalangle DBE|=\\beta$. Kąt $EDA$ jest zewnętrzny dla trójkąta $EDB$: $\\alpha=2\\beta$, czyli $|\\sphericalangle CAB|=2|\\sphericalangle ABE|$."
+   "rozwiazanie": "$E$ jest środkiem przeciwprostokątnej trójkąta $ADC$, więc $|DE|=|AE|$ i $|\\sphericalangle EDA|=|\\sphericalangle EAD|=\\alpha$. Trójkąt $EDB$ jest równoramienny ($|DE|=|DB|$): $|\\sphericalangle DEB|=|\\sphericalangle DBE|=\\beta$. Kąt $EDA$ jest zewnętrzny dla trójkąta $EDB$: $\\alpha=2\\beta$, czyli $|\\sphericalangle CAB|=2|\\sphericalangle ABE|$.",
+   "latwosc_est": 0.4
   },
   {
    "id": "PP-2026-06S-31",
@@ -1067,7 +1097,8 @@
     "Losowanie bez zwracania z kolejnością: $|\\Omega|=6\\cdot5$.",
     "Pierwsza liczba $2$, $4$ albo $6$ – sprawdź każdą osobno."
    ],
-   "rozwiazanie": "$|\\Omega|=30$. Pierwsza $2$: brak ($2\\cdot7=14$). Pierwsza $4$: $(4,5),(4,6),(4,7)$. Pierwsza $6$: $(6,3),(6,4),(6,5),(6,7)$. $|A|=7$, $P(A)=\\tfrac{7}{30}$."
+   "rozwiazanie": "$|\\Omega|=30$. Pierwsza $2$: brak ($2\\cdot7=14$). Pierwsza $4$: $(4,5),(4,6),(4,7)$. Pierwsza $6$: $(6,3),(6,4),(6,5),(6,7)$. $|A|=7$, $P(A)=\\tfrac{7}{30}$.",
+   "latwosc_est": 0.61
   },
   {
    "id": "PP-2026-06S-32",
@@ -1109,7 +1140,8 @@
     "$A$ to punkt przecięcia prostych $AB$ i $AD$.",
     "Z $K$ – środka $AB$ – wyznacz $B$; $S$ to środek przekątnej $BD$."
    ],
-   "rozwiazanie": "$\\tfrac12x+9=4x-5\\Rightarrow A=(4,11)$. $K$ – środek $AB$: $B=(16,17)$. $S$ – środek $BD$: $S=(11,18)$. $|OS|=\\sqrt{121+324}=\\sqrt{445}$."
+   "rozwiazanie": "$\\tfrac12x+9=4x-5\\Rightarrow A=(4,11)$. $K$ – środek $AB$: $B=(16,17)$. $S$ – środek $BD$: $S=(11,18)$. $|OS|=\\sqrt{121+324}=\\sqrt{445}$.",
+   "latwosc_est": 0.46
   },
   {
    "id": "PP-2026-06S-33",
@@ -1152,7 +1184,8 @@
     "Trójkąt $ABD$ jest prostokątny (kąt prosty przy $A$).",
     "$|AB|=4\\sqrt3\\cos30^\\circ$, $|AD|=4\\sqrt3\\sin30^\\circ$."
    ],
-   "rozwiazanie": "$|AB|=4\\sqrt3\\cdot\\tfrac{\\sqrt3}{2}=6$, $r=3$; $H=4\\sqrt3\\cdot\\tfrac12=2\\sqrt3$. $V=\\pi\\cdot9\\cdot2\\sqrt3=18\\pi\\sqrt3$, $P_c=2\\pi\\cdot9+2\\pi\\cdot3\\cdot2\\sqrt3=18\\pi+12\\pi\\sqrt3$."
+   "rozwiazanie": "$|AB|=4\\sqrt3\\cdot\\tfrac{\\sqrt3}{2}=6$, $r=3$; $H=4\\sqrt3\\cdot\\tfrac12=2\\sqrt3$. $V=\\pi\\cdot9\\cdot2\\sqrt3=18\\pi\\sqrt3$, $P_c=2\\pi\\cdot9+2\\pi\\cdot3\\cdot2\\sqrt3=18\\pi+12\\pi\\sqrt3$.",
+   "latwosc_est": 0.45
   },
   {
    "id": "PP-2026-06S-34",
@@ -1198,7 +1231,8 @@
     "Wartości dodatnie na $(-2,8)$: pierwiastki $-2$ i $8$, ramiona w dół.",
     "Wierzchołek leży w połowie: $p=3$, $q=f(3)=100$."
    ],
-   "rozwiazanie": "$f(x)=a(x+2)(x-8)$, $f(3)=a\\cdot5\\cdot(-5)=-25a=100\\Rightarrow a=-4$. $f(x)=-4(x^2-6x-16)=-4x^2+24x+64$: $a=-4$, $b=24$, $c=64$."
+   "rozwiazanie": "$f(x)=a(x+2)(x-8)$, $f(3)=a\\cdot5\\cdot(-5)=-25a=100\\Rightarrow a=-4$. $f(x)=-4(x^2-6x-16)=-4x^2+24x+64$: $a=-4$, $b=24$, $c=64$.",
+   "latwosc_est": 0.58
   }
  ]
 }

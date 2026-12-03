@@ -38,7 +38,8 @@
     "Ustal znak każdego wyrażenia: $\\sqrt5\\approx2{,}24$.",
     "$|\\sqrt5-3|=3-\\sqrt5$."
    ],
-   "rozwiazanie": "$3-\\sqrt5+\\sqrt5-1=2$."
+   "rozwiazanie": "$3-\\sqrt5+\\sqrt5-1=2$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2025-08-2",
@@ -71,7 +72,8 @@
     "$25=5^2$, $125=5^3$.",
     "$\\frac{5^{-4}}{5^{-12}}$."
    ],
-   "rozwiazanie": "$5^{-4-(-12)}=5^8$."
+   "rozwiazanie": "$5^{-4-(-12)}=5^8$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-08-3",
@@ -103,7 +105,8 @@
     "Wyłącz sześciany przed pierwiastek.",
     "$24=8\\cdot3$, $192=64\\cdot3$."
    ],
-   "rozwiazanie": "$2\\sqrt[3]3+4\\sqrt[3]3=6\\sqrt[3]3$."
+   "rozwiazanie": "$2\\sqrt[3]3+4\\sqrt[3]3=6\\sqrt[3]3$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2025-08-4",
@@ -136,7 +139,8 @@
     "Różnica logarytmów to logarytm ilorazu.",
     "$\\log_3\\frac{2}{18}=\\log_3\\frac19$."
    ],
-   "rozwiazanie": "$\\log_3 3^{-2}=-2$."
+   "rozwiazanie": "$\\log_3 3^{-2}=-2$.",
+   "latwosc_est": 0.78
   },
   {
    "id": "PP-2025-08-5",
@@ -169,7 +173,8 @@
     "$8=2^3$.",
     "Wyłącz $2^{145}$ przed nawias."
    ],
-   "rozwiazanie": "$2^{150}-2^{145}=2^{145}(2^5-1)=31\\cdot2^{145}$."
+   "rozwiazanie": "$2^{150}-2^{145}=2^{145}(2^5-1)=31\\cdot2^{145}$.",
+   "latwosc_est": 0.45
   },
   {
    "id": "PP-2025-08-6",
@@ -202,7 +207,8 @@
     "Rozwiń oba kwadraty albo użyj wzoru $a^2-b^2=(a-b)(a+b)$.",
     "$(a-b)=2y$, $(a+b)=6x$."
    ],
-   "rozwiazanie": "$2y\\cdot6x=12xy$."
+   "rozwiazanie": "$2y\\cdot6x=12xy$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2025-08-7",
@@ -235,7 +241,8 @@
     "Pomnóż obie strony przez $2$.",
     "$6-2x\\ge5x-1$."
    ],
-   "rozwiazanie": "$7\\ge7x\\Rightarrow x\\le1$."
+   "rozwiazanie": "$7\\ge7x\\Rightarrow x\\le1$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2025-08-8",
@@ -274,7 +281,8 @@
     "Pomnóż „na krzyż”.",
     "$15x^2-38x+24=0$."
    ],
-   "rozwiazanie": "$\\Delta=1444-1440=4$, $x=\\frac{38\\pm2}{30}$: $\\frac43$ albo $\\frac65$; do przedziału należy tylko $\\frac43$."
+   "rozwiazanie": "$\\Delta=1444-1440=4$, $x=\\frac{38\\pm2}{30}$: $\\frac43$ albo $\\frac65$; do przedziału należy tylko $\\frac43$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-08-9",
@@ -307,7 +315,8 @@
     "Przenieś wszystko na jedną stronę.",
     "$-3x^2-6x+9\\gt 0$, czyli $x^2+2x-3\\lt 0$."
    ],
-   "rozwiazanie": "$(x+3)(x-1)\\lt 0\\Rightarrow x\\in(-3,1)$."
+   "rozwiazanie": "$(x+3)(x-1)\\lt 0\\Rightarrow x\\in(-3,1)$.",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2025-08-10",
@@ -340,7 +349,8 @@
     "Każdy czynnik przyrównaj do zera.",
     "$x=4$, $x=-2$, $x=3$."
    ],
-   "rozwiazanie": "$4-2+3=5$."
+   "rozwiazanie": "$4-2+3=5$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2025-08-11",
@@ -373,7 +383,8 @@
     "$y=75-x$.",
     "$11x+7{,}98(75-x)=752{,}52$."
    ],
-   "rozwiazanie": "$3{,}02x+598{,}5=752{,}52\\Rightarrow x=51$."
+   "rozwiazanie": "$3{,}02x+598{,}5=752{,}52\\Rightarrow x=51$.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2025-08-12.1",
@@ -432,7 +443,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2025-08-12.2",
@@ -492,7 +504,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2025-08-13",
@@ -525,7 +538,8 @@
     "$b=g(0)=-\\frac32$.",
     "$g(-3)=0$: $-3a-\\frac32=0$."
    ],
-   "rozwiazanie": "$a=-\\frac12$."
+   "rozwiazanie": "$a=-\\frac12$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2025-08-14.1",
@@ -559,7 +573,8 @@
     "Miejsca zerowe są symetryczne względem $x=1$.",
     "Drugie miejsce zerowe: $2-6=-4$."
    ],
-   "rozwiazanie": "$f(x)=\\frac12(x+4)(x-6)$."
+   "rozwiazanie": "$f(x)=\\frac12(x+4)(x-6)$.",
+   "latwosc_est": 0.7
   },
   {
    "id": "PP-2025-08-14.2",
@@ -587,7 +602,8 @@
     "Wymnóż $\\frac12(x+4)(x-6)$.",
     "$\\frac12(x^2-2x-24)$."
    ],
-   "rozwiazanie": "$f(x)=\\frac12x^2-x-12$: $b=-1$, $c=-12$."
+   "rozwiazanie": "$f(x)=\\frac12x^2-x-12$: $b=-1$, $c=-12$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2025-08-14.3",
@@ -620,7 +636,8 @@
     "$f(x-3)$ to wykres $f$ przesunięty o $3$ w prawo.",
     "Oś symetrii też się przesuwa."
    ],
-   "rozwiazanie": "$x=1+3=4$."
+   "rozwiazanie": "$x=1+3=4$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-08-15",
@@ -653,7 +670,8 @@
     "Podstaw $n=6$.",
     "$\\frac{32\\cdot1}{2^5}$."
    ],
-   "rozwiazanie": "$\\frac{32}{32}=1$."
+   "rozwiazanie": "$\\frac{32}{32}=1$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2025-08-16",
@@ -685,7 +703,8 @@
     "$a_6=a_{10}-4r$.",
     "$-24-4\\cdot(-4)$."
    ],
-   "rozwiazanie": "$a_6=-8$."
+   "rozwiazanie": "$a_6=-8$.",
+   "latwosc_est": 0.81
   },
   {
    "id": "PP-2025-08-17",
@@ -717,7 +736,8 @@
     "$a_6=a_3q^3$.",
     "$a_3=-8a_3q^3\\Rightarrow q^3=-\\frac18$."
    ],
-   "rozwiazanie": "$q=-\\frac12$."
+   "rozwiazanie": "$q=-\\frac12$.",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2025-08-18",
@@ -746,7 +766,8 @@
     "Arytmetyczny: $x=2\\cdot1-\\sqrt5$.",
     "Geometryczny: $y=\\frac{1^2}{\\sqrt5}$."
    ],
-   "rozwiazanie": "$x=2-\\sqrt5\\lt 0$, $y=\\frac{1}{\\sqrt5}\\gt 0$."
+   "rozwiazanie": "$x=2-\\sqrt5\\lt 0$, $y=\\frac{1}{\\sqrt5}\\gt 0$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2025-08-19",
@@ -779,7 +800,8 @@
     "$\\sin\\alpha=\\sqrt{1-\\frac{25}{169}}$.",
     "$\\operatorname{tg}\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}$."
    ],
-   "rozwiazanie": "$\\sin\\alpha=\\frac{12}{13}$, $\\operatorname{tg}\\alpha=\\frac{12}5$."
+   "rozwiazanie": "$\\sin\\alpha=\\frac{12}{13}$, $\\operatorname{tg}\\alpha=\\frac{12}5$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2025-08-20",
@@ -808,7 +830,8 @@
     "Podstaw wartości z tablic.",
     "$\\frac12\\cdot\\frac12+\\frac{\\sqrt3}{2}\\cdot\\frac{\\sqrt3}{2}$."
    ],
-   "rozwiazanie": "$\\frac14+\\frac34=1$."
+   "rozwiazanie": "$\\frac14+\\frac34=1$.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2025-08-21.1",
@@ -843,7 +866,8 @@
     "Kąt $BSA$ jest środkowy, oparty na tym samym łuku co $BDA$.",
     "Kąt środkowy = $2\\cdot$ kąt wpisany."
    ],
-   "rozwiazanie": "Kąt $BDA$ jest wpisany, a kąt $BSA$ – środkowy; oba są oparte na tym samym łuku $AB$ (tym, który nie zawiera punktu $D$). Kąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, więc $|\\angle BSA|=2\\cdot40^\\circ=80^\\circ$. Inaczej: trójkąt $ASD$ jest równoramienny ($|SA|=|SD|=36$), więc $|\\angle SAD|=|\\angle SDA|=40^\\circ$, a $BSA$ jest kątem zewnętrznym tego trójkąta: $40^\\circ+40^\\circ=80^\\circ$."
+   "rozwiazanie": "Kąt $BDA$ jest wpisany, a kąt $BSA$ – środkowy; oba są oparte na tym samym łuku $AB$ (tym, który nie zawiera punktu $D$). Kąt środkowy jest dwa razy większy od kąta wpisanego opartego na tym samym łuku, więc $|\\angle BSA|=2\\cdot40^\\circ=80^\\circ$. Inaczej: trójkąt $ASD$ jest równoramienny ($|SA|=|SD|=36$), więc $|\\angle SAD|=|\\angle SDA|=40^\\circ$, a $BSA$ jest kątem zewnętrznym tego trójkąta: $40^\\circ+40^\\circ=80^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2025-08-21.2",
@@ -878,7 +902,8 @@
     "Kąt $BCD$ jest prosty (oparty na średnicy), więc $|\\angle CDB|=25^\\circ$.",
     "Łuk $BC$ odpowiada kątowi środkowemu $50^\\circ$."
    ],
-   "rozwiazanie": "$\\frac{50}{360}\\cdot2\\pi\\cdot36=10\\pi$."
+   "rozwiazanie": "$\\frac{50}{360}\\cdot2\\pi\\cdot36=10\\pi$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2025-08-22.1",
@@ -913,7 +938,8 @@
     "$P=\\frac12ab\\sin\\gamma$.",
     "$\\sin60^\\circ=\\frac{\\sqrt3}2$."
    ],
-   "rozwiazanie": "$\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}2=6\\sqrt3$."
+   "rozwiazanie": "$\\frac12\\cdot6\\cdot4\\cdot\\frac{\\sqrt3}2=6\\sqrt3$.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2025-08-22.2",
@@ -948,7 +974,8 @@
     "Twierdzenie cosinusów.",
     "$36+16-2\\cdot6\\cdot4\\cdot\\frac12$."
    ],
-   "rozwiazanie": "$|BC|^2=28$."
+   "rozwiazanie": "$|BC|^2=28$.",
+   "latwosc_est": 0.6
   },
   {
    "id": "PP-2025-08-23",
@@ -981,7 +1008,8 @@
     "Trójkąty $ABD$ i $ABC$ mają wspólną podstawę i równe wysokości.",
     "Pola figur podobnych mają się jak kwadrat skali."
    ],
-   "rozwiazanie": "$P_{ABD}=P_{ABC}$, więc $P_{AED}=P_{BCE}$; $\\frac{P_{ABE}}{P_{CDE}}=2^2=4$."
+   "rozwiazanie": "$P_{ABD}=P_{ABC}$, więc $P_{AED}=P_{BCE}$; $\\frac{P_{ABE}}{P_{CDE}}=2^2=4$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2025-08-24",
@@ -1012,7 +1040,8 @@
     "Równoległe: równe współczynniki kierunkowe.",
     "$3-m=m+3$."
    ],
-   "rozwiazanie": "$m=0$."
+   "rozwiazanie": "$m=0$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2025-08-25",
@@ -1039,7 +1068,8 @@
     "Środek $(1,-3)$, promień $2$.",
     "Porównaj odległości środka od osi z promieniem."
    ],
-   "rozwiazanie": "Odległość od $Ox$: $3\\gt 2$; od $Oy$: $1\\lt 2$."
+   "rozwiazanie": "Odległość od $Ox$: $3\\gt 2$; od $Oy$: $1\\lt 2$.",
+   "latwosc_est": 0.65
   },
   {
    "id": "PP-2025-08-26",
@@ -1081,7 +1111,8 @@
     "Wysokość trójkąta równobocznego: $\\frac{a\\sqrt3}{2}=2\\sqrt3$.",
     "W trójkącie $ABE$: $H=a\\operatorname{tg}60^\\circ$."
    ],
-   "rozwiazanie": "$a=4$, $H=4\\sqrt3$; $P_p=4\\sqrt3$, $V=48$; $P_c=2\\cdot4\\sqrt3+3\\cdot4\\cdot4\\sqrt3=56\\sqrt3$."
+   "rozwiazanie": "$a=4$, $H=4\\sqrt3$; $P_p=4\\sqrt3$, $V=48$; $P_c=2\\cdot4\\sqrt3+3\\cdot4\\cdot4\\sqrt3=56\\sqrt3$.",
+   "latwosc_est": 0.4
   },
   {
    "id": "PP-2025-08-27",
@@ -1113,7 +1144,8 @@
     "$V=\\pi r^2H$.",
     "$4\\pi H=16\\pi^2$."
    ],
-   "rozwiazanie": "$H=4\\pi$."
+   "rozwiazanie": "$H=4\\pi$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2025-08-28",
@@ -1145,7 +1177,8 @@
     "Cyfra setek: $5$, $7$ albo $9$.",
     "Pozostałe cyfry: po $5$ możliwości."
    ],
-   "rozwiazanie": "$3\\cdot5\\cdot5=75$."
+   "rozwiazanie": "$3\\cdot5\\cdot5=75$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2025-08-29",
@@ -1178,7 +1211,8 @@
     "Nieparzysta: cyfra jedności $1$, $3$ albo $5$.",
     "Podzielna przez $3$: suma cyfr podzielna przez $3$."
    ],
-   "rozwiazanie": "$21,51,33,63,15,45$: $|A|=6$, $P(A)=\\frac6{36}$."
+   "rozwiazanie": "$21,51,33,63,15,45$: $|A|=6$, $P(A)=\\frac6{36}$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2025-08-30",
@@ -1251,7 +1285,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.59
   },
   {
    "id": "PP-2025-08-31",
@@ -1284,7 +1319,8 @@
     "Miejsca zerowe $P$: $80$ i $-24$.",
     "Wierzchołek: $x=\\frac{80-24}{2}=28$."
    ],
-   "rozwiazanie": "$x=28$, cena $120+5\\cdot28=260$ zł."
+   "rozwiazanie": "$x=28$, cena $120+5\\cdot28=260$ zł.",
+   "latwosc_est": 0.51
   }
  ]
 }

@@ -39,7 +39,8 @@
     "Pierwiastek stopnia nieparzystego z liczby ujemnej jest liczbą ujemną.",
     "$\\sqrt[3]{-27}=-3$, $\\sqrt[5]{-1}=-1$."
    ],
-   "rozwiazanie": "$\\sqrt[3]{-27}+\\sqrt[5]{-1}=-3+(-1)=-4$."
+   "rozwiazanie": "$\\sqrt[3]{-27}+\\sqrt[5]{-1}=-3+(-1)=-4$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08-2",
@@ -74,7 +75,8 @@
     "$4^{0{,}5}=\\sqrt4=2$, a $a^{-n}=\\tfrac{1}{a^n}$.",
     "Licznik: $\\tfrac13\\cdot2=\\tfrac23$; mianownik: $\\tfrac19\\cdot\\tfrac12=\\tfrac1{18}$."
    ],
-   "rozwiazanie": "$\\dfrac{\\tfrac13\\cdot2}{\\tfrac19\\cdot\\tfrac12}=\\dfrac{\\tfrac23}{\\tfrac1{18}}=\\tfrac23\\cdot18=12$."
+   "rozwiazanie": "$\\dfrac{\\tfrac13\\cdot2}{\\tfrac19\\cdot\\tfrac12}=\\dfrac{\\tfrac23}{\\tfrac1{18}}=\\tfrac23\\cdot18=12$.",
+   "latwosc_est": 0.71
   },
   {
    "id": "PP-2026-08-3",
@@ -108,7 +110,8 @@
     "$\\log_a x+\\log_a y-\\log_a z=\\log_a\\dfrac{xy}{z}$.",
     "$\\dfrac{4\\cdot32}{2}=64$, a $64=8^2$."
    ],
-   "rozwiazanie": "$\\log_8\\dfrac{4\\cdot32}{2}=\\log_8 64=2$."
+   "rozwiazanie": "$\\log_8\\dfrac{4\\cdot32}{2}=\\log_8 64=2$.",
+   "latwosc_est": 0.78
   },
   {
    "id": "PP-2026-08-4",
@@ -142,7 +145,8 @@
     "Skorzystaj ze wzoru $a^2-b^2=(a-b)(a+b)$ albo rozwiń oba kwadraty.",
     "$(\\pi+1-\\pi+1)(\\pi+1+\\pi-1)=2\\cdot2\\pi$."
    ],
-   "rozwiazanie": "$(\\pi+1)^2-(\\pi-1)^2=(\\pi+1-\\pi+1)(\\pi+1+\\pi-1)=2\\cdot2\\pi=4\\pi$."
+   "rozwiazanie": "$(\\pi+1)^2-(\\pi-1)^2=(\\pi+1-\\pi+1)(\\pi+1+\\pi-1)=2\\cdot2\\pi=4\\pi$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-08-5",
@@ -174,7 +178,8 @@
     "Wyłącz $3$ i uzupełnij do kwadratu: $n^2+2n+5=(n+1)^2+4$.",
     "Dla nieparzystego $n$ liczba $n+1$ jest parzysta, więc $(n+1)^2$ dzieli się przez $4$."
    ],
-   "rozwiazanie": "$3n^2+6n+15=3\\left[(n+1)^2+4\\right]$. Dla nieparzystego $n$ liczba $n+1=2k$ jest parzysta, więc $(n+1)^2+4=4k^2+4=4(k^2+1)$. Stąd $3n^2+6n+15=12(k^2+1)$, czyli liczba jest podzielna przez $12$."
+   "rozwiazanie": "$3n^2+6n+15=3\\left[(n+1)^2+4\\right]$. Dla nieparzystego $n$ liczba $n+1=2k$ jest parzysta, więc $(n+1)^2+4=4k^2+4=4(k^2+1)$. Stąd $3n^2+6n+15=12(k^2+1)$, czyli liczba jest podzielna przez $12$.",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2026-08-6",
@@ -208,7 +213,8 @@
     "Pomnóż obie strony przez $15$.",
     "$3(7+2x)\\ge4$, czyli $x\\ge-\\tfrac{17}{6}$."
    ],
-   "rozwiazanie": "$21+6x\\ge4$, $x\\ge-\\tfrac{17}{6}=-2\\tfrac56$. Najmniejsza liczba całkowita spełniająca nierówność to $-2$."
+   "rozwiazanie": "$21+6x\\ge4$, $x\\ge-\\tfrac{17}{6}=-2\\tfrac56$. Najmniejsza liczba całkowita spełniająca nierówność to $-2$.",
+   "latwosc_est": 0.74
   },
   {
    "id": "PP-2026-08-7",
@@ -243,7 +249,8 @@
     "Iloczyn jest zerem, gdy jeden z czynników jest zerem.",
     "$x^2=4$ albo $x^2=9$ – każde ma dwa rozwiązania."
    ],
-   "rozwiazanie": "Rozwiązania: $-2,2,-3,3$. Ich suma wynosi $0$."
+   "rozwiazanie": "Rozwiązania: $-2,2,-3,3$. Ich suma wynosi $0$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2026-08-8",
@@ -277,7 +284,8 @@
     "Dzielenie przez ułamek to mnożenie przez jego odwrotność.",
     "$x^2+2x=x(x+2)$, $4-x^2=(2-x)(2+x)$."
    ],
-   "rozwiazanie": "$\\dfrac{4}{x(x+2)}\\cdot\\dfrac{(2-x)(2+x)}{5x}=\\dfrac{4(2-x)}{5x^2}=\\dfrac{8-4x}{5x^2}$."
+   "rozwiazanie": "$\\dfrac{4}{x(x+2)}\\cdot\\dfrac{(2-x)(2+x)}{5x}=\\dfrac{4(2-x)}{5x^2}=\\dfrac{8-4x}{5x^2}$.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-08-9",
@@ -309,7 +317,8 @@
     "Przenieś wszystko na jedną stronę: $3x^2-2x-1<0$.",
     "Pierwiastki to $-\\tfrac13$ i $1$; ramiona paraboli są skierowane w górę."
    ],
-   "rozwiazanie": "$3x^2-2x-1<0$, $\\Delta=4+12=16$, $x_1=\\dfrac{2-4}{6}=-\\tfrac13$, $x_2=\\dfrac{2+4}{6}=1$. Parabola ma ramiona w górę, więc $x\\in\\left(-\\tfrac13,1\\right)$."
+   "rozwiazanie": "$3x^2-2x-1<0$, $\\Delta=4+12=16$, $x_1=\\dfrac{2-4}{6}=-\\tfrac13$, $x_2=\\dfrac{2+4}{6}=1$. Parabola ma ramiona w górę, więc $x\\in\\left(-\\tfrac13,1\\right)$.",
+   "latwosc_est": 0.67
   },
   {
    "id": "PP-2026-08-10",
@@ -341,7 +350,8 @@
     "Zapisz dwa równania: jedno dla zakupów Piotra, drugie dla zakupów Natalii.",
     "Z pierwszego równania: $y=20{,}5-2x$; podstaw do drugiego."
    ],
-   "rozwiazanie": "$8x+4y=82$ i $3x+9y=60$. Z pierwszego $y=20{,}5-2x$, więc $3x+184{,}5-18x=60$, czyli $15x=124{,}5$, $x=8{,}3$. Czekolada kosztuje $8{,}30$ zł (baton $3{,}90$ zł)."
+   "rozwiazanie": "$8x+4y=82$ i $3x+9y=60$. Z pierwszego $y=20{,}5-2x$, więc $3x+184{,}5-18x=60$, czyli $15x=124{,}5$, $x=8{,}3$. Czekolada kosztuje $8{,}30$ zł (baton $3{,}90$ zł).",
+   "latwosc_est": 0.41
   },
   {
    "id": "PP-2026-08-11",
@@ -416,7 +426,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2026-08-12",
@@ -449,7 +460,8 @@
     "Punkt przecięcia z osią $Oy$ to $(0,f(0))$, a $f(0)=m^2+6m$.",
     "$m^2+6m+9=0$ – rozpoznaj wzór skróconego mnożenia."
    ],
-   "rozwiazanie": "$f(0)=m^2+6m=-9$, więc $m^2+6m+9=(m+3)^2=0$ i $m=-3$."
+   "rozwiazanie": "$f(0)=m^2+6m=-9$, więc $m^2+6m+9=(m+3)^2=0$ i $m=-3$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-08-13.1",
@@ -482,7 +494,8 @@
     "Odczytaj wierzchołek z postaci kanonicznej $a(x-p)^2+q$.",
     "Wierzchołek $(2,4)$, $a=2>0$: najmniejsza wartość to $4$."
    ],
-   "rozwiazanie": "Wierzchołek $W=(2,4)$, ramiona w górę, więc $f(x)\\ge4>0$ – brak miejsc zerowych (F). Oś symetrii: $x=2$ (P)."
+   "rozwiazanie": "Wierzchołek $W=(2,4)$, ramiona w górę, więc $f(x)\\ge4>0$ – brak miejsc zerowych (F). Oś symetrii: $x=2$ (P).",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2026-08-13.2",
@@ -518,7 +531,8 @@
     "Rozwiń $(x-2)^2$ ze wzoru skróconego mnożenia.",
     "$2(x^2-4x+4)+4$."
    ],
-   "rozwiazanie": "$2(x^2-4x+4)+4=2x^2-8x+8+4=2x^2-8x+12$."
+   "rozwiazanie": "$2(x^2-4x+4)+4=2x^2-8x+8+4=2x^2-8x+12$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08-14.1",
@@ -553,7 +567,8 @@
     "Podstaw $n=3$: wykładnik wynosi $3-5$.",
     "$\\left(\\tfrac12\\right)^{-2}=2^2$."
    ],
-   "rozwiazanie": "$a_3=32\\cdot\\left(\\tfrac12\\right)^{-2}=32\\cdot4=128$."
+   "rozwiazanie": "$a_3=32\\cdot\\left(\\tfrac12\\right)^{-2}=32\\cdot4=128$.",
+   "latwosc_est": 0.72
   },
   {
    "id": "PP-2026-08-14.2",
@@ -589,7 +604,8 @@
     "Oblicz $\\dfrac{a_{n+1}}{a_n}$.",
     "Stały iloraz $\\tfrac12$ przy dodatnich wyrazach: każdy kolejny wyraz jest mniejszy."
    ],
-   "rozwiazanie": "$\\dfrac{a_{n+1}}{a_n}=\\tfrac12$ – ciąg geometryczny; wyrazy są dodatnie, a iloraz mniejszy od $1$, więc ciąg jest malejący."
+   "rozwiazanie": "$\\dfrac{a_{n+1}}{a_n}=\\tfrac12$ – ciąg geometryczny; wyrazy są dodatnie, a iloraz mniejszy od $1$, więc ciąg jest malejący.",
+   "latwosc_est": 0.68
   },
   {
    "id": "PP-2026-08-15",
@@ -626,7 +642,8 @@
     "$S_{10}=\\dfrac{2a_1+9r}{2}\\cdot10$, a $a_7=a_1+6r$, $a_8=a_1+7r$.",
     "Dostaniesz układ $2a_1+9r=18$ i $3a_1+13r=30$."
    ],
-   "rozwiazanie": "$5(2a_1+9r)=90\\Rightarrow2a_1+9r=18$. $a_1+a_7+a_8=30\\Rightarrow3a_1+13r=30$. Z pierwszego $a_1=9-\\tfrac92r$; podstawiając: $27-\\tfrac{27}{2}r+13r=30$, czyli $-\\tfrac12r=3$, $r=-6$, $a_1=36$."
+   "rozwiazanie": "$5(2a_1+9r)=90\\Rightarrow2a_1+9r=18$. $a_1+a_7+a_8=30\\Rightarrow3a_1+13r=30$. Z pierwszego $a_1=9-\\tfrac92r$; podstawiając: $27-\\tfrac{27}{2}r+13r=30$, czyli $-\\tfrac12r=3$, $r=-6$, $a_1=36$.",
+   "latwosc_est": 0.57
   },
   {
    "id": "PP-2026-08-16",
@@ -660,7 +677,8 @@
     "W ciągu geometrycznym kwadrat wyrazu środkowego to iloczyn skrajnych.",
     "$(x+4)^2=x(2x+8)$ daje $x^2=16$."
    ],
-   "rozwiazanie": "$(x+4)^2=x(2x+8)\\Rightarrow x^2+8x+16=2x^2+8x\\Rightarrow x^2=16$, $x=4$ (wyrazy dodatnie). Ciąg: $4,8,16$, iloraz $q=2$."
+   "rozwiazanie": "$(x+4)^2=x(2x+8)\\Rightarrow x^2+8x+16=2x^2+8x\\Rightarrow x^2=16$, $x=4$ (wyrazy dodatnie). Ciąg: $4,8,16$, iloraz $q=2$.",
+   "latwosc_est": 0.75
   },
   {
    "id": "PP-2026-08-17",
@@ -694,7 +712,8 @@
     "Zamień $1-\\cos^2\\alpha$ na $\\sin^2\\alpha$.",
     "Zostaje $\\sin\\alpha=\\cos\\alpha$."
    ],
-   "rozwiazanie": "$1-\\cos^2\\alpha=\\sin^2\\alpha$, więc równanie to $\\sin\\alpha+\\sin^2\\alpha=\\cos\\alpha+\\sin^2\\alpha$, czyli $\\sin\\alpha=\\cos\\alpha$ i $\\operatorname{tg}\\alpha=1$."
+   "rozwiazanie": "$1-\\cos^2\\alpha=\\sin^2\\alpha$, więc równanie to $\\sin\\alpha+\\sin^2\\alpha=\\cos\\alpha+\\sin^2\\alpha$, czyli $\\sin\\alpha=\\cos\\alpha$ i $\\operatorname{tg}\\alpha=1$.",
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-08-18",
@@ -729,7 +748,8 @@
     "Kąty $DBC$ i $DAC$ są oparte na tym samym łuku $DC$.",
     "Kąt $ADC$ jest oparty na średnicy."
    ],
-   "rozwiazanie": "$\\beta=|\\sphericalangle DAC|$ (ten sam łuk $DC$). W trójkącie $ADC$ kąt przy $D$ ma $90^\\circ$ (oparty na średnicy), więc $|\\sphericalangle DAC|+|\\sphericalangle ACD|=90^\\circ$, czyli $\\beta+\\gamma=90^\\circ$."
+   "rozwiazanie": "$\\beta=|\\sphericalangle DAC|$ (ten sam łuk $DC$). W trójkącie $ADC$ kąt przy $D$ ma $90^\\circ$ (oparty na średnicy), więc $|\\sphericalangle DAC|+|\\sphericalangle ACD|=90^\\circ$, czyli $\\beta+\\gamma=90^\\circ$.",
+   "latwosc_est": 0.77
   },
   {
    "id": "PP-2026-08-19",
@@ -769,7 +789,8 @@
     "Poprowadź wysokość $DE$; trójkąt $EBD$ jest prostokątny z kątem $\\alpha$ przy $B$.",
     "$\\sin\\alpha=\\tfrac5{13}$, więc $h=39\\cdot\\tfrac5{13}$; odcinek $AE$ to połowa różnicy podstaw."
    ],
-   "rozwiazanie": "$\\sin\\alpha=\\sqrt{1-\\tfrac{144}{169}}=\\tfrac5{13}$, więc $h=|DE|=39\\cdot\\tfrac5{13}=15$. W trapezie równoramiennym $|AE|=\\tfrac{|AB|-|CD|}{2}=20$. $|AD|=\\sqrt{20^2+15^2}=25$."
+   "rozwiazanie": "$\\sin\\alpha=\\sqrt{1-\\tfrac{144}{169}}=\\tfrac5{13}$, więc $h=|DE|=39\\cdot\\tfrac5{13}=15$. W trapezie równoramiennym $|AE|=\\tfrac{|AB|-|CD|}{2}=20$. $|AD|=\\sqrt{20^2+15^2}=25$.",
+   "latwosc_est": 0.44
   },
   {
    "id": "PP-2026-08-20",
@@ -803,7 +824,8 @@
     "Przeciwprostokątna trójkąta prostokątnego równoramiennego to $a\\sqrt2$.",
     "$a=\\tfrac{8}{\\sqrt2}=4\\sqrt2$."
    ],
-   "rozwiazanie": "$a\\sqrt2=8\\Rightarrow a=4\\sqrt2$. Obwód: $8+2\\cdot4\\sqrt2=8+8\\sqrt2=8(\\sqrt2+1)$."
+   "rozwiazanie": "$a\\sqrt2=8\\Rightarrow a=4\\sqrt2$. Obwód: $8+2\\cdot4\\sqrt2=8+8\\sqrt2=8(\\sqrt2+1)$.",
+   "latwosc_est": 0.64
   },
   {
    "id": "PP-2026-08-21",
@@ -837,7 +859,8 @@
     "Obwód trójkąta $ABC$ to $27$; skala podobieństwa to stosunek obwodów.",
     "Najkrótszy bok: $6\\cdot\\tfrac{36}{27}$."
    ],
-   "rozwiazanie": "Obwód $ABC$: $6+9+12=27$, skala $k=\\tfrac{36}{27}=\\tfrac43$, najkrótszy bok $KLM$: $6\\cdot\\tfrac43=8$."
+   "rozwiazanie": "Obwód $ABC$: $6+9+12=27$, skala $k=\\tfrac{36}{27}=\\tfrac43$, najkrótszy bok $KLM$: $6\\cdot\\tfrac43=8$.",
+   "latwosc_est": 0.52
   },
   {
    "id": "PP-2026-08-22.1",
@@ -872,7 +895,8 @@
     "Punkt $A=(0,-6)$ leży na osi $Oy$ – od razu daje wyraz wolny.",
     "$a=\\dfrac{2-(-6)}{4-0}$."
    ],
-   "rozwiazanie": "$a=\\tfrac{8}{4}=2$, $b=-6$ (punkt $A$), więc $y=2x-6$."
+   "rozwiazanie": "$a=\\tfrac{8}{4}=2$, $b=-6$ (punkt $A$), więc $y=2x-6$.",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08-22.2",
@@ -908,7 +932,8 @@
     "Sprawdź, przy którym wierzchołku jest kąt prosty (iloczyn współczynników kierunkowych $-1$).",
     "Kąt prosty przy $B$: $|BC|=2\\sqrt5$, $|AB|=4\\sqrt5$."
    ],
-   "rozwiazanie": "$a_{AB}=2$, $a_{BC}=\\tfrac{4-2}{0-4}=-\\tfrac12$, więc kąt prosty jest przy $B$. $|BC|=\\sqrt{16+4}=2\\sqrt5$, $|AB|=\\sqrt{16+64}=4\\sqrt5$, $\\operatorname{tg}\\sphericalangle CAB=\\tfrac{2\\sqrt5}{4\\sqrt5}=\\tfrac12$."
+   "rozwiazanie": "$a_{AB}=2$, $a_{BC}=\\tfrac{4-2}{0-4}=-\\tfrac12$, więc kąt prosty jest przy $B$. $|BC|=\\sqrt{16+4}=2\\sqrt5$, $|AB|=\\sqrt{16+64}=4\\sqrt5$, $\\operatorname{tg}\\sphericalangle CAB=\\tfrac{2\\sqrt5}{4\\sqrt5}=\\tfrac12$.",
+   "latwosc_est": 0.69
   },
   {
    "id": "PP-2026-08-23.1",
@@ -943,7 +968,8 @@
     "$S$ jest środkiem odcinka $AB$.",
     "$\\dfrac{-15+y_B}{2}=-6$."
    ],
-   "rozwiazanie": "$\\dfrac{-15+y_B}{2}=-6\\Rightarrow y_B=-12+15=3$."
+   "rozwiazanie": "$\\dfrac{-15+y_B}{2}=-6\\Rightarrow y_B=-12+15=3$.",
+   "latwosc_est": 0.69
   },
   {
    "id": "PP-2026-08-23.2",
@@ -979,7 +1005,8 @@
     "Równanie okręgu: $(x-a)^2+(y-b)^2=r^2$, gdzie $(a,b)$ to środek.",
     "$r=|SA|=\\sqrt{(4+8)^2+(-15+6)^2}$."
    ],
-   "rozwiazanie": "$r=|SA|=\\sqrt{144+81}=15$, więc $(x+8)^2+(y+6)^2=225$."
+   "rozwiazanie": "$r=|SA|=\\sqrt{144+81}=15$, więc $(x+8)^2+(y+6)^2=225$.",
+   "latwosc_est": 0.66
   },
   {
    "id": "PP-2026-08-24",
@@ -1013,7 +1040,8 @@
     "Proste równoległe mają równe współczynniki kierunkowe.",
     "$m-3=-5$."
    ],
-   "rozwiazanie": "$m-3=-5\\Rightarrow m=-2$ (wyrazy wolne $2$ i $1$ są różne, więc proste się nie pokrywają)."
+   "rozwiazanie": "$m-3=-5\\Rightarrow m=-2$ (wyrazy wolne $2$ i $1$ są różne, więc proste się nie pokrywają).",
+   "latwosc_est": 0.73
   },
   {
    "id": "PP-2026-08-25",
@@ -1047,7 +1075,8 @@
     "Sześciokąt foremny to $6$ trójkątów równobocznych o boku $3$.",
     "$P_p=6\\cdot\\tfrac{9\\sqrt3}{4}$, $V=P_p\\cdot3$."
    ],
-   "rozwiazanie": "$P_p=6\\cdot\\tfrac{3^2\\sqrt3}{4}=\\tfrac{27\\sqrt3}{2}$, $V=\\tfrac{27\\sqrt3}{2}\\cdot3=\\tfrac{81\\sqrt3}{2}$."
+   "rozwiazanie": "$P_p=6\\cdot\\tfrac{3^2\\sqrt3}{4}=\\tfrac{27\\sqrt3}{2}$, $V=\\tfrac{27\\sqrt3}{2}\\cdot3=\\tfrac{81\\sqrt3}{2}$.",
+   "latwosc_est": 0.58
   },
   {
    "id": "PP-2026-08-26",
@@ -1082,7 +1111,8 @@
     "Krawędź boczna, wysokość i połowa przekątnej tworzą trójkąt prostokątny.",
     "Wysokość leży naprzeciw kąta $60^\\circ$: $H=12\\sin60^\\circ$."
    ],
-   "rozwiazanie": "$H=12\\sin60^\\circ=12\\cdot\\tfrac{\\sqrt3}{2}=6\\sqrt3$."
+   "rozwiazanie": "$H=12\\sin60^\\circ=12\\cdot\\tfrac{\\sqrt3}{2}=6\\sqrt3$.",
+   "latwosc_est": 0.62
   },
   {
    "id": "PP-2026-08-27",
@@ -1117,7 +1147,8 @@
     "Ostrosłup o podstawie $n$-kąta ma $2n$ krawędzi i $n+1$ wierzchołków.",
     "$2n-(n+1)=9$."
    ],
-   "rozwiazanie": "$2n-(n+1)=n-1=9$, więc $n=10$: podstawą jest dziesięciokąt."
+   "rozwiazanie": "$2n-(n+1)=n-1=9$, więc $n=10$: podstawą jest dziesięciokąt.",
+   "latwosc_est": 0.7
   },
   {
    "id": "PP-2026-08-28",
@@ -1151,7 +1182,8 @@
     "$|\\Omega|=36$ – wypisz pary o sumie $11$ i $12$.",
     "Pamiętaj, że $(5,6)$ i $(6,5)$ to dwa różne wyniki."
    ],
-   "rozwiazanie": "Suma $11$: $(5,6)$, $(6,5)$; suma $12$: $(6,6)$. $P(A)=\\tfrac3{36}$."
+   "rozwiazanie": "Suma $11$: $(5,6)$, $(6,5)$; suma $12$: $(6,6)$. $P(A)=\\tfrac3{36}$.",
+   "latwosc_est": 0.76
   },
   {
    "id": "PP-2026-08-29",
@@ -1229,7 +1261,8 @@
      "pkt": 1,
      "kryterium": "Poprawne uzupełnienie jednego zdania."
     }
-   ]
+   ],
+   "latwosc_est": 0.63
   },
   {
    "id": "PP-2026-08-30",
@@ -1269,7 +1302,8 @@
     "Średnica to $2r$, więc $H=10-2r$; pole boczne walca to $2\\pi rH$.",
     "Wysokość musi być dodatnia: $r\\in(0,5)$. Wierzchołek paraboli $-4\\pi r^2+20\\pi r$."
    ],
-   "rozwiazanie": "$2r+H=10\\Rightarrow H=10-2r$. $P(r)=2\\pi r(10-2r)=-4\\pi r^2+20\\pi r$, dziedzina: $r>0$ i $H>0$, czyli $r\\in(0,5)$. Parabola ma ramiona w dół, wierzchołek w $r=\\dfrac{-20\\pi}{2\\cdot(-4\\pi)}=\\tfrac52\\in(0,5)$ – pole jest największe dla $r=\\tfrac52$."
+   "rozwiazanie": "$2r+H=10\\Rightarrow H=10-2r$. $P(r)=2\\pi r(10-2r)=-4\\pi r^2+20\\pi r$, dziedzina: $r>0$ i $H>0$, czyli $r\\in(0,5)$. Parabola ma ramiona w dół, wierzchołek w $r=\\dfrac{-20\\pi}{2\\cdot(-4\\pi)}=\\tfrac52\\in(0,5)$ – pole jest największe dla $r=\\tfrac52$.",
+   "latwosc_est": 0.49
   }
  ]
 }
