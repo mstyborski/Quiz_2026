@@ -15,7 +15,7 @@ with sync_playwright() as p:
     pg.goto(BASE + '/test/'); pg.wait_for_selector('.skl')
     ok(pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()") != '#F4EFE4', 'bez profilu Q Test ma paletę prowadzącego')
     pg.goto(BASE + '/profil/?wroc=/test/'); pg.wait_for_selector('.sk')
-    ok(pg.locator('.sk').count() == 8, 'osiem skórek do wyboru (z Japonią)')
+    ok(pg.locator('.sk').count() == 9 and pg.locator('.sk[data-k="brazylia"]').count() == 1, 'dziewięć skórek do wyboru (z Japonią i Brazylią)')
     pg.click('.sk[data-k=maki]'); pg.click('#font button[data-v=a]'); pg.click('#size button[data-v="1.3"]'); pg.check('#calm'); pg.uncheck('#hap')
     pr = json.loads(pg.evaluate("localStorage.getItem('quoz_profil')"))
     ok({k: pr.get(k) for k in ('skin', 'font', 'size', 'calm')} == {'skin': 'maki', 'font': 'a', 'size': 1.3, 'calm': True}, 'profil zapisany w przeglądarce')

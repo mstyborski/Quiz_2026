@@ -15,6 +15,7 @@
     stokrotki: { n: 'Stokrotki', d: 'Papier, żółcie i zielenie', deco: 1, p: { bg: '#F4EFE4', card: '#FFFDF8', text: '#24304A', muted: '#5F6472', accent: '#24468F', btn: '#24468F', btntext: '#FFFFFF', border: '#E3DAC8', bar: '#FBF3D8', ok: '#5B8F2E', bad: '#C2452D', mid: '#B7791F' } },
     maki: { n: 'Maki', d: 'Papier, czerwień i zieleń', deco: 1, p: { bg: '#F4EFE4', card: '#FFFDF8', text: '#3A2A24', muted: '#6A5A52', accent: '#A8321F', btn: '#A8321F', btntext: '#FFFFFF', border: '#E6D6C6', bar: '#FBE4DD', ok: '#4F7F35', bad: '#A8321F', mid: '#B7791F' } },
     japonia: { n: 'Japonia', d: 'Miękkie kolory, czerwone słońce, Fuji i kwiaty wiśni', p: { bg: '#F8F2EC', card: '#FFFCF9', text: '#3B3236', muted: '#76686C', accent: '#A9485A', btn: '#B5525F', btntext: '#FFFFFF', border: '#ECDFD7', bar: '#F9E6EA', ok: '#4F7A4B', bad: '#B5525F', mid: '#B7832F' } },
+    brazylia: { n: 'Brazylia', d: 'Zieleń, żółć i błękit, fala z Copacabany', p: { bg: '#F3F8F2', card: '#FFFFFF', text: '#14261B', muted: '#4D6155', accent: '#00843D', btn: '#00843D', btntext: '#FFFFFF', border: '#CFE3D4', bar: '#FFF1A8', ok: '#00843D', bad: '#C8102E', mid: '#B98A00' } },
     // sezonowa: włącza ją prowadzący (quoz-swieta.js); dostają ją ci, którzy nie wybrali własnej skórki
     swieta: { n: 'Świąteczna', d: 'Papier, czerwień i zieleń, zimowa wioska', deco: 1, season: 1, p: { bg: '#F5EFE3', card: '#FFFCF6', text: '#2F2B28', muted: '#655B53', accent: '#3E7650', btn: '#B5473C', btntext: '#FFFFFF', border: '#E6D8C4', bar: '#F5E2DA', ok: '#4E8A3E', bad: '#B5473C', mid: '#B7791F' } },
     kontrast: { n: 'Wysoki kontrast', d: 'Czerń i biel, największa czytelność', p: { bg: '#000000', card: '#111111', text: '#FFFFFF', muted: '#E0E0E0', accent: '#FFD400', btn: '#FFD400', btntext: '#000000', border: '#FFFFFF', bar: '#333333', ok: '#5CFF7A', bad: '#FF6B6B', mid: '#FFD400' } }
@@ -66,7 +67,13 @@
     'html:is([data-qskin=stokrotki],[data-qskin=maki],[data-qskin=swieta]) :is(.btn,.qn-sub button){border-radius:999px!important}',
     'html:is([data-qskin=stokrotki],[data-qskin=maki],[data-qskin=swieta]) :is(.opt,.in){border-radius:14px}',
     'html:is([data-qskin=stokrotki],[data-qskin=maki],[data-qskin=swieta]) :is(.qn-fab,.qn-bar){background:#fffdf8}',
-    '@media print{html:is([data-qskin=stokrotki],[data-qskin=maki],[data-qskin=swieta]) body::after{display:none}}'
+    '@media print{html:is([data-qskin=stokrotki],[data-qskin=maki],[data-qskin=swieta]) body::after{display:none}}',
+    // Brazylia: fala chodnika z Copacabany u góry ekranu, flaga w rogu, żółty pasek na kartach
+    'html[data-qskin=brazylia] body::before{content:"";position:fixed;left:0;right:0;top:0;height:8px;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'8\'%3E%3Crect width=\'24\' height=\'8\' fill=\'%23fff\'/%3E%3Cpath d=\'M0 4q6 -5 12 0t12 0\' fill=\'none\' stroke=\'%2314261b\' stroke-width=\'2\'/%3E%3C/svg%3E") repeat-x;background-size:24px 8px;z-index:30;pointer-events:none}',
+    'html[data-qskin=brazylia] body::after{content:"";position:fixed;right:-16px;bottom:-16px;width:96px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'-50 -50 100 100\'%3E%3Cpath d=\'M0 -40L46 0L0 40L-46 0Z\' fill=\'%23ffdf00\'/%3E%3Ccircle r=\'19\' fill=\'%23002776\'/%3E%3Cpath d=\'M-19 -4q19 -6 38 4\' fill=\'none\' stroke=\'%23fff\' stroke-width=\'3.4\'/%3E%3Cg fill=\'%23fff\'%3E%3Ccircle cx=\'-6\' cy=\'8\' r=\'1.6\'/%3E%3Ccircle cx=\'4\' cy=\'11\' r=\'1.4\'/%3E%3Ccircle cx=\'9\' cy=\'4\' r=\'1.2\'/%3E%3Ccircle cx=\'-1\' cy=\'14\' r=\'1.2\'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.85;pointer-events:none;z-index:-1}',
+    'html[data-qskin=brazylia] :is(.card,.msg,.tile,.qn-pane){border-top:3px solid #ffdf00!important}',
+    'html[data-qskin=brazylia] :is(.btn,.qn-sub button){border-radius:999px!important}',
+    '@media print{html[data-qskin=brazylia] body::before,html[data-qskin=brazylia] body::after{display:none}}'
   ].join('\n');
   (document.head || document.documentElement).appendChild(css);
   window.addEventListener('storage', function (e) { if (e.key === K) apply(); });   // zmiana w innej karcie
