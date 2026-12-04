@@ -158,7 +158,7 @@ Wiedzę o własnej wiedzy psychologowie nazywają **metapoznaniem**. Można ją 
 
 Model Rascha (Georg Rasch, duński matematyk i statystyk, 1960) jest podstawowym modelem teorii odpowiedzi na zadanie (IRT). Prawdopodobieństwo poprawnej odpowiedzi ucznia o umiejętności $\theta$ na zadanie o trudności $b$ wynosi
 $$P(X=1\mid\theta,b)=\sigma(\theta-b)=\frac{e^{\theta-b}}{1+e^{\theta-b}} .$$
-Umiejętność i trudność leżą na wspólnej skali logitowej. Gdy $\theta=b$, szansa sukcesu wynosi 50%. Różnica $\theta-b=1$ daje około 73%, a $\theta-b=2$ około 88%.
+Umiejętność i trudność leżą na wspólnej skali logitowej. Logit prawdopodobieństwa $p$ to logarytm naturalny szans: $\operatorname{logit}p=\ln\frac{p}{1-p}$, funkcja odwrotna do $\sigma$. Skala nie jest procentowa: jednostką („logitem”) jest wzrost logarytmu szans o $1$, czyli $e\approx2{,}72$-krotny wzrost stosunku sukcesów do porażek. Dzięki temu ta sama różnica $\theta-b$ znaczy to samo dla zadań łatwych i trudnych. Gdy $\theta=b$, szansa sukcesu wynosi 50%. Różnica $\theta-b=1$ daje około 73%, a $\theta-b=2$ około 88%.
 
 ### 5.2. Trudności zadań
 
