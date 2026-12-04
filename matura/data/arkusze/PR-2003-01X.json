@@ -1,0 +1,1020 @@
+{
+ "arkusz": {
+  "id": "PR-2003-01X",
+  "nazwa": "Próbna matura PR (arkusz II), styczeń 2003",
+  "poziom": "PR",
+  "pkt": 60,
+  "kolejnosc": 9.6
+ },
+ "tasks": [
+  {
+   "id": "PR-2003-01X-11",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz najmniejszą i największą wartość funkcji $f:\\mathbb R\\to\\mathbb R$, określonej wzorem $f(x)=(x-1)(5-x)$, w przedziale $\\langle0;7\\rangle$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna odpowiedź: największa $4$, najmniejsza $-12$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $f(7)=-12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $f(0)=-5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wierzchołek paraboli $W=(3,4)$."
+    }
+   ],
+   "odpowiedz": "największa $4$, najmniejsza $-12$",
+   "hint": [
+    "Wierzchołek leży w środku między miejscami zerowymi $1$ i $5$.",
+    "Porównaj $f(3)$ z wartościami na końcach: $f(0)$ i $f(7)$."
+   ],
+   "rozwiazanie": "$f(3)=4$, $f(0)=-5$, $f(7)=-12$; $3\\in\\langle0;7\\rangle$, więc $f_{\\max}=4$, $f_{\\min}=-12$.",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2003-01X-12",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dane jest równanie $a^2\\cdot x-1=x+a$, w którym niewiadomą jest $x$. **Zbadaj liczbę rozwiązań tego równania w zależności od parametru $a$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełna dyskusja: $a=1$ – brak, $a=-1$ – nieskończenie wiele, $a\\ne\\pm1$ – jedno."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Dwa z trzech przypadków."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Jeden przypadek poprawnie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $x(a-1)(a+1)=a+1$."
+    }
+   ],
+   "odpowiedz": "$a=1$: brak; $a=-1$: nieskończenie wiele; $a\\ne\\pm1$: jedno",
+   "hint": [
+    "Przenieś wyrazy z $x$ na jedną stronę: $(a^2-1)x=a+1$.",
+    "Osobno rozpatrz $a=1$ i $a=-1$."
+   ],
+   "rozwiazanie": "$(a-1)(a+1)x=a+1$. $a=1$: $0=2$; $a=-1$: $0=0$; w pozostałych przypadkach $x=\\frac1{a-1}$.",
+   "latwosc_est": 0.31
+  },
+  {
+   "id": "PR-2003-01X-13",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz te wartości parametrów $a$ oraz $b$, przy których funkcja $g:\\mathbb R\\to\\mathbb R$, określona wzorem** $$g(x)=\\begin{cases}\\dfrac{x^2+a}{x-2} & \\text{dla } x\\ne2\\\\ b & \\text{dla } x=2\\end{cases}$$ **jest ciągła w punkcie $x=2$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna odpowiedź: $a=-4$, $b=4$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie granicy $\\lim\\limits_{x\\to2}\\frac{x^2-4}{x-2}=4$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie $a=-4$ (dwumian $x-2$ dzieli $x^2+a$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podanie $a=-4$ bez uzasadnienia."
+    }
+   ],
+   "uwagi": [
+    "Pojęcie ciągłości funkcji nie występuje w podstawie z 2024 r.; zadanie sprowadza się do granicy funkcji (XIII.R1)."
+   ],
+   "odpowiedz": "$a=-4$, $b=4$",
+   "hint": [
+    "Granica w $x=2$ musi być skończona, więc licznik musi się tam zerować: $4+a=0$.",
+    "$\\frac{x^2-4}{x-2}=x+2$ dla $x\\ne2$."
+   ],
+   "rozwiazanie": "$a=-4$, $\\lim\\limits_{x\\to2}(x+2)=4=g(2)=b$.",
+   "latwosc_est": 0.4
+  },
+  {
+   "id": "PR-2003-01X-14",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VI.1",
+    "VI.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Suma $n$ początkowych wyrazów ciągu $(a_n)$ jest obliczana według wzoru $S_n=n^2+3n$ ($n\\in\\mathbb N_+$). **Wyznacz $a_n$. Wykaż, że ciąg $(a_n)$ jest ciągiem arytmetycznym.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Obliczenie różnicy $r=2$ i stwierdzenie, że ciąg jest arytmetyczny."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Zapis $r=a_{n+1}-a_n$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$a_n=2n+2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a_{n+1}=S_{n+1}-S_n=2n+4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $a_{n+1}=S_{n+1}-S_n$."
+    }
+   ],
+   "odpowiedz": "$a_n=2n+2$; $r=2$",
+   "hint": [
+    "$a_{n+1}=S_{n+1}-S_n$; sprawdź też $a_1=S_1$.",
+    "Oblicz $a_{n+1}-a_n$ – jeśli nie zależy od $n$, ciąg jest arytmetyczny."
+   ],
+   "rozwiazanie": "$S_{n+1}-S_n=2n+4$, więc $a_n=2n+2$ (również $a_1=S_1=4$); $a_{n+1}-a_n=2$.",
+   "latwosc_est": 0.35
+  },
+  {
+   "id": "PR-2003-01X-15",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 15",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6",
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dziesiąty wyraz pewnego ciągu geometrycznego równa się $10$. **Oblicz iloczyn dziewiętnastu początkowych wyrazów tego ciągu.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $10^{19}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Postać $(a_1q^9)^{19}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $a_1^{19}q^{19\\cdot9}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $a_1^{19}q^{1+2+\\ldots+18}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $a_1q^9=10$."
+    }
+   ],
+   "odpowiedz": "$10^{19}$",
+   "hint": [
+    "$a_1a_2\\ldots a_{19}=a_1^{19}q^{0+1+\\ldots+18}$.",
+    "$0+1+\\ldots+18=171=19\\cdot9$."
+   ],
+   "rozwiazanie": "$a_1^{19}q^{171}=(a_1q^9)^{19}=a_{10}^{19}=10^{19}$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2003-01X-16",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 16",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Rzucamy pięć razy symetryczną kostką sześcienną. **Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że „jedynka” wypadnie co najmniej cztery razy.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{13}{3888}\\approx0{,}00334$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $\\binom54\\left(\\frac16\\right)^4\\frac56+\\left(\\frac16\\right)^5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $P_5(k\\ge4)=P_5(4)+P_5(5)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Schemat Bernoullego: $p=\\frac16$, $n=5$, $k\\ge4$."
+    }
+   ],
+   "odpowiedz": "$\\frac{13}{3888}$",
+   "hint": [
+    "Schemat Bernoullego: $n=5$, $p=\\frac16$, $k\\in\\{4,5\\}$.",
+    "$\\binom54\\cdot\\frac5{6^5}+\\frac1{6^5}$."
+   ],
+   "rozwiazanie": "$\\frac{25+1}{7776}=\\frac{13}{3888}$.",
+   "latwosc_est": 0.4
+  },
+  {
+   "id": "PR-2003-01X-17",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 17",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.R3",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W układzie współrzędnych dane są punkty $A=(-9,-2)$ oraz $B=(4,2)$. **Wyznacz współrzędne punktu $C$ leżącego na osi $Oy$, tak że kąt $ACB$ jest kątem prostym.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $C=(0,2\\sqrt{10})$ lub $C=(0,-2\\sqrt{10})$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Iloczyn skalarny $-36-(2-y)(2+y)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Współrzędne obu wektorów $\\overrightarrow{CA}$, $\\overrightarrow{CB}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Współrzędne jednego wektora."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek $\\overrightarrow{CA}\\circ\\overrightarrow{CB}=0$, $C=(0,y)$."
+    }
+   ],
+   "uwagi": [
+    "Iloczynu skalarnego nie ma w podstawie z 2024 r.; równoważnie można użyć twierdzenia Pitagorasa: $|CA|^2+|CB|^2=|AB|^2$."
+   ],
+   "odpowiedz": "$C=(0,2\\sqrt{10})$ lub $C=(0,-2\\sqrt{10})$",
+   "hint": [
+    "$C=(0,y)$; kąt prosty przy $C$: $|CA|^2+|CB|^2=|AB|^2$.",
+    "$81+(y+2)^2+16+(y-2)^2=169+16$."
+   ],
+   "rozwiazanie": "$2y^2+105=185\\iff y^2=40$, $y=\\pm2\\sqrt{10}$.",
+   "latwosc_est": 0.34
+  },
+  {
+   "id": "PR-2003-01X-18",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 18",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wybierz dwie dowolne przekątne sześcianu i oblicz cosinus kąta między nimi. Sporządź odpowiedni rysunek i zaznacz na nim kąt, którego cosinus obliczasz.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\cos\\alpha=\\frac13$ dla kąta ostrego (albo $-\\frac13$ dla rozwartego)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z twierdzenia cosinusów: $a^2=\\frac34a^2+\\frac34a^2-2\\cdot\\frac34a^2\\cos\\alpha$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rysunek z zaznaczonym kątem."
+    }
+   ],
+   "odpowiedz": "$\\frac13$ (kąt ostry)",
+   "hint": [
+    "Przekątne sześcianu przecinają się w środku i dzielą na połowy długości $\\frac{a\\sqrt3}2$.",
+    "Rozpatrz trójkąt o bokach $\\frac{a\\sqrt3}2$, $\\frac{a\\sqrt3}2$ i krawędzi $a$."
+   ],
+   "rozwiazanie": "$a^2=2\\cdot\\frac34a^2(1-\\cos\\alpha)\\Rightarrow\\cos\\alpha=\\frac13$.",
+   "latwosc_est": 0.29
+  },
+  {
+   "id": "PR-2003-01X-19",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 19",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Trapez równoramienny o obwodzie $20$ cm jest opisany na okręgu. Przekątna trapezu ma długość $\\sqrt{41}$ cm. **Oblicz pole tego trapezu.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $20\\ \\text{cm}^2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wysokość $h=4$ cm."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Spodek wysokości dzieli dłuższą podstawę na odcinki $\\frac{a+b}2$ i $\\frac{a-b}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Suma podstaw $a+b=10$ cm."
+    }
+   ],
+   "odpowiedz": "$20\\ \\text{cm}^2$",
+   "hint": [
+    "W czworokącie opisanym na okręgu sumy przeciwległych boków są równe: $a+b=2c=10$.",
+    "Przekątna jest przeciwprostokątną trójkąta o przyprostokątnych $h$ i $\\frac{a+b}2$."
+   ],
+   "rozwiazanie": "$h^2+5^2=41\\Rightarrow h=4$; $P=\\frac{a+b}2\\cdot h=5\\cdot4=20$.",
+   "latwosc_est": 0.35
+  },
+  {
+   "id": "PR-2003-01X-20",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 20",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "V.14",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "20",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "Funkcja $h$ jest określona wzorem $h(x)=\\log_2(x^2-4)-\\log_2(x-5)$. **Wyznacz wszystkie wartości parametru $k$, dla których równanie $h(x)-\\log_2k=0$ ma dwa różne pierwiastki.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik: $k\\in(10+2\\sqrt{21},+\\infty)$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Rozwiązanie warunków $\\Delta\\gt0$ i $x_w\\gt5$ oraz sprawdzenie $f(5)\\gt0$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Rozwiązanie nierówności $\\Delta\\gt0$: $k\\in(-\\infty,10-2\\sqrt{21})\\cup(10+2\\sqrt{21},+\\infty)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Układ warunków: $\\Delta\\gt0$, $x_w\\gt5$, $f(5)\\gt0$ dla $f(x)=x^2-kx+5k-4$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Postać $x^2-kx+5k-4=0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\frac{x^2-4}{x-5}=k$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina: $x\\gt5$, $k\\gt0$."
+    }
+   ],
+   "odpowiedz": "$k\\in(10+2\\sqrt{21},+\\infty)$",
+   "hint": [
+    "Dziedzina: $x^2-4\\gt0$ i $x-5\\gt0$, czyli $x\\gt5$; oraz $k\\gt0$.",
+    "Równanie $x^2-kx+5k-4=0$ musi mieć dwa różne pierwiastki większe od $5$: $\\Delta\\gt0$, $\\frac k2\\gt5$, $f(5)\\gt0$."
+   ],
+   "rozwiazanie": "$\\Delta=k^2-20k+16$, $f(5)=21\\gt0$ zawsze, $k\\gt10$. Część wspólna: $k\\gt10+2\\sqrt{21}$.",
+   "latwosc_est": 0.45
+  },
+  {
+   "id": "PR-2003-01X-21",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, styczeń 2003, zad. 21",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "21",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "Na kuli o promieniu $R=4$ cm opisujemy stożki o promieniu $r$ i wysokości $H$. **Spośród wszystkich takich stożków wyznacz ten, który ma najmniejszą objętość. Oblicz tę objętość oraz promień i wysokość znalezionego stożka.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Pełne rozwiązanie: $H=16$ cm, $r=4\\sqrt2$ cm, $V=\\frac{512\\pi}3\\ \\text{cm}^3$, z uzasadnieniem, że minimum lokalne jest najmniejszą wartością."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Minimum lokalne $V(16)=\\frac{512\\pi}3$ ze znakiem pochodnej."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Miejsce zerowe pochodnej $H=16$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Pochodna $V'(H)=\\frac{16\\pi}3\\cdot\\frac{H(H-16)}{(H-8)^2}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Dziedzina $H\\in(8,+\\infty)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$V(H)=\\frac\\pi3\\cdot\\frac{16H^2}{H-8}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$r^2=\\frac{16H}{H-8}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zależność $\\frac R{H-R}=\\frac r{\\sqrt{H^2+r^2}}$ (podobieństwo trójkątów)."
+    }
+   ],
+   "uwagi": [
+    "Kula i stożek opisany na kuli wychodzą poza zakres brył w podstawie z 2024 r. (przekrój osiowy sprowadza zadanie do trójkąta z okręgiem wpisanym)."
+   ],
+   "odpowiedz": "$H=16$ cm, $r=4\\sqrt2$ cm, $V=\\frac{512\\pi}3\\ \\text{cm}^3$",
+   "hint": [
+    "Przekrój osiowy: trójkąt równoramienny z okręgiem wpisanym o promieniu $4$; z podobieństwa $r^2=\\frac{16H}{H-8}$.",
+    "$V(H)=\\frac{16\\pi}3\\cdot\\frac{H^2}{H-8}$ dla $H\\gt8$; zbadaj znak pochodnej."
+   ],
+   "rozwiazanie": "$V'\\lt0$ na $(8,16)$, $V'\\gt0$ na $(16,\\infty)$; $V(16)=\\frac{16\\pi}3\\cdot32=\\frac{512\\pi}3$, $r^2=32$.",
+   "latwosc_est": 0.35
+  },
+  {
+   "id": "PR-2003-01X-11-B",
+   "blizniak_od": "PR-2003-01X-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz najmniejszą i największą wartość funkcji** $f(x)=(x+2)(4-x)$ **w przedziale $\\langle-3;5\\rangle$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Największa $9$, najmniejsza $-7$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$f(5)=-7$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$f(-3)=-7$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wierzchołek $(1,9)$."
+    }
+   ],
+   "odpowiedz": "największa $9$, najmniejsza $-7$",
+   "hint": [
+    "Wierzchołek w środku między $-2$ i $4$.",
+    "Porównaj $f(1)$, $f(-3)$, $f(5)$."
+   ],
+   "rozwiazanie": "$f(1)=9$, $f(-3)=f(5)=-7$."
+  },
+  {
+   "id": "PR-2003-01X-12-B",
+   "blizniak_od": "PR-2003-01X-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dane jest równanie $a^2x+2=4x+a$ z niewiadomą $x$. **Zbadaj liczbę rozwiązań w zależności od parametru $a$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$a=2$: nieskończenie wiele; $a=-2$: brak; $a\\ne\\pm2$: jedno."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Dwa przypadki."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Jeden przypadek."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$(a-2)(a+2)x=a-2$."
+    }
+   ],
+   "odpowiedz": "$a=2$: nieskończenie wiele; $a=-2$: brak; $a\\ne\\pm2$: jedno",
+   "hint": [
+    "$(a^2-4)x=a-2$.",
+    "Osobno $a=2$ i $a=-2$."
+   ],
+   "rozwiazanie": "$a=2$: $0=0$; $a=-2$: $0=-4$; inaczej $x=\\frac1{a+2}$."
+  },
+  {
+   "id": "PR-2003-01X-13-B",
+   "blizniak_od": "PR-2003-01X-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz $a$ i $b$, przy których funkcja** $g(x)=\\begin{cases}\\dfrac{x^2+a}{x+3} & x\\ne-3\\\\ b & x=-3\\end{cases}$ **jest ciągła w punkcie $x=-3$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$a=-9$, $b=-6$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Granica $-6$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie $a=-9$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a=-9$ bez uzasadnienia."
+    }
+   ],
+   "uwagi": [
+    "Pojęcie ciągłości nie występuje w podstawie z 2024 r. (granica funkcji – XIII.R1)."
+   ],
+   "odpowiedz": "$a=-9$, $b=-6$",
+   "hint": [
+    "Licznik musi się zerować w $-3$: $9+a=0$.",
+    "$\\frac{x^2-9}{x+3}=x-3$."
+   ],
+   "rozwiazanie": "$\\lim\\limits_{x\\to-3}(x-3)=-6=b$."
+  },
+  {
+   "id": "PR-2003-01X-14-B",
+   "blizniak_od": "PR-2003-01X-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VI.1",
+    "VI.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Suma $n$ początkowych wyrazów ciągu $(a_n)$ wyraża się wzorem $S_n=2n^2-n$. **Wyznacz $a_n$ i wykaż, że ciąg jest arytmetyczny.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$r=4$ i wniosek."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$r=a_{n+1}-a_n$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$a_n=4n-3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a_{n+1}=4n+1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a_{n+1}=S_{n+1}-S_n$."
+    }
+   ],
+   "odpowiedz": "$a_n=4n-3$, $r=4$",
+   "hint": [
+    "$a_{n+1}=S_{n+1}-S_n$.",
+    "Sprawdź $a_1=S_1$."
+   ],
+   "rozwiazanie": "$S_{n+1}-S_n=4n+1$, $a_n=4n-3$, $a_{n+1}-a_n=4$."
+  },
+  {
+   "id": "PR-2003-01X-15-B",
+   "blizniak_od": "PR-2003-01X-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.6",
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Ósmy wyraz pewnego ciągu geometrycznego jest równy $3$. **Oblicz iloczyn piętnastu początkowych wyrazów tego ciągu.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$3^{15}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$(a_1q^7)^{15}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$a_1^{15}q^{105}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a_1^{15}q^{1+\\ldots+14}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a_1q^7=3$."
+    }
+   ],
+   "odpowiedz": "$3^{15}$",
+   "hint": [
+    "$0+1+\\ldots+14=105=15\\cdot7$.",
+    "$a_1q^7=a_8$."
+   ],
+   "rozwiazanie": "$(a_1q^7)^{15}=3^{15}$."
+  },
+  {
+   "id": "PR-2003-01X-16-B",
+   "blizniak_od": "PR-2003-01X-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Rzucamy sześć razy symetryczną kostką. **Oblicz prawdopodobieństwo, że „szóstka” wypadnie co najmniej pięć razy.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$\\frac{31}{46\\,656}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis ze wzoru Bernoullego."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(5)+P(6)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Schemat Bernoullego."
+    }
+   ],
+   "odpowiedz": "$\\frac{31}{46\\,656}$",
+   "hint": [
+    "$n=6$, $p=\\frac16$, $k\\in\\{5,6\\}$.",
+    "$\\binom65\\cdot\\frac5{6^6}+\\frac1{6^6}$."
+   ],
+   "rozwiazanie": "$\\frac{30+1}{6^6}=\\frac{31}{46\\,656}$."
+  },
+  {
+   "id": "PR-2003-01X-17-B",
+   "blizniak_od": "PR-2003-01X-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.R3",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dane są punkty $A=(-6,-1)$ i $B=(2,3)$. **Wyznacz współrzędne punktu $C$ na osi $Oy$, dla którego kąt $ACB$ jest prosty.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$C=(0,5)$ lub $C=(0,-3)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie $y^2-2y-15=0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Warunek prostopadłości (iloczyn skalarny albo Pitagoras)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$C=(0,y)$."
+    }
+   ],
+   "odpowiedz": "$C=(0,5)$ lub $C=(0,-3)$",
+   "hint": [
+    "$|CA|^2+|CB|^2=|AB|^2$.",
+    "$36+(y+1)^2+4+(y-3)^2=64+16$."
+   ],
+   "rozwiazanie": "$2y^2-4y+50=80\\iff y^2-2y-15=0$."
+  },
+  {
+   "id": "PR-2003-01X-18-B",
+   "blizniak_od": "PR-2003-01X-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Oblicz cosinus kąta między przekątną sześcianu a przekątną ściany wychodzącą z tego samego wierzchołka.** Sporządź rysunek i zaznacz ten kąt.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$\\frac{\\sqrt6}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Trójkąt prostokątny o bokach $a$, $a\\sqrt2$, $a\\sqrt3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rysunek z kątem."
+    }
+   ],
+   "odpowiedz": "$\\frac{\\sqrt6}3$",
+   "hint": [
+    "Krawędź, przekątna ściany i przekątna sześcianu tworzą trójkąt prostokątny.",
+    "Kąt prosty leży przy końcu przekątnej ściany."
+   ],
+   "rozwiazanie": "$\\cos\\alpha=\\frac{a\\sqrt2}{a\\sqrt3}=\\frac{\\sqrt6}3$."
+  },
+  {
+   "id": "PR-2003-01X-19-B",
+   "blizniak_od": "PR-2003-01X-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Trapez równoramienny o obwodzie $40$ cm jest opisany na okręgu, a jego przekątna ma długość $\\sqrt{181}$ cm. **Oblicz pole trapezu.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$90\\ \\text{cm}^2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$h=9$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Podział podstawy na $\\frac{a+b}2$ i $\\frac{a-b}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a+b=20$."
+    }
+   ],
+   "odpowiedz": "$90\\ \\text{cm}^2$",
+   "hint": [
+    "$a+b=2c$, a $a+b+2c=40$.",
+    "$h^2+\\left(\\frac{a+b}2\\right)^2=181$."
+   ],
+   "rozwiazanie": "$h^2=181-100=81$, $P=10\\cdot9=90$."
+  },
+  {
+   "id": "PR-2003-01X-20-B",
+   "blizniak_od": "PR-2003-01X-20",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 20 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "V.14",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "20",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "Funkcja $h$ jest określona wzorem $h(x)=\\log_3(x^2-1)-\\log_3(x-3)$. **Wyznacz wszystkie wartości parametru $k$, dla których równanie $h(x)=\\log_3k$ ma dwa różne pierwiastki.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "$k\\in(6+4\\sqrt2,+\\infty)$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Warunki $\\Delta\\gt0$, $x_w\\gt3$, $f(3)\\gt0$ rozwiązane."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$\\Delta\\gt0$: $k\\in(-\\infty,6-4\\sqrt2)\\cup(6+4\\sqrt2,+\\infty)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$x^2-kx+3k-1=0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina $x\\gt3$, $k\\gt0$."
+    }
+   ],
+   "odpowiedz": "$k\\in(6+4\\sqrt2,+\\infty)$",
+   "hint": [
+    "Dziedzina: $x\\gt3$.",
+    "$x^2-kx+3k-1=0$ ma mieć dwa pierwiastki większe od $3$."
+   ],
+   "rozwiazanie": "$\\Delta=k^2-12k+4$, $f(3)=8\\gt0$, $\\frac k2\\gt3$."
+  },
+  {
+   "id": "PR-2003-01X-21-B",
+   "blizniak_od": "PR-2003-01X-21",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21 (próbnej matury PR (arkusz II), styczeń 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-01X",
+   "nr": "21",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "Na kuli o promieniu $R=3$ cm opisujemy stożki. **Wyznacz stożek o najmniejszej objętości; podaj tę objętość, jego promień i wysokość.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "$H=12$, $r=3\\sqrt2$, $V=72\\pi$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Minimum $V(12)$ ze znakiem pochodnej."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$H=12$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Dziedzina $H\\gt6$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$V(H)=\\frac{3\\pi H^2}{H-6}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$r^2=\\frac{9H}{H-6}$."
+    }
+   ],
+   "uwagi": [
+    "Kula wychodzi poza podstawę z 2024 r.; przekrój osiowy to trójkąt z okręgiem wpisanym."
+   ],
+   "odpowiedz": "$H=12$ cm, $r=3\\sqrt2$ cm, $V=72\\pi\\ \\text{cm}^3$",
+   "hint": [
+    "$r^2=\\frac{R^2H}{H-2R}$.",
+    "$V'(H)=0\\iff H=4R$."
+   ],
+   "rozwiazanie": "$V(12)=\\frac{3\\pi\\cdot144}6=72\\pi$, $r^2=18$."
+  }
+ ]
+}

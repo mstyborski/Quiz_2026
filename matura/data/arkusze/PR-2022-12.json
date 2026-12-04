@@ -1,0 +1,1109 @@
+{
+ "arkusz": {
+  "id": "PR-2022-12",
+  "nazwa": "Diagnostyczna CKE PR, grudzień 2022",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 8.6
+ },
+ "tasks": [
+  {
+   "id": "PR-2022-12-1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz** $$\\frac{\\log_35\\cdot\\log_{25}27}{\\log_7\\sqrt[6]{49}} .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $\\frac92$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zamiana podstawy logarytmu, np. $\\log_{25}27=\\frac{\\log_327}{\\log_325}$."
+    }
+   ],
+   "odpowiedz": "$\\frac92$",
+   "hint": [
+    "$\\log_{25}27=\\frac{3\\log_53}{2}$, więc $\\log_35\\cdot\\log_{25}27=\\frac32$.",
+    "$\\sqrt[6]{49}=7^{\\frac26}=7^{\\frac13}$."
+   ],
+   "rozwiazanie": "Licznik: $\\log_35\\cdot\\frac{3}{2\\log_35}=\\frac32$; mianownik: $\\frac13$. Wynik: $\\frac92$.",
+   "latwosc_est": 0.46
+  },
+  {
+   "id": "PR-2022-12-2.1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 2.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "2.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=\\left|-\\frac14x^2+3x-5\\right|$ dla każdego $x\\in\\mathbb R$. Fragment wykresu funkcji $g$ przedstawiono na rysunku.\n\n**Wyznacz zbiór wszystkich wartości, jakie funkcja $g$ przyjmuje w przedziale $[9,11]$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" width=\"360\" height=\"216\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"192\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"192\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"192\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"192\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"192\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"192\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"192\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"192\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"192\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"192\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"192\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"288\" y1=\"192\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"312\" y1=\"192\" x2=\"312\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"336\" y1=\"192\" x2=\"336\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"336\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"336\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"336\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"336\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"336\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"336\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"336\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"336\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"168\" x2=\"346\" y2=\"168\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"48\" y1=\"198\" x2=\"48\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"348\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"60\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"72\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"96\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"120\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"144\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"168\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"192\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"216\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">7</text><text x=\"240\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">8</text><text x=\"264\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"288\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">10</text><text x=\"312\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">11</text><text x=\"336\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">12</text><text x=\"42\" y=\"196\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"42\" y=\"148\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"42\" y=\"124\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"42\" y=\"100\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"42\" y=\"76\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"42\" y=\"52\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"42\" y=\"28\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"42\" y=\"183\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"40.8,25.9 41.8,28.8 42.7,31.8 43.7,34.8 44.6,37.7 45.6,40.6 46.5,43.5 47.5,46.4 48.4,49.2 49.4,52.1 50.3,54.9 51.3,57.7 52.2,60.5 53.2,63.2 54.1,66 55.1,68.7 56,71.4 57,74.1 57.9,76.8 58.9,79.4 59.8,82.1 60.8,84.7 61.7,87.3 62.7,89.8 63.6,92.4 64.6,94.9 65.6,97.4 66.5,99.9 67.5,102.4 68.4,104.9 69.4,107.3 70.3,109.8 71.3,112.2 72.2,114.5 73.2,116.9 74.1,119.3 75.1,121.6 76,123.9 77,126.2 77.9,128.5 78.9,130.7 79.8,132.9 80.8,135.2 81.7,137.4 82.7,139.5 83.6,141.7 84.6,143.8 85.5,145.9 86.5,148.1 87.4,150.1 88.4,152.2 89.4,154.2 90.3,156.3 91.3,158.3 92.2,160.3 93.2,162.2 94.1,164.2 95.1,166.1 96,168 97,166.1 97.9,164.2 98.9,162.3 99.8,160.5 100.8,158.7 101.7,156.9 102.7,155.1 103.6,153.3 104.6,151.6 105.5,149.9 106.5,148.2 107.4,146.5 108.4,144.8 109.3,143.2 110.3,141.5 111.2,139.9 112.2,138.3 113.2,136.8 114.1,135.2 115.1,133.7 116,132.2 117,130.7 117.9,129.2 118.9,127.7 119.8,126.3 120.8,124.9 121.7,123.5 122.7,122.1 123.6,120.7 124.6,119.4 125.5,118 126.5,116.7 127.4,115.4 128.4,114.2 129.3,112.9 130.3,111.7 131.2,110.5 132.2,109.3 133.1,108.1 134.1,106.9 135,105.8 136,104.7 137,103.6 137.9,102.5 138.9,101.4 139.8,100.4 140.8,99.3 141.7,98.3 142.7,97.4 143.6,96.4 144.6,95.4 145.5,94.5 146.5,93.6 147.4,92.7 148.4,91.8 149.3,91 150.3,90.1 151.2,89.3 152.2,88.5 153.1,87.7 154.1,87 155,86.2 156,85.5 156.9,84.8 157.9,84.1 158.8,83.4 159.8,82.8 160.8,82.2 161.7,81.6 162.7,81 163.6,80.4 164.6,79.8 165.5,79.3 166.5,78.8 167.4,78.3 168.4,77.8 169.3,77.4 170.3,76.9 171.2,76.5 172.2,76.1 173.1,75.7 174.1,75.3 175,75 176,74.7 176.9,74.4 177.9,74.1 178.8,73.8 179.8,73.6 180.7,73.3 181.7,73.1 182.6,72.9 183.6,72.7 184.6,72.6 185.5,72.4 186.5,72.3 187.4,72.2 188.4,72.1 189.3,72.1 190.3,72 191.2,72 192.2,72 193.1,72 194.1,72 195,72.1 196,72.2 196.9,72.3 197.9,72.4 198.8,72.5 199.8,72.6 200.7,72.8 201.7,73 202.6,73.2 203.6,73.4 204.5,73.6 205.5,73.9 206.4,74.2 207.4,74.5 208.4,74.8 209.3,75.1 210.3,75.5 211.2,75.8 212.2,76.2 213.1,76.6 214.1,77.1 215,77.5 216,78 216.9,78.5 217.9,79 218.8,79.5 219.8,80 220.7,80.6 221.7,81.2 222.6,81.8 223.6,82.4 224.5,83 225.5,83.7 226.4,84.4 227.4,85 228.3,85.8 229.3,86.5 230.2,87.2 231.2,88 232.2,88.8 233.1,89.6 234.1,90.4 235,91.3 236,92.1 236.9,93 237.9,93.9 238.8,94.8 239.8,95.8 240.7,96.7 241.7,97.7 242.6,98.7 243.6,99.7 244.5,100.7 245.5,101.8 246.4,102.9 247.4,104 248.3,105.1 249.3,106.2 250.2,107.3 251.2,108.5 252.1,109.7 253.1,110.9 254,112.1 255,113.3 256,114.6 256.9,115.9 257.9,117.2 258.8,118.5 259.8,119.8 260.7,121.2 261.7,122.6 262.6,123.9 263.6,125.4 264.5,126.8 265.5,128.2 266.4,129.7 267.4,131.2 268.3,132.7 269.3,134.2 270.2,135.8 271.2,137.3 272.1,138.9 273.1,140.5 274,142.1 275,143.7 275.9,145.4 276.9,147.1 277.8,148.8 278.8,150.5 279.8,152.2 280.7,154 281.7,155.7 282.6,157.5 283.6,159.3 284.5,161.2 285.5,163 286.4,164.9 287.4,166.7 288.3,167.4 289.3,165.4 290.2,163.5 291.2,161.5 292.1,159.6 293.1,157.6 294,155.6 295,153.5 295.9,151.5 296.9,149.4 297.8,147.3 298.8,145.2 299.7,143.1 300.7,140.9 301.6,138.8 302.6,136.6 303.6,134.4 304.5,132.2 305.5,129.9 306.4,127.7 307.4,125.4 308.3,123.1 309.3,120.8 310.2,118.4 311.2,116.1 312.1,113.7 313.1,111.3 314,108.9 315,106.5 315.9,104 316.9,101.6 317.8,99.1 318.8,96.6 319.7,94 320.7,91.5 321.6,88.9 322.6,86.4 323.5,83.8 324.5,81.1 325.4,78.5 326.4,75.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"220.8\" y=\"57.6\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = g(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $\\left[0,\\frac94\\right]$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Miejsce zerowe $x=10$ i jedna z wartości $g(9)=\\frac74$, $g(11)=\\frac94$."
+    }
+   ],
+   "odpowiedz": "$\\left[0,\\frac94\\right]$",
+   "hint": [
+    "Miejsca zerowe trójmianu: $x^2-12x+20=0$, czyli $2$ i $10$ – a $10\\in[9,11]$.",
+    "Oblicz $g(9)$ i $g(11)$; na $[9,10]$ funkcja maleje, na $[10,11]$ rośnie."
+   ],
+   "rozwiazanie": "$g(10)=0$, $g(9)=\\frac74$, $g(11)=\\frac94$, więc zbiór wartości to $\\left[0,\\frac94\\right]$.",
+   "latwosc_est": 0.45
+  },
+  {
+   "id": "PR-2022-12-2.2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 2.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R4",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "2.2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=\\left|-\\frac14x^2+3x-5\\right|$ dla każdego $x\\in\\mathbb R$. Fragment wykresu funkcji $g$ przedstawiono na rysunku.\n\n**Wyznacz zbiór wszystkich wartości parametru $m$, dla których równanie $g(x)=|m|$ ma dokładnie dwa rozwiązania dodatnie.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 216\" width=\"360\" height=\"216\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"192\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"48\" y1=\"192\" x2=\"48\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"192\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"96\" y1=\"192\" x2=\"96\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"192\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"192\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"192\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"192\" y1=\"192\" x2=\"192\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"192\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"240\" y1=\"192\" x2=\"240\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"264\" y1=\"192\" x2=\"264\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"288\" y1=\"192\" x2=\"288\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"312\" y1=\"192\" x2=\"312\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"336\" y1=\"192\" x2=\"336\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"336\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"336\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"336\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"336\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"96\" x2=\"336\" y2=\"96\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"336\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"48\" x2=\"336\" y2=\"48\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"336\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"168\" x2=\"346\" y2=\"168\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"48\" y1=\"198\" x2=\"48\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"348\" y=\"184\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"60\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"72\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"96\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"120\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"144\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"168\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"192\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"216\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">7</text><text x=\"240\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">8</text><text x=\"264\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"288\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">10</text><text x=\"312\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">11</text><text x=\"336\" y=\"183\" text-anchor=\"middle\" font-size=\"13\">12</text><text x=\"42\" y=\"196\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"42\" y=\"148\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"42\" y=\"124\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"42\" y=\"100\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"42\" y=\"76\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"42\" y=\"52\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"42\" y=\"28\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"42\" y=\"183\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"40.8,25.9 41.8,28.8 42.7,31.8 43.7,34.8 44.6,37.7 45.6,40.6 46.5,43.5 47.5,46.4 48.4,49.2 49.4,52.1 50.3,54.9 51.3,57.7 52.2,60.5 53.2,63.2 54.1,66 55.1,68.7 56,71.4 57,74.1 57.9,76.8 58.9,79.4 59.8,82.1 60.8,84.7 61.7,87.3 62.7,89.8 63.6,92.4 64.6,94.9 65.6,97.4 66.5,99.9 67.5,102.4 68.4,104.9 69.4,107.3 70.3,109.8 71.3,112.2 72.2,114.5 73.2,116.9 74.1,119.3 75.1,121.6 76,123.9 77,126.2 77.9,128.5 78.9,130.7 79.8,132.9 80.8,135.2 81.7,137.4 82.7,139.5 83.6,141.7 84.6,143.8 85.5,145.9 86.5,148.1 87.4,150.1 88.4,152.2 89.4,154.2 90.3,156.3 91.3,158.3 92.2,160.3 93.2,162.2 94.1,164.2 95.1,166.1 96,168 97,166.1 97.9,164.2 98.9,162.3 99.8,160.5 100.8,158.7 101.7,156.9 102.7,155.1 103.6,153.3 104.6,151.6 105.5,149.9 106.5,148.2 107.4,146.5 108.4,144.8 109.3,143.2 110.3,141.5 111.2,139.9 112.2,138.3 113.2,136.8 114.1,135.2 115.1,133.7 116,132.2 117,130.7 117.9,129.2 118.9,127.7 119.8,126.3 120.8,124.9 121.7,123.5 122.7,122.1 123.6,120.7 124.6,119.4 125.5,118 126.5,116.7 127.4,115.4 128.4,114.2 129.3,112.9 130.3,111.7 131.2,110.5 132.2,109.3 133.1,108.1 134.1,106.9 135,105.8 136,104.7 137,103.6 137.9,102.5 138.9,101.4 139.8,100.4 140.8,99.3 141.7,98.3 142.7,97.4 143.6,96.4 144.6,95.4 145.5,94.5 146.5,93.6 147.4,92.7 148.4,91.8 149.3,91 150.3,90.1 151.2,89.3 152.2,88.5 153.1,87.7 154.1,87 155,86.2 156,85.5 156.9,84.8 157.9,84.1 158.8,83.4 159.8,82.8 160.8,82.2 161.7,81.6 162.7,81 163.6,80.4 164.6,79.8 165.5,79.3 166.5,78.8 167.4,78.3 168.4,77.8 169.3,77.4 170.3,76.9 171.2,76.5 172.2,76.1 173.1,75.7 174.1,75.3 175,75 176,74.7 176.9,74.4 177.9,74.1 178.8,73.8 179.8,73.6 180.7,73.3 181.7,73.1 182.6,72.9 183.6,72.7 184.6,72.6 185.5,72.4 186.5,72.3 187.4,72.2 188.4,72.1 189.3,72.1 190.3,72 191.2,72 192.2,72 193.1,72 194.1,72 195,72.1 196,72.2 196.9,72.3 197.9,72.4 198.8,72.5 199.8,72.6 200.7,72.8 201.7,73 202.6,73.2 203.6,73.4 204.5,73.6 205.5,73.9 206.4,74.2 207.4,74.5 208.4,74.8 209.3,75.1 210.3,75.5 211.2,75.8 212.2,76.2 213.1,76.6 214.1,77.1 215,77.5 216,78 216.9,78.5 217.9,79 218.8,79.5 219.8,80 220.7,80.6 221.7,81.2 222.6,81.8 223.6,82.4 224.5,83 225.5,83.7 226.4,84.4 227.4,85 228.3,85.8 229.3,86.5 230.2,87.2 231.2,88 232.2,88.8 233.1,89.6 234.1,90.4 235,91.3 236,92.1 236.9,93 237.9,93.9 238.8,94.8 239.8,95.8 240.7,96.7 241.7,97.7 242.6,98.7 243.6,99.7 244.5,100.7 245.5,101.8 246.4,102.9 247.4,104 248.3,105.1 249.3,106.2 250.2,107.3 251.2,108.5 252.1,109.7 253.1,110.9 254,112.1 255,113.3 256,114.6 256.9,115.9 257.9,117.2 258.8,118.5 259.8,119.8 260.7,121.2 261.7,122.6 262.6,123.9 263.6,125.4 264.5,126.8 265.5,128.2 266.4,129.7 267.4,131.2 268.3,132.7 269.3,134.2 270.2,135.8 271.2,137.3 272.1,138.9 273.1,140.5 274,142.1 275,143.7 275.9,145.4 276.9,147.1 277.8,148.8 278.8,150.5 279.8,152.2 280.7,154 281.7,155.7 282.6,157.5 283.6,159.3 284.5,161.2 285.5,163 286.4,164.9 287.4,166.7 288.3,167.4 289.3,165.4 290.2,163.5 291.2,161.5 292.1,159.6 293.1,157.6 294,155.6 295,153.5 295.9,151.5 296.9,149.4 297.8,147.3 298.8,145.2 299.7,143.1 300.7,140.9 301.6,138.8 302.6,136.6 303.6,134.4 304.5,132.2 305.5,129.9 306.4,127.7 307.4,125.4 308.3,123.1 309.3,120.8 310.2,118.4 311.2,116.1 312.1,113.7 313.1,111.3 314,108.9 315,106.5 315.9,104 316.9,101.6 317.8,99.1 318.8,96.6 319.7,94 320.7,91.5 321.6,88.9 322.6,86.4 323.5,83.8 324.5,81.1 325.4,78.5 326.4,75.8\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"220.8\" y=\"57.6\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = g(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $m\\in(-5,-4)\\cup\\{0\\}\\cup(4,5)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek $|m|\\in\\{0\\}\\cup(4,5)$ albo wyznaczenie jednego z przedziałów."
+    }
+   ],
+   "odpowiedz": "$m\\in(-5,-4)\\cup\\{0\\}\\cup(4,5)$",
+   "hint": [
+    "Wierzchołek „garbu”: $g(6)=4$; a $g(0)=5$ – ale $x=0$ nie jest dodatnie.",
+    "Policz punkty przecięcia prostej $y=c$ z wykresem dla $x\\gt0$: dwa są dla $c=0$ oraz dla $c\\in(4,5)$."
+   ],
+   "rozwiazanie": "Dla $x\\gt0$: $c=0$ – dwa rozwiązania ($2$ i $10$), $c\\in(0,4)$ – cztery, $c=4$ – trzy, $c\\in(4,5)$ – dwa, $c\\ge5$ – jedno. Stąd $|m|\\in\\{0\\}\\cup(4,5)$.",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2022-12-3",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla każdej liczby rzeczywistej $x$ oraz dla każdej liczby rzeczywistej $y$, spełniających warunek $x+y\\ge1$, prawdziwa jest nierówność $$x^3+2xy+y^3\\ge x^2+xy(x+y)+y^2 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: $(x-y)^2(x+y-1)\\ge0$ z uzasadnieniem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(x+y)(x-y)^2-(x-y)^2\\ge0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $x^3+y^3-xy(x+y)=(x+y)(x-y)^2$ albo $x^2-2xy+y^2=(x-y)^2$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$x^3+y^3-x^2y-xy^2=(x+y)(x^2-xy+y^2)-xy(x+y)=(x+y)(x-y)^2$.",
+    "Pozostałe wyrazy: $2xy-x^2-y^2=-(x-y)^2$."
+   ],
+   "rozwiazanie": "Różnica stron: $(x+y)(x-y)^2-(x-y)^2=(x-y)^2(x+y-1)\\ge0$, bo $(x-y)^2\\ge0$ i $x+y-1\\ge0$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2022-12-4",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Maszyna napełnia torebki herbatą; każda ma zawierać $200$ g. Torebkę z mniejszą masą nazywamy torebką z niedowagą. Prawdopodobieństwo, że pojedyncza torebka jest z niedowagą, jest równe $0{,}1$. Do kontroli wybrano losowo $20$ torebek.\n\n**Oblicz prawdopodobieństwo zdarzenia polegającego na tym, że wśród tych $20$ torebek znajdą się co najwyżej dwie torebki z niedowagą.** Zapisz obliczenia. Wynik zapisz w zaokrągleniu do drugiego miejsca po przecinku.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\approx0{,}68$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $0{,}9^{20}+\\binom{20}1\\cdot0{,}1\\cdot0{,}9^{19}+\\binom{20}2\\cdot0{,}1^2\\cdot0{,}9^{18}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Schemat Bernoullego dla $k=0$, $1$ lub $2$ sukcesów."
+    }
+   ],
+   "odpowiedz": "$\\approx0{,}68$",
+   "hint": [
+    "Schemat Bernoullego: $n=20$, $p=0{,}1$, sukcesów $k\\in\\{0,1,2\\}$.",
+    "$P=0{,}9^{18}\\left(0{,}81+20\\cdot0{,}1\\cdot0{,}9+190\\cdot0{,}01\\right)$."
+   ],
+   "rozwiazanie": "$P=0{,}9^{18}(0{,}81+1{,}8+1{,}9)=4{,}51\\cdot0{,}9^{18}\\approx0{,}68$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2022-12-5",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $$6\\sin x+2\\sqrt3\\cos x+3\\operatorname{tg}x+\\sqrt3=0 .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=-\\frac\\pi6+k\\pi$ lub $x=\\pm\\frac{2\\pi}3+2k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie jednego z równań elementarnych $\\operatorname{tg}x=-\\frac{\\sqrt3}3$ lub $\\cos x=-\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać iloczynowa $(2\\cos x+1)(3\\operatorname{tg}x+\\sqrt3)=0$ z dziedziną."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina $\\cos x\\ne0$ i grupowanie wyrazów."
+    }
+   ],
+   "odpowiedz": "$x=-\\frac\\pi6+k\\pi$ lub $x=\\pm\\frac{2\\pi}3+2k\\pi$",
+   "hint": [
+    "$6\\sin x=3\\operatorname{tg}x\\cdot2\\cos x$ – pogrupuj wyrazy parami.",
+    "$(2\\cos x+1)(3\\operatorname{tg}x+\\sqrt3)=0$, $\\cos x\\ne0$."
+   ],
+   "rozwiazanie": "$3\\operatorname{tg}x(2\\cos x+1)+\\sqrt3(2\\cos x+1)=0$: $\\cos x=-\\frac12$ lub $\\operatorname{tg}x=-\\frac{\\sqrt3}3$.",
+   "latwosc_est": 0.3
+  },
+  {
+   "id": "PR-2022-12-6",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W trójkącie $ABC$ poprowadzono dwusieczne kątów przecinające boki $BC$, $AC$ i $AB$ w punktach – odpowiednio – $K$, $L$ oraz $M$. Punkt $P$ jest punktem przecięcia tych dwusiecznych. Na czworokątach $CLPK$ oraz $BKPM$ można opisać okrąg.\n\n**Udowodnij, że** trójkąt $ABC$ jest równoboczny.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $\\gamma=60^\\circ$ (albo $\\beta=60^\\circ$) z jednego czworokąta i zapis analogii dla drugiego."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie $90^\\circ+\\frac\\gamma2=180^\\circ-\\gamma$ (lub analogiczne)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac\\alpha2-\\frac\\beta2$ albo warunek $|\\sphericalangle LPK|+\\gamma=180^\\circ$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Czworokąt jest wpisany w okrąg, gdy sumy przeciwległych kątów wynoszą $180^\\circ$.",
+    "$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2=90^\\circ+\\frac\\gamma2$."
+   ],
+   "rozwiazanie": "$90^\\circ+\\frac\\gamma2+\\gamma=180^\\circ\\Rightarrow\\gamma=60^\\circ$; analogicznie z $BKPM$: $\\beta=60^\\circ$. Zatem $\\alpha=60^\\circ$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2022-12-7",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Olejarnia wytwarza olej ekologiczny. Aby produkcja była opłacalna, dzienna produkcja musi wynosić co najmniej $480$ litrów i nie może przekroczyć $530$ litrów. Przy produkcji $(480+x)$ litrów dziennie przeciętny koszt $K$ (w złotych) wytworzenia jednego litra jest równy $$K(x)=\\frac{22x^2-621{,}5x+23\\,430}{480+x},\\quad x\\in[0,50].$$ **Oblicz, ile litrów oleju dziennie powinna wytworzyć olejarnia, aby przeciętny koszt produkcji jednego litra był najmniejszy. Oblicz ten najmniejszy przeciętny koszt.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $495$ litrów, koszt $38{,}50$ zł."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie minimum w $x=15$ (znak pochodnej)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Miejsce zerowe pochodnej $x=15$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $K'(x)=\\frac{22x^2+21\\,120x-321\\,750}{(480+x)^2}$."
+    }
+   ],
+   "odpowiedz": "$495$ litrów; $38{,}50$ zł",
+   "hint": [
+    "Pochodna ilorazu; licznik po uproszczeniu: $22(x^2+960x-14\\,625)$.",
+    "$\\Delta=960^2+4\\cdot14\\,625=990^2$."
+   ],
+   "rozwiazanie": "$K'(x)=0\\iff x=15$; $K'\\lt0$ na $[0,15)$, $K'\\gt0$ na $(15,50]$. $K(15)=\\frac{19\\,057{,}5}{495}=38{,}5$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2022-12-8",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Rozwiąż nierówność** $$\\frac{x-1}{x^2-4}-\\frac1{2-x}\\ge\\frac3{2+x}+2 .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $x\\in[-3,-2)\\cup\\left(2,\\frac52\\right]$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie nierówności wielomianowej $-2\\left(x-\\frac52\\right)(x+3)(x-2)(x+2)\\ge0$ z jednym błędem."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\frac{-2x^2-x+15}{x^2-4}\\ge0$ (lub równoważna iloczynowa)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Sprowadzenie do wspólnego mianownika."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina: $x\\ne\\pm2$."
+    }
+   ],
+   "odpowiedz": "$x\\in[-3,-2)\\cup\\left(2,\\frac52\\right]$",
+   "hint": [
+    "$-\\frac1{2-x}=\\frac1{x-2}$; wspólny mianownik to $x^2-4$.",
+    "Licznik: $-2x^2-x+15=-(2x-5)(x+3)$."
+   ],
+   "rozwiazanie": "$\\frac{2x+1}{x^2-4}-\\frac{3(x-2)+2(x^2-4)}{x^2-4}\\ge0\\iff\\frac{(2x-5)(x+3)}{(x-2)(x+2)}\\le0$.",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2022-12-9",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $$x^2-(m-4)x+m^2-7m+12=0$$ **ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunek** $$x_1^3+x_2^3\\lt5x_1^2x_2+5x_1x_2^2 .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left(\\frac{20}7,4\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$\\Delta\\gt0$: $m\\in\\left(\\frac83,4\\right)$ i rozwiązanie nierówności z warunku."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\Delta\\gt0$ i nierówność $(m-4)^3-8(m-4)^2(m-3)\\lt0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\Delta\\gt0$ i zapis warunku przez $x_1+x_2$ oraz $x_1x_2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\Delta\\gt0$: $m\\in\\left(\\frac83,4\\right)$."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(\\frac{20}7,4\\right)$",
+   "hint": [
+    "$\\Delta=(m-4)(8-3m)$; wyraz wolny to $(m-3)(m-4)$.",
+    "$x_1^3+x_2^3=s^3-3ps$, a prawa strona to $5ps$: warunek $s(s^2-8p)\\lt0$."
+   ],
+   "rozwiazanie": "$s=m-4\\lt0$, więc $s^2-8p=(m-4)(20-7m)\\gt0\\iff m\\gt\\frac{20}7$. Część wspólna z $\\left(\\frac83,4\\right)$: $\\left(\\frac{20}7,4\\right)$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2022-12-10",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest ostrosłup prawidłowy czworokątny $ABCDS$ o podstawie $ABCD$. Krawędź podstawy ma długość $a$. Ściana boczna jest nachylona do płaszczyzny podstawy pod kątem $\\alpha$ takim, że $\\cos\\alpha=\\frac{\\sqrt{10}}{10}$. Przez krawędź $BC$ poprowadzono płaszczyznę $\\pi$ prostopadłą do ściany bocznej $SAD$.\n\n**Sporządź rysunek, zaznacz przekrój wyznaczony przez płaszczyznę $\\pi$ i nazwij figurę, która jest tym przekrojem. Oblicz pole przekroju.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 290 270\" width=\"290\" height=\"270\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"185,235 255,170 108.4,140.4 52.4,192.4\" fill=\"#e3ebf7\" stroke=\"#222\" stroke-width=\"0\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"235\" x2=\"185\" y2=\"235\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"185\" y1=\"235\" x2=\"255\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"30\" y1=\"235\" x2=\"100\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"170\" x2=\"255\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"142\" y1=\"22\" x2=\"30\" y2=\"235\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"22\" x2=\"185\" y2=\"235\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"22\" x2=\"255\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"22\" x2=\"100\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"52.4\" y1=\"192.4\" x2=\"185\" y2=\"235\" stroke=\"#222\" stroke-width=\"1.6\"/><line x1=\"52.4\" y1=\"192.4\" x2=\"108.4\" y2=\"140.4\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"108.4\" y1=\"140.4\" x2=\"255\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><text x=\"20\" y=\"249\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"191\" y=\"251\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"267\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"90\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"142\" y=\"14\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">S</text><text x=\"40.4\" y=\"192.4\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"96.4\" y=\"142.4\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: trapez równoramienny o polu $\\frac{27\\sqrt{10}}{100}a^2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obliczenie podstawy $|EF|=\\frac45a$ i wysokości $\\frac{3\\sqrt{10}}{10}a$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie wysokości trapezu albo długości $|EF|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny rysunek przekroju (trapez $BCEF$) i kąt $\\alpha$ w trójkącie przekroju osiowego."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rysunek ostrosłupa z zaznaczonym kątem $\\alpha$."
+    }
+   ],
+   "uwagi": [
+    "Bez nazwania figury – co najwyżej 4 pkt."
+   ],
+   "odpowiedz": "trapez równoramienny, $P=\\frac{27\\sqrt{10}}{100}a^2$",
+   "hint": [
+    "Przekrój przez środki $G$ krawędzi $AD$ i $H$ krawędzi $BC$: trójkąt $SGH$ z kątami $\\alpha$ przy podstawie; wysokość trapezu to odcinek z $H$ prostopadły do $SG$.",
+    "Ta wysokość: $a\\sin\\alpha=\\frac{3a}{\\sqrt{10}}$; spodek dzieli $SG$ w stosunku $4:1$, więc $|EF|=\\frac45a$."
+   ],
+   "rozwiazanie": "$|SG|=\\frac{a}{2\\cos\\alpha}=\\frac{\\sqrt{10}}2a$, $|GQ|=a\\cos\\alpha$, $\\frac{|SQ|}{|SG|}=\\frac45$. $P=\\frac{a+\\frac45a}2\\cdot\\frac{3a}{\\sqrt{10}}=\\frac{27\\sqrt{10}}{100}a^2$.",
+   "latwosc_est": 0.31
+  },
+  {
+   "id": "PR-2022-12-11",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest trapez $ABCD$ o podstawach $AB$ i $CD$, w którym $|AB|\\gt|CD|$ oraz ramię $BC$ ma długość $6$. Na tym trapezie opisano okrąg o promieniu $R=5$. Miary kątów $BAC$ i $ABC$ spełniają warunek $$\\frac{\\sin|\\sphericalangle BAC|}{\\sin|\\sphericalangle ABC|}=\\frac58 .$$ **Oblicz pole i obwód trapezu $ABCD$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $P=\\frac{27\\,648}{625}=44{,}2368$, $L=\\frac{684}{25}=27{,}36$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obliczenie $|AB|=\\frac{234}{25}$ i $|CD|=6$ (lub wysokości)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $\\sin|\\sphericalangle ACB|=\\frac{117}{125}$ albo $|AB|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\sin|\\sphericalangle ABC|=\\frac{24}{25}$ i $\\cos$ obu kątów."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów: $\\sin|\\sphericalangle BAC|=\\frac35$."
+    }
+   ],
+   "odpowiedz": "$P=\\frac{27\\,648}{625}$, $L=\\frac{684}{25}$",
+   "hint": [
+    "W trójkącie $ABC$: $\\frac{|BC|}{\\sin|\\sphericalangle BAC|}=2R$, więc $\\sin|\\sphericalangle BAC|=\\frac35$, a $\\sin|\\sphericalangle ABC|=\\frac{24}{25}$.",
+    "Kąt $ABC$ jest ostry (dłuższa podstawa), $\\cos=\\frac7{25}$; $|AB|=2R\\sin(\\alpha+\\beta)$."
+   ],
+   "rozwiazanie": "$|AB|=10\\left(\\frac35\\cdot\\frac7{25}+\\frac45\\cdot\\frac{24}{25}\\right)=\\frac{234}{25}$, $h=6\\cdot\\frac{24}{25}=\\frac{144}{25}$, $|CD|=\\frac{234}{25}-2\\cdot\\frac{42}{25}=6$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2022-12-12",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2023), poziom rozszerzony, grudzień 2022, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Prosta $k$ o równaniu $x+y-9=0$ przecina parabolę o równaniu $y=\\frac14x^2-\\frac32x+\\frac14$ w punktach $A$ oraz $B$. Pierwsza współrzędna punktu $A$ jest dodatnia, punktu $B$ – ujemna. Prosta $l$ jest równoległa do prostej $k$ i styczna do paraboli w punkcie $C$.\n\n**Oblicz odległość punktu $C$ od prostej $k$ oraz pole trójkąta $ABC$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $\\frac{9\\sqrt2}2$ i $P=54$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Odległość $\\frac{9\\sqrt2}{2}$ i $|AB|=12\\sqrt2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Punkt $C=(1,-1)$ i jeden z wyników."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Punkt $C=(1,-1)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Punkty $A=(7,2)$, $B=(-5,14)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $x^2-2x-35=0$."
+    }
+   ],
+   "odpowiedz": "$d=\\frac{9\\sqrt2}2$, $P=54$",
+   "hint": [
+    "Punkty wspólne: $\\frac14x^2-\\frac32x+\\frac14=9-x$, czyli $x^2-2x-35=0$.",
+    "Styczna równoległa do $k$ ma współczynnik $-1$: $\\frac12x-\\frac32=-1$."
+   ],
+   "rozwiazanie": "$A=(7,2)$, $B=(-5,14)$, $C=(1,-1)$; $d=\\frac{|1-1-9|}{\\sqrt2}=\\frac{9\\sqrt2}2$, $P=\\frac12\\cdot12\\sqrt2\\cdot\\frac{9\\sqrt2}2=54$.",
+   "latwosc_est": 0.33
+  },
+  {
+   "id": "PR-2022-12-1-B",
+   "blizniak_od": "PR-2022-12-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Oblicz** $$\\frac{\\log_27\\cdot\\log_{49}8}{\\log_5\\sqrt[4]{25}} .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zamiana podstawy logarytmu."
+    }
+   ],
+   "odpowiedz": "$3$",
+   "hint": [
+    "$\\log_{49}8=\\frac{3\\log_72}{2}$.",
+    "$\\sqrt[4]{25}=5^{\\frac12}$."
+   ],
+   "rozwiazanie": "Licznik $\\frac32$, mianownik $\\frac12$; wynik $3$."
+  },
+  {
+   "id": "PR-2022-12-2.1-B",
+   "blizniak_od": "PR-2022-12-2.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2.1 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "2.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=\\left|-\\frac12x^2+4x-6\\right|$ dla każdego $x\\in\\mathbb R$. Fragment wykresu funkcji $g$ przedstawiono na rysunku.\n\n**Wyznacz zbiór wszystkich wartości, jakie funkcja $g$ przyjmuje w przedziale $[5,7]$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 256\" width=\"308\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"232\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"232\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"206\" x2=\"294\" y2=\"206\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"238\" x2=\"50\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"62\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"76\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"102\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"128\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"154\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"180\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"206\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"232\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">7</text><text x=\"258\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">8</text><text x=\"284\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"44\" y=\"236\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"44\" y=\"184\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"44\" y=\"158\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"44\" y=\"132\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"44\" y=\"106\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"44\" y=\"80\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"44\" y=\"54\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"44\" y=\"28\" text-anchor=\"end\" font-size=\"13\">7</text><text x=\"44\" y=\"221\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"47.4,39.5 48.1,42.5 48.9,45.5 49.6,48.4 50.3,51.4 51.1,54.3 51.8,57.2 52.6,60.1 53.3,63 54,65.8 54.8,68.6 55.5,71.4 56.2,74.2 57,77 57.7,79.7 58.4,82.4 59.2,85.1 59.9,87.8 60.7,90.5 61.4,93.1 62.1,95.7 62.9,98.3 63.6,100.9 64.3,103.4 65.1,105.9 65.8,108.5 66.6,110.9 67.3,113.4 68,115.9 68.8,118.3 69.5,120.7 70.2,123.1 71,125.4 71.7,127.8 72.4,130.1 73.2,132.4 73.9,134.7 74.7,136.9 75.4,139.2 76.1,141.4 76.9,143.6 77.6,145.8 78.3,147.9 79.1,150 79.8,152.2 80.5,154.3 81.3,156.3 82,158.4 82.8,160.4 83.5,162.4 84.2,164.4 85,166.4 85.7,168.3 86.4,170.2 87.2,172.1 87.9,174 88.7,175.9 89.4,177.7 90.1,179.5 90.9,181.3 91.6,183.1 92.3,184.9 93.1,186.6 93.8,188.3 94.5,190 95.3,191.7 96,193.4 96.8,195 97.5,196.6 98.2,198.2 99,199.8 99.7,201.3 100.4,202.8 101.2,204.3 101.9,205.8 102.6,204.7 103.4,203.3 104.1,201.8 104.9,200.4 105.6,199.1 106.3,197.7 107.1,196.4 107.8,195 108.5,193.7 109.3,192.5 110,191.2 110.8,190 111.5,188.8 112.2,187.6 113,186.4 113.7,185.2 114.4,184.1 115.2,183 115.9,181.9 116.6,180.8 117.4,179.8 118.1,178.8 118.9,177.8 119.6,176.8 120.3,175.8 121.1,174.9 121.8,173.9 122.5,173 123.3,172.2 124,171.3 124.8,170.5 125.5,169.6 126.2,168.8 127,168.1 127.7,167.3 128.4,166.6 129.2,165.9 129.9,165.2 130.6,164.5 131.4,163.8 132.1,163.2 132.9,162.6 133.6,162 134.3,161.4 135.1,160.9 135.8,160.4 136.5,159.9 137.3,159.4 138,158.9 138.7,158.5 139.5,158.1 140.2,157.7 141,157.3 141.7,156.9 142.4,156.6 143.2,156.3 143.9,156 144.6,155.7 145.4,155.4 146.1,155.2 146.8,155 147.6,154.8 148.3,154.6 149.1,154.5 149.8,154.3 150.5,154.2 151.3,154.1 152,154.1 152.7,154 153.5,154 154.2,154 155,154 155.7,154.1 156.4,154.1 157.2,154.2 157.9,154.3 158.6,154.4 159.4,154.6 160.1,154.7 160.8,154.9 161.6,155.1 162.3,155.3 163.1,155.6 163.8,155.8 164.5,156.1 165.3,156.4 166,156.8 166.7,157.1 167.5,157.5 168.2,157.9 169,158.3 169.7,158.7 170.4,159.2 171.2,159.7 171.9,160.2 172.6,160.7 173.4,161.2 174.1,161.8 174.8,162.4 175.6,163 176.3,163.6 177.1,164.2 177.8,164.9 178.5,165.6 179.3,166.3 180,167 180.7,167.7 181.5,168.5 182.2,169.3 182.9,170.1 183.7,170.9 184.4,171.8 185.2,172.7 185.9,173.6 186.6,174.5 187.4,175.4 188.1,176.4 188.8,177.3 189.6,178.3 190.3,179.4 191.1,180.4 191.8,181.5 192.5,182.5 193.3,183.6 194,184.8 194.7,185.9 195.5,187.1 196.2,188.3 196.9,189.5 197.7,190.7 198.4,191.9 199.2,193.2 199.9,194.5 200.6,195.8 201.4,197.1 202.1,198.5 202.8,199.9 203.6,201.3 204.3,202.7 205,204.1 205.8,205.6 206.5,205 207.3,203.5 208,201.9 208.7,200.4 209.5,198.8 210.2,197.3 210.9,195.7 211.7,194 212.4,192.4 213.2,190.7 213.9,189 214.6,187.3 215.4,185.6 216.1,183.8 216.8,182.1 217.6,180.3 218.3,178.5 219,176.6 219.8,174.8 220.5,172.9 221.3,171 222,169.1 222.7,167.2 223.5,165.2 224.2,163.2 224.9,161.2 225.7,159.2 226.4,157.2 227.1,155.1 227.9,153 228.6,150.9 229.4,148.8 230.1,146.7 230.8,144.5 231.6,142.3 232.3,140.1 233,137.9 233.8,135.6 234.5,133.3 235.2,131 236,128.7 236.7,126.4 237.5,124 238.2,121.7 238.9,119.3 239.7,116.9 240.4,114.4 241.1,112 241.9,109.5 242.6,107 243.4,104.5 244.1,101.9 244.8,99.4 245.6,96.8 246.3,94.2 247,91.5 247.8,88.9 248.5,86.2 249.2,83.5 250,80.8 250.7,78.1 251.5,75.3 252.2,72.6 252.9,69.8 253.7,67 254.4,64.1 255.1,61.3 255.9,58.4 256.6,55.5 257.4,52.6 258.1,49.7 258.8,46.7 259.6,43.7 260.3,40.7 261,37.7 261.8,34.6 262.5,31.6 263.2,28.5 264,25.4 264.7,22.3 265.5,19.1 266.2,16 266.9,12.8 267.7,9.6 268.4,6.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"169.6\" y=\"130.6\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = g(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $\\left[0,\\frac52\\right]$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Miejsce zerowe $6$ i jedna z wartości $g(5)=\\frac32$, $g(7)=\\frac52$."
+    }
+   ],
+   "odpowiedz": "$\\left[0,\\frac52\\right]$",
+   "hint": [
+    "Miejsca zerowe: $x^2-8x+12=0$, czyli $2$ i $6$.",
+    "Oblicz $g(5)$ i $g(7)$."
+   ],
+   "rozwiazanie": "$g(6)=0$, $g(5)=\\frac32$, $g(7)=\\frac52$."
+  },
+  {
+   "id": "PR-2022-12-2.2-B",
+   "blizniak_od": "PR-2022-12-2.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2.2 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R4",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "2.2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Funkcja $g$ jest określona wzorem $g(x)=\\left|-\\frac12x^2+4x-6\\right|$ dla każdego $x\\in\\mathbb R$. Fragment wykresu funkcji $g$ przedstawiono na rysunku.\n\n**Wyznacz zbiór wszystkich wartości parametru $m$, dla których równanie $g(x)=|m|$ ma dokładnie dwa rozwiązania dodatnie.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 308 256\" width=\"308\" height=\"256\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"232\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"232\" x2=\"50\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"76\" y1=\"232\" x2=\"76\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"102\" y1=\"232\" x2=\"102\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"128\" y1=\"232\" x2=\"128\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"154\" y1=\"232\" x2=\"154\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"180\" y1=\"232\" x2=\"180\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"206\" y1=\"232\" x2=\"206\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"232\" y1=\"232\" x2=\"232\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"258\" y1=\"232\" x2=\"258\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"284\" y1=\"232\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"284\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"284\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"180\" x2=\"284\" y2=\"180\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"154\" x2=\"284\" y2=\"154\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"128\" x2=\"284\" y2=\"128\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"102\" x2=\"284\" y2=\"102\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"76\" x2=\"284\" y2=\"76\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"50\" x2=\"284\" y2=\"50\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"284\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"206\" x2=\"294\" y2=\"206\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"50\" y1=\"238\" x2=\"50\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"296\" y=\"222\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"62\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"76\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"102\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"128\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"154\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"180\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"206\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"232\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">7</text><text x=\"258\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">8</text><text x=\"284\" y=\"221\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"44\" y=\"236\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"44\" y=\"184\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"44\" y=\"158\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"44\" y=\"132\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"44\" y=\"106\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"44\" y=\"80\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"44\" y=\"54\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"44\" y=\"28\" text-anchor=\"end\" font-size=\"13\">7</text><text x=\"44\" y=\"221\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"47.4,39.5 48.1,42.5 48.9,45.5 49.6,48.4 50.3,51.4 51.1,54.3 51.8,57.2 52.6,60.1 53.3,63 54,65.8 54.8,68.6 55.5,71.4 56.2,74.2 57,77 57.7,79.7 58.4,82.4 59.2,85.1 59.9,87.8 60.7,90.5 61.4,93.1 62.1,95.7 62.9,98.3 63.6,100.9 64.3,103.4 65.1,105.9 65.8,108.5 66.6,110.9 67.3,113.4 68,115.9 68.8,118.3 69.5,120.7 70.2,123.1 71,125.4 71.7,127.8 72.4,130.1 73.2,132.4 73.9,134.7 74.7,136.9 75.4,139.2 76.1,141.4 76.9,143.6 77.6,145.8 78.3,147.9 79.1,150 79.8,152.2 80.5,154.3 81.3,156.3 82,158.4 82.8,160.4 83.5,162.4 84.2,164.4 85,166.4 85.7,168.3 86.4,170.2 87.2,172.1 87.9,174 88.7,175.9 89.4,177.7 90.1,179.5 90.9,181.3 91.6,183.1 92.3,184.9 93.1,186.6 93.8,188.3 94.5,190 95.3,191.7 96,193.4 96.8,195 97.5,196.6 98.2,198.2 99,199.8 99.7,201.3 100.4,202.8 101.2,204.3 101.9,205.8 102.6,204.7 103.4,203.3 104.1,201.8 104.9,200.4 105.6,199.1 106.3,197.7 107.1,196.4 107.8,195 108.5,193.7 109.3,192.5 110,191.2 110.8,190 111.5,188.8 112.2,187.6 113,186.4 113.7,185.2 114.4,184.1 115.2,183 115.9,181.9 116.6,180.8 117.4,179.8 118.1,178.8 118.9,177.8 119.6,176.8 120.3,175.8 121.1,174.9 121.8,173.9 122.5,173 123.3,172.2 124,171.3 124.8,170.5 125.5,169.6 126.2,168.8 127,168.1 127.7,167.3 128.4,166.6 129.2,165.9 129.9,165.2 130.6,164.5 131.4,163.8 132.1,163.2 132.9,162.6 133.6,162 134.3,161.4 135.1,160.9 135.8,160.4 136.5,159.9 137.3,159.4 138,158.9 138.7,158.5 139.5,158.1 140.2,157.7 141,157.3 141.7,156.9 142.4,156.6 143.2,156.3 143.9,156 144.6,155.7 145.4,155.4 146.1,155.2 146.8,155 147.6,154.8 148.3,154.6 149.1,154.5 149.8,154.3 150.5,154.2 151.3,154.1 152,154.1 152.7,154 153.5,154 154.2,154 155,154 155.7,154.1 156.4,154.1 157.2,154.2 157.9,154.3 158.6,154.4 159.4,154.6 160.1,154.7 160.8,154.9 161.6,155.1 162.3,155.3 163.1,155.6 163.8,155.8 164.5,156.1 165.3,156.4 166,156.8 166.7,157.1 167.5,157.5 168.2,157.9 169,158.3 169.7,158.7 170.4,159.2 171.2,159.7 171.9,160.2 172.6,160.7 173.4,161.2 174.1,161.8 174.8,162.4 175.6,163 176.3,163.6 177.1,164.2 177.8,164.9 178.5,165.6 179.3,166.3 180,167 180.7,167.7 181.5,168.5 182.2,169.3 182.9,170.1 183.7,170.9 184.4,171.8 185.2,172.7 185.9,173.6 186.6,174.5 187.4,175.4 188.1,176.4 188.8,177.3 189.6,178.3 190.3,179.4 191.1,180.4 191.8,181.5 192.5,182.5 193.3,183.6 194,184.8 194.7,185.9 195.5,187.1 196.2,188.3 196.9,189.5 197.7,190.7 198.4,191.9 199.2,193.2 199.9,194.5 200.6,195.8 201.4,197.1 202.1,198.5 202.8,199.9 203.6,201.3 204.3,202.7 205,204.1 205.8,205.6 206.5,205 207.3,203.5 208,201.9 208.7,200.4 209.5,198.8 210.2,197.3 210.9,195.7 211.7,194 212.4,192.4 213.2,190.7 213.9,189 214.6,187.3 215.4,185.6 216.1,183.8 216.8,182.1 217.6,180.3 218.3,178.5 219,176.6 219.8,174.8 220.5,172.9 221.3,171 222,169.1 222.7,167.2 223.5,165.2 224.2,163.2 224.9,161.2 225.7,159.2 226.4,157.2 227.1,155.1 227.9,153 228.6,150.9 229.4,148.8 230.1,146.7 230.8,144.5 231.6,142.3 232.3,140.1 233,137.9 233.8,135.6 234.5,133.3 235.2,131 236,128.7 236.7,126.4 237.5,124 238.2,121.7 238.9,119.3 239.7,116.9 240.4,114.4 241.1,112 241.9,109.5 242.6,107 243.4,104.5 244.1,101.9 244.8,99.4 245.6,96.8 246.3,94.2 247,91.5 247.8,88.9 248.5,86.2 249.2,83.5 250,80.8 250.7,78.1 251.5,75.3 252.2,72.6 252.9,69.8 253.7,67 254.4,64.1 255.1,61.3 255.9,58.4 256.6,55.5 257.4,52.6 258.1,49.7 258.8,46.7 259.6,43.7 260.3,40.7 261,37.7 261.8,34.6 262.5,31.6 263.2,28.5 264,25.4 264.7,22.3 265.5,19.1 266.2,16 266.9,12.8 267.7,9.6 268.4,6.3\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"169.6\" y=\"130.6\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = g(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $m\\in(-6,-2)\\cup\\{0\\}\\cup(2,6)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek $|m|\\in\\{0\\}\\cup(2,6)$ albo jeden z przedziałów."
+    }
+   ],
+   "odpowiedz": "$m\\in(-6,-2)\\cup\\{0\\}\\cup(2,6)$",
+   "hint": [
+    "$g(4)=2$ (wierzchołek), $g(0)=6$ – ale $0$ nie jest dodatnie.",
+    "Dla $c\\in(2,6)$ prosta $y=c$ przecina wykres w $(0,2)$ i za $x=6$."
+   ],
+   "rozwiazanie": "$c=0$: dwa; $c\\in(0,2)$: cztery; $c=2$: trzy; $c\\in(2,6)$: dwa; $c\\ge6$: jedno."
+  },
+  {
+   "id": "PR-2022-12-3-B",
+   "blizniak_od": "PR-2022-12-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla wszystkich liczb rzeczywistych $x$, $y$ spełniających warunek $x+y\\ge2$ prawdziwa jest nierówność $$x^3+4xy+y^3\\ge2x^2+xy(x+y)+2y^2 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: $(x-y)^2(x+y-2)\\ge0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(x+y)(x-y)^2-2(x-y)^2\\ge0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$x^3+y^3-xy(x+y)=(x+y)(x-y)^2$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$x^3+y^3-x^2y-xy^2=(x+y)(x-y)^2$.",
+    "$4xy-2x^2-2y^2=-2(x-y)^2$."
+   ],
+   "rozwiazanie": "Różnica stron: $(x-y)^2(x+y-2)\\ge0$."
+  },
+  {
+   "id": "PR-2022-12-4-B",
+   "blizniak_od": "PR-2022-12-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Prawdopodobieństwo, że żarówka z pewnej partii jest wadliwa, jest równe $0{,}05$. Do kontroli wybrano losowo $20$ żarówek.\n\n**Oblicz prawdopodobieństwo, że wśród nich będzie co najwyżej jedna wadliwa.** Zapisz obliczenia. Wynik zaokrąglij do drugiego miejsca po przecinku.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\approx0{,}74$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $0{,}95^{20}+20\\cdot0{,}05\\cdot0{,}95^{19}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Schemat Bernoullego dla $k=0$ lub $k=1$."
+    }
+   ],
+   "odpowiedz": "$\\approx0{,}74$",
+   "hint": [
+    "$n=20$, $p=0{,}05$, $k\\in\\{0,1\\}$.",
+    "$P=0{,}95^{19}(0{,}95+1)$."
+   ],
+   "rozwiazanie": "$1{,}95\\cdot0{,}95^{19}\\approx0{,}74$."
+  },
+  {
+   "id": "PR-2022-12-5-B",
+   "blizniak_od": "PR-2022-12-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $$2\\sin x-2\\cos x-\\sqrt2\\operatorname{tg}x+\\sqrt2=0 .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac\\pi4+k\\pi$ lub $x=-\\frac\\pi4+2k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie jednego z równań $\\operatorname{tg}x=1$, $\\cos x=\\frac{\\sqrt2}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(2\\cos x-\\sqrt2)(\\operatorname{tg}x-1)=0$ z dziedziną."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina i grupowanie."
+    }
+   ],
+   "odpowiedz": "$x=\\frac\\pi4+k\\pi$ lub $x=-\\frac\\pi4+2k\\pi$",
+   "hint": [
+    "$2\\sin x=2\\cos x\\cdot\\operatorname{tg}x$.",
+    "$(2\\cos x-\\sqrt2)(\\operatorname{tg}x-1)=0$."
+   ],
+   "rozwiazanie": "$\\operatorname{tg}x=1$: $\\frac\\pi4+k\\pi$; $\\cos x=\\frac{\\sqrt2}2$: $\\pm\\frac\\pi4+2k\\pi$ – nowe są tylko $-\\frac\\pi4+2k\\pi$."
+  },
+  {
+   "id": "PR-2022-12-6-B",
+   "blizniak_od": "PR-2022-12-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W trójkącie $ABC$ dwusieczne kątów $A$ i $B$ przecinają boki $BC$ i $AC$ w punktach $K$ i $L$, a same przecinają się w punkcie $P$. Na czworokącie $CLPK$ można opisać okrąg.\n\n**Udowodnij, że** $|\\sphericalangle ACB|=60^\\circ$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie $90^\\circ+\\frac\\gamma2+\\gamma=180^\\circ$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|\\sphericalangle LPK|=90^\\circ+\\frac\\gamma2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek $|\\sphericalangle LPK|+\\gamma=180^\\circ$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Kąty przeciwległe czworokąta wpisanego sumują się do $180^\\circ$.",
+    "$|\\sphericalangle LPK|=|\\sphericalangle APB|=180^\\circ-\\frac{\\alpha+\\beta}2$."
+   ],
+   "rozwiazanie": "$90^\\circ+\\frac\\gamma2=180^\\circ-\\gamma\\Rightarrow\\gamma=60^\\circ$."
+  },
+  {
+   "id": "PR-2022-12-7-B",
+   "blizniak_od": "PR-2022-12-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Zakład produkuje dziennie od $400$ do $440$ kg wyrobu. Przy produkcji $(400+x)$ kg przeciętny koszt (w złotych) wytworzenia $1$ kg jest równy $$K(x)=\\frac{20x^2-300x+42\\,000}{400+x},\\quad x\\in[0,40].$$ **Oblicz, ile kilogramów należy produkować dziennie, aby przeciętny koszt był najmniejszy, i oblicz ten koszt.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $410$ kg, $100$ zł."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie minimum w $x=10$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Miejsce zerowe pochodnej $x=10$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna $K'(x)=\\frac{20(x^2+800x-8100)}{(400+x)^2}$."
+    }
+   ],
+   "odpowiedz": "$410$ kg; $100$ zł",
+   "hint": [
+    "Licznik pochodnej: $20x^2+16\\,000x-162\\,000$.",
+    "$x^2+800x-8100=(x-10)(x+810)$."
+   ],
+   "rozwiazanie": "$K(10)=\\frac{41\\,000}{410}=100$."
+  },
+  {
+   "id": "PR-2022-12-8-B",
+   "blizniak_od": "PR-2022-12-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Rozwiąż nierówność** $$\\frac{x+1}{x^2-9}-\\frac1{3-x}+\\frac2{3+x}\\ge2 .$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $x\\in(-3,-2]\\cup(3,4]$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Nierówność $-2(x-4)(x+2)(x-3)(x+3)\\ge0$ z jednym błędem."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\frac{-2x^2+4x+16}{x^2-9}\\ge0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wspólny mianownik."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina $x\\ne\\pm3$."
+    }
+   ],
+   "odpowiedz": "$x\\in(-3,-2]\\cup(3,4]$",
+   "hint": [
+    "$-\\frac1{3-x}=\\frac1{x-3}$; wspólny mianownik $x^2-9$.",
+    "Licznik: $-2x^2+4x+16=-2(x-4)(x+2)$."
+   ],
+   "rozwiazanie": "$\\frac{(x-4)(x+2)}{(x-3)(x+3)}\\le0$."
+  },
+  {
+   "id": "PR-2022-12-9-B",
+   "blizniak_od": "PR-2022-12-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $$x^2-(m-2)x+m^2-5m+6=0$$ **ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunek** $x_1^3+x_2^3\\lt5x_1^2x_2+5x_1x_2^2$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left(\\frac{22}7,\\frac{10}3\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$\\Delta\\gt0$ i rozwiązanie nierówności z warunku."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Nierówność $s(s^2-8p)\\lt0$ przez $m$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunek przez $x_1+x_2$ i $x_1x_2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\Delta\\gt0$: $m\\in\\left(2,\\frac{10}3\\right)$."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(\\frac{22}7,\\frac{10}3\\right)$",
+   "hint": [
+    "$\\Delta=(m-2)(10-3m)$, $x_1x_2=(m-2)(m-3)$.",
+    "Warunek: $s(s^2-8p)\\lt0$; tu $s=m-2\\gt0$."
+   ],
+   "rozwiazanie": "$s^2-8p=(m-2)(22-7m)\\lt0\\iff m\\gt\\frac{22}7$."
+  },
+  {
+   "id": "PR-2022-12-10-B",
+   "blizniak_od": "PR-2022-12-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest ostrosłup prawidłowy czworokątny $ABCDS$ o krawędzi podstawy $a$. Ściana boczna jest nachylona do podstawy pod kątem $\\alpha$ takim, że $\\cos\\alpha=\\frac{\\sqrt5}5$. Przez krawędź $BC$ poprowadzono płaszczyznę prostopadłą do ściany $SAD$.\n\n**Nazwij figurę, która jest przekrojem, i oblicz jej pole.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: trapez równoramienny, $P=\\frac{8\\sqrt5}{25}a^2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$|EF|=\\frac35a$ i wysokość $\\frac{2\\sqrt5}5a$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Jedna z tych długości."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny opis przekroju."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Kąt $\\alpha$ w przekroju osiowym."
+    }
+   ],
+   "odpowiedz": "trapez równoramienny, $P=\\frac{8\\sqrt5}{25}a^2$",
+   "hint": [
+    "Wysokość trapezu: $a\\sin\\alpha$.",
+    "$\\frac{|SQ|}{|SG|}=1-\\frac{a\\cos\\alpha}{\\frac{a}{2\\cos\\alpha}}=1-2\\cos^2\\alpha$."
+   ],
+   "rozwiazanie": "$1-2\\cdot\\frac15=\\frac35$; $P=\\frac{a+\\frac35a}2\\cdot\\frac{2a}{\\sqrt5}=\\frac{8\\sqrt5}{25}a^2$."
+  },
+  {
+   "id": "PR-2022-12-11-B",
+   "blizniak_od": "PR-2022-12-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest trapez $ABCD$ o podstawach $AB$ i $CD$, $|AB|\\gt|CD|$, z ramieniem $|BC|=8$, wpisany w okrąg o promieniu $5$. Kąt $BAC$ jest ostry, a $\\frac{\\sin|\\sphericalangle BAC|}{\\sin|\\sphericalangle ABC|}=\\frac56$.\n\n**Oblicz pole i obwód trapezu.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $P=\\frac{27\\,648}{625}$, $L=\\frac{688}{25}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$|AB|=8$, $|CD|=\\frac{88}{25}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|AB|$ z twierdzenia sinusów."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\sin|\\sphericalangle ABC|=\\frac{24}{25}$, $\\cos=\\frac7{25}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\sin|\\sphericalangle BAC|=\\frac45$."
+    }
+   ],
+   "odpowiedz": "$P=\\frac{27\\,648}{625}$, $L=\\frac{688}{25}$",
+   "hint": [
+    "$\\sin|\\sphericalangle BAC|=\\frac{8}{10}$.",
+    "$|AB|=2R\\sin(\\alpha+\\beta)$, $h=8\\sin\\beta$."
+   ],
+   "rozwiazanie": "$|AB|=10\\left(\\frac45\\cdot\\frac7{25}+\\frac35\\cdot\\frac{24}{25}\\right)=8$, $h=\\frac{192}{25}$, $|CD|=8-\\frac{112}{25}=\\frac{88}{25}$."
+  },
+  {
+   "id": "PR-2022-12-12-B",
+   "blizniak_od": "PR-2022-12-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (testu diagnostycznego PR, grudzień 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-12",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Prosta $k$: $x+y-5=0$ przecina parabolę $y=\\frac12x^2-3x-1$ w punktach $A$ (o dodatniej pierwszej współrzędnej) i $B$. Prosta $l$ równoległa do $k$ jest styczna do paraboli w punkcie $C$.\n\n**Oblicz odległość punktu $C$ od prostej $k$ oraz pole trójkąta $ABC$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $4\\sqrt2$ i $32$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Odległość i $|AB|=8\\sqrt2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$C=(2,-5)$ i jeden wynik."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$C=(2,-5)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$A=(6,-1)$, $B=(-2,7)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $x^2-4x-12=0$."
+    }
+   ],
+   "odpowiedz": "$d=4\\sqrt2$, $P=32$",
+   "hint": [
+    "$\\frac12x^2-3x-1=5-x\\iff x^2-4x-12=0$.",
+    "Styczna o współczynniku $-1$: $x-3=-1$."
+   ],
+   "rozwiazanie": "$d=\\frac{|2-5-5|}{\\sqrt2}=4\\sqrt2$, $P=\\frac12\\cdot8\\sqrt2\\cdot4\\sqrt2=32$."
+  }
+ ]
+}

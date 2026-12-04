@@ -1,0 +1,1047 @@
+{
+ "arkusz": {
+  "id": "PR-2003-05X",
+  "nazwa": "Matura PR (arkusz II), maj 2003",
+  "poziom": "PR",
+  "pkt": 60,
+  "kolejnosc": 9.5
+ },
+ "tasks": [
+  {
+   "id": "PR-2003-05X-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Sprawdź, czy funkcja $f$ określona wzorem** $$f(x)=\\begin{cases}\\dfrac{x(x-1)(x-2)}{x^2-3x+2} & \\text{dla } x\\ne1 \\text{ i } x\\ne2\\\\ 1 & \\text{dla } x=1\\\\ 3 & \\text{dla } x=2\\end{cases}$$ **jest ciągła w punktach $x=1$ i $x=2$. Sformułuj odpowiedź.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Odpowiedź: ciągła w $x=1$, nieciągła w $x=2$ (po 1 pkt za każdą część)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Granice w $x=1$ i $x=2$: $1$ oraz $2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Granica w jednym z punktów."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uproszczenie wzoru do $f(x)=x$."
+    }
+   ],
+   "uwagi": [
+    "Pojęcie ciągłości funkcji nie występuje w podstawie z 2024 r.; zadanie sprowadza się do porównania granicy (XIII.R1) z wartością funkcji."
+   ],
+   "odpowiedz": "ciągła w $x=1$, nieciągła w $x=2$",
+   "hint": [
+    "$x^2-3x+2=(x-1)(x-2)$, więc dla $x\\ne1,2$: $f(x)=x$.",
+    "Funkcja jest ciągła w punkcie, gdy granica jest równa wartości."
+   ],
+   "rozwiazanie": "$\\lim\\limits_{x\\to1}f(x)=1=f(1)$; $\\lim\\limits_{x\\to2}f(x)=2\\ne3=f(2)$.",
+   "latwosc_est": 0.4
+  },
+  {
+   "id": "PR-2003-05X-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Niech $\\Omega$ będzie zbiorem wszystkich zdarzeń elementarnych i $A\\subset\\Omega$, $B\\subset\\Omega$. **Oblicz $P(A\\cap B)$, wiedząc, że $P(A\\cup B)=\\frac58$, $P(A)=\\frac12$, $P(B')=\\frac34$. Sprawdź, czy zdarzenia $A$ i $B$ są niezależne.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "$P(A\\cap B)=\\frac18$ i stwierdzenie niezależności ($\\frac18=\\frac12\\cdot\\frac14$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(A\\cap B)=\\frac18$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$P(B)=\\frac14$."
+    }
+   ],
+   "odpowiedz": "$P(A\\cap B)=\\frac18$; zdarzenia są niezależne",
+   "hint": [
+    "$P(B)=1-P(B')$.",
+    "$P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$; niezależność: $P(A\\cap B)=P(A)\\cdot P(B)$."
+   ],
+   "rozwiazanie": "$P(B)=\\frac14$, $P(A\\cap B)=\\frac12+\\frac14-\\frac58=\\frac18=P(A)P(B)$.",
+   "latwosc_est": 0.28
+  },
+  {
+   "id": "PR-2003-05X-14",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Odcinek $CD$ jest obrazem odcinka $AB$ w jednokładności o skali $k\\lt0$. Wiedząc, że $A=(-2,0)$, $B=(0,-2)$, $C=(3,4)$, $D=(7,0)$, **wyznacz:**\n\na) równanie prostej przechodzącej przez punkt $A$ i jego obraz,\n\nb) równanie prostej przechodzącej przez punkt $B$ i jego obraz,\n\nc) współrzędne środka tej jednokładności.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Środek jednokładności $(1,0)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Prosta $BC$: $y=2x-2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Prosta $AD$: $y=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Ustalenie, że $D$ jest obrazem $A$, a $C$ – obrazem $B$."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r. (jednokładność). Wystarczy wiedzieć, że środek jednokładności leży na każdej prostej łączącej punkt z jego obrazem, a przy $k\\lt0$ – między nimi."
+   ],
+   "odpowiedz": "a) $y=0$, b) $y=2x-2$, c) $(1,0)$",
+   "hint": [
+    "$\\overrightarrow{DC}=[-4,4]=-2\\cdot\\overrightarrow{AB}$ – przy skali ujemnej obrazem $A$ jest $D$, a obrazem $B$ jest $C$.",
+    "Środek jednokładności to punkt przecięcia prostych $AD$ i $BC$."
+   ],
+   "rozwiazanie": "$AD$: $y=0$; $BC$: $y=2x-2$; przecięcie $(1,0)$. Sprawdzenie: $(1,0)-2\\cdot[-3,0]=(7,0)=D$.",
+   "latwosc_est": 0.37
+  },
+  {
+   "id": "PR-2003-05X-15",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 15",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14",
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dane są funkcje $f$, $g$ i $h$ określone wzorami $f(x)=2^x$, $g(x)=-x$, $h(x)=x-2$, $x\\in\\mathbb R$.\n\na) **Naszkicuj** wykres funkcji $f$.\n\nb) **Wyznacz wzór i naszkicuj** wykres funkcji $f\\circ g$.\n\nc) **Wyznacz wzór i naszkicuj** wykres funkcji $h\\circ f\\circ g$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Wykres $y=2^{-x}-2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wzór $(h\\circ f\\circ g)(x)=2^{-x}-2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wykres $y=2^{-x}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór $(f\\circ g)(x)=2^{-x}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wykres $y=2^x$."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r. (złożenie funkcji). Wykresy to przekształcenia wykresu $y=2^x$: symetria względem $Oy$ i przesunięcie o $2$ w dół (V.12)."
+   ],
+   "odpowiedz": "$(f\\circ g)(x)=2^{-x}$, $(h\\circ f\\circ g)(x)=2^{-x}-2$",
+   "hint": [
+    "$(f\\circ g)(x)=f(g(x))=2^{-x}$ – odbicie wykresu $2^x$ względem osi $Oy$.",
+    "Potem $h$ odejmuje $2$: przesunięcie w dół; asymptota $y=-2$."
+   ],
+   "rozwiazanie": "$f\\circ g$: $y=\\left(\\frac12\\right)^x$; $h\\circ f\\circ g$: $y=\\left(\\frac12\\right)^x-2$ (miejsce zerowe $x=-1$).",
+   "latwosc_est": 0.46
+  },
+  {
+   "id": "PR-2003-05X-16",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 16",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.R2",
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Zawierając jeden zakład w grze „Expres-Lotek”, zakreślamy $5$ spośród $42$ liczb. **Oblicz prawdopodobieństwo trafienia co najmniej $4$ spośród $5$ wylosowanych liczb.** Wynik podaj w zaokrągleniu do $0{,}00001$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $\\frac{186}{850\\,668}\\approx0{,}00022$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Liczba zdarzeń sprzyjających: $186$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $\\binom54\\binom{37}1+1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|\\Omega|=850\\,668$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\Omega|=\\binom{42}5$."
+    }
+   ],
+   "odpowiedz": "$\\approx0{,}00022$",
+   "hint": [
+    "$|\\Omega|=\\binom{42}5$.",
+    "Trafione $4$: $\\binom54\\binom{37}1$; trafione $5$: $1$."
+   ],
+   "rozwiazanie": "$\\frac{5\\cdot37+1}{850\\,668}=\\frac{186}{850\\,668}\\approx0{,}0002186\\approx0{,}00022$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2003-05X-17",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 17",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Rozwiąż równanie** $2\\cos^2x+5\\sin x-4=0$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $x=\\frac\\pi6+2k\\pi$ lub $x=\\frac{5\\pi}6+2k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Odrzucenie $\\sin x=2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązania $t=2$, $t=\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie $2t^2-5t+2=0$, $t=\\sin x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $2\\sin^2x-5\\sin x+2=0$."
+    }
+   ],
+   "odpowiedz": "$x=\\frac\\pi6+2k\\pi$ lub $x=\\frac{5\\pi}6+2k\\pi$",
+   "hint": [
+    "$\\cos^2x=1-\\sin^2x$.",
+    "Podstaw $t=\\sin x\\in[-1,1]$: $2t^2-5t+2=0$."
+   ],
+   "rozwiazanie": "$t=\\frac12$ (bo $t=2$ odpada), więc $\\sin x=\\frac12$.",
+   "latwosc_est": 0.3
+  },
+  {
+   "id": "PR-2003-05X-18",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 18",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "V.3",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W tabeli podane są wartości funkcji $f:(-3,4)\\to\\mathbb R$ dla trzech argumentów.\n\n| $x$ | $-2$ | $0$ | $3$ |\n|---|---|---|---|\n| $f(x)$ | $3\\frac58$ | $\\frac58$ | $-1$ |\n\nRysunek przedstawia wykres pochodnej funkcji $f$.\n\na) **Wyznacz** równanie stycznej do wykresu funkcji $f$ w punkcie o odciętej $x=0$.\n\nb) **Wyznacz** ekstremum funkcji $f$ i argument, dla którego jest osiągane.\n\nc) **Podaj** najmniejszą wartość funkcji $f$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 192 352\" width=\"192\" height=\"352\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"328\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"40\" y1=\"328\" x2=\"40\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"56\" y1=\"328\" x2=\"56\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"72\" y1=\"328\" x2=\"72\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"88\" y1=\"328\" x2=\"88\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"328\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"328\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"136\" y1=\"328\" x2=\"136\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"152\" y1=\"328\" x2=\"152\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"168\" y1=\"328\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"328\" x2=\"168\" y2=\"328\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"312\" x2=\"168\" y2=\"312\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"296\" x2=\"168\" y2=\"296\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"280\" x2=\"168\" y2=\"280\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"168\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"248\" x2=\"168\" y2=\"248\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"232\" x2=\"168\" y2=\"232\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"168\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"200\" x2=\"168\" y2=\"200\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"168\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"168\" x2=\"168\" y2=\"168\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"152\" x2=\"168\" y2=\"152\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"136\" x2=\"168\" y2=\"136\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"168\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"168\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"88\" x2=\"168\" y2=\"88\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"72\" x2=\"168\" y2=\"72\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"56\" x2=\"168\" y2=\"56\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"40\" x2=\"168\" y2=\"40\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"168\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"104\" x2=\"178\" y2=\"104\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"88\" y1=\"334\" x2=\"88\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"180\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"100\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"40\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"56\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"72\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"104\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"120\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"136\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"152\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"168\" y=\"119\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"82\" y=\"332\" text-anchor=\"end\" font-size=\"13\">−14</text><text x=\"82\" y=\"316\" text-anchor=\"end\" font-size=\"13\">−13</text><text x=\"82\" y=\"300\" text-anchor=\"end\" font-size=\"13\">−12</text><text x=\"82\" y=\"284\" text-anchor=\"end\" font-size=\"13\">−11</text><text x=\"82\" y=\"268\" text-anchor=\"end\" font-size=\"13\">−10</text><text x=\"82\" y=\"252\" text-anchor=\"end\" font-size=\"13\">−9</text><text x=\"82\" y=\"236\" text-anchor=\"end\" font-size=\"13\">−8</text><text x=\"82\" y=\"220\" text-anchor=\"end\" font-size=\"13\">−7</text><text x=\"82\" y=\"204\" text-anchor=\"end\" font-size=\"13\">−6</text><text x=\"82\" y=\"188\" text-anchor=\"end\" font-size=\"13\">−5</text><text x=\"82\" y=\"172\" text-anchor=\"end\" font-size=\"13\">−4</text><text x=\"82\" y=\"156\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"82\" y=\"140\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"82\" y=\"124\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"82\" y=\"92\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"82\" y=\"76\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"82\" y=\"60\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"82\" y=\"44\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"82\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"82\" y=\"119\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"40,320 40.6,313.8 41.1,307.6 41.7,301.6 42.2,295.7 42.8,289.9 43.4,284.3 43.9,278.7 44.5,273.3 45,267.9 45.6,262.7 46.2,257.6 46.7,252.6 47.3,247.7 47.8,242.9 48.4,238.2 49,233.6 49.5,229.1 50.1,224.7 50.6,220.4 51.2,216.1 51.8,212 52.3,208 52.9,204.1 53.4,200.3 54,196.6 54.6,192.9 55.1,189.4 55.7,185.9 56.2,182.6 56.8,179.3 57.4,176.1 57.9,173 58.5,170 59,167 59.6,164.2 60.2,161.4 60.7,158.7 61.3,156.1 61.8,153.6 62.4,151.1 63,148.7 63.5,146.4 64.1,144.2 64.6,142 65.2,139.9 65.8,137.9 66.3,136 66.9,134.1 67.4,132.3 68,130.6 68.6,128.9 69.1,127.3 69.7,125.7 70.2,124.3 70.8,122.8 71.4,121.5 71.9,120.2 72.5,118.9 73,117.8 73.6,116.6 74.2,115.6 74.7,114.6 75.3,113.6 75.8,112.7 76.4,111.8 77,111 77.5,110.3 78.1,109.6 78.6,108.9 79.2,108.3 79.8,107.7 80.3,107.2 80.9,106.7 81.4,106.3 82,105.9 82.6,105.5 83.1,105.2 83.7,105 84.2,104.7 84.8,104.5 85.4,104.3 85.9,104.2 86.5,104.1 87,104 87.6,104 88.2,104 88.7,104 89.3,104.1 89.8,104.2 90.4,104.3 91,104.4 91.5,104.5 92.1,104.7 92.6,104.9 93.2,105.1 93.8,105.4 94.3,105.6 94.9,105.9 95.4,106.2 96,106.5 96.6,106.8 97.1,107.2 97.7,107.5 98.2,107.9 98.8,108.2 99.4,108.6 99.9,109 100.5,109.4 101,109.8 101.6,110.2 102.2,110.6 102.7,111 103.3,111.5 103.8,111.9 104.4,112.3 105,112.7 105.5,113.1 106.1,113.6 106.6,114 107.2,114.4 107.8,114.8 108.3,115.2 108.9,115.5 109.4,115.9 110,116.3 110.6,116.6 111.1,117 111.7,117.3 112.2,117.6 112.8,117.9 113.4,118.2 113.9,118.5 114.5,118.7 115,119 115.6,119.2 116.2,119.4 116.7,119.5 117.3,119.7 117.8,119.8 118.4,119.9 119,120 119.5,120 120.1,120 120.6,120 121.2,119.9 121.8,119.8 122.3,119.7 122.9,119.6 123.4,119.4 124,119.2 124.6,118.9 125.1,118.6 125.7,118.3 126.2,117.9 126.8,117.5 127.4,117.1 127.9,116.6 128.5,116 129,115.4 129.6,114.8 130.2,114.1 130.7,113.4 131.3,112.6 131.8,111.8 132.4,110.9 133,110 133.5,109 134.1,108 134.6,106.9 135.2,105.7 135.8,104.5 136.3,103.3 136.9,101.9 137.4,100.6 138,99.1 138.6,97.6 139.1,96 139.7,94.4 140.2,92.7 140.8,90.9 141.4,89.1 141.9,87.2 142.5,85.2 143,83.2 143.6,81.1 144.2,78.9 144.7,76.6 145.3,74.3 145.8,71.9 146.4,69.4 147,66.8 147.5,64.1 148.1,61.4 148.6,58.6 149.2,55.7 149.8,52.7 150.3,49.7 150.9,46.5 151.4,43.3 152,40\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"40\" cy=\"320\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"152\" cy=\"40\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"126.4\" y=\"62.4\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = f′(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Najmniejsza wartość funkcji: $-1$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Minimum $f(3)=-1$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Minimum dla $x=3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Styczna $y=\\frac58$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Odczytanie $f'(0)=0$."
+    }
+   ],
+   "odpowiedz": "a) $y=\\frac58$; b) minimum $-1$ dla $x=3$; c) $-1$",
+   "hint": [
+    "Współczynnik kierunkowy stycznej to $f'(0)$ – odczytaj go z wykresu.",
+    "Pochodna zmienia znak tylko w $x=3$ (z ujemnego na dodatni); w $x=0$ jest zero, ale bez zmiany znaku."
+   ],
+   "rozwiazanie": "$f'(0)=0$, styczna $y=\\frac58$. $f'\\le0$ na $(-3,3]$, $f'\\gt0$ na $(3,4)$: minimum $f(3)=-1$, które jest też najmniejszą wartością.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2003-05X-19",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 19",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Funkcja $f$ jest funkcją wykładniczą. **Określ liczbę rozwiązań równania $f(x-1)=m$ w zależności od wartości parametru $m$. Odpowiedź uzasadnij.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Odpowiedź ($m\\le0$ – brak, $m\\gt0$ – jedno) z uzasadnieniem: różnowartościowość i zbiór wartości $(0,+\\infty)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Odpowiedź i jeden element uzasadnienia."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Oba przypadki bez uzasadnienia."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden przypadek."
+    }
+   ],
+   "odpowiedz": "$m\\le0$: brak rozwiązań; $m\\gt0$: jedno rozwiązanie",
+   "hint": [
+    "$f(x)=a^x$, $a\\gt0$, $a\\ne1$; przesunięcie o $1$ w prawo nie zmienia zbioru wartości.",
+    "Funkcja wykładnicza jest różnowartościowa i przyjmuje tylko wartości dodatnie."
+   ],
+   "rozwiazanie": "$g(x)=a^{x-1}$ jest różnowartościowa, $g(\\mathbb R)=(0,+\\infty)$.",
+   "latwosc_est": 0.61
+  },
+  {
+   "id": "PR-2003-05X-20",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 20",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "20",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Udowodnij, stosując zasadę indukcji matematycznej, że** dla każdego całkowitego dodatniego $n$ zachodzi równość $$2+5+8+\\ldots+(3n-1)=\\frac32n^2+\\frac12n .$$",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Pełny dowód indukcyjny ze sformułowaniem wniosku."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Przeprowadzenie kroku indukcyjnego."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Teza indukcyjna dla $k+1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Założenie indukcyjne."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Sprawdzenie dla $n=1$."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r. (indukcja matematyczna). Równość wynika też wprost ze wzoru na sumę ciągu arytmetycznego (VI.5)."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Dla $n=1$: $2=\\frac32+\\frac12$.",
+    "Krok: $\\frac32k^2+\\frac12k+(3k+2)=\\frac32(k+1)^2+\\frac12(k+1)$."
+   ],
+   "rozwiazanie": "$\\frac32k^2+\\frac72k+2=\\frac32(k^2+2k+1)+\\frac12k+\\frac12$ – teza dla $k+1$; na mocy zasady indukcji równość zachodzi dla każdego $n\\ge1$.",
+   "latwosc_est": 0.52
+  },
+  {
+   "id": "PR-2003-05X-21",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 21",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "21",
+   "typ": "otwarte",
+   "pkt": 8,
+   "tresc": "W trójkącie $ABC$ dane są: $|AC|=8$, $|BC|=3$, $|\\sphericalangle ACB|=60^\\circ$. **Oblicz objętość i pole powierzchni całkowitej bryły powstałej po obrocie trójkąta $ABC$ dookoła boku $BC$.**",
+   "schemat": [
+    {
+     "pkt": 8,
+     "kryterium": "Poprawne wyniki: $V=48\\pi$, $P=60\\sqrt3\\,\\pi$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$V=48\\pi$ (i pole boczne jednego stożka – 7 pkt)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "$|CD|=4$ ($D$ – spodek wysokości z $A$)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$|AD|=4\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|AB|=7$ z twierdzenia cosinusów."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Opis bryły: stożek z wyciętym stożkiem o tej samej podstawie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rysunek z oznaczeniami."
+    }
+   ],
+   "odpowiedz": "$V=48\\pi$, $P=60\\sqrt3\\,\\pi$",
+   "hint": [
+    "Spodek wysokości z $A$ na prostą $BC$ leży za punktem $B$: $|CD|=8\\cos60^\\circ=4\\gt3$.",
+    "Bryła to stożek o wysokości $4$ bez stożka o wysokości $1$ (wspólna podstawa o promieniu $4\\sqrt3$); powierzchnia – dwie powierzchnie boczne."
+   ],
+   "rozwiazanie": "$V=\\frac13\\pi\\cdot48\\cdot(4-1)=48\\pi$; $P=\\pi\\cdot4\\sqrt3\\cdot8+\\pi\\cdot4\\sqrt3\\cdot7=60\\sqrt3\\,\\pi$.",
+   "latwosc_est": 0.29
+  },
+  {
+   "id": "PR-2003-05X-22",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2003, zad. 22",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "22",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "**Rozwiąż równanie** $\\log_3(\\log_9x)=\\log_9(\\log_3x)$.",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik z uwzględnieniem dziedziny: $x=81$."
+    },
+    {
+     "pkt": 9,
+     "kryterium": "Rozwiązania $x=1$ lub $x=81$ bez sprawdzenia dziedziny."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Postać $(\\log_9x)^2-2\\log_9x=0$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Postać $\\log_9(\\log_9x)^2=\\log_9(\\log_3x)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina $x\\in(1,+\\infty)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunki: $x\\gt0$, $\\log_3x\\gt0$, $\\log_9x\\gt0$."
+    }
+   ],
+   "odpowiedz": "$x=81$",
+   "hint": [
+    "Dziedzina: $\\log_3x\\gt0$ i $\\log_9x\\gt0$, czyli $x\\gt1$. Podstaw $u=\\log_3x$, wtedy $\\log_9x=\\frac u2$.",
+    "$\\log_3\\frac u2=\\frac12\\log_3u\\iff\\frac u2=\\sqrt u$."
+   ],
+   "rozwiazanie": "$u^2=4u$, $u\\gt0$: $u=4$, $x=3^4=81$ ($x=1$ odpada, bo poza dziedziną).",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2003-05X-12-B",
+   "blizniak_od": "PR-2003-05X-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Sprawdź, czy funkcja** $f(x)=\\begin{cases}\\dfrac{x(x+1)(x-3)}{x^2-2x-3} & x\\ne-1,\\ x\\ne3\\\\ -1 & x=-1\\\\ 2 & x=3\\end{cases}$ **jest ciągła w punktach $x=-1$ i $x=3$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Ciągła w $-1$, nieciągła w $3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Granice $-1$ i $3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Jedna granica."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uproszczenie do $f(x)=x$."
+    }
+   ],
+   "uwagi": [
+    "Ciągłość funkcji jest poza podstawą z 2024 r. (granica – XIII.R1)."
+   ],
+   "odpowiedz": "ciągła w $x=-1$, nieciągła w $x=3$",
+   "hint": [
+    "$x^2-2x-3=(x+1)(x-3)$.",
+    "Porównaj granicę z wartością funkcji."
+   ],
+   "rozwiazanie": "$\\lim\\limits_{x\\to-1}f=-1=f(-1)$; $\\lim\\limits_{x\\to3}f=3\\ne2$."
+  },
+  {
+   "id": "PR-2003-05X-13-B",
+   "blizniak_od": "PR-2003-05X-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Oblicz $P(A\\cap B)$, wiedząc, że $P(A\\cup B)=\\frac34$, $P(A)=\\frac25$, $P(B')=\\frac12$. Sprawdź, czy zdarzenia $A$ i $B$ są niezależne.**",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "$P(A\\cap B)=\\frac3{20}$ i stwierdzenie, że są zależne ($\\frac3{20}\\ne\\frac15$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(A\\cap B)=\\frac3{20}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$P(B)=\\frac12$."
+    }
+   ],
+   "odpowiedz": "$P(A\\cap B)=\\frac3{20}$; zdarzenia zależne",
+   "hint": [
+    "$P(B)=1-P(B')$.",
+    "Porównaj $P(A\\cap B)$ z $P(A)P(B)$."
+   ],
+   "rozwiazanie": "$\\frac25+\\frac12-\\frac34=\\frac3{20}\\ne\\frac15$."
+  },
+  {
+   "id": "PR-2003-05X-14-B",
+   "blizniak_od": "PR-2003-05X-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Odcinek $CD$ jest obrazem odcinka $AB$ w jednokładności o skali $k\\lt0$; $A=(-1,1)$, $B=(1,-1)$, $C=(5,3)$, $D=(11,-3)$. **Wyznacz** a) prostą przez $A$ i jej obraz, b) prostą przez $B$ i jej obraz, c) środek jednokładności.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Środek $(2,0)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Prosta $BC$: $y=x-2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Prosta $AD$: $y=-\\frac13x+\\frac23$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obrazem $A$ jest $D$, obrazem $B$ jest $C$."
+    }
+   ],
+   "uwagi": [
+    "Jednokładność jest poza podstawą z 2024 r."
+   ],
+   "odpowiedz": "a) $y=-\\frac13x+\\frac23$, b) $y=x-2$, c) $(2,0)$",
+   "hint": [
+    "$\\overrightarrow{DC}=[-6,6]=-3\\overrightarrow{AB}$.",
+    "Środek to przecięcie prostych $AD$ i $BC$."
+   ],
+   "rozwiazanie": "$x-2=-\\frac13x+\\frac23\\Rightarrow x=2$, $y=0$."
+  },
+  {
+   "id": "PR-2003-05X-15-B",
+   "blizniak_od": "PR-2003-05X-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14",
+    "V.12"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dane są funkcje $f(x)=3^x$, $g(x)=-x$, $h(x)=x+1$. a) Naszkicuj wykres $f$. b) Wyznacz wzór i naszkicuj wykres $f\\circ g$. c) Wyznacz wzór i naszkicuj wykres $h\\circ f\\circ g$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Wykres $y=3^{-x}+1$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wzór $3^{-x}+1$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wykres $y=3^{-x}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór $3^{-x}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wykres $y=3^x$."
+    }
+   ],
+   "uwagi": [
+    "Złożenie funkcji jest poza podstawą z 2024 r."
+   ],
+   "odpowiedz": "$(f\\circ g)(x)=3^{-x}$, $(h\\circ f\\circ g)(x)=3^{-x}+1$",
+   "hint": [
+    "$f(g(x))=3^{-x}$ – symetria względem $Oy$.",
+    "Dodanie $1$ – przesunięcie w górę, asymptota $y=1$."
+   ],
+   "rozwiazanie": "$y=\\left(\\frac13\\right)^x+1$."
+  },
+  {
+   "id": "PR-2003-05X-16-B",
+   "blizniak_od": "PR-2003-05X-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XI.R2",
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W grze zakreślamy $5$ spośród $35$ liczb. **Oblicz prawdopodobieństwo trafienia co najmniej $4$ z $5$ wylosowanych liczb.** Wynik zaokrąglij do $0{,}00001$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$\\frac{151}{324\\,632}\\approx0{,}00047$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$151$ zdarzeń sprzyjających."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\binom54\\binom{30}1+1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|\\Omega|=324\\,632$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|\\Omega|=\\binom{35}5$."
+    }
+   ],
+   "odpowiedz": "$\\approx0{,}00047$",
+   "hint": [
+    "$|\\Omega|=\\binom{35}5$.",
+    "$\\binom54\\cdot30+1$."
+   ],
+   "rozwiazanie": "$\\frac{151}{324\\,632}\\approx0{,}000465$."
+  },
+  {
+   "id": "PR-2003-05X-17-B",
+   "blizniak_od": "PR-2003-05X-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "VII.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Rozwiąż równanie** $2\\sin^2x+3\\cos x-3=0$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "$x=2k\\pi$ lub $x=\\pm\\frac\\pi3+2k\\pi$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Jedna seria."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$t=1$, $t=\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$2t^2-3t+1=0$, $t=\\cos x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\sin^2x=1-\\cos^2x$."
+    }
+   ],
+   "odpowiedz": "$x=2k\\pi$ lub $x=\\pm\\frac\\pi3+2k\\pi$",
+   "hint": [
+    "$\\sin^2x=1-\\cos^2x$.",
+    "$2t^2-3t+1=(2t-1)(t-1)$."
+   ],
+   "rozwiazanie": "$\\cos x=1$ lub $\\cos x=\\frac12$."
+  },
+  {
+   "id": "PR-2003-05X-18-B",
+   "blizniak_od": "PR-2003-05X-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "V.3",
+    "V.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W tabeli podane są wartości funkcji $f:(-4,3)\\to\\mathbb R$.\n\n| $x$ | $-2$ | $0$ | $2$ |\n|---|---|---|---|\n| $f(x)$ | $\\frac23$ | $1$ | $\\frac{10}3$ |\n\nRysunek przedstawia wykres pochodnej funkcji $f$. a) **Wyznacz** równanie stycznej do wykresu $f$ w punkcie o odciętej $0$. b) **Wyznacz** ekstremum funkcji $f$. c) **Podaj** najmniejszą wartość funkcji $f$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 146 328\" width=\"146\" height=\"328\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"304\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"38\" y1=\"304\" x2=\"38\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"52\" y1=\"304\" x2=\"52\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"66\" y1=\"304\" x2=\"66\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"80\" y1=\"304\" x2=\"80\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"94\" y1=\"304\" x2=\"94\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"108\" y1=\"304\" x2=\"108\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"122\" y1=\"304\" x2=\"122\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"304\" x2=\"122\" y2=\"304\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"290\" x2=\"122\" y2=\"290\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"276\" x2=\"122\" y2=\"276\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"262\" x2=\"122\" y2=\"262\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"248\" x2=\"122\" y2=\"248\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"234\" x2=\"122\" y2=\"234\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"220\" x2=\"122\" y2=\"220\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"206\" x2=\"122\" y2=\"206\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"192\" x2=\"122\" y2=\"192\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"178\" x2=\"122\" y2=\"178\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"164\" x2=\"122\" y2=\"164\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"150\" x2=\"122\" y2=\"150\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"136\" x2=\"122\" y2=\"136\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"122\" x2=\"122\" y2=\"122\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"108\" x2=\"122\" y2=\"108\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"94\" x2=\"122\" y2=\"94\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"80\" x2=\"122\" y2=\"80\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"66\" x2=\"122\" y2=\"66\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"52\" x2=\"122\" y2=\"52\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"38\" x2=\"122\" y2=\"38\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"122\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"192\" x2=\"132\" y2=\"192\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"80\" y1=\"310\" x2=\"80\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"134\" y=\"208\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"92\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"38\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"52\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"66\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"94\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"108\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"122\" y=\"207\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"74\" y=\"308\" text-anchor=\"end\" font-size=\"13\">−8</text><text x=\"74\" y=\"294\" text-anchor=\"end\" font-size=\"13\">−7</text><text x=\"74\" y=\"280\" text-anchor=\"end\" font-size=\"13\">−6</text><text x=\"74\" y=\"266\" text-anchor=\"end\" font-size=\"13\">−5</text><text x=\"74\" y=\"252\" text-anchor=\"end\" font-size=\"13\">−4</text><text x=\"74\" y=\"238\" text-anchor=\"end\" font-size=\"13\">−3</text><text x=\"74\" y=\"224\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"74\" y=\"210\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"74\" y=\"182\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"74\" y=\"168\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"74\" y=\"154\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"74\" y=\"140\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"74\" y=\"126\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"74\" y=\"112\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"74\" y=\"98\" text-anchor=\"end\" font-size=\"13\">7</text><text x=\"74\" y=\"84\" text-anchor=\"end\" font-size=\"13\">8</text><text x=\"74\" y=\"70\" text-anchor=\"end\" font-size=\"13\">9</text><text x=\"74\" y=\"56\" text-anchor=\"end\" font-size=\"13\">10</text><text x=\"74\" y=\"42\" text-anchor=\"end\" font-size=\"13\">11</text><text x=\"74\" y=\"28\" text-anchor=\"end\" font-size=\"13\">12</text><text x=\"74\" y=\"207\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"24,304 24.5,300.1 25,296.3 25.5,292.6 26,289 26.4,285.5 26.9,282 27.4,278.6 27.9,275.3 28.4,272.1 28.9,268.9 29.4,265.9 29.9,262.9 30.4,260 30.9,257.1 31.3,254.3 31.8,251.6 32.3,249 32.8,246.5 33.3,244 33.8,241.5 34.3,239.2 34.8,236.9 35.3,234.7 35.8,232.5 36.2,230.5 36.7,228.4 37.2,226.5 37.7,224.6 38.2,222.7 38.7,220.9 39.2,219.2 39.7,217.5 40.2,215.9 40.7,214.4 41.2,212.9 41.6,211.4 42.1,210.1 42.6,208.7 43.1,207.4 43.6,206.2 44.1,205 44.6,203.9 45.1,202.8 45.6,201.7 46.1,200.7 46.5,199.8 47,198.9 47.5,198 48,197.2 48.5,196.4 49,195.7 49.5,195 50,194.3 50.5,193.7 50.9,193.1 51.4,192.6 51.9,192.1 52.4,191.6 52.9,191.1 53.4,190.7 53.9,190.4 54.4,190 54.9,189.7 55.4,189.4 55.8,189.1 56.3,188.9 56.8,188.7 57.3,188.5 57.8,188.4 58.3,188.2 58.8,188.1 59.3,188 59.8,187.9 60.3,187.9 60.8,187.9 61.2,187.9 61.7,187.9 62.2,187.9 62.7,187.9 63.2,188 63.7,188 64.2,188.1 64.7,188.2 65.2,188.3 65.7,188.4 66.1,188.5 66.6,188.7 67.1,188.8 67.6,188.9 68.1,189.1 68.6,189.2 69.1,189.4 69.6,189.6 70.1,189.7 70.6,189.9 71,190.1 71.5,190.2 72,190.4 72.5,190.5 73,190.7 73.5,190.8 74,191 74.5,191.1 75,191.3 75.4,191.4 75.9,191.5 76.4,191.6 76.9,191.7 77.4,191.8 77.9,191.9 78.4,191.9 78.9,192 79.4,192 79.9,192 80.4,192 80.8,192 81.3,191.9 81.8,191.9 82.3,191.8 82.8,191.7 83.3,191.6 83.8,191.4 84.3,191.2 84.8,191.1 85.2,190.8 85.7,190.6 86.2,190.3 86.7,190 87.2,189.7 87.7,189.3 88.2,188.9 88.7,188.5 89.2,188 89.7,187.5 90.1,187 90.6,186.4 91.1,185.8 91.6,185.2 92.1,184.5 92.6,183.8 93.1,183 93.6,182.2 94.1,181.4 94.6,180.5 95,179.6 95.5,178.6 96,177.6 96.5,176.5 97,175.4 97.5,174.2 98,173 98.5,171.8 99,170.4 99.5,169.1 100,167.7 100.4,166.2 100.9,164.7 101.4,163.1 101.9,161.4 102.4,159.7 102.9,158 103.4,156.2 103.9,154.3 104.4,152.4 104.9,150.4 105.3,148.3 105.8,146.2 106.3,144 106.8,141.7 107.3,139.4 107.8,137 108.3,134.6 108.8,132.1 109.3,129.5 109.8,126.8 110.2,124.1 110.7,121.3 111.2,118.4 111.7,115.4 112.2,112.4 112.7,109.3 113.2,106.1 113.7,102.8 114.2,99.5 114.6,96.1 115.1,92.6 115.6,89 116.1,85.3 116.6,81.5 117.1,77.7 117.6,73.8 118.1,69.8 118.6,65.7 119.1,61.5 119.5,57.2 120,52.9 120.5,48.4 121,43.9 121.5,39.2 122,34.5\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"24\" cy=\"304\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><circle cx=\"122\" cy=\"34.5\" r=\"3.2\" fill=\"white\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"46.4\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y = f′(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Najmniejsza wartość $\\frac23$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Minimum $f(-2)=\\frac23$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Minimum dla $x=-2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Styczna $y=1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$f'(0)=0$."
+    }
+   ],
+   "odpowiedz": "a) $y=1$; b) minimum $\\frac23$ dla $x=-2$; c) $\\frac23$",
+   "hint": [
+    "Odczytaj $f'(0)$ z wykresu.",
+    "Pochodna zmienia znak tylko w $x=-2$."
+   ],
+   "rozwiazanie": "$f'\\lt0$ na $(-4,-2)$, $f'\\ge0$ na $(-2,3)$: minimum $f(-2)=\\frac23$."
+  },
+  {
+   "id": "PR-2003-05X-19-B",
+   "blizniak_od": "PR-2003-05X-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Funkcja $f$ jest funkcją wykładniczą. **Określ liczbę rozwiązań równania $f(x)+1=m$ w zależności od parametru $m$. Uzasadnij.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "$m\\le1$: brak; $m\\gt1$: jedno – z uzasadnieniem."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Odpowiedź i jeden element uzasadnienia."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Oba przypadki."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden przypadek."
+    }
+   ],
+   "odpowiedz": "$m\\le1$: brak; $m\\gt1$: jedno",
+   "hint": [
+    "Zbiór wartości $a^x+1$ to $(1,+\\infty)$.",
+    "Funkcja wykładnicza jest różnowartościowa."
+   ],
+   "rozwiazanie": "$a^x=m-1$ ma jedno rozwiązanie dla $m-1\\gt0$."
+  },
+  {
+   "id": "PR-2003-05X-20-B",
+   "blizniak_od": "PR-2003-05X-20",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 20 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "VI.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "20",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Udowodnij indukcyjnie, że** dla każdego $n\\ge1$: $1+5+9+\\ldots+(4n-3)=2n^2-n$.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Pełny dowód z wnioskiem."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Krok indukcyjny."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Teza."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Założenie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Sprawdzenie dla $n=1$."
+    }
+   ],
+   "uwagi": [
+    "Indukcja matematyczna jest poza podstawą z 2024 r."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$n=1$: $1=2-1$.",
+    "$2k^2-k+(4k+1)=2(k+1)^2-(k+1)$."
+   ],
+   "rozwiazanie": "$2k^2+3k+1=2(k+1)^2-(k+1)$."
+  },
+  {
+   "id": "PR-2003-05X-21-B",
+   "blizniak_od": "PR-2003-05X-21",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 21 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "21",
+   "typ": "otwarte",
+   "pkt": 8,
+   "tresc": "W trójkącie $ABC$: $|AC|=6$, $|BC|=2$, $|\\sphericalangle ACB|=60^\\circ$. **Oblicz objętość i pole powierzchni całkowitej bryły powstałej po obrocie trójkąta dookoła boku $BC$.**",
+   "schemat": [
+    {
+     "pkt": 8,
+     "kryterium": "$V=18\\pi$, $P=(18\\sqrt3+6\\sqrt{21})\\pi$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$V=18\\pi$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "$|CD|=3$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$|AD|=3\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|AB|=2\\sqrt7$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Opis bryły."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rysunek."
+    }
+   ],
+   "odpowiedz": "$V=18\\pi$, $P=(18\\sqrt3+6\\sqrt{21})\\pi$",
+   "hint": [
+    "$|CD|=6\\cos60^\\circ=3\\gt2$ – spodek wysokości leży za $B$.",
+    "Stożek o wysokości $3$ bez stożka o wysokości $1$."
+   ],
+   "rozwiazanie": "$V=\\frac13\\pi\\cdot27\\cdot2=18\\pi$; $P=\\pi\\cdot3\\sqrt3\\cdot6+\\pi\\cdot3\\sqrt3\\cdot2\\sqrt7$."
+  },
+  {
+   "id": "PR-2003-05X-22-B",
+   "blizniak_od": "PR-2003-05X-22",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 22 (matury PR (arkusz II), maj 2003)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2003-05X",
+   "nr": "22",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "**Rozwiąż równanie** $\\log_2(\\log_4x)=\\log_4(\\log_2x)$.",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "$x=16$ z dziedziną."
+    },
+    {
+     "pkt": 9,
+     "kryterium": "$x=1$ lub $x=16$ bez dziedziny."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$(\\log_4x)^2-2\\log_4x=0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina $x\\gt1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunki."
+    }
+   ],
+   "odpowiedz": "$x=16$",
+   "hint": [
+    "$u=\\log_2x$, $\\log_4x=\\frac u2$; dziedzina $x\\gt1$.",
+    "$\\frac u2=\\sqrt u$."
+   ],
+   "rozwiazanie": "$u=4$, $x=16$."
+  }
+ ]
+}

@@ -272,8 +272,8 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function nextLessonDefault(){const d=new Date();d.setDate(d.getDate()+((7+4-d.getDay())%7||7));return ymd(d)}
 // ---------- modele ----------
-const MS={'P':'arkusz przykładowy','03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesień','12':'grudzień'};
-function arkN(id){const a=id.split('-'),s=/S$/.test(a[2]),m=a[2].replace(/S$/,'');return (MS[m]||m)+' '+a[1]+(s?' (f. 2015)':'')}
+const MS={'P':'arkusz przykładowy','01':'styczeń','03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesień','12':'grudzień'};
+function arkN(id){const a=id.split('-'),f=(a[2].match(/[SX]$/)||[''])[0],m=a[2].replace(/[SX]$/,'');return (MS[m]||m)+' '+a[1]+(f==='S'?' (f. 2015)':f==='X'?' (arkusz II)':'')}
 function lbl(t,cap){return (cap?'Zad. ':'zad. ')+t.nr+(t.blizniak_od?' ◇':'')+(t.arkusz?' · '+arkN(t.arkusz):'')}
 const CKE=t=>!t.blizniak_od;
 // poziom: uczeń PP widzi zadania PP (zadania PR tylko jako „wyzwanie”), uczeń PR – oba poziomy
@@ -779,14 +779,14 @@ const MIES=['styczeń','luty','marzec','kwiecień','maj','czerwiec','lipiec','si
 function zestawTyp(t){t=t.toLowerCase();return /poprawkow/.test(t)?'poprawkowa':/próbn/.test(t)?'próbna':/diagnostyczn/.test(t)?'diagnostyczna':/przykładow/.test(t)?'przykładowa':/zbiór/.test(t)?'zbiór':'matura'}
 const ZTYP={matura:'Matura',poprawkowa:'Matura poprawkowa',próbna:'Próbna CKE',diagnostyczna:'Diagnostyczna CKE',przykładowa:'Arkusz przykładowy CKE',zbiór:'Zbiór zadań CKE'};
 function bazaRows(){const R=[],key=r=>[r.poz,r.typ,r.m,r.y,r.f].join('|'),seen={};
- ARKS.forEach(a=>{const p=a.id.split('-'),f=/S$/.test(p[2])?'2015':'',mm=p[2].replace(/S$/,''),T=TASKS.filter(t=>t.arkusz===a.id),O=T.filter(t=>!t.blizniak_od);
+ ARKS.forEach(a=>{const p=a.id.split('-'),f=/S$/.test(p[2])?'2015':/X$/.test(p[2])?'2002':'',mm=p[2].replace(/[SX]$/,''),T=TASKS.filter(t=>t.arkusz===a.id),O=T.filter(t=>!t.blizniak_od);
   const r={poz:a.poziom,typ:zestawTyp(a.nazwa),y:+p[1],m:/^\d+$/.test(mm)?+mm:0,f,n:O.length,pkt:O.reduce((s,t)=>s+t.pkt,0),app:1,bl:T.length-O.length,id:a.id};R.push(r);seen[key(r)]=1});
  const K=IDX.kol,ii=k=>K.indexOf(k),G={};
  IDX.wiersze.forEach(w=>{const z=w[ii('zrodlo')];if(/bliźniacze/.test(z))return;const g=w[ii('poziom')]+'|'+z;(G[g]||(G[g]={poz:w[ii('poziom')],z,n:0,pkt:0}));G[g].n++;G[g].pkt+=w[ii('pkt')]});
  Object.values(G).forEach(g=>{const ym=(g.z.match(/\d{4}/)||[0])[0],mi=MIES.findIndex(m=>g.z.includes(m));const r={poz:g.poz,typ:zestawTyp(g.z),y:+ym,m:mi+1,f:'',n:g.n,pkt:g.pkt,app:0,bl:0};if(!seen[key(r)])R.push(r)});
  return R.sort((a,b)=>a.poz.localeCompare(b.poz)||b.y-a.y||b.m-a.m||a.f.localeCompare(b.f))}
 function baseCard(){const R=bazaRows(),sum=(L,k)=>L.reduce((s,r)=>s+r[k],0);
- const row=r=>`<tr class="bz ${r.poz.toLowerCase()}"><td>${ZTYP[r.typ]}${r.f?' <span class="mut" style="white-space:nowrap">(formuła 2015)</span>':''}</td><td>${r.poz==='PP'?'podstawa':'rozszerzenie'}</td><td style="white-space:nowrap">${r.m?MIES[r.m-1]+' ':''}${r.y||''}</td><td class="nm">${r.n}</td><td class="nm">${r.pkt}</td><td class="nm">${r.app?'✓':'klucz'}</td><td class="nm">${r.bl||'–'}</td></tr>`;
+ const row=r=>`<tr class="bz ${r.poz.toLowerCase()}"><td>${ZTYP[r.typ]}${r.f?' <span class="mut" style="white-space:nowrap">('+(r.f==='2015'?'formuła 2015':'arkusz II, przed 2005')+')</span>':''}</td><td>${r.poz==='PP'?'podstawa':'rozszerzenie'}</td><td style="white-space:nowrap">${r.m?MIES[r.m-1]+' ':''}${r.y||''}</td><td class="nm">${r.n}</td><td class="nm">${r.pkt}</td><td class="nm">${r.app?'✓':'klucz'}</td><td class="nm">${r.bl||'–'}</td></tr>`;
  const sec=p=>{const L=R.filter(r=>r.poz===p);return L.length?`<tr class="bzh ${p.toLowerCase()}"><th colspan="7">${p==='PP'?'Poziom podstawowy':'Poziom rozszerzony'} <span class="mut">· ${L.length} zestawów, ${sum(L,'n')} zadań, ${sum(L,'bl')} bliźniaczych</span></th></tr>`+L.map(row).join(''):''};
  return `<div class="card"><h2>Baza zadań CKE</h2><div class="mut">Jeden wiersz to jeden zestaw. ✓ – pełna treść interaktywna w aplikacji; „klucz” – w bazie są klucz, wymagania i punktacja bez treści. Ostatnia kolumna: zadania bliźniacze Q Matura. ${IDX.uwaga||''}</div><div style="overflow-x:auto"><table class="bzt"><thead><tr><th>Zestaw zadań</th><th>Poziom</th><th>Data egzaminu</th><th>Zadania</th><th>Pkt</th><th>W aplikacji</th><th>Bliźniacze</th></tr></thead><tbody>${sec('PP')}${sec('PR')}</tbody></table></div>${DRIVE?`<p><a href="${DRIVE}" target="_blank" rel="noopener">Arkusze i zasady oceniania na Dysku (Q/Q Matura/Źródła CKE)</a></p>`:''}</div>`}
 function vLista(){S=null;document.documentElement.dataset.theme=adminTheme();nav();if(!ROSTER){M.innerHTML='<div class="card">Wczytuję…</div>';adm({op:'load'}).then(d=>{if(d.ok){ROSTER=d;vLista()}});return}

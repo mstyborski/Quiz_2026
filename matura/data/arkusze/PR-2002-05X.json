@@ -1,0 +1,922 @@
+{
+ "arkusz": {
+  "id": "PR-2002-05X",
+  "nazwa": "Matura PR (arkusz II), maj 2002",
+  "poziom": "PR",
+  "pkt": 60,
+  "kolejnosc": 9.7
+ },
+ "tasks": [
+  {
+   "id": "PR-2002-05X-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $$mx^2-3(m+1)x+m=0$$ **nie ma rozwiązania w zbiorze liczb rzeczywistych.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna odpowiedź: $m\\in\\left(-3,-\\frac35\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie nierówności $\\Delta\\lt0$ bez sformułowania odpowiedzi."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozpatrzenie $m=0$ i układ warunków $m\\ne0$, $\\Delta\\lt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Sprawdzenie, że dla $m=0$ równanie ma rozwiązanie."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(-3,-\\frac35\\right)$",
+   "hint": [
+    "Najpierw $m=0$: równanie liniowe $-3x=0$ ma rozwiązanie.",
+    "Dla $m\\ne0$: $\\Delta=9(m+1)^2-4m^2=(m+3)(5m+3)\\lt0$."
+   ],
+   "rozwiazanie": "$m=0$ odpada; $(m+3)(5m+3)\\lt0\\iff m\\in\\left(-3,-\\frac35\\right)$.",
+   "latwosc_est": 0.31
+  },
+  {
+   "id": "PR-2002-05X-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "$A$ i $B$ są zdarzeniami losowymi i $P(B)\\gt0$. **Wykaż, że** $$P(A\\,|\\,B)\\le\\frac{1-P(A')}{P(B)} .$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełny dowód z wykorzystaniem $P(B)\\gt0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $P(A|B)\\cdot P(B)\\le1-P(A')$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $P(A\\cap B)\\le1-P(A')$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wykorzystanie $A\\cap B\\subset A$: $P(A\\cap B)\\le P(A)$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$A\\cap B\\subset A$, więc $P(A\\cap B)\\le P(A)=1-P(A')$.",
+    "Z definicji: $P(A|B)=\\frac{P(A\\cap B)}{P(B)}$."
+   ],
+   "rozwiazanie": "$P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\le\\frac{P(A)}{P(B)}=\\frac{1-P(A')}{P(B)}$ (dzielimy przez $P(B)\\gt0$).",
+   "latwosc_est": 0.27
+  },
+  {
+   "id": "PR-2002-05X-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.3",
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Sprawdź, że przekształcenie $P$ płaszczyzny dane wzorem $P((x,y))=(x+1,-y)$ jest izometrią. Wyznacz równanie obrazu okręgu o równaniu $x^2+y^2-2x=0$ w przekształceniu $P$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny dowód izometrii i równanie obrazu: $(x-2)^2+y^2=1$ (np. $x^2+y^2-4x+3=0$)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Dowód izometrii i środek obrazu $(2,0)$ albo błąd rachunkowy w równaniu."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Sprawdzenie, że $|A'B'|=|AB|$ dla dowolnych punktów."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obrazy dwóch dowolnych punktów $A$, $B$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Powołanie się na definicję izometrii."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r. Izometrie i ich wzory nie są już wymagane; obraz okręgu można uzyskać z przesunięcia i symetrii względem osi $Ox$."
+   ],
+   "odpowiedz": "$(x-2)^2+y^2=1$",
+   "hint": [
+    "Dla $A=(x_1,y_1)$, $B=(x_2,y_2)$ porównaj $|AB|$ i $|P(A)P(B)|$.",
+    "Okrąg: $(x-1)^2+y^2=1$; środek przechodzi na $(2,0)$, promień się nie zmienia."
+   ],
+   "rozwiazanie": "$|P(A)P(B)|^2=(x_2-x_1)^2+(-y_2+y_1)^2=|AB|^2$. Obraz środka $(1,0)$ to $(2,0)$: $(x-2)^2+y^2=1$.",
+   "latwosc_est": 0.34
+  },
+  {
+   "id": "PR-2002-05X-14",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Zaznacz na płaszczyźnie zbiór** $$F=\\left\\{(x,y):\\ x\\in\\mathbb R\\wedge y\\in\\mathbb R\\wedge\\log_{\\frac12}(|x|-1)\\ge-2\\wedge|y|\\gt0\\right\\}.$$ **Napisz równania osi symetrii figury $F$.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Szkic figury i osie symetrii: $x=0$, $y=0$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny szkic figury $F$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie $|y|\\gt0$: $y\\ne0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie $|x|-1\\le4$ z dziedziną: $x\\in[-5,-1)\\cup(1,5]$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykorzystanie monotoniczności: $|x|-1\\le4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina: $|x|\\gt1$."
+    }
+   ],
+   "odpowiedz": "$F$: $x\\in[-5,-1)\\cup(1,5]$, $y\\ne0$; osie symetrii $x=0$ i $y=0$",
+   "hint": [
+    "Dziedzina: $|x|-1\\gt0$. Funkcja $\\log_{\\frac12}$ jest malejąca, a $-2=\\log_{\\frac12}4$.",
+    "$|y|\\gt0$ oznacza $y\\ne0$ – z pasów usuwamy oś $Ox$."
+   ],
+   "rozwiazanie": "$1\\lt|x|\\le5$, $y\\ne0$: dwa pionowe pasy bez osi $Ox$ i bez prostych $x=\\pm1$. Osie symetrii: $x=0$, $y=0$.",
+   "latwosc_est": 0.48
+  },
+  {
+   "id": "PR-2002-05X-15",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 15",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "XIII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Objętość walca jest równa $250\\pi\\ \\text{cm}^3$. **Przedstaw pole powierzchni całkowitej tego walca jako funkcję długości promienia jego podstawy i określ dziedzinę tej funkcji. Wyznacz długość promienia walca, którego pole powierzchni całkowitej jest najmniejsze.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik $r=5$ cm z uzasadnieniem minimum."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Rozwiązanie $P'(r)=0$: $r=5$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Pochodna $P'(r)=\\frac{4\\pi r^3-500\\pi}{r^2}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Dziedzina $r\\in(0,+\\infty)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(r)=2\\pi r^2+\\frac{500\\pi}r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$h=\\frac{250}{r^2}$."
+    }
+   ],
+   "odpowiedz": "$P(r)=2\\pi r^2+\\frac{500\\pi}r$, $r\\gt0$; $r=5$ cm",
+   "hint": [
+    "$\\pi r^2h=250\\pi\\Rightarrow h=\\frac{250}{r^2}$.",
+    "$P'(r)=4\\pi r-\\frac{500\\pi}{r^2}$; zbadaj jej znak."
+   ],
+   "rozwiazanie": "$P'(r)\\lt0$ dla $r\\in(0,5)$, $P'(r)\\gt0$ dla $r\\gt5$, więc minimum w $r=5$ (wtedy $h=10$).",
+   "latwosc_est": 0.33
+  },
+  {
+   "id": "PR-2002-05X-16",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 16",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.14",
+    "V.12",
+    "V.13"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 7,
+   "tresc": "**Naszkicuj w jednym układzie współrzędnych wykresy funkcji $f(x)=2^{x+1}$ oraz $g(x)=\\left|\\frac{x+1}x\\right|$. Na podstawie rysunku określ liczbę ujemnych rozwiązań równania $f(x)=g(x)$.**",
+   "schemat": [
+    {
+     "pkt": 7,
+     "kryterium": "Poprawne wykresy i odpowiedź: $2$ rozwiązania ujemne."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Wykres $g(x)=\\left|\\frac1x+1\\right|$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wykres $y=\\frac1x+1$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wykres $y=\\frac1x$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\frac{x+1}x=1+\\frac1x$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykres $y=2^{x+1}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wykres $y=2^x$."
+    }
+   ],
+   "odpowiedz": "$2$",
+   "hint": [
+    "$g(x)=\\left|1+\\frac1x\\right|$ – przesuń hiperbolę $y=\\frac1x$ o $1$ w górę i odbij część pod osią.",
+    "Dla $x\\lt-1$ wykres $g$ maleje od $1$ do $0$, a $f$ rośnie od $0$ do $1$; na $(-1,0)$ $g$ rośnie od $0$ do $\\infty$."
+   ],
+   "rozwiazanie": "Jedno przecięcie na $(-\\infty,-1)$ (jest to $x=-2$: $f(-2)=g(-2)=\\frac12$) i jedno na $(-1,0)$: dwa rozwiązania ujemne.",
+   "latwosc_est": 0.44
+  },
+  {
+   "id": "PR-2002-05X-17",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 17",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 8,
+   "tresc": "**Rozwiąż równanie** $2\\sin2x+\\operatorname{ctg}x=4\\cos x$ **dla $x\\in\\langle0,2\\pi\\rangle$. Ze zbioru rozwiązań tego równania losujemy bez zwracania dwie liczby. Oblicz prawdopodobieństwo zdarzenia, że co najmniej jedno z wylosowanych rozwiązań jest wielokrotnością liczby $\\frac\\pi2$.**",
+   "schemat": [
+    {
+     "pkt": 8,
+     "kryterium": "Poprawny wynik: $P(A)=\\frac56$."
+    },
+    {
+     "pkt": 7,
+     "kryterium": "$|\\Omega|=6$, $|A|=5$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$|\\Omega|=6$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Rozwiązania $\\frac\\pi6$, $\\frac{5\\pi}6$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązania $\\frac\\pi2$, $\\frac{3\\pi}2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\cos x(4\\sin^2x-4\\sin x+1)=0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $4\\sin x\\cos x+\\frac{\\cos x}{\\sin x}=4\\cos x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina: $x\\in(0,2\\pi)\\setminus\\{\\pi\\}$."
+    }
+   ],
+   "uwagi": [
+    "Funkcja cotangens nie występuje w podstawie z 2024 r.; $\\operatorname{ctg}x=\\frac{\\cos x}{\\sin x}$."
+   ],
+   "odpowiedz": "$x\\in\\left\\{\\frac\\pi6,\\frac\\pi2,\\frac{5\\pi}6,\\frac{3\\pi}2\\right\\}$; $P=\\frac56$",
+   "hint": [
+    "$\\sin2x=2\\sin x\\cos x$, $\\operatorname{ctg}x=\\frac{\\cos x}{\\sin x}$; dziedzina $\\sin x\\ne0$.",
+    "Wyłącz $\\cos x$: $\\cos x\\cdot\\frac{(2\\sin x-1)^2}{\\sin x}=0$."
+   ],
+   "rozwiazanie": "Rozwiązania: $\\frac\\pi6,\\frac\\pi2,\\frac{5\\pi}6,\\frac{3\\pi}2$. $|\\Omega|=\\binom42=6$, zdarzenie przeciwne: $\\left\\{\\frac\\pi6,\\frac{5\\pi}6\\right\\}$, więc $P=1-\\frac16=\\frac56$.",
+   "latwosc_est": 0.37
+  },
+  {
+   "id": "PR-2002-05X-18",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 18",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "**Rozwiąż nierówność** $$\\frac1{2^x}+\\frac1{4^x}+\\frac1{8^x}+\\ldots\\gt2^x-0{,}(9),$$ gdzie lewa strona nierówności jest sumą nieskończonego ciągu geometrycznego.",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik: $x\\in(0,1)$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Rozwiązanie nierówności względem $t=\\left(\\frac12\\right)^x$: $t\\in\\left(\\frac12,1\\right)$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Nierówność $\\frac t{1-t}\\gt\\frac1t-1$ (po podstawieniu i zamianie $0{,}(9)=1$)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Suma $S=\\frac{(1/2)^x}{1-(1/2)^x}$ i $0{,}(9)=1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunek zbieżności: $x\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a_1=q=\\left(\\frac12\\right)^x$."
+    }
+   ],
+   "odpowiedz": "$x\\in(0,1)$",
+   "hint": [
+    "$a_1=q=2^{-x}$; szereg jest zbieżny dla $|q|\\lt1$, czyli $x\\gt0$. Pamiętaj: $0{,}(9)=1$.",
+    "Suma: $\\frac{2^{-x}}{1-2^{-x}}=\\frac1{2^x-1}$; podstaw $u=2^x-1\\gt0$."
+   ],
+   "rozwiazanie": "$\\frac1u\\gt u$ dla $u\\gt0\\iff u\\lt1\\iff2^x\\lt2\\iff x\\lt1$. Z warunkiem $x\\gt0$: $x\\in(0,1)$.",
+   "latwosc_est": 0.53
+  },
+  {
+   "id": "PR-2002-05X-19",
+   "zrodlo": "CKE, egzamin maturalny z matematyki, arkusz II – poziom rozszerzony, maj 2002, zad. 19",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3",
+    "VI.5",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "W trójkącie jeden z kątów ma miarę $120^\\circ$. Długości boków tego trójkąta są kolejnymi wyrazami ciągu arytmetycznego, którego suma wynosi $30$. **Wyznacz stosunek długości promienia okręgu opisanego na tym trójkącie do długości promienia okręgu wpisanego w ten trójkąt.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik: $\\frac Rr=\\frac{14}3$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Obliczenie $R=\\frac{14\\sqrt3}3$ i $r=\\sqrt3$ (jeden z błędem)."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Boki $6$, $10$, $14$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Twierdzenie cosinusów dla kąta $120^\\circ$ naprzeciw najdłuższego boku."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Środkowy bok $10$ (z sumy $30$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Oznaczenie boków $a-r$, $a$, $a+r$."
+    }
+   ],
+   "odpowiedz": "$\\frac{14}3$",
+   "hint": [
+    "Boki $10-d$, $10$, $10+d$; kąt $120^\\circ$ leży naprzeciw najdłuższego boku.",
+    "$(10+d)^2=(10-d)^2+100+10(10-d)$. Potem $R=\\frac{c}{2\\sin120^\\circ}$, $r=\\frac{P}{p}$."
+   ],
+   "rozwiazanie": "$d=4$: boki $6,10,14$. $R=\\frac{14}{\\sqrt3}$, $P=15\\sqrt3$, $p=15$, $r=\\sqrt3$; $\\frac Rr=\\frac{14}3$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2002-05X-11-B",
+   "blizniak_od": "PR-2002-05X-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $mx^2-4(m+1)x+m=0$ **nie ma rozwiązania w zbiorze liczb rzeczywistych.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawna odpowiedź: $m\\in\\left(-2,-\\frac23\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie $\\Delta\\lt0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ $m\\ne0$, $\\Delta\\lt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przypadek $m=0$."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(-2,-\\frac23\\right)$",
+   "hint": [
+    "Dla $m=0$ równanie $-4x=0$ ma rozwiązanie.",
+    "$\\Delta=16(m+1)^2-4m^2=4(m+2)(3m+2)$."
+   ],
+   "rozwiazanie": "$(m+2)(3m+2)\\lt0\\iff m\\in\\left(-2,-\\frac23\\right)$."
+  },
+  {
+   "id": "PR-2002-05X-12-B",
+   "blizniak_od": "PR-2002-05X-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "V"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "$A$ i $B$ są zdarzeniami losowymi i $P(B)\\gt0$. **Wykaż, że** $$P(A\\,|\\,B)\\ge1-\\frac{P(A')}{P(B)} .$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełny dowód."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$P(A\\cap B)\\ge P(B)-P(A')$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(A\\cap B)\\ge P(A)+P(B)-1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$P(A\\cup B)\\le1$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$P(A\\cap B)=P(A)+P(B)-P(A\\cup B)\\ge P(A)+P(B)-1$.",
+    "$P(A)-1=-P(A')$; podziel przez $P(B)\\gt0$."
+   ],
+   "rozwiazanie": "$P(A|B)=\\frac{P(A\\cap B)}{P(B)}\\ge\\frac{P(B)-P(A')}{P(B)}=1-\\frac{P(A')}{P(B)}$."
+  },
+  {
+   "id": "PR-2002-05X-13-B",
+   "blizniak_od": "PR-2002-05X-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.3",
+    "IX.4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Sprawdź, że przekształcenie $P((x,y))=(-x,\\ y+2)$ jest izometrią. Wyznacz równanie obrazu okręgu $x^2+y^2-4x=0$ w tym przekształceniu.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Dowód izometrii i obraz: $(x+2)^2+(y-2)^2=4$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Dowód i środek obrazu $(-2,2)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|P(A)P(B)|=|AB|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obrazy dwóch punktów."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Definicja izometrii."
+    }
+   ],
+   "uwagi": [
+    "Zagadnienie spoza podstawy programowej z 2024 r. (izometrie)."
+   ],
+   "odpowiedz": "$(x+2)^2+(y-2)^2=4$",
+   "hint": [
+    "$|P(A)P(B)|^2=(x_1-x_2)^2+(y_1-y_2)^2$.",
+    "Okrąg: $(x-2)^2+y^2=4$; obraz środka to $(-2,2)$."
+   ],
+   "rozwiazanie": "Środek $(2,0)\\mapsto(-2,2)$, promień $2$."
+  },
+  {
+   "id": "PR-2002-05X-14-B",
+   "blizniak_od": "PR-2002-05X-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "**Zaznacz na płaszczyźnie zbiór** $F=\\left\\{(x,y):\\ \\log_{\\frac13}(|x|-2)\\ge-1\\wedge|y|\\gt0\\right\\}$ **i napisz równania osi symetrii figury $F$.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Szkic i osie $x=0$, $y=0$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Szkic figury."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$y\\ne0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$x\\in[-5,-2)\\cup(2,5]$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|x|-2\\le3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina $|x|\\gt2$."
+    }
+   ],
+   "odpowiedz": "$x\\in[-5,-2)\\cup(2,5]$, $y\\ne0$; osie $x=0$, $y=0$",
+   "hint": [
+    "$-1=\\log_{\\frac13}3$, a $\\log_{\\frac13}$ jest malejąca.",
+    "Dziedzina: $|x|\\gt2$."
+   ],
+   "rozwiazanie": "$2\\lt|x|\\le5$, $y\\ne0$."
+  },
+  {
+   "id": "PR-2002-05X-15-B",
+   "blizniak_od": "PR-2002-05X-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.5",
+    "XIII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Objętość walca jest równa $128\\pi\\ \\text{cm}^3$. **Przedstaw pole powierzchni całkowitej walca jako funkcję promienia podstawy, podaj dziedzinę i wyznacz promień walca o najmniejszym polu powierzchni całkowitej.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "$r=4$ cm z uzasadnieniem minimum."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "$P'(r)=0\\iff r=4$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Pochodna."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Dziedzina $r\\gt0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(r)=2\\pi r^2+\\frac{256\\pi}r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$h=\\frac{128}{r^2}$."
+    }
+   ],
+   "odpowiedz": "$P(r)=2\\pi r^2+\\frac{256\\pi}r$, $r\\gt0$; $r=4$ cm",
+   "hint": [
+    "$h=\\frac{128}{r^2}$.",
+    "$P'(r)=4\\pi r-\\frac{256\\pi}{r^2}$."
+   ],
+   "rozwiazanie": "$r^3=64$, $r=4$; $P'\\lt0$ na $(0,4)$, $P'\\gt0$ dla $r\\gt4$."
+  },
+  {
+   "id": "PR-2002-05X-16-B",
+   "blizniak_od": "PR-2002-05X-16",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 16 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "V.14",
+    "V.12",
+    "V.13"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "16",
+   "typ": "otwarte",
+   "pkt": 7,
+   "tresc": "**Naszkicuj w jednym układzie współrzędnych wykresy funkcji $f(x)=2^{x-1}$ oraz $g(x)=\\left|\\frac{x-1}x\\right|$. Na podstawie rysunku określ liczbę ujemnych i liczbę dodatnich rozwiązań równania $f(x)=g(x)$.**",
+   "schemat": [
+    {
+     "pkt": 7,
+     "kryterium": "Wykresy i odpowiedź: $0$ ujemnych, $1$ dodatnie."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Wykres $g$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wykres $y=1-\\frac1x$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wykres $y=-\\frac1x$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $1-\\frac1x$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykres $f$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wykres $y=2^x$."
+    }
+   ],
+   "odpowiedz": "$0$ ujemnych, $1$ dodatnie",
+   "hint": [
+    "$g(x)=\\left|1-\\frac1x\\right|$; dla $x\\lt0$ jest $g(x)\\gt1$, a $f(x)\\lt\\frac12$.",
+    "Dla $x\\ge1$: $f(x)\\ge1\\gt g(x)$; na $(0,1)$ $g$ maleje od $\\infty$ do $0$."
+   ],
+   "rozwiazanie": "Jedyne przecięcie leży w przedziale $(0,1)$."
+  },
+  {
+   "id": "PR-2002-05X-17-B",
+   "blizniak_od": "PR-2002-05X-17",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 17 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6",
+    "XII.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "17",
+   "typ": "otwarte",
+   "pkt": 8,
+   "tresc": "**Rozwiąż równanie** $2\\sin2x+\\operatorname{tg}x=4\\sin x$ **dla $x\\in\\langle0,2\\pi\\rangle$. Ze zbioru rozwiązań losujemy bez zwracania dwie liczby. Oblicz prawdopodobieństwo, że co najmniej jedna z nich jest wielokrotnością liczby $\\pi$.**",
+   "schemat": [
+    {
+     "pkt": 8,
+     "kryterium": "Poprawny wynik: $\\frac9{10}$."
+    },
+    {
+     "pkt": 7,
+     "kryterium": "$|\\Omega|=10$, $|A|=9$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "$|\\Omega|=10$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Rozwiązania $\\frac\\pi3$, $\\frac{5\\pi}3$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązania $0$, $\\pi$, $2\\pi$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\sin x\\,(2\\cos x-1)^2=0$ (przy $\\cos x\\ne0$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór na $\\sin2x$ i $\\operatorname{tg}x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dziedzina $\\cos x\\ne0$."
+    }
+   ],
+   "odpowiedz": "$x\\in\\left\\{0,\\frac\\pi3,\\pi,\\frac{5\\pi}3,2\\pi\\right\\}$; $P=\\frac9{10}$",
+   "hint": [
+    "Wyłącz $\\sin x$: $\\sin x\\left(4\\cos x+\\frac1{\\cos x}-4\\right)=0$.",
+    "$4\\cos^2x-4\\cos x+1=(2\\cos x-1)^2$."
+   ],
+   "rozwiazanie": "Pięć rozwiązań; zdarzenie przeciwne: $\\left\\{\\frac\\pi3,\\frac{5\\pi}3\\right\\}$, $P=1-\\frac1{10}$."
+  },
+  {
+   "id": "PR-2002-05X-18-B",
+   "blizniak_od": "PR-2002-05X-18",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 18 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "18",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "**Rozwiąż nierówność** $\\frac1{3^x}+\\frac1{9^x}+\\frac1{27^x}+\\ldots\\gt3^x-0{,}(9)$, gdzie lewa strona jest sumą nieskończonego ciągu geometrycznego.",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik: $x\\in(0,\\log_32)$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "Rozwiązanie nierówności po podstawieniu."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Nierówność $\\frac1{3^x-1}\\gt3^x-1$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Suma i $0{,}(9)=1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunek zbieżności $x\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$a_1=q=3^{-x}$."
+    }
+   ],
+   "odpowiedz": "$x\\in(0,\\log_32)$",
+   "hint": [
+    "Zbieżność: $3^{-x}\\lt1$, czyli $x\\gt0$. $0{,}(9)=1$.",
+    "Suma: $\\frac1{3^x-1}$; podstaw $u=3^x-1\\gt0$."
+   ],
+   "rozwiazanie": "$\\frac1u\\gt u\\iff u\\lt1\\iff3^x\\lt2$."
+  },
+  {
+   "id": "PR-2002-05X-19-B",
+   "blizniak_od": "PR-2002-05X-19",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 19 (matury PR (arkusz II), maj 2002)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.3",
+    "VI.5",
+    "VIII.10"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2002-05X",
+   "nr": "19",
+   "typ": "otwarte",
+   "pkt": 10,
+   "tresc": "W trójkącie jeden z kątów ma miarę $120^\\circ$, a długości boków są kolejnymi wyrazami ciągu arytmetycznego o sumie $45$. **Wyznacz stosunek pola koła opisanego na tym trójkącie do pola koła wpisanego w ten trójkąt.**",
+   "schemat": [
+    {
+     "pkt": 10,
+     "kryterium": "Poprawny wynik: $\\frac{196}9$."
+    },
+    {
+     "pkt": 8,
+     "kryterium": "$R=7\\sqrt3$ i $r=\\frac{3\\sqrt3}2$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Boki $9$, $15$, $21$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Twierdzenie cosinusów."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Środkowy bok $15$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Oznaczenia boków."
+    }
+   ],
+   "odpowiedz": "$\\frac{196}9$",
+   "hint": [
+    "Boki $15-d$, $15$, $15+d$; kąt $120^\\circ$ naprzeciw najdłuższego.",
+    "Stosunek pól kół to $\\left(\\frac Rr\\right)^2$."
+   ],
+   "rozwiazanie": "$d=6$; $R=\\frac{21}{\\sqrt3}=7\\sqrt3$, $P=\\frac{135\\sqrt3}4$, $r=\\frac{3\\sqrt3}2$; $\\left(\\frac{14}3\\right)^2=\\frac{196}9$."
+  }
+ ]
+}
