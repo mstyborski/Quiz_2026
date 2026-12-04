@@ -36,6 +36,17 @@ Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITE
 - **Gotowość do migracji.** Strony znają tylko adres serwera i kontrakt API. Nie wiąż interfejsu z Apps Script; nowe funkcje projektuj tak, by dało się je przenieść na własny serwer i bazę (`docs/ARCHITEKTURA.md`).
 - **Telefon na pierwszym miejscu.** Wszystko musi działać jedną ręką na telefonie; sprawdzaj w trybie nocnym i przy skórkach (kontrast linków i przycisków).
 
+## Dane osobowe (Q Matura docelowo, inne moduły ewentualnie)
+
+Q Matura będzie przechowywać dane osobowe uczniów i nauczycieli, w tym osób niepełnoletnich. Zasady projektowe:
+
+- Dane osobowe są wyłącznie po stronie serwera (dziś arkusz Google, docelowo własna baza). Nigdy w repozytorium, w danych testowych, w logach ani w adresach URL. Kod może pozostać publiczny, bo nie zawiera danych ani sekretów.
+- Minimalizacja: zbieramy tylko to, czego wymaga funkcja. Imię i kod ucznia zamiast pełnych danych, gdy to wystarcza. Każde nowe pole danych osobowych wymaga uzasadnienia w opisie zmiany.
+- Rozdzielenie ról: nauczyciel widzi tylko swoich uczniów, uczeń tylko siebie, właściciel – wszystko i statystyki zbiorcze. Sprawdzane na serwerze.
+- Każda nowa funkcja przewiduje eksport danych osoby i ich usunięcie (prawa z RODO) oraz okres przechowywania.
+- Dane uczniów niepełnoletnich: przed udostępnieniem aplikacji innym nauczycielom potrzebne są regulamin, polityka prywatności, umowa powierzenia z nauczycielami lub szkołami i decyzja o zgodzie rodziców. To sprawy do opinii prawnej – Claude ich nie rozstrzyga, tylko przygotowuje techniczną stronę.
+- Przy migracji: hosting i baza w UE, szyfrowanie połączeń i kopii zapasowych, dziennik dostępu do danych.
+
 ## Język i treści
 
 - Język polski jest równie ważny jak matematyka. Proste, życzliwe zdania; bez sloganów, ozdobnych metafor i sztucznych przeciwstawień typu „X, a nie Y”. Komunikat opisuje sytuację, nie ocenia osoby. Zasady szczegółowe: `matura/data/podrecznik.md`, rozdział 10.1.
@@ -71,3 +82,4 @@ Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_securit
 - Zadania spoza podstawy w arkuszach `PR-2002-05X`, `PR-2003-01X`, `PR-2003-05X`: do decyzji, czy wyłączyć je z losowania w ćwiczeniach.
 - Redakcja językowa komunikatów, które uczeń widzi w aplikacji Q Matura (podręcznik już po redakcji).
 - Kwestia praw autorskich do treści CKE – do opinii prawnej.
+- Przed otwarciem Q Matury dla innych nauczycieli: dokumenty RODO (patrz „Dane osobowe”) i decyzja o miejscu przechowywania danych.
