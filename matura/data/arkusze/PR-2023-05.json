@@ -1,0 +1,1174 @@
+{
+ "arkusz": {
+  "id": "PR-2023-05",
+  "nazwa": "Matura PR, maj 2023",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 8
+ },
+ "tasks": [
+  {
+   "id": "PR-2023-05-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.13"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W chwili początkowej ($t=0$) masa substancji jest równa $4$ gramom. Po każdej kolejnej dobie ubywa $19\\%$ masy, jaka była na koniec doby poprzedniej. Dla każdej liczby całkowitej $t\\ge0$ funkcja $m(t)$ określa masę substancji w gramach po $t$ pełnych dobach.\n\n**Wyznacz wzór funkcji $m(t)$. Oblicz, po ilu pełnych dobach masa tej substancji będzie po raz pierwszy mniejsza od $1{,}5$ grama.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Wzór $m(t)=4\\cdot0{,}81^t$ i wynik: po $5$ dobach."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór $m(t)=4\\cdot0{,}81^t$."
+    }
+   ],
+   "uwagi": [
+    "Jedyny błąd to wzór $4\\cdot0{,}81^{t-1}$ z konsekwentnym wynikiem: 1 pkt."
+   ],
+   "odpowiedz": "$m(t)=4\\cdot0{,}81^t$; po $5$ dobach",
+   "hint": [
+    "Po każdej dobie zostaje $81\\%$ masy: mnożymy przez $0{,}81$.",
+    "Szukaj najmniejszego $t$, dla którego $0{,}81^t\\lt0{,}375$; policz kolejne potęgi."
+   ],
+   "rozwiazanie": "$m(t)=4\\cdot0{,}81^t$. $m(4)=4\\cdot0{,}4305\\approx1{,}72$, $m(5)=4\\cdot0{,}3487\\approx1{,}39\\lt1{,}5$. Odpowiedź: po $5$ dobach.",
+   "latwosc_est": 0.45
+  },
+  {
+   "id": "PR-2023-05-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Tomek i Romek rozgrywają pięć partii szachów. Prawdopodobieństwo wygrania pojedynczej partii przez Tomka jest równe $\\frac14$.\n\n**Oblicz prawdopodobieństwo wygrania przez Tomka co najmniej czterech z pięciu partii.** Wynik podaj w postaci ułamka zwykłego nieskracalnego. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\frac1{64}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $\\binom54\\left(\\frac14\\right)^4\\cdot\\frac34+\\binom55\\left(\\frac14\\right)^5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Prawdopodobieństwa sukcesu i porażki w jednej partii: $p=\\frac14$, $q=\\frac34$."
+    }
+   ],
+   "odpowiedz": "$\\frac{1}{64}$",
+   "hint": [
+    "Schemat Bernoullego: $n=5$, $p=\\frac14$.",
+    "„Co najmniej cztery” to dokładnie cztery albo pięć."
+   ],
+   "rozwiazanie": "$P=5\\cdot\\frac{1}{256}\\cdot\\frac34+\\frac1{1024}=\\frac{15+1}{1024}=\\frac1{64}$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2023-05-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{3x^2-2x}{x^2+2x+8}$ dla każdej liczby rzeczywistej $x$. Punkt $P=(x_0,3)$ należy do wykresu funkcji $f$.\n\n**Oblicz $x_0$ oraz wyznacz równanie stycznej do wykresu funkcji $f$ w punkcie $P$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x_0=-3$ oraz $y=-\\frac8{11}x+\\frac9{11}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $x_0=-3$ i pochodnej funkcji $f$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $x_0=-3$."
+    }
+   ],
+   "uwagi": [
+    "Błędny wzór na pochodną ilorazu: co najwyżej 1 pkt."
+   ],
+   "odpowiedz": "$x_0=-3$, $y=-\\frac8{11}x+\\frac9{11}$",
+   "hint": [
+    "$f(x_0)=3$: $3x^2-2x=3x^2+6x+24$.",
+    "Styczna: $y=f'(x_0)(x-x_0)+3$; licz pochodną ilorazu."
+   ],
+   "rozwiazanie": "$-8x_0=24$, $x_0=-3$. $f'(-3)=\\frac{(-20)\\cdot11-33\\cdot(-4)}{121}=-\\frac{8}{11}$. Styczna: $y=-\\frac8{11}(x+3)+3=-\\frac8{11}x+\\frac9{11}$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2023-05-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Liczby rzeczywiste $x$ oraz $y$ spełniają jednocześnie równanie $x+y=4$ i nierówność $$x^3-x^2y\\le xy^2-y^3 .$$\n**Wykaż, że** $x=2$ oraz $y=2$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: postać $(x-y)^2(x+y)\\le0$ (lub równoważna) i wniosek $x=y=2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność kwadratowa z jedną niewiadomą, np. $4(x-2)^2\\le0$ albo $(x-y)^2\\le0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podstawienie $y=4-x$ i nierówność z jedną niewiadomą."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Przenieś wszystko na lewą stronę i grupuj: $x^2(x-y)-y^2(x-y)$.",
+    "$(x-y)(x^2-y^2)=(x-y)^2(x+y)$, a $x+y=4\\gt0$."
+   ],
+   "rozwiazanie": "$x^3-x^2y-xy^2+y^3=(x-y)^2(x+y)=4(x-y)^2\\le0$, więc $x=y$, a z $x+y=4$: $x=y=2$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2023-05-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dany jest trójkąt prostokątny $ABC$, w którym $|\\sphericalangle ABC|=90^\\circ$ oraz $|\\sphericalangle CAB|=60^\\circ$. Punkty $K$ i $L$ leżą na bokach – odpowiednio – $AB$ i $BC$ tak, że $|BK|=|BL|=1$. Odcinek $KL$ przecina wysokość $BD$ tego trójkąta w punkcie $N$, a ponadto $|AD|=2$.\n\n**Wykaż, że** $|ND|=\\sqrt3+1$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 240\" width=\"300\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,-6 40,210 414.1,210\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"210\" x2=\"133.5\" y2=\"48\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"156\" x2=\"94\" y2=\"210\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"30\" y=\"-6\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"30\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"424.1\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"141.5\" y=\"42\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"28\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">K</text><text x=\"96\" y=\"226\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">L</text></svg>",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $|BN|=\\sqrt3-1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie z niewiadomą $x=|BN|$, np. $\\frac12x\\sin60^\\circ+\\frac12x\\sin30^\\circ=\\frac12$ (suma pól)."
+    }
+   ],
+   "uwagi": [
+    "Przybliżenia dziesiętne nie są akceptowane."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$|AB|=\\frac{|AD|}{\\cos60^\\circ}=4$, $|BD|=|AB|\\sin60^\\circ=2\\sqrt3$.",
+    "$BN$ dzieli trójkąt $KBL$ (pole $\\frac12$) na dwa trójkąty z kątami $30^\\circ$ i $60^\\circ$ przy $B$."
+   ],
+   "rozwiazanie": "$|BD|=2\\sqrt3$. $\\frac12x\\cdot\\frac{\\sqrt3}2+\\frac12x\\cdot\\frac12=\\frac12\\Rightarrow x=\\frac{2}{\\sqrt3+1}=\\sqrt3-1$. $|ND|=2\\sqrt3-(\\sqrt3-1)=\\sqrt3+1$.",
+   "latwosc_est": 0.31
+  },
+  {
+   "id": "PR-2023-05-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie**\n$$4\\sin(4x)\\cos(6x)=2\\sin(10x)+1 .$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x=-\\frac\\pi{12}+k\\pi$ oraz $x=\\frac{7\\pi}{12}+k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin2x=-\\frac12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór na sinus sumy: $\\sin10x=\\sin6x\\cos4x+\\cos6x\\sin4x$."
+    }
+   ],
+   "odpowiedz": "$x=-\\frac\\pi{12}+k\\pi\\ \\vee\\ x=\\frac{7\\pi}{12}+k\\pi$",
+   "hint": [
+    "$2\\sin4x\\cos6x=\\sin10x-\\sin2x$.",
+    "Po podstawieniu wyrazy z $\\sin10x$ się skracają."
+   ],
+   "rozwiazanie": "$2(\\sin10x-\\sin2x)=2\\sin10x+1\\iff\\sin2x=-\\frac12\\iff2x=-\\frac\\pi6+2k\\pi\\vee2x=\\frac{7\\pi}6+2k\\pi$.",
+   "latwosc_est": 0.31
+  },
+  {
+   "id": "PR-2023-05-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.1",
+    "X.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest sześcian $ABCDEFGH$ o krawędzi długości $6$. Punkt $S$ jest punktem przecięcia przekątnych $AH$ i $DE$ ściany bocznej $ADHE$.\n\n**Oblicz wysokość trójkąta $SBH$ poprowadzoną z punktu $S$ na bok $BH$.** Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 260 260\" width=\"260\" height=\"260\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,220 190,220 190,70 40,70\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"190,220 250,175 250,25 190,70\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"70\" x2=\"100\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"25\" x2=\"250\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"220\" x2=\"100\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"175\" x2=\"250\" y2=\"175\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"175\" x2=\"100\" y2=\"25\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"220\" x2=\"100\" y2=\"25\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"175\" x2=\"40\" y2=\"70\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><line x1=\"70\" y1=\"122.5\" x2=\"190\" y2=\"220\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"190\" y1=\"220\" x2=\"100\" y2=\"25\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"30\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"198\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"260\" y=\"179\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"88\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"30\" y=\"66\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"198\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"260\" y=\"21\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"96\" y=\"17\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text><text x=\"58\" y=\"122.5\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">S</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\sqrt6$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą (długością wysokości), np. z podobieństwa trójkątów albo z pola trójkąta $SBH$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Długości boków trójkąta $SBH$: $|HS|=3\\sqrt2$, $|HB|=6\\sqrt3$, $|SB|=3\\sqrt6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Długość jednego z odcinków $BH$, $HS$, $BS$."
+    }
+   ],
+   "odpowiedz": "$\\sqrt6$",
+   "hint": [
+    "$|HB|=6\\sqrt3$ (przekątna sześcianu), $|HS|=3\\sqrt2$; $|SB|$ z trójkąta prostokątnego $SAB$.",
+    "Sprawdź, czy trójkąt $SBH$ jest prostokątny, albo licz pole na dwa sposoby."
+   ],
+   "rozwiazanie": "$|HS|=3\\sqrt2$, $|HB|=6\\sqrt3$, $|SB|=\\sqrt{36+18}=3\\sqrt6$. $\\cos\\sphericalangle BHS=\\frac{108+18-54}{2\\cdot6\\sqrt3\\cdot3\\sqrt2}=\\frac{2}{\\sqrt6}$, więc $\\sin\\sphericalangle BHS=\\frac1{\\sqrt3}$ i $h=|HS|\\sin\\sphericalangle BHS=\\frac{3\\sqrt2}{\\sqrt3}=\\sqrt6$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2023-05-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Czworokąt $ABCD$, w którym $|BC|=4$ i $|CD|=5$, jest opisany na okręgu. Przekątna $AC$ tego czworokąta tworzy z bokiem $BC$ kąt o mierze $60^\\circ$, a z bokiem $AB$ – kąt ostry, którego sinus jest równy $\\frac14$.\n\n**Oblicz obwód czworokąta $ABCD$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $16\\sqrt3+10$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $|AB|=8\\sqrt3$ i zapis $Ob=2(|AB|+|CD|)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $|AB|=8\\sqrt3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów dla trójkąta $ABC$, np. $\\frac{|AB|}{\\sin60^\\circ}=\\frac{4}{1/4}$."
+    }
+   ],
+   "odpowiedz": "$16\\sqrt3+10$",
+   "hint": [
+    "W trójkącie $ABC$ kąt przy $C$ ma $60^\\circ$, a sinus kąta przy $A$ jest równy $\\frac14$ – twierdzenie sinusów.",
+    "Czworokąt opisany na okręgu: $|AB|+|CD|=|BC|+|AD|$, więc obwód to $2(|AB|+|CD|)$."
+   ],
+   "rozwiazanie": "$\\frac{|AB|}{\\sin60^\\circ}=\\frac{|BC|}{\\sin\\sphericalangle BAC}=16\\Rightarrow|AB|=8\\sqrt3$. Obwód: $2(8\\sqrt3+5)=16\\sqrt3+10$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2023-05-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż nierówność**\n$$\\sqrt{x^2+4x+4}\\lt\\frac{25}3-\\sqrt{x^2-6x+9} .$$\nZapisz obliczenia. Wskazówka: $\\sqrt{a^2}=|a|$ dla każdej liczby rzeczywistej $a$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x\\in\\left(-\\frac{11}3,\\frac{14}3\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie nierówności w dwóch przedziałach."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis nierówności bez wartości bezwzględnej w rozważanych przedziałach."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $|x+2|\\lt\\frac{25}3-|x-3|$."
+    }
+   ],
+   "odpowiedz": "$x\\in\\left(-\\frac{11}3,\\frac{14}3\\right)$",
+   "hint": [
+    "Pod pierwiastkami są kwadraty: $(x+2)^2$ i $(x-3)^2$.",
+    "Rozważ przedziały wyznaczone przez $-2$ i $3$; w środkowym lewa strona to $5$."
+   ],
+   "rozwiazanie": "$|x+2|+|x-3|\\lt\\frac{25}3$. $x\\lt-2$: $-2x+1\\lt\\frac{25}3$, $x\\gt-\\frac{11}3$. $-2\\le x\\lt3$: $5\\lt\\frac{25}3$ – zawsze. $x\\ge3$: $2x-1\\lt\\frac{25}3$, $x\\lt\\frac{14}3$.",
+   "latwosc_est": 0.48
+  },
+  {
+   "id": "PR-2023-05-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Określamy kwadraty $K_1,K_2,K_3,\\ldots$: $K_1$ jest kwadratem o boku $a$, a dla $n\\ge2$ kwadrat $K_n$ ma każdy wierzchołek na innym boku kwadratu $K_{n-1}$, dzielący ten bok w stosunku $1:3$. Obwody wszystkich kwadratów tworzą nieskończony ciąg geometryczny.\n\n**Oblicz sumę wszystkich wyrazów tego ciągu.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{8(4+\\sqrt{10})a}{3}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis $L=4a\\left(1+\\frac{\\sqrt{10}}4+\\frac{10}{16}+\\ldots\\right)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Iloraz ciągu: $q=\\frac{\\sqrt{10}}4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Bok drugiego kwadratu: $a_2=\\frac{\\sqrt{10}}4a$."
+    }
+   ],
+   "uwagi": [
+    "Suma długości boków (po jednym z kwadratu) zamiast obwodów: co najwyżej 3 pkt."
+   ],
+   "odpowiedz": "$\\frac{8(4+\\sqrt{10})}{3}a$",
+   "hint": [
+    "Bok $K_2$ to przeciwprostokątna trójkąta o przyprostokątnych $\\frac a4$ i $\\frac{3a}4$.",
+    "Iloraz $q=\\frac{\\sqrt{10}}4\\lt1$; suma szeregu: $\\frac{4a}{1-q}$."
+   ],
+   "rozwiazanie": "$a_2=a\\sqrt{\\frac1{16}+\\frac9{16}}=\\frac{\\sqrt{10}}4a$, $L=\\frac{4a}{1-\\frac{\\sqrt{10}}4}=\\frac{16a}{4-\\sqrt{10}}=\\frac{16(4+\\sqrt{10})a}{6}=\\frac{8(4+\\sqrt{10})a}{3}$.",
+   "latwosc_est": 0.47
+  },
+  {
+   "id": "PR-2023-05-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m\\ne2$, dla których równanie** $$x^2+4x-\\frac{m-3}{m-2}=0$$ **ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunek** $x_1^3+x_2^3\\gt-28$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left(\\frac{11}5,\\frac94\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Oba warunki poprawnie, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie nierówności z warunku $x_1^3+x_2^3\\gt-28$: $m\\in\\left(2,\\frac94\\right)$ (z $\\Delta\\gt0$: 4 pkt)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność z jedną niewiadomą $m$, np. $-64-12\\cdot\\frac{m-3}{m-2}\\gt-28$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie $\\Delta\\gt0$: $m\\in(-\\infty,2)\\cup\\left(\\frac{11}5,+\\infty\\right)$."
+    }
+   ],
+   "uwagi": [
+    "Schemat CKE: $\\Delta\\gt0$ (1 pkt), warunek z pierwiastkami (3 pkt), część wspólna (1 pkt)."
+   ],
+   "odpowiedz": "$m\\in\\left(\\frac{11}5,\\frac94\\right)$",
+   "hint": [
+    "$x_1^3+x_2^3=(x_1+x_2)^3-3x_1x_2(x_1+x_2)$; $x_1+x_2=-4$, $x_1x_2=-\\frac{m-3}{m-2}$.",
+    "Nierówności z ułamkiem rozwiązuj, mnożąc przez $(m-2)^2$ albo badając znak ilorazu."
+   ],
+   "rozwiazanie": "$\\Delta=\\frac{20m-44}{m-2}\\gt0\\iff m\\lt2\\vee m\\gt\\frac{11}5$. $-64-\\frac{12(m-3)}{m-2}\\gt-28\\iff\\frac{4m-9}{m-2}\\lt0\\iff m\\in\\left(2,\\frac94\\right)$. Część wspólna: $\\left(\\frac{11}5,\\frac94\\right)$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2023-05-12.1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 12.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.R1",
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "12.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** dla każdej liczby dodatniej $x$ wyrażenie $81^{\\log_3x}+\\frac{2\\cdot\\log_2\\sqrt{27}\\cdot\\log_32}{3}\\cdot x^2-6x$ można równoważnie przekształcić do postaci $x^4+x^2-6x$.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=81^{\\log_3x}+\\dfrac{2\\cdot\\log_2\\sqrt{27}\\cdot\\log_32}{3}\\cdot x^2-6x$ dla każdej liczby dodatniej $x$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne przekształcenie do postaci $x^4+x^2-6x$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie $a^{\\log_ab}=b$: $81^{\\log_3x}=x^4$, albo obliczenie współczynnika przy $x^2$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$81^{\\log_3x}=\\left(3^{\\log_3x}\\right)^4$.",
+    "$\\log_2\\sqrt{27}=\\frac32\\log_23$, a $\\log_23\\cdot\\log_32=1$."
+   ],
+   "rozwiazanie": "$81^{\\log_3x}=x^4$, $\\frac{2\\cdot\\frac32\\log_23\\cdot\\log_32}{3}=1$, więc $f(x)=x^4+x^2-6x$.",
+   "latwosc_est": 0.46
+  },
+  {
+   "id": "PR-2023-05-12.2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 12.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "12.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Oblicz najmniejszą wartość funkcji $f$.** Zapisz obliczenia. Wskazówka: przyjmij, że $f(x)=x^4+x^2-6x$ dla $x\\gt0$.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=81^{\\log_3x}+\\dfrac{2\\cdot\\log_2\\sqrt{27}\\cdot\\log_32}{3}\\cdot x^2-6x$ dla każdej liczby dodatniej $x$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Uzasadnienie minimum dla $x=1$ i wartość najmniejsza $f(1)=-4$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie (np. monotoniczność), że minimum jest dla $x=1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie równania $4x^3+2x-6=0$: $x=1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $f'(x)=4x^3+2x-6$."
+    }
+   ],
+   "odpowiedz": "$-4$",
+   "hint": [
+    "$f'(x)=4x^3+2x-6$; zgadnij pierwiastek.",
+    "$4x^3+2x-6=(x-1)(4x^2+4x+6)$, a drugi czynnik jest dodatni."
+   ],
+   "rozwiazanie": "$f'(x)=2(x-1)(2x^2+2x+3)$: ujemna dla $x\\in(0,1)$, dodatnia dla $x\\gt1$. Minimum: $f(1)=1+1-6=-4$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2023-05-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2023), poziom rozszerzony, maj 2023, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "IX.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "W kartezjańskim układzie współrzędnych prosta $l$ o równaniu $x-y-2=0$ przecina parabolę $y=4x^2-7x+1$ w punktach $A$ oraz $B$. Odcinek $AB$ jest średnicą okręgu $\\mathcal O$. Punkt $C$ leży na okręgu $\\mathcal O$ nad prostą $l$, a kąt $BAC$ jest ostry i ma miarę $\\alpha$ taką, że $\\operatorname{tg}\\alpha=\\frac13$.\n\n**Oblicz współrzędne punktu $C$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $C=\\left(\\frac{11}{10},-\\frac3{10}\\right)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Układ: równanie prostej $AC$ i równanie okręgu (lub równoważny)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Jedno z tych równań, np. prosta $AC$: $y=2\\left(x-\\frac12\\right)-\\frac32$ albo okrąg $(x-1)^2+(y+1)^2=\\frac12$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Współczynnik kierunkowy prostej $AC$: $2$, oraz punkty $A$ i $B$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Punkty $A=\\left(\\frac12,-\\frac32\\right)$, $B=\\left(\\frac32,-\\frac12\\right)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $4x^2-8x+3=0$ dla pierwszych współrzędnych punktów wspólnych."
+    }
+   ],
+   "odpowiedz": "$C=\\left(\\frac{11}{10},-\\frac{3}{10}\\right)$",
+   "hint": [
+    "Punkty wspólne: $4x^2-7x+1=x-2$. Który z nich to $A$, rozstrzyga rysunek: $A$ leży niżej.",
+    "Prosta $AB$ ma nachylenie $45^\\circ$; prosta $AC$ tworzy z nią kąt $\\alpha$, $\\operatorname{tg}\\alpha=\\frac13$, więc $\\operatorname{tg}$ jej kąta nachylenia to $\\frac{1+\\frac13}{1-\\frac13}=2$."
+   ],
+   "rozwiazanie": "$A=\\left(\\frac12,-\\frac32\\right)$, $B=\\left(\\frac32,-\\frac12\\right)$, środek $(1,-1)$, $r^2=\\frac12$. Prosta $AC$: $y=2x-\\frac52$. Z okręgiem: $20x^2-32x+11=0$, $x=\\frac{11}{10}$ (drugi pierwiastek to $A$). $C=\\left(\\frac{11}{10},-\\frac3{10}\\right)$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2023-05-1-B",
+   "blizniak_od": "PR-2023-05-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.13"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "W chwili $t=0$ masa substancji jest równa $5$ gramom. Po każdej dobie ubywa $12\\%$ masy z końca doby poprzedniej. Funkcja $m(t)$ określa masę (w gramach) po $t$ pełnych dobach.\n\n**Wyznacz wzór funkcji $m(t)$. Oblicz, po ilu pełnych dobach masa będzie po raz pierwszy mniejsza od $2{,}5$ grama.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "$m(t)=5\\cdot0{,}88^t$ i wynik: po $6$ dobach."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór $m(t)=5\\cdot0{,}88^t$."
+    }
+   ],
+   "odpowiedz": "$m(t)=5\\cdot0{,}88^t$; po $6$ dobach",
+   "hint": [
+    "Co dobę mnożymy przez $0{,}88$.",
+    "Szukaj najmniejszego $t$ z $0{,}88^t\\lt0{,}5$."
+   ],
+   "rozwiazanie": "$m(5)=5\\cdot0{,}5277\\approx2{,}64$, $m(6)=5\\cdot0{,}4644\\approx2{,}32\\lt2{,}5$: po $6$ dobach."
+  },
+  {
+   "id": "PR-2023-05-2-B",
+   "blizniak_od": "PR-2023-05-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Ania i Basia rozgrywają sześć partii warcabów. Prawdopodobieństwo wygrania pojedynczej partii przez Anię jest równe $\\frac13$.\n\n**Oblicz prawdopodobieństwo wygrania przez Anię co najmniej pięciu partii.** Wynik podaj w postaci ułamka nieskracalnego. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\frac{13}{729}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\binom65\\left(\\frac13\\right)^5\\cdot\\frac23+\\left(\\frac13\\right)^6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$p=\\frac13$, $q=\\frac23$."
+    }
+   ],
+   "odpowiedz": "$\\frac{13}{729}$",
+   "hint": [
+    "Schemat Bernoullego, $n=6$.",
+    "Pięć albo sześć sukcesów."
+   ],
+   "rozwiazanie": "$6\\cdot\\frac1{243}\\cdot\\frac23+\\frac1{729}=\\frac{12+1}{729}=\\frac{13}{729}$."
+  },
+  {
+   "id": "PR-2023-05-3-B",
+   "blizniak_od": "PR-2023-05-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^2+3x}{x^2+x+2}$. Punkt $P=(x_0,1)$ należy do wykresu funkcji $f$.\n\n**Oblicz $x_0$ i wyznacz równanie stycznej do wykresu $f$ w punkcie $P$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x_0=1$, $y=\\frac12x+\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$x_0=1$ i pochodna $f$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$x_0=1$."
+    }
+   ],
+   "odpowiedz": "$x_0=1$, $y=\\frac12x+\\frac12$",
+   "hint": [
+    "$x^2+3x=x^2+x+2$.",
+    "$f'(1)=\\frac{5\\cdot4-4\\cdot3}{16}$."
+   ],
+   "rozwiazanie": "$x_0=1$, $f'(1)=\\frac12$, styczna $y=\\frac12(x-1)+1$."
+  },
+  {
+   "id": "PR-2023-05-4-B",
+   "blizniak_od": "PR-2023-05-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Liczby rzeczywiste $x$, $y$ spełniają równanie $x+y=6$ i nierówność $x^3-x^2y\\le xy^2-y^3$.\n\n**Wykaż, że** $x=y=3$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $6(x-y)^2\\le0$ lub równoważna."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Nierówność z jedną niewiadomą po podstawieniu $y=6-x$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Grupuj: $x^2(x-y)-y^2(x-y)$.",
+    "$(x-y)^2(x+y)\\le0$, a $x+y=6$."
+   ],
+   "rozwiazanie": "$(x-y)^2(x+y)=6(x-y)^2\\le0$, więc $x=y=3$."
+  },
+  {
+   "id": "PR-2023-05-5-B",
+   "blizniak_od": "PR-2023-05-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "W trójkącie prostokątnym $ABC$: $|\\sphericalangle ABC|=90^\\circ$, $|\\sphericalangle CAB|=60^\\circ$. Punkty $K\\in AB$, $L\\in BC$, $|BK|=|BL|=1$. Odcinek $KL$ przecina wysokość $BD$ w punkcie $N$, a $|AD|=3$.\n\n**Wykaż, że** $|ND|=2\\sqrt3+1$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|BN|=\\sqrt3-1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie z $x=|BN|$ (suma pól)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$|AB|=6$, $|BD|=3\\sqrt3$.",
+    "Pole trójkąta $KBL$ podzielone odcinkiem $BN$."
+   ],
+   "rozwiazanie": "$|BN|=\\frac2{\\sqrt3+1}=\\sqrt3-1$, $|ND|=3\\sqrt3-\\sqrt3+1=2\\sqrt3+1$."
+  },
+  {
+   "id": "PR-2023-05-6-B",
+   "blizniak_od": "PR-2023-05-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie** $4\\sin(3x)\\cos(5x)=2\\sin(8x)+\\sqrt3$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "$x=-\\frac\\pi6+k\\pi$ lub $x=\\frac{2\\pi}3+k\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin2x=-\\frac{\\sqrt3}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$2\\sin3x\\cos5x=\\sin8x-\\sin2x$."
+    }
+   ],
+   "odpowiedz": "$x=-\\frac\\pi6+k\\pi\\ \\vee\\ x=\\frac{2\\pi}3+k\\pi$",
+   "hint": [
+    "$2\\sin\\alpha\\cos\\beta=\\sin(\\alpha+\\beta)+\\sin(\\alpha-\\beta)$.",
+    "Wyrazy z $\\sin8x$ się skracają."
+   ],
+   "rozwiazanie": "$-2\\sin2x=\\sqrt3$, $2x=-\\frac\\pi3+2k\\pi$ lub $2x=\\frac{4\\pi}3+2k\\pi$."
+  },
+  {
+   "id": "PR-2023-05-7-B",
+   "blizniak_od": "PR-2023-05-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.1",
+    "X.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest sześcian $ABCDEFGH$ o krawędzi $6$. Punkt $S$ jest punktem przecięcia przekątnych ściany $ADHE$.\n\n**Oblicz wysokość trójkąta $SBH$ poprowadzoną z wierzchołka $H$ na bok $SB$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $2\\sqrt3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą (np. pole trójkąta na dwa sposoby)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Boki: $3\\sqrt2$, $6\\sqrt3$, $3\\sqrt6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z boków trójkąta $SBH$."
+    }
+   ],
+   "odpowiedz": "$2\\sqrt3$",
+   "hint": [
+    "Policz boki trójkąta $SBH$ i jego pole (np. z $\\sin\\sphericalangle BHS$).",
+    "$h_H=\\frac{2P}{|SB|}$."
+   ],
+   "rozwiazanie": "$P=\\frac12\\cdot6\\sqrt3\\cdot3\\sqrt2\\cdot\\frac1{\\sqrt3}=9\\sqrt2$, $h_H=\\frac{18\\sqrt2}{3\\sqrt6}=2\\sqrt3$."
+  },
+  {
+   "id": "PR-2023-05-8-B",
+   "blizniak_od": "PR-2023-05-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Czworokąt $ABCD$, w którym $|BC|=6$ i $|CD|=7$, jest opisany na okręgu. Przekątna $AC$ tworzy z bokiem $BC$ kąt $45^\\circ$, a z bokiem $AB$ kąt ostry o sinusie $\\frac13$.\n\n**Oblicz obwód czworokąta.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $18\\sqrt2+14$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|AB|=9\\sqrt2$ i $Ob=2(|AB|+|CD|)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|AB|=9\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów dla trójkąta $ABC$."
+    }
+   ],
+   "odpowiedz": "$18\\sqrt2+14$",
+   "hint": [
+    "$\\frac{|AB|}{\\sin45^\\circ}=\\frac{6}{1/3}$.",
+    "Warunek opisania na okręgu: $|AB|+|CD|=|BC|+|AD|$."
+   ],
+   "rozwiazanie": "$|AB|=18\\cdot\\frac{\\sqrt2}2=9\\sqrt2$, obwód $2(9\\sqrt2+7)$."
+  },
+  {
+   "id": "PR-2023-05-9-B",
+   "blizniak_od": "PR-2023-05-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "II.1",
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż nierówność** $\\sqrt{x^2-2x+1}\\lt7-\\sqrt{x^2+6x+9}$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x\\in\\left(-\\frac92,\\frac52\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w dwóch przedziałach."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność bez wartości bezwzględnej w przedziałach."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $|x-1|\\lt7-|x+3|$."
+    }
+   ],
+   "odpowiedz": "$x\\in\\left(-\\frac92,\\frac52\\right)$",
+   "hint": [
+    "$\\sqrt{(x-1)^2}=|x-1|$.",
+    "Punkty podziału: $-3$ i $1$."
+   ],
+   "rozwiazanie": "$|x-1|+|x+3|\\lt7$: $x\\lt-3$: $x\\gt-\\frac92$; środek: $4\\lt7$; $x\\ge1$: $x\\lt\\frac52$."
+  },
+  {
+   "id": "PR-2023-05-10-B",
+   "blizniak_od": "PR-2023-05-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Kwadrat $K_1$ ma bok $a$, a każdy kolejny kwadrat $K_n$ ma wierzchołki na bokach kwadratu $K_{n-1}$, dzielące je w stosunku $1:2$. Obwody kwadratów tworzą nieskończony ciąg geometryczny.\n\n**Oblicz sumę wszystkich jego wyrazów.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $3(3+\\sqrt5)a$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zapis sumy z $q=\\frac{\\sqrt5}3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$q=\\frac{\\sqrt5}3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Bok $K_2$: $\\frac{\\sqrt5}3a$."
+    }
+   ],
+   "odpowiedz": "$3(3+\\sqrt5)a$",
+   "hint": [
+    "Bok $K_2$: przyprostokątne $\\frac a3$ i $\\frac{2a}3$.",
+    "$L=\\frac{4a}{1-q}$."
+   ],
+   "rozwiazanie": "$q=\\frac{\\sqrt5}3$, $L=\\frac{4a}{1-\\frac{\\sqrt5}3}=\\frac{12a}{3-\\sqrt5}=3(3+\\sqrt5)a$."
+  },
+  {
+   "id": "PR-2023-05-11-B",
+   "blizniak_od": "PR-2023-05-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m\\ne1$, dla których równanie** $x^2+2x-\\frac{m-4}{m-1}=0$ **ma dwa różne rozwiązania spełniające warunek** $x_1^3+x_2^3\\gt-11$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left(\\frac52,7\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Oba warunki, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Warunek z pierwiastkami: $m\\in(1,7)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność $-8-\\frac{6(m-4)}{m-1}\\gt-11$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\Delta\\gt0\\iff m\\lt1\\vee m\\gt\\frac52$."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(\\frac52,7\\right)$",
+   "hint": [
+    "$x_1+x_2=-2$, $x_1x_2=-\\frac{m-4}{m-1}$.",
+    "$x_1^3+x_2^3=-8+6x_1x_2$."
+   ],
+   "rozwiazanie": "$\\Delta=\\frac{4(2m-5)}{m-1}\\gt0$; $\\frac{m-7}{m-1}\\lt0\\iff m\\in(1,7)$. Część wspólna: $\\left(\\frac52,7\\right)$."
+  },
+  {
+   "id": "PR-2023-05-12.1-B",
+   "blizniak_od": "PR-2023-05-12.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.1 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.R1",
+    "I.9"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "12.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** dla każdej liczby dodatniej $x$ wzór funkcji $f$ można zapisać w postaci $f(x)=x^4+3x^2-10x$.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=16^{\\log_2x}+\\log_3\\sqrt8\\cdot\\log_29\\cdot x^2-10x$ dla $x\\gt0$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne przekształcenie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$16^{\\log_2x}=x^4$ albo $\\log_3\\sqrt8\\cdot\\log_29=3$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$16^{\\log_2x}=(2^{\\log_2x})^4$.",
+    "$\\log_3\\sqrt8=\\frac32\\log_32$, $\\log_29=2\\log_23$."
+   ],
+   "rozwiazanie": "$x^4+\\frac32\\cdot2\\cdot\\log_32\\cdot\\log_23\\cdot x^2-10x=x^4+3x^2-10x$."
+  },
+  {
+   "id": "PR-2023-05-12.2-B",
+   "blizniak_od": "PR-2023-05-12.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12.2 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3",
+    "XIII.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "12.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Oblicz najmniejszą wartość funkcji $f$.** Zapisz obliczenia. Przyjmij, że $f(x)=x^4+3x^2-10x$ dla $x\\gt0$.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=16^{\\log_2x}+\\log_3\\sqrt8\\cdot\\log_29\\cdot x^2-10x$ dla $x\\gt0$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Minimum dla $x=1$ i $f(1)=-6$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie minimum w $x=1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie $4x^3+6x-10=0$: $x=1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$f'(x)=4x^3+6x-10$."
+    }
+   ],
+   "odpowiedz": "$-6$",
+   "hint": [
+    "$f'(x)=4x^3+6x-10$.",
+    "$2x^3+3x-5=(x-1)(2x^2+2x+5)$."
+   ],
+   "rozwiazanie": "$f'\\lt0$ na $(0,1)$, $f'\\gt0$ dla $x\\gt1$; $f(1)=-6$."
+  },
+  {
+   "id": "PR-2023-05-13-B",
+   "blizniak_od": "PR-2023-05-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PR, maj 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "IX.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-05",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Prosta $l$: $x-y-1=0$ przecina parabolę $y=2x^2-5x+3$ w punktach $A$ i $B$ ($A$ ma mniejszą pierwszą współrzędną). Odcinek $AB$ jest średnicą okręgu $\\mathcal O$. Punkt $C$ leży na okręgu $\\mathcal O$ nad prostą $l$, a kąt $BAC$ jest ostry i ma miarę $\\alpha$, $\\operatorname{tg}\\alpha=\\frac12$.\n\n**Oblicz współrzędne punktu $C$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $C=\\left(\\frac75,\\frac65\\right)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Układ: prosta $AC$ i okrąg."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Prosta $AC$: $y=3(x-1)$ albo okrąg $\\left(x-\\frac32\\right)^2+\\left(y-\\frac12\\right)^2=\\frac12$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Nachylenie prostej $AC$: $3$, i punkty $A$, $B$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$A=(1,0)$, $B=(2,1)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $2x^2-6x+4=0$."
+    }
+   ],
+   "odpowiedz": "$C=\\left(\\frac75,\\frac65\\right)$",
+   "hint": [
+    "$A=(1,0)$, $B=(2,1)$; prosta $AB$ jest nachylona pod kątem $45^\\circ$.",
+    "Nachylenie $AC$: $\\frac{1+\\frac12}{1-\\frac12}=3$."
+   ],
+   "rozwiazanie": "$AC$: $y=3x-3$; z okręgiem: $5x^2-12x+7=0$, $x=\\frac75$ (bo $x=1$ to $A$). $C=\\left(\\frac75,\\frac65\\right)$."
+  }
+ ]
+}

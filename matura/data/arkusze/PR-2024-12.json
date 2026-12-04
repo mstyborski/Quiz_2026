@@ -1,0 +1,1167 @@
+{
+ "arkusz": {
+  "id": "PR-2024-12",
+  "nazwa": "Próbna CKE PR, grudzień 2024",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 7.2
+ },
+ "tasks": [
+  {
+   "id": "PR-2024-12-1",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Ładunek elektryczny zgromadzony w kondensatorze można opisać zależnością $$Q(t)=Q_0\\cdot\\beta^{-t}\\quad\\text{dla } t\\ge0,$$ gdzie $Q_0$ – ładunek w chwili $t=0$ (w milikulombach), $Q(t)$ – ładunek w chwili $t$ (w milikulombach), $\\beta$ – stała dodatnia, $t$ – czas w sekundach. W chwili $t=4$ s w kondensatorze był ładunek $2$ milikulombów, a w chwili $t=6$ s – $18$ milikulombów.\n\n**Oblicz, ile milikulombów ładunku było zgromadzone w kondensatorze w chwili $t=5$ s.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $6$ mC."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\beta=\\frac13$ albo $Q_0=\\frac{2}{81}$."
+    }
+   ],
+   "odpowiedz": "$6$ mC",
+   "hint": [
+    "Podziel stronami: $\\frac{Q(6)}{Q(4)}=\\beta^{-2}=9$.",
+    "Stąd $\\beta^{-1}=3$, a $Q(5)=Q(4)\\cdot\\beta^{-1}$."
+   ],
+   "rozwiazanie": "$\\beta^{-2}=9$, $\\beta=\\frac13$, $Q(5)=Q(4)\\cdot3=6$ mC.",
+   "latwosc_est": 0.63
+  },
+  {
+   "id": "PR-2024-12-2",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Okrąg $\\mathcal O$ jest styczny do boków $AC$ i $BC$ trójkąta $ABC$ oraz przecina bok $AB$ w punktach $M$ i $N$, przy czym $0\\lt|AM|\\lt|AN|\\lt|AB|$.\n\n**Wykaż, że** jeśli $|AM|=|BN|$, to trójkąt $ABC$ jest równoramienny.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 230\" width=\"280\" height=\"230\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"20,200 260,200 150,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"150\" r=\"52\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"10\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"270\" y=\"214\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"150\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"131.7\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">M</text><text x=\"168.3\" y=\"216\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">N</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uzasadnienie, że $|CD|=|CE|$ ($D$, $E$ – punkty styczności)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Odcinki stycznych poprowadzonych z jednego punktu mają równe długości: $|CD|=|CE|$.",
+    "Potęga punktu: $|AD|^2=|AM|\\cdot|AN|$ oraz $|BE|^2=|BN|\\cdot|BM|$."
+   ],
+   "rozwiazanie": "Z $|AM|=|BN|$ wynika $|AN|=|BM|$, więc $|AD|^2=|AM||AN|=|BN||BM|=|BE|^2$. Stąd $|AC|=|AD|+|DC|=|BE|+|EC|=|BC|$.",
+   "latwosc_est": 0.27
+  },
+  {
+   "id": "PR-2024-12-3",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Iloczyn długości średnicy podstawy walca i wysokości walca jest równy $12\\sqrt3$. Pole powierzchni całkowitej tego walca jest równe $12\\pi(\\sqrt3+1)$.\n\n**Oblicz objętość tego walca.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $18\\sqrt2\\,\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $r=\\sqrt6$ i $h=3\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dwa równania: $2rh=12\\sqrt3$ i $2\\pi r^2+2\\pi rh=12\\pi(\\sqrt3+1)$."
+    }
+   ],
+   "odpowiedz": "$V=18\\sqrt2\\,\\pi$",
+   "hint": [
+    "$rh=6\\sqrt3$; podziel drugie równanie przez $2\\pi$: $r^2+rh=6\\sqrt3+6$.",
+    "Stąd od razu $r^2=6$."
+   ],
+   "rozwiazanie": "$r^2=6$, $r=\\sqrt6$, $h=\\frac{6\\sqrt3}{\\sqrt6}=3\\sqrt2$, $V=\\pi\\cdot6\\cdot3\\sqrt2=18\\sqrt2\\pi$.",
+   "latwosc_est": 0.28
+  },
+  {
+   "id": "PR-2024-12-4",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.R"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** $$\\frac{1}{\\log_2 35+1}+\\frac{1}{\\log_7 140-\\log_7 2}+\\frac{1}{\\log_5 7+\\log_5 2+1}=1 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\log_{70}2+\\log_{70}7+\\log_{70}5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $\\frac1{\\log_270}+\\frac1{\\log_770}+\\frac1{\\log_570}$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Każdy mianownik to logarytm liczby $70$: np. $\\log_235+1=\\log_270$.",
+    "$\\frac1{\\log_a b}=\\log_b a$."
+   ],
+   "rozwiazanie": "Mianowniki: $\\log_270$, $\\log_770$, $\\log_570$. Suma odwrotności: $\\log_{70}2+\\log_{70}7+\\log_{70}5=\\log_{70}70=1$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2024-12-5",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "W pewnej społeczności $35\\%$ osób ma wyższe wykształcenie. Językiem niemieckim dobrze włada $70\\%$ osób z wyższym wykształceniem i $40\\%$ osób bez wyższego wykształcenia. Wybieramy losowo jedną osobę z tej społeczności.\n\n**Oblicz prawdopodobieństwo, że wybierzemy osobę z wyższym wykształceniem, jeżeli wiadomo, że ta osoba dobrze włada językiem niemieckim.** Wynik zaokrąglij do części setnych. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $0{,}49$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór Bayesa: $\\frac{0{,}35\\cdot0{,}7}{0{,}35\\cdot0{,}7+0{,}65\\cdot0{,}4}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Prawdopodobieństwa $P(B_1)=0{,}35$, $P(A|B_1)=0{,}7$, $P(B_2)=0{,}65$, $P(A|B_2)=0{,}4$."
+    }
+   ],
+   "odpowiedz": "$\\approx0{,}49$",
+   "hint": [
+    "$P(A)$ – dobrze włada niemieckim – policz z prawdopodobieństwa całkowitego.",
+    "$P(B_1|A)=\\frac{P(B_1)P(A|B_1)}{P(A)}$."
+   ],
+   "rozwiazanie": "$P(A)=0{,}245+0{,}26=0{,}505$, $P(B_1|A)=\\frac{0{,}245}{0{,}505}\\approx0{,}49$.",
+   "latwosc_est": 0.28
+  },
+  {
+   "id": "PR-2024-12-6",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$|4x-8|+|x-2|=|2-x|+|x+2|+4 .$$\nZapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac25$ oraz $x=\\frac{14}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie równania w dwóch przedziałach (przypadkach)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis równania bez wartości bezwzględnej w każdym przedziale."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $4|x-2|=|x+2|+4$."
+    }
+   ],
+   "odpowiedz": "$x=\\frac25$ lub $x=\\frac{14}3$",
+   "hint": [
+    "$|x-2|=|2-x|$ – skróć je, a $|4x-8|=4|x-2|$.",
+    "Rozważ przedziały wyznaczone przez $-2$ i $2$."
+   ],
+   "rozwiazanie": "$4|x-2|=|x+2|+4$. $x\\ge2$: $4x-8=x+6$, $x=\\frac{14}3$. $-2\\le x\\lt2$: $8-4x=x+6$, $x=\\frac25$. $x\\lt-2$: $8-4x=2-x$, $x=2$ – poza przedziałem.",
+   "latwosc_est": 0.51
+  },
+  {
+   "id": "PR-2024-12-7",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "W kartezjańskim układzie współrzędnych dane są okrąg o równaniu $(x+1)^2+(y-3)^2=50$ i punkty $A=(6,4)$ oraz $B=(-6,8)$. Punkt $C$ leży na tym okręgu i $|AC|=|BC|$.\n\n**Oblicz współrzędne punktu $C$. Rozważ wszystkie przypadki.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $C=(\\sqrt5-1,\\,3\\sqrt5+3)$ lub $C=(-\\sqrt5-1,\\,-3\\sqrt5+3)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $(x+1)^2+(3x+3)^2=50$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie symetralnej odcinka $AB$: $y=3x+6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Współczynnik kierunkowy prostej $AB$: $-\\frac13$."
+    }
+   ],
+   "odpowiedz": "$C=(\\sqrt5-1,\\ 3\\sqrt5+3)$ lub $C=(-\\sqrt5-1,\\ 3-3\\sqrt5)$",
+   "hint": [
+    "Punkty równo odległe od $A$ i $B$ leżą na symetralnej odcinka $AB$.",
+    "Symetralna: przez środek $(0,6)$, prostopadła do $AB$ ($a=-\\frac13$), więc $y=3x+6$."
+   ],
+   "rozwiazanie": "$(x+1)^2+(3x+3)^2=50\\iff10(x+1)^2=50\\iff x=-1\\pm\\sqrt5$; $y=3x+6=3\\pm3\\sqrt5$.",
+   "latwosc_est": 0.35
+  },
+  {
+   "id": "PR-2024-12-8",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Oblicz granicę**\n$$\\lim_{n\\to+\\infty}\\frac{1+3+5+7+\\ldots+(2n+1)}{\\binom n2},$$\ngdzie $1+3+5+\\ldots+(2n+1)$ jest sumą kolejnych liczb naturalnych nieparzystych. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Suma $(n+1)^2$ oraz $\\binom n2=\\frac{n(n-1)}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Liczba składników sumy $n+1$ oraz $\\binom n2=\\frac{n(n-1)}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba składników sumy: $n+1$."
+    }
+   ],
+   "uwagi": [
+    "Przyjęcie $n$ składników zamiast $n+1$: co najwyżej 2 pkt."
+   ],
+   "odpowiedz": "$2$",
+   "hint": [
+    "Liczba składników to $n+1$, a suma ciągu arytmetycznego: $\\frac{1+(2n+1)}2\\cdot(n+1)=(n+1)^2$.",
+    "$\\binom n2=\\frac{n(n-1)}{2}$; podziel licznik i mianownik przez $n^2$."
+   ],
+   "rozwiazanie": "$\\lim\\frac{2(n+1)^2}{n(n-1)}=2$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2024-12-9",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie**\n$$\\sin^4x=\\sin x\\cdot\\cos x-\\cos^4x$$\nw zbiorze $[-\\pi,2\\pi]$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $-\\frac{3\\pi}4,\\frac\\pi4,\\frac{5\\pi}4$ (i zapis, że $\\sin2x=-2$ nie ma rozwiązań)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie $\\sin2x=1$ w $\\mathbb R$: $x=\\frac\\pi4+k\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Alternatywa: $\\sin2x=-2$ lub $\\sin2x=1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $(\\sin^2x+\\cos^2x)^2-2\\sin^2x\\cos^2x=\\sin x\\cos x$."
+    }
+   ],
+   "odpowiedz": "$-\\frac{3\\pi}4,\\ \\frac\\pi4,\\ \\frac{5\\pi}4$",
+   "hint": [
+    "$\\sin^4x+\\cos^4x=1-2\\sin^2x\\cos^2x=1-\\frac12\\sin^22x$.",
+    "Podstaw $t=\\sin2x$: $t^2+t-2=0$."
+   ],
+   "rozwiazanie": "$1-\\frac12\\sin^22x=\\frac12\\sin2x\\iff\\sin^22x+\\sin2x-2=0\\iff\\sin2x=1$ ($\\sin2x=-2$ odpada). $x=\\frac\\pi4+k\\pi$: $-\\frac{3\\pi}4,\\frac\\pi4,\\frac{5\\pi}4$.",
+   "latwosc_est": 0.3
+  },
+  {
+   "id": "PR-2024-12-10",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Trzeci i piąty wyraz malejącego ciągu arytmetycznego $(a_n)$, określonego dla $n\\ge1$, spełniają warunek $a_3+a_5=10$. Trzywyrazowy ciąg $\\left(2a_1+4,\\ a_4-1,\\ -\\frac18a_7\\right)$ jest geometryczny.\n\n**Oblicz wyrazy tego ciągu geometrycznego.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Odrzucenie $r=\\frac{11}3$ i wynik: $\\left(32,4,\\frac12\\right)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie równania: $r=-3$ oraz $r=\\frac{11}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą, np. $4^2=-\\frac18(5+3r)(14-6r)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ dwóch równań z niewiadomymi $a_1$ i $r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Związek dla ciągu geometrycznego: $(a_4-1)^2=(2a_1+4)\\cdot\\left(-\\frac18a_7\\right)$."
+    }
+   ],
+   "odpowiedz": "$\\left(32,\\ 4,\\ \\frac12\\right)$",
+   "hint": [
+    "$a_3+a_5=2a_4$, więc $a_4=5$; wyraź $a_1=5-3r$, $a_7=5+3r$.",
+    "Warunek geometryczny daje równanie kwadratowe z $r$; ciąg jest malejący, więc $r\\lt0$."
+   ],
+   "rozwiazanie": "$16=-\\frac18(14-6r)(5+3r)\\iff3r^2-2r-33=0$, $r=-3$ (bo $r=\\frac{11}3\\gt0$). $a_1=14$, $a_7=-4$: ciąg $(32,4,\\frac12)$.",
+   "latwosc_est": 0.45
+  },
+  {
+   "id": "PR-2024-12-11",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Funkcja kwadratowa $f$ jest określona wzorem $f(x)=x^2-3x-m^2+m+3$.\n\n**Wyznacz wszystkie wartości parametru $m$, dla których funkcja $f$ ma dwa różne miejsca zerowe $x_1$, $x_2$ spełniające warunek** $\\left|x_1^2-x_2^2\\right|\\le12$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left[\\frac{1-2\\sqrt5}2,-\\frac12\\right)\\cup\\left(\\frac32,\\frac{1+2\\sqrt5}2\\right]$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Oba warunki rozwiązane poprawnie, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie nierówności $3^2-4(-m^2+m+3)\\le16$: $m\\in\\left[\\frac{1-2\\sqrt5}2,\\frac{1+2\\sqrt5}2\\right]$ (z warunkiem $\\Delta\\gt0$: 4 pkt)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność z jedną niewiadomą $m$ równoważna warunkowi $|x_1^2-x_2^2|\\le12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozwiązanie $\\Delta\\gt0$: $m\\in\\left(-\\infty,-\\frac12\\right)\\cup\\left(\\frac32,+\\infty\\right)$."
+    }
+   ],
+   "uwagi": [
+    "Schemat CKE: $\\Delta\\gt0$ (1 pkt), warunek z pierwiastkami (3 pkt), część wspólna (1 pkt). Warunek $\\Delta\\ge0$: 0 pkt za I etap."
+   ],
+   "odpowiedz": "$m\\in\\left[\\frac{1-2\\sqrt5}2,-\\frac12\\right)\\cup\\left(\\frac32,\\frac{1+2\\sqrt5}2\\right]$",
+   "hint": [
+    "$|x_1^2-x_2^2|=|x_1+x_2|\\cdot|x_1-x_2|=3\\sqrt\\Delta$.",
+    "Warunek to $\\Delta\\le16$; $\\Delta=4m^2-4m-3$."
+   ],
+   "rozwiazanie": "$\\Delta=4m^2-4m-3\\gt0\\iff m\\lt-\\frac12\\vee m\\gt\\frac32$. $3\\sqrt\\Delta\\le12\\iff4m^2-4m-19\\le0\\iff m\\in\\left[\\frac{1-2\\sqrt5}2,\\frac{1+2\\sqrt5}2\\right]$. Część wspólna jak w odpowiedzi.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2024-12-12",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.1",
+    "VII.R5",
+    "VII.R7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W trójkącie ostrokątnym $ABC$ miara kąta $BAC$ jest dwa razy większa od miary kąta $ABC$. Punkt $D$ jest środkiem boku $AB$. Niech $\\alpha$ oznacza miarę kąta $ABC$, a $\\beta$ – miarę kąta $ADC$.\n\n**Oblicz** $\\dfrac{\\operatorname{tg}\\beta}{\\sin(2\\alpha)}$. Zapisz obliczenia.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,170 270,170 78.7,36.1\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"78.7\" y1=\"36.1\" x2=\"150\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\"/><text x=\"20\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"280\" y=\"184\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"78.7\" y=\"28.1\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"150\" y=\"186\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"64\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">2α</text><text x=\"240\" y=\"164\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">α</text><text x=\"132\" y=\"162\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">β</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Związki $\\frac{\\operatorname{tg}\\beta}{\\sin2\\alpha}=\\frac{|AC|}{|ED|}$, $|ED|=\\frac12|CF|$ i uzasadnienie $|CF|=|AC|$ (lub równoważny tok rachunkowy z twierdzenia sinusów)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równość $\\frac{\\operatorname{tg}\\beta}{\\sin2\\alpha}=\\frac{|AC|}{|ED|}$ i uzasadnienie $|CF|=|AC|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Uzasadnienie, że $|CF|=|AC|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Konstrukcja punktu pomocniczego (np. obrazu $C$ w symetrii) albo zapis boków przez $\\alpha$ z twierdzenia sinusów."
+    }
+   ],
+   "odpowiedz": "$2$",
+   "hint": [
+    "Niech $E$ będzie spodkiem wysokości z $C$. Wtedy $\\operatorname{tg}\\beta=\\frac{|CE|}{|ED|}$ i $|CE|=|AC|\\sin2\\alpha$.",
+    "Wyraź $|ED|=|DB|-|EB|$ przez boki; z twierdzenia sinusów $|AB|=|AC|\\cdot\\frac{\\sin3\\alpha}{\\sin\\alpha}$."
+   ],
+   "rozwiazanie": "$|CE|=b\\sin2\\alpha$, $|AE|=b\\cos2\\alpha$, $|AB|=\\frac{b\\sin3\\alpha}{\\sin\\alpha}=b(3-4\\sin^2\\alpha)$. $|ED|=\\frac{|AB|}2-|AE|=\\frac b2(3-4\\sin^2\\alpha-2+4\\sin^2\\alpha)=\\frac b2$. $\\operatorname{tg}\\beta=\\frac{b\\sin2\\alpha}{b/2}$, więc $\\frac{\\operatorname{tg}\\beta}{\\sin2\\alpha}=2$.",
+   "latwosc_est": 0.34
+  },
+  {
+   "id": "PR-2024-12-13.1",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 13.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "V.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "13.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** pole $P$ czworokąta $OBCD$ w zależności od pierwszej współrzędnej $x$ punktu $C$ jest określone wzorem $$P(x)=\\frac{21}4\\cdot\\frac{x^2-56}{x-8}.$$",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{12x-84}{x-8}$ dla $x\\in(-\\infty,8)$. Rozważamy wszystkie czworokąty $OBCD$, w których $O=(0,0)$, wierzchołki $B$ i $D$ są punktami przecięcia wykresu $f$ z osią – odpowiednio – $Ox$ i $Oy$, a wierzchołek $C$ ma obie współrzędne dodatnie i leży na wykresie funkcji $f$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 328\" width=\"248\" height=\"328\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"304\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"44\" y1=\"304\" x2=\"44\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"304\" x2=\"64\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"84\" y1=\"304\" x2=\"84\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"304\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"124\" y1=\"304\" x2=\"124\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"304\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"164\" y1=\"304\" x2=\"164\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"304\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"204\" y1=\"304\" x2=\"204\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"304\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"304\" x2=\"224\" y2=\"304\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"284\" x2=\"224\" y2=\"284\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"224\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"244\" x2=\"224\" y2=\"244\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"224\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"204\" x2=\"224\" y2=\"204\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"224\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"164\" x2=\"224\" y2=\"164\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"224\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"124\" x2=\"224\" y2=\"124\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"224\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"84\" x2=\"224\" y2=\"84\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"64\" x2=\"224\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"44\" x2=\"224\" y2=\"44\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"284\" x2=\"234\" y2=\"284\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"44\" y1=\"310\" x2=\"44\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"236\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"56\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"64\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"84\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"104\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"124\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"144\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">5</text><text x=\"164\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">6</text><text x=\"184\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">7</text><text x=\"204\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">8</text><text x=\"224\" y=\"299\" text-anchor=\"middle\" font-size=\"13\">9</text><text x=\"38\" y=\"308\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"38\" y=\"268\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"38\" y=\"248\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"38\" y=\"228\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"38\" y=\"208\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"38\" y=\"188\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"38\" y=\"168\" text-anchor=\"end\" font-size=\"13\">6</text><text x=\"38\" y=\"148\" text-anchor=\"end\" font-size=\"13\">7</text><text x=\"38\" y=\"128\" text-anchor=\"end\" font-size=\"13\">8</text><text x=\"38\" y=\"108\" text-anchor=\"end\" font-size=\"13\">9</text><text x=\"38\" y=\"88\" text-anchor=\"end\" font-size=\"13\">10</text><text x=\"38\" y=\"68\" text-anchor=\"end\" font-size=\"13\">11</text><text x=\"38\" y=\"48\" text-anchor=\"end\" font-size=\"13\">12</text><text x=\"38\" y=\"28\" text-anchor=\"end\" font-size=\"13\">13</text><text x=\"38\" y=\"299\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"24,70.7 26.2,71 28.3,71.3 30.4,71.7 32.6,72 34.8,72.4 36.9,72.7 39,73.1 41.2,73.5 43.3,73.9 45.5,74.3 47.6,74.7 49.8,75.1 52,75.6 54.1,76 56.2,76.5 58.4,77 60.5,77.5 62.7,78 64.8,78.5 67,79 69.2,79.6 71.3,80.2 73.4,80.8 75.6,81.4 77.8,82 79.9,82.7 82,83.4 84.2,84.1 86.3,84.8 88.5,85.6 90.6,86.3 92.8,87.2 95,88 97.1,88.9 99.2,89.8 101.4,90.8 103.5,91.8 105.7,92.8 107.8,93.9 110,95.1 112.1,96.3 114.3,97.5 116.5,98.8 118.6,100.2 120.8,101.7 122.9,103.2 125.1,104.8 127.2,106.5 129.3,108.3 131.5,110.2 133.7,112.2 135.8,114.4 137.9,116.7 140.1,119.1 142.2,121.7 144.4,124.5 146.5,127.6 148.7,130.8 150.8,134.3 153,138.1 155.2,142.3 157.3,146.8 159.4,151.7 161.6,157.2 163.8,163.3 165.9,170 168,177.5 170.2,186 172.3,195.7 174.5,206.7 176.7,219.5 178.8,234.5 180.9,252.2 183.1,273.7 185.2,300 187.4,333.2 189.6,376.2 191.7,434.2 193.8,516.9 196,644\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"44,284 184,284 134,112.6 44,74\" fill=\"#e6e6e6\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"32\" y=\"74\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">D</text><text x=\"188\" y=\"298\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"144\" y=\"106.6\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">C</text><text x=\"34\" y=\"298\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">O</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $B=(7,0)$, $D=\\left(0,\\frac{21}2\\right)$ i zapis $y_C=\\frac{12x-84}{x-8}$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Podziel czworokąt przekątną $OC$ na trójkąty $OBC$ i $OCD$.",
+    "$P_{OBC}=\\frac12\\cdot7\\cdot y_C$, $P_{OCD}=\\frac12\\cdot\\frac{21}2\\cdot x$."
+   ],
+   "rozwiazanie": "$P=\\frac72\\cdot\\frac{12x-84}{x-8}+\\frac{21}4x=\\frac{21}{4}\\cdot\\frac{8(x-7)+x(x-8)}{x-8}=\\frac{21}4\\cdot\\frac{x^2-56}{x-8}$.",
+   "latwosc_est": 0.48
+  },
+  {
+   "id": "PR-2024-12-13.2",
+   "zrodlo": "CKE, próbny egzamin maturalny z matematyki, poziom rozszerzony, grudzień 2024, zad. 13.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "13.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pole czworokąta $OBCD$ jest określone wzorem $P(x)=\\dfrac{21}4\\cdot\\dfrac{x^2-56}{x-8}$ dla $x\\in(0,7)$.\n\n**Oblicz współrzędne wierzchołka $C$, dla których pole czworokąta $OBCD$ jest największe.** Zapisz obliczenia.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{12x-84}{x-8}$ dla $x\\in(-\\infty,8)$. Rozważamy wszystkie czworokąty $OBCD$, w których $O=(0,0)$, wierzchołki $B$ i $D$ są punktami przecięcia wykresu $f$ z osią – odpowiednio – $Ox$ i $Oy$, a wierzchołek $C$ ma obie współrzędne dodatnie i leży na wykresie funkcji $f$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Uzasadnienie maksimum dla $x=8-2\\sqrt2$ i $C=(8-2\\sqrt2,\\ 12-3\\sqrt2)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie, że maksimum jest dla $x=8-2\\sqrt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Miejsce zerowe pochodnej w $(0,7)$: $x=8-2\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $P'(x)=\\frac{21}4\\cdot\\frac{2x(x-8)-(x^2-56)}{(x-8)^2}$."
+    }
+   ],
+   "uwagi": [
+    "Pochodna ilorazu jako iloraz pochodnych: 0 pkt."
+   ],
+   "odpowiedz": "$C=(8-2\\sqrt2,\\ 12-3\\sqrt2)$",
+   "hint": [
+    "Licznik pochodnej: $x^2-16x+56$.",
+    "Pierwiastki: $8\\pm2\\sqrt2$; tylko $8-2\\sqrt2$ leży w $(0,7)$."
+   ],
+   "rozwiazanie": "$P'(x)=\\frac{21}4\\cdot\\frac{x^2-16x+56}{(x-8)^2}$: dodatnia na $(0,8-2\\sqrt2)$, ujemna na $(8-2\\sqrt2,7)$. $y_C=12+\\frac{12}{x-8}=12-\\frac{12}{2\\sqrt2}=12-3\\sqrt2$.",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2024-12-1-B",
+   "blizniak_od": "PR-2024-12-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "V.14"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Ładunek w kondensatorze opisuje zależność $Q(t)=Q_0\\cdot\\beta^{-t}$ dla $t\\ge0$ ($Q$ w milikulombach, $t$ w sekundach, $\\beta\\gt0$). W chwili $t=3$ s ładunek był równy $4$ mC, a w chwili $t=7$ s – $64$ mC.\n\n**Oblicz ładunek w chwili $t=5$ s.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawny wynik: $16$ mC."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Obliczenie $\\beta^{-1}=2$ albo $Q_0=\\frac12$."
+    }
+   ],
+   "odpowiedz": "$16$ mC",
+   "hint": [
+    "$\\frac{Q(7)}{Q(3)}=\\beta^{-4}=16$.",
+    "$Q(5)=Q(3)\\cdot\\beta^{-2}$."
+   ],
+   "rozwiazanie": "$\\beta^{-4}=16$, $\\beta^{-2}=4$, $Q(5)=4\\cdot4=16$ mC."
+  },
+  {
+   "id": "PR-2024-12-2-B",
+   "blizniak_od": "PR-2024-12-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Okrąg $\\mathcal O$ jest styczny do boków $AC$ i $BC$ trójkąta $ABC$ oraz przecina bok $AB$ w punktach $M$ i $N$, przy czym $0\\lt|AM|\\lt|AN|\\lt|AB|$.\n\n**Wykaż, że** jeśli $|AC|=|BC|$, to $|AM|=|BN|$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$|CD|=|CE|$, więc $|AD|=|BE|$ ($D$, $E$ – punkty styczności)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Odcinki stycznych z punktu $C$ są równe, więc $|AD|=|BE|$.",
+    "Potęga punktu: $|AM|\\cdot|AN|=|AD|^2$, $|BN|\\cdot|BM|=|BE|^2$; zapisz $|AN|=|AM|+|MN|$."
+   ],
+   "rozwiazanie": "$|AM|(|AM|+|MN|)=|AD|^2=|BE|^2=|BN|(|BN|+|MN|)$. Funkcja $t\\mapsto t(t+|MN|)$ jest rosnąca dla $t\\gt0$, więc $|AM|=|BN|$."
+  },
+  {
+   "id": "PR-2024-12-3-B",
+   "blizniak_od": "PR-2024-12-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Iloczyn długości średnicy podstawy walca i jego wysokości jest równy $8\\sqrt6$, a pole powierzchni całkowitej walca jest równe $8\\pi(2+\\sqrt6)$.\n\n**Oblicz objętość tego walca.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $16\\sqrt3\\,\\pi$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$r=2\\sqrt2$, $h=2\\sqrt3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dwa równania z $r$ i $h$."
+    }
+   ],
+   "odpowiedz": "$V=16\\sqrt3\\,\\pi$",
+   "hint": [
+    "$rh=4\\sqrt6$.",
+    "$r^2+rh=16+4\\sqrt6$, więc $r^2=8$."
+   ],
+   "rozwiazanie": "$r=2\\sqrt2$, $h=\\frac{4\\sqrt6}{2\\sqrt2}=2\\sqrt3$, $V=8\\pi\\cdot2\\sqrt3=16\\sqrt3\\pi$."
+  },
+  {
+   "id": "PR-2024-12-4-B",
+   "blizniak_od": "PR-2024-12-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "I.R"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** $$\\frac{1}{\\log_3 10+1}+\\frac{1}{\\log_5 60-\\log_5 2}+\\frac{1}{\\log_2 5+\\log_2 3+1}=1 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\log_{30}3+\\log_{30}5+\\log_{30}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $\\frac1{\\log_330}+\\frac1{\\log_530}+\\frac1{\\log_230}$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Każdy mianownik to logarytm liczby $30$.",
+    "$\\frac1{\\log_ab}=\\log_ba$."
+   ],
+   "rozwiazanie": "$\\log_{30}3+\\log_{30}5+\\log_{30}2=\\log_{30}30=1$."
+  },
+  {
+   "id": "PR-2024-12-5-B",
+   "blizniak_od": "PR-2024-12-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "W pewnej grupie $40\\%$ osób ma wyższe wykształcenie. Językiem angielskim dobrze włada $80\\%$ osób z wyższym wykształceniem i $30\\%$ pozostałych. Wybieramy losowo jedną osobę.\n\n**Oblicz prawdopodobieństwo, że ma ona wyższe wykształcenie, jeśli wiadomo, że dobrze włada angielskim.** Wynik podaj w postaci ułamka dziesiętnego. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $0{,}64$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór Bayesa z poprawnymi danymi."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Prawdopodobieństwa $0{,}4$; $0{,}8$; $0{,}6$; $0{,}3$."
+    }
+   ],
+   "odpowiedz": "$0{,}64$",
+   "hint": [
+    "$P(A)=0{,}4\\cdot0{,}8+0{,}6\\cdot0{,}3$.",
+    "$P(B_1|A)=\\frac{0{,}32}{P(A)}$."
+   ],
+   "rozwiazanie": "$P(A)=0{,}32+0{,}18=0{,}5$, $P(B_1|A)=\\frac{0{,}32}{0{,}5}=0{,}64$."
+  },
+  {
+   "id": "PR-2024-12-6-B",
+   "blizniak_od": "PR-2024-12-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $|3x+3|+|x-1|=|1-x|+|x-3|+2$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=-4$ oraz $x=\\frac12$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie w dwóch przedziałach."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie bez wartości bezwzględnej w każdym przedziale."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $3|x+1|=|x-3|+2$."
+    }
+   ],
+   "odpowiedz": "$x=-4$ lub $x=\\frac12$",
+   "hint": [
+    "$|x-1|=|1-x|$.",
+    "Punkty podziału: $-1$ i $3$."
+   ],
+   "rozwiazanie": "$3|x+1|=|x-3|+2$. $x\\ge3$: $3x+3=x-1$ – sprzeczne z przedziałem. $-1\\le x\\lt3$: $3x+3=5-x$, $x=\\frac12$. $x\\lt-1$: $-3x-3=5-x$, $x=-4$."
+  },
+  {
+   "id": "PR-2024-12-7-B",
+   "blizniak_od": "PR-2024-12-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dane są okrąg o równaniu $x^2+y^2=10$ oraz punkty $A=(4,-1)$ i $B=(-4,3)$. Punkt $C$ leży na tym okręgu i $|AC|=|BC|$.\n\n**Oblicz współrzędne punktu $C$. Rozważ wszystkie przypadki.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $C=(1,3)$ lub $C=\\left(-\\frac95,-\\frac{13}5\\right)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie $x^2+(2x+1)^2=10$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Symetralna $AB$: $y=2x+1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Współczynnik kierunkowy prostej $AB$: $-\\frac12$."
+    }
+   ],
+   "odpowiedz": "$C=(1,3)$ lub $C=\\left(-\\frac95,-\\frac{13}5\\right)$",
+   "hint": [
+    "$C$ leży na symetralnej odcinka $AB$.",
+    "Środek $AB$ to $(0,1)$, symetralna ma współczynnik $2$."
+   ],
+   "rozwiazanie": "$5x^2+4x-9=0$, $x=1$ lub $x=-\\frac95$; $y=2x+1$."
+  },
+  {
+   "id": "PR-2024-12-8-B",
+   "blizniak_od": "PR-2024-12-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Oblicz granicę** $$\\lim_{n\\to+\\infty}\\frac{1+3+5+\\ldots+(2n+1)}{\\binom{2n}{2}}.$$ Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac12$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Suma $(n+1)^2$ i $\\binom{2n}2=n(2n-1)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Liczba składników $n+1$ i $\\binom{2n}2=n(2n-1)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Liczba składników: $n+1$."
+    }
+   ],
+   "odpowiedz": "$\\frac12$",
+   "hint": [
+    "Suma $n+1$ kolejnych liczb nieparzystych to $(n+1)^2$.",
+    "$\\binom{2n}2=\\frac{2n(2n-1)}2$."
+   ],
+   "rozwiazanie": "$\\lim\\frac{(n+1)^2}{n(2n-1)}=\\frac12$."
+  },
+  {
+   "id": "PR-2024-12-9-B",
+   "blizniak_od": "PR-2024-12-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $\\sin^4x=1+\\sin x\\cdot\\cos x-\\cos^4x$ **w przedziale** $[0,\\pi]$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $0,\\frac\\pi2,\\frac{3\\pi}4,\\pi$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązania $\\sin2x=0$ i $\\sin2x=-1$ w $\\mathbb R$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Alternatywa: $\\sin2x=0$ lub $\\sin2x=-1$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $1-\\frac12\\sin^22x=1+\\frac12\\sin2x$."
+    }
+   ],
+   "odpowiedz": "$0,\\ \\frac\\pi2,\\ \\frac{3\\pi}4,\\ \\pi$",
+   "hint": [
+    "$\\sin^4x+\\cos^4x=1-\\frac12\\sin^22x$.",
+    "$\\sin^22x+\\sin2x=0$."
+   ],
+   "rozwiazanie": "$\\sin2x(\\sin2x+1)=0$: $x=\\frac{k\\pi}2$ lub $x=-\\frac\\pi4+k\\pi$; w $[0,\\pi]$: $0,\\frac\\pi2,\\frac{3\\pi}4,\\pi$."
+  },
+  {
+   "id": "PR-2024-12-10-B",
+   "blizniak_od": "PR-2024-12-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Malejący ciąg arytmetyczny $(a_n)$ spełnia warunek $a_3+a_5=12$. Ciąg $\\left(a_1+2,\\ a_4-2,\\ -\\frac12a_7\\right)$ jest geometryczny.\n\n**Oblicz wyrazy tego ciągu geometrycznego.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $(16,4,1)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$r=-\\frac83$ oraz $r=\\frac{10}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z $r$: $16=-\\frac12(8-3r)(6+3r)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ równań z $a_1$ i $r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek geometryczny."
+    }
+   ],
+   "odpowiedz": "$(16,\\ 4,\\ 1)$",
+   "hint": [
+    "$a_4=6$, $a_1=6-3r$, $a_7=6+3r$.",
+    "Ciąg malejący: $r\\lt0$."
+   ],
+   "rozwiazanie": "$(8-3r)(6+3r)=-32\\iff9r^2-6r-80=0$, $r=-\\frac83$; $a_1=14$, $a_7=-2$: $(16,4,1)$."
+  },
+  {
+   "id": "PR-2024-12-11-B",
+   "blizniak_od": "PR-2024-12-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Funkcja $f(x)=x^2+4x+m^2-2m-1$.\n\n**Wyznacz wszystkie wartości parametru $m$, dla których $f$ ma dwa różne miejsca zerowe spełniające warunek** $|x_1^2-x_2^2|\\le16$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in(1-\\sqrt6,1-\\sqrt2]\\cup[1+\\sqrt2,1+\\sqrt6)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Oba warunki, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\Delta\\le16\\iff m\\le1-\\sqrt2\\vee m\\ge1+\\sqrt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Nierówność z $m$ równoważna warunkowi."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\Delta\\gt0\\iff m\\in(1-\\sqrt6,1+\\sqrt6)$."
+    }
+   ],
+   "odpowiedz": "$m\\in(1-\\sqrt6,\\,1-\\sqrt2]\\cup[1+\\sqrt2,\\,1+\\sqrt6)$",
+   "hint": [
+    "$|x_1^2-x_2^2|=4\\sqrt\\Delta$.",
+    "$\\Delta=-4m^2+8m+20$."
+   ],
+   "rozwiazanie": "$\\Delta\\gt0\\iff m^2-2m-5\\lt0$; $\\Delta\\le16\\iff m^2-2m-1\\ge0$. Część wspólna jak w odpowiedzi."
+  },
+  {
+   "id": "PR-2024-12-12-B",
+   "blizniak_od": "PR-2024-12-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.1",
+    "VII.R5",
+    "VII.R7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W trójkącie ostrokątnym $ABC$ miara kąta $BAC$ jest dwa razy większa od miary $\\alpha$ kąta $ABC$, przy czym $\\sin\\alpha=\\frac35$. Punkt $D$ jest środkiem boku $AB$, a $\\beta$ – miarą kąta $ADC$.\n\n**Oblicz** $\\operatorname{tg}\\beta$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $\\frac{48}{25}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wykazanie $|ED|=\\frac12|AC|$ ($E$ – spodek wysokości z $C$) i $\\operatorname{tg}\\beta=2\\sin2\\alpha$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$|AB|=|AC|(3-4\\sin^2\\alpha)$ i $|AE|=|AC|\\cos2\\alpha$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Twierdzenie sinusów dla trójkąta $ABC$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\sin2\\alpha=\\frac{24}{25}$ albo $\\cos2\\alpha=\\frac7{25}$."
+    }
+   ],
+   "odpowiedz": "$\\operatorname{tg}\\beta=\\frac{48}{25}$",
+   "hint": [
+    "$\\operatorname{tg}\\beta=\\frac{|CE|}{|ED|}$, $|CE|=|AC|\\sin2\\alpha$.",
+    "$|ED|=\\frac{|AB|}2-|AE|$; wyjdzie $\\frac{|AC|}2$."
+   ],
+   "rozwiazanie": "$|ED|=\\frac b2$, więc $\\operatorname{tg}\\beta=2\\sin2\\alpha=2\\cdot2\\cdot\\frac35\\cdot\\frac45=\\frac{48}{25}$."
+  },
+  {
+   "id": "PR-2024-12-13.1-B",
+   "blizniak_od": "PR-2024-12-13.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.1 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "V.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "13.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "**Wykaż, że** pole czworokąta $OBCD$ w zależności od pierwszej współrzędnej $x$ punktu $C$ jest równe $P(x)=\\frac52\\cdot\\frac{x^2-30}{x-6}$.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{6x-30}{x-6}$ dla $x\\in(-\\infty,6)$. Rozważamy czworokąty $OBCD$, w których $O=(0,0)$, $B$ i $D$ są punktami przecięcia wykresu $f$ z osiami $Ox$ i $Oy$, a $C$ – punktem wykresu o obu współrzędnych dodatnich.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$B=(5,0)$, $D=(0,5)$ i $y_C=f(x)$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Podziel czworokąt odcinkiem $OC$.",
+    "$P=\\frac12\\cdot5\\cdot y_C+\\frac12\\cdot5\\cdot x$."
+   ],
+   "rozwiazanie": "$P=\\frac52\\left(\\frac{6x-30}{x-6}+x\\right)=\\frac52\\cdot\\frac{x^2-30}{x-6}$."
+  },
+  {
+   "id": "PR-2024-12-13.2-B",
+   "blizniak_od": "PR-2024-12-13.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13.2 (próbna CKE PR, grudzień 2024)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2024-12",
+   "nr": "13.2",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Pole czworokąta wyraża się wzorem $P(x)=\\frac52\\cdot\\frac{x^2-30}{x-6}$ dla $x\\in(0,5)$.\n\n**Oblicz współrzędne punktu $C$, dla których pole jest największe.** Zapisz obliczenia.",
+   "wstep": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{6x-30}{x-6}$ dla $x\\in(-\\infty,6)$. Rozważamy czworokąty $OBCD$, w których $O=(0,0)$, $B$ i $D$ są punktami przecięcia wykresu $f$ z osiami $Ox$ i $Oy$, a $C$ – punktem wykresu o obu współrzędnych dodatnich.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Maksimum dla $x=6-\\sqrt6$ i $C=(6-\\sqrt6,\\,6-\\sqrt6)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Uzasadnienie maksimum."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Miejsce zerowe pochodnej $x=6-\\sqrt6$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna funkcji $P$."
+    }
+   ],
+   "odpowiedz": "$C=(6-\\sqrt6,\\ 6-\\sqrt6)$",
+   "hint": [
+    "Licznik pochodnej: $x^2-12x+30$.",
+    "W $(0,5)$ leży tylko $6-\\sqrt6$."
+   ],
+   "rozwiazanie": "$P'(x)=\\frac52\\cdot\\frac{x^2-12x+30}{(x-6)^2}$; maksimum w $x=6-\\sqrt6$, $y_C=6+\\frac{6}{x-6}=6-\\sqrt6$."
+  }
+ ]
+}
