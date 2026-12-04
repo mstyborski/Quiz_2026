@@ -188,7 +188,12 @@ with sync_playwright() as p:
     ok('Ola Testowa' in pg.inner_text('main'), 'kod zapamiętany na urządzeniu')
     # --- panel prowadzącego ---
     pg.goto(BASE + '/matura/#admin'); pg.wait_for_selector('#pin'); pg.fill('#pin', '1213'); pg.click('#go')
-    pg.wait_for_selector('[data-c="ABC-234"]'); pg.click('[data-c="ABC-234"]'); pg.wait_for_selector('#disc')
+    pg.wait_for_selector('[data-c="ABC-234"]')
+    ok('Baza zadań CKE' not in pg.inner_text('main') and 'Linki do tematów' not in pg.inner_text('main'), 'karta Uczniowie bez bazy zadań')
+    pg.click('#nav [data-v="baza"], #nav button:has-text("Baza zadań CKE")'); pg.wait_for_timeout(400)
+    ok('Baza zadań CKE' in pg.inner_text('main') and 'Linki do tematów' in pg.inner_text('main') and pg.locator('main table tr').count() > 2, 'baza zadań CKE i linki do tematów w osobnej pozycji menu')
+    pg.screenshot(path='/tmp/baza.png', full_page=True)
+    pg.evaluate("go('lista')"); pg.wait_for_selector('[data-c="ABC-234"]'); pg.click('[data-c="ABC-234"]'); pg.wait_for_selector('#disc')
     txt = pg.inner_text('main')
     ok('Agenda' in txt and 'skąd ten krok' in txt, 'raport przed spotkaniem pokazuje zgłoszenie ucznia')
     ok('Pomiar' in txt and 'Kalibracja pewności' in txt, 'raport: karta pomiaru i kalibracji pewności')
