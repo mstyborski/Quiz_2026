@@ -268,7 +268,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function nextLessonDefault(){const d=new Date();d.setDate(d.getDate()+((7+4-d.getDay())%7||7));return ymd(d)}
 // ---------- modele ----------
-const MS={'03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesień','12':'grudzień'};
+const MS={'P':'arkusz przykładowy','03':'marzec','05':'maj','06':'czerwiec','08':'sierpień','09':'wrzesień','12':'grudzień'};
 function arkN(id){const a=id.split('-'),s=/S$/.test(a[2]),m=a[2].replace(/S$/,'');return (MS[m]||m)+' '+a[1]+(s?' (f. 2015)':'')}
 function lbl(t,cap){return (cap?'Zad. ':'zad. ')+t.nr+(t.blizniak_od?' ◇':'')+(t.arkusz?' · '+arkN(t.arkusz):'')}
 const CKE=t=>!t.blizniak_od;

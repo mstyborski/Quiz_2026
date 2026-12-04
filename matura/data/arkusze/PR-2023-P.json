@@ -1,0 +1,1061 @@
+{
+ "arkusz": {
+  "id": "PR-2023-P",
+  "nazwa": "Przykładowy arkusz CKE PR (formuła 2023)",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 8.5
+ },
+ "tasks": [
+  {
+   "id": "PR-2023-P-1",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dane są liczby $a=\\log_23$ oraz $b=\\log_37$.\n\n**Wyraź $\\log_449$ za pomocą liczb $a$ oraz $b$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\log_449=ab$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\frac{2b}{\\log_34}$ i $\\log_34=\\frac2a$ (zamiana podstawy)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $\\log_449=\\frac{\\log_349}{\\log_34}$."
+    }
+   ],
+   "odpowiedz": "$\\log_449=ab$",
+   "hint": [
+    "Przejdź do podstawy $3$: $\\log_449=\\frac{\\log_349}{\\log_34}$.",
+    "$\\log_349=2b$, a $\\log_34=2\\log_32=\\frac{2}{\\log_23}=\\frac2a$."
+   ],
+   "rozwiazanie": "$\\log_449=\\frac{2b}{2/a}=ab$.",
+   "latwosc_est": 0.46
+  },
+  {
+   "id": "PR-2023-P-2",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^2+3}{x-1}$ dla każdej liczby rzeczywistej $x\\ne1$.\n\n**Wyznacz równanie stycznej do wykresu tej funkcji w punkcie $P=(-3,-3)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $y=\\frac34x-\\frac34$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$f'(-3)=\\frac34$ jako współczynnik kierunkowy stycznej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Pochodna: $f'(x)=\\frac{x^2-2x-3}{(x-1)^2}$."
+    }
+   ],
+   "odpowiedz": "$y=\\frac34x-\\frac34$",
+   "hint": [
+    "Pochodna ilorazu: $f'(x)=\\frac{2x(x-1)-(x^2+3)}{(x-1)^2}$.",
+    "Styczna: $y=f'(-3)(x+3)-3$."
+   ],
+   "rozwiazanie": "$f'(-3)=\\frac{9+6-3}{16}=\\frac34$, $y=\\frac34(x+3)-3=\\frac34x-\\frac34$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2023-P-3",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest nieskończony ciąg geometryczny $(a_n)$, określony dla $n\\ge1$. Suma trzech początkowych wyrazów jest równa $7$, a suma $S$ wszystkich wyrazów jest równa $8$.\n\n**Wyznacz wszystkie wartości $n$, dla których spełniona jest nierówność** $$\\left|\\frac{S-S_n}{S_n}\\right|\\lt0{,}001,$$ gdzie $S_n$ oznacza sumę $n$ początkowych wyrazów ciągu $(a_n)$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $n\\ge10$ ($n\\in\\mathbb N$)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Zauważenie, że $0\\lt1-q^n\\lt1$, i postać nierówności $\\frac{q^n}{1-q^n}\\lt0{,}001$ (z $q=\\frac12$)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Iloraz ciągu: $q=\\frac12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzory na $S_n$ i na sumę szeregu w zapisie warunków zadania."
+    }
+   ],
+   "odpowiedz": "$n\\ge10$",
+   "hint": [
+    "Podziel stronami: $\\frac{S_3}{S}=1-q^3=\\frac78$, więc $q=\\frac12$, $a_1=4$.",
+    "$\\frac{S-S_n}{S_n}=\\frac{q^n}{1-q^n}$; dla $q=\\frac12$ nierówność sprowadza się do $2^n\\gt1001$."
+   ],
+   "rozwiazanie": "$q=\\frac12$, $\\frac{q^n}{1-q^n}=\\frac{1}{2^n-1}\\lt\\frac1{1000}\\iff2^n\\gt1001\\iff n\\ge10$.",
+   "latwosc_est": 0.47
+  },
+  {
+   "id": "PR-2023-P-4",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dane jest równanie $$(x-6)\\cdot\\left[(m-2)x^2-4(m+3)x+m+1\\right]=0$$ z niewiadomą $x$ i parametrem $m\\in\\mathbb R$.\n\n**Wyznacz wszystkie wartości parametru $m$, dla których to równanie ma trzy różne rozwiązania rzeczywiste tego samego znaku.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in\\left(-\\infty,-\\frac{19}3\\right)\\cup(2,11)\\cup(11,+\\infty)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie wszystkich warunków: $m\\ne2$, $\\Delta\\gt0$, $x_1x_2\\gt0$, $x_1+x_2\\gt0$, $6$ nie jest pierwiastkiem trójmianu ($m\\ne11$)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie warunków $\\Delta\\gt0$: $m\\lt-\\frac{19}3\\vee m\\gt-2$; $x_1x_2\\gt0$: $m\\lt-1\\vee m\\gt2$; $x_1+x_2\\gt0$: $m\\lt-3\\vee m\\gt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis, że $m=2$ nie spełnia warunków, i zapis układu warunków."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zauważenie, że trójmian musi mieć dwa różne pierwiastki dodatnie, różne od $6$."
+    }
+   ],
+   "odpowiedz": "$m\\in\\left(-\\infty,-\\frac{19}3\\right)\\cup(2,11)\\cup(11,+\\infty)$",
+   "hint": [
+    "Jednym rozwiązaniem jest $6\\gt0$, więc trójmian w nawiasie musi mieć dwa różne pierwiastki dodatnie różne od $6$.",
+    "Warunki: $m\\ne2$, $\\Delta\\gt0$, $x_1x_2\\gt0$, $x_1+x_2\\gt0$ i wartość trójmianu w $6$ różna od $0$."
+   ],
+   "rozwiazanie": "$\\frac\\Delta4=3m^2+25m+38\\gt0\\iff m\\lt-\\frac{19}3\\vee m\\gt-2$; $\\frac{m+1}{m-2}\\gt0$; $\\frac{4(m+3)}{m-2}\\gt0$; trójmian w $6$: $13m-143\\ne0\\iff m\\ne11$. Część wspólna jak w odpowiedzi.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2023-P-5",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "SP-I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Udowodnij, że** suma sześcianów trzech kolejnych liczb całkowitych niepodzielnych przez $4$ jest liczbą podzielną przez $36$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełny dowód."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $3a(a^2+2)$, gdzie $a$ jest liczbą parzystą niepodzielną przez $4$ (środkowa z liczb)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis sumy w postaci $(a-1)^3+a^3+(a+1)^3$ z właściwym $a$ (albo $(4k+1)^3+(4k+2)^3+(4k+3)^3$)."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Trzy kolejne liczby niepodzielne przez $4$ to $4k+1$, $4k+2$, $4k+3$ – środkowa $a=4k+2$.",
+    "$(a-1)^3+a^3+(a+1)^3=3a^3+6a=3a(a^2+2)$; zbadaj podzielność przez $4$ i przez $9$."
+   ],
+   "rozwiazanie": "Suma $=3a(a^2+2)$, $a=2u$, $u$ nieparzyste: $3\\cdot2u\\cdot(4u^2+2)=12u(2u^2+1)$. Jeśli $3\\mid u$ – koniec; w przeciwnym razie $u^2\\equiv1\\pmod3$ i $3\\mid2u^2+1$. Zatem $36$ dzieli sumę.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2023-P-6.1",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 6.1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "6.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Niech $R$ będzie punktem leżącym na wykresie funkcji $g$.\n\n**Wykaż, że** odległość punktu $R$ od punktu $P$ wyraża się wzorem $$|PR|=\\sqrt{\\frac14x^4-\\frac12x^3-\\frac{13}8x^2+\\frac{39}8x+\\frac{593}{64}},$$ gdzie $x$ jest pierwszą współrzędną punktu $R$.",
+   "wstep": "Kształt linii brzegowej jeziora wymodelowano w układzie współrzędnych za pomocą fragmentów wykresów funkcji $f(x)=x^2$ oraz $g(x)=-\\frac12\\left(x-\\frac12\\right)^2+4$ (między ich punktami przecięcia). Początek toru regatowego znajduje się w punkcie brzegu $P=(-1,1)$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 248 288\" width=\"248\" height=\"288\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"264\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"64\" y1=\"264\" x2=\"64\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"104\" y1=\"264\" x2=\"104\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"144\" y1=\"264\" x2=\"144\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"264\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"224\" y1=\"264\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"264\" x2=\"224\" y2=\"264\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"224\" x2=\"224\" y2=\"224\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"224\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"144\" x2=\"224\" y2=\"144\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"104\" x2=\"224\" y2=\"104\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"64\" x2=\"224\" y2=\"64\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"224\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"224\" x2=\"234\" y2=\"224\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"104\" y1=\"270\" x2=\"104\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"236\" y=\"240\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"116\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"239\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"64\" y=\"239\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"144\" y=\"239\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"184\" y=\"239\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"224\" y=\"239\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"98\" y=\"268\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"98\" y=\"188\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"98\" y=\"148\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"98\" y=\"108\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"98\" y=\"68\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"98\" y=\"28\" text-anchor=\"end\" font-size=\"13\">5</text><text x=\"98\" y=\"239\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"46,140 47.6,144.6 49.3,149.1 50.9,153.5 52.5,157.7 54.1,161.8 55.7,165.7 57.3,169.6 59,173.3 60.6,176.9 62.2,180.3 63.8,183.6 65.4,186.8 67,189.8 68.7,192.8 70.3,195.6 71.9,198.2 73.5,200.7 75.1,203.1 76.7,205.4 78.3,207.6 80,209.6 81.6,211.4 83.2,213.2 84.8,214.8 86.4,216.3 88,217.6 89.7,218.9 91.3,220 92.9,220.9 94.5,221.7 96.1,222.4 97.7,223 99.4,223.5 101,223.8 102.6,224 104.2,224 105.8,223.9 107.4,223.7 109.1,223.4 110.7,222.9 112.3,222.3 113.9,221.6 115.5,220.7 117.1,219.7 118.7,218.6 120.4,217.3 122,215.9 123.6,214.4 125.2,212.8 126.8,211 128.4,209.1 130.1,207 131.7,204.9 133.3,202.6 134.9,200.1 136.5,197.6 138.1,194.9 139.8,192 141.4,189.1 143,186 144.6,182.8 146.2,179.4 147.8,176 149.4,172.4 151.1,168.6 152.7,164.8 154.3,160.8 155.9,156.6 157.5,152.4 159.1,148 160.8,143.5 162.4,138.8 164,134 165.6,129.1 167.2,124.1 168.8,118.9 170.5,113.6 172.1,108.2 173.7,102.6 175.3,96.9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"46,140 47.6,136.9 49.3,133.8 50.9,130.8 52.5,127.9 54.1,125.1 55.7,122.3 57.3,119.5 59,116.9 60.6,114.3 62.2,111.8 63.8,109.3 65.4,106.9 67,104.6 68.7,102.3 70.3,100.1 71.9,97.9 73.5,95.9 75.1,93.9 76.7,91.9 78.3,90.1 80,88.2 81.6,86.5 83.2,84.8 84.8,83.2 86.4,81.6 88,80.2 89.7,78.7 91.3,77.4 92.9,76.1 94.5,74.9 96.1,73.7 97.7,72.6 99.4,71.6 101,70.6 102.6,69.7 104.2,68.9 105.8,68.1 107.4,67.4 109.1,66.8 110.7,66.2 112.3,65.7 113.9,65.3 115.5,64.9 117.1,64.6 118.7,64.3 120.4,64.2 122,64.1 123.6,64 125.2,64 126.8,64.1 128.4,64.2 130.1,64.5 131.7,64.7 133.3,65.1 134.9,65.5 136.5,66 138.1,66.5 139.8,67.1 141.4,67.8 143,68.5 144.6,69.3 146.2,70.2 147.8,71.1 149.4,72.1 151.1,73.2 152.7,74.3 154.3,75.5 155.9,76.7 157.5,78.1 159.1,79.4 160.8,80.9 162.4,82.4 164,84 165.6,85.6 167.2,87.4 168.8,89.1 170.5,91 172.1,92.9 173.7,94.9 175.3,96.9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"64\" cy=\"184\" r=\"3.2\" fill=\"#222\" stroke=\"#222\" stroke-width=\"1.3\"/><text x=\"54\" y=\"178\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">P</text><text x=\"182\" y=\"160.4\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y = f(x)</text><text x=\"124\" y=\"56\" text-anchor=\"middle\" font-size=\"11\" font-style=\"italic\">y = g(x)</text></svg>",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie wyrażenia do podanej postaci."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Przyjęcie $R=(x,g(x))$ i zapis wzoru na odległość punktów."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$|PR|^2=(x+1)^2+(g(x)-1)^2$.",
+    "$g(x)-1=-\\frac12x^2+\\frac12x+\\frac{23}8$; podnieś do kwadratu i uporządkuj."
+   ],
+   "rozwiazanie": "$(x+1)^2+\\left(-\\frac12x^2+\\frac12x+\\frac{23}8\\right)^2=\\frac14x^4-\\frac12x^3-\\frac{13}8x^2+\\frac{39}8x+\\frac{593}{64}$.",
+   "latwosc_est": 0.38
+  },
+  {
+   "id": "PR-2023-P-6.2",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 6.2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "6.2",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Koniec toru regatowego należy umieścić na linii brzegowej.\n\n**Oblicz współrzędne punktu $K$, w którym należy zlokalizować koniec toru, aby długość toru (odległość $K$ od $P$) była możliwie największa. Oblicz długość najdłuższego toru.** Zapisz obliczenia. Wskazówka: dla punktu $R$ na wykresie $g$: $|PR|=\\sqrt{\\frac14x^4-\\frac12x^3-\\frac{13}8x^2+\\frac{39}8x+\\frac{593}{64}}$.",
+   "wstep": "Kształt linii brzegowej jeziora wymodelowano w układzie współrzędnych za pomocą fragmentów wykresów funkcji $f(x)=x^2$ oraz $g(x)=-\\frac12\\left(x-\\frac12\\right)^2+4$ (między ich punktami przecięcia). Początek toru regatowego znajduje się w punkcie brzegu $P=(-1,1)$.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Uzasadnienie, że $K$ leży na wykresie $g$, uzasadnienie maksimum i wynik: $K=\\left(\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Jak wyżej bez długości toru albo z błędem rachunkowym w wyniku."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Miejsca zerowe pochodnej $h(x)=|PR|^2$: $\\frac32$, $\\pm\\frac{\\sqrt{13}}2$, i dziedzina $\\left[\\frac{1-\\sqrt{94}}6,\\frac{1+\\sqrt{94}}6\\right]$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pochodna $h'(x)=x^3-\\frac32x^2-\\frac{13}4x+\\frac{39}8$ i dziedzina."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina: pierwsze współrzędne punktów wspólnych wykresów $f$ i $g$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uzasadnienie, że $K$ musi leżeć na wykresie $g$ (np. punkty na wykresie $f$ są bliżej $P$)."
+    }
+   ],
+   "odpowiedz": "$K=\\left(\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}{2}$",
+   "hint": [
+    "Maksymalizuj kwadrat odległości $h(x)$; dziedzina to przedział między punktami wspólnymi $f$ i $g$: $12x^2-4x-31=0$.",
+    "$h'(x)=\\left(x-\\frac32\\right)\\left(x^2-\\frac{13}4\\right)$; pierwiastki $\\pm\\frac{\\sqrt{13}}2$ leżą poza dziedziną."
+   ],
+   "rozwiazanie": "Dziedzina $\\left[\\frac{1-\\sqrt{94}}6,\\frac{1+\\sqrt{94}}6\\right]$. $h'\\gt0$ dla $x\\lt\\frac32$ i $h'\\lt0$ dla $x\\gt\\frac32$ w dziedzinie, więc maksimum w $x=\\frac32$: $K=\\left(\\frac32,\\frac72\\right)$, $|PK|=\\sqrt{\\frac{25}4+\\frac{25}4}=\\frac{5\\sqrt2}2$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2023-P-7",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $\\sin(3x)=2\\sin x$ **w zbiorze** $[0,\\pi]$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x\\in\\left\\{0,\\frac\\pi6,\\frac{5\\pi}6,\\pi\\right\\}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Alternatywa $\\sin x=\\frac12$, $\\sin x=-\\frac12$, $\\sin x=0$ i rozwiązanie dwóch z nich w $[0,\\pi]$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Alternatywa: $1-4\\sin^2x=0$ lub $\\sin x=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać z jedną funkcją, np. $3\\sin x-4\\sin^3x=2\\sin x$."
+    }
+   ],
+   "odpowiedz": "$0,\\ \\frac\\pi6,\\ \\frac{5\\pi}6,\\ \\pi$",
+   "hint": [
+    "$\\sin3x=3\\sin x-4\\sin^3x$.",
+    "Wyłącz $\\sin x$ przed nawias: $\\sin x(1-4\\sin^2x)=0$."
+   ],
+   "rozwiazanie": "$\\sin x(1-4\\sin^2x)=0$: $\\sin x=0$ ($0$, $\\pi$) lub $\\sin x=\\pm\\frac12$ (w $[0,\\pi]$: $\\frac\\pi6$, $\\frac{5\\pi}6$).",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2023-P-8",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest trapez równoramienny $ABCD$ o obwodzie $l$ i podstawach $AB$ oraz $CD$, $|AB|\\gt|CD|$. Trapez jest opisany na okręgu i wpisany w okrąg, a przekątna $AC$ ma długość $d$.\n\n**Wykaż, że** promień $R$ okręgu opisanego na trapezie $ABCD$ jest równy $$R=\\frac{d\\cdot l}{2\\sqrt{16d^2-l^2}}.$$",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 200\" width=\"300\" height=\"200\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"30,175 270,175 200,35 100,35\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"30\" y1=\"175\" x2=\"200\" y2=\"35\" stroke=\"#222\" stroke-width=\"1\"/><circle cx=\"150\" cy=\"105\" r=\"70\" fill=\"none\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"20\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"280\" y=\"189\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"208\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"92\" y=\"29\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"119\" y=\"97\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">d</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Twierdzenie sinusów dla trójkąta $ABC$: $2R=\\frac{d}{\\sin\\alpha}$ i $\\sin\\alpha=\\frac{h}{c}$ z obliczonymi $c$, $h$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wysokość trapezu: $h=\\frac{\\sqrt{16d^2-l^2}}4$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Ramię $c=\\frac l4$ (czworokąt opisany na okręgu) albo $h^2=d^2-\\left(\\frac{a+b}2\\right)^2$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Opisany na okręgu: $a+b=2c$, więc $c=\\frac l4$ i $\\frac{a+b}2=\\frac l4$.",
+    "Rzut przekątnej na dłuższą podstawę ma długość $\\frac{a+b}2$: $h^2=d^2-\\frac{l^2}{16}$. Okrąg opisany na trapezie jest opisany na trójkącie $ABC$."
+   ],
+   "rozwiazanie": "$c=\\frac l4$, $h=\\frac{\\sqrt{16d^2-l^2}}4$, $\\sin\\sphericalangle ABC=\\frac hc$. Z twierdzenia sinusów: $R=\\frac{d}{2\\sin\\sphericalangle ABC}=\\frac{dc}{2h}=\\frac{dl}{2\\sqrt{16d^2-l^2}}$.",
+   "latwosc_est": 0.33
+  },
+  {
+   "id": "PR-2023-P-9",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Punkt $A=(9,12)$ jest wierzchołkiem trójkąta $ABC$. Prosta $k$ o równaniu $y=\\frac12x$ zawiera dwusieczną kąta $ABC$. Okrąg $\\mathcal O$ o równaniu $(x-8)^2+(y-4)^2=16$ jest wpisany w ten trójkąt.\n\n**Oblicz współrzędne punktu styczności prostej $BC$ z okręgiem $\\mathcal O$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Prosta $BC$: $y=0$ i punkt styczności $(8,0)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Uzasadnienie, że prosta $y=-\\frac{12}5x+\\frac{168}5$ nie przechodzi przez $B$, i współrzędne $B$ (albo równoważny krok)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Współrzędne punktu $B=(0,0)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równania stycznych do $\\mathcal O$ przechodzących przez $A$: $y=\\frac43x$ i $y=-\\frac{12}5x+\\frac{168}5$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z niewiadomą – współczynnikiem kierunkowym stycznej przez $A$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek styczności: odległość środka od prostej równa $4$."
+    }
+   ],
+   "odpowiedz": "$(8,0)$",
+   "hint": [
+    "Prosta $AB$ jest styczna do $\\mathcal O$ i przechodzi przez $A$; $B$ leży na $y=\\frac12x$.",
+    "Gdy znasz $B$, prosta $BC$ to druga styczna z $B$ do okręgu."
+   ],
+   "rozwiazanie": "Styczne przez $A$: $y=\\frac43x$ (przez $(0,0)$) i $y=-\\frac{12}5x+\\frac{168}5$. Pierwsza przecina $y=\\frac12x$ w $B=(0,0)$. Druga styczna z $B$: $y=0$ (odległość środka od osi $Ox$ to $4$). Punkt styczności: $(8,0)$.",
+   "latwosc_est": 0.34
+  },
+  {
+   "id": "PR-2023-P-10",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Dany jest ostrosłup prawidłowy czworokątny $ABCDS$ o polu powierzchni bocznej równym $P$. Kąt między wysokościami sąsiednich ścian bocznych poprowadzonymi z wierzchołka $S$ ma miarę $2\\alpha$. Objętość ostrosłupa jest równa $\\sqrt{k\\cdot P^3\\cdot\\sin\\alpha\\cdot\\cos(2\\alpha)}$, gdzie $k$ jest stałym współczynnikiem.\n\n**Oblicz współczynnik $k$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $k=\\frac{\\sqrt2}{36}$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wysokość ostrosłupa: $H^2=\\frac{P\\cos2\\alpha}{4\\sqrt2\\sin\\alpha}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$a^2=\\sqrt2P\\sin\\alpha$ i kwadrat wysokości ściany bocznej $h^2=\\frac{P}{4\\sqrt2\\sin\\alpha}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$a^2=\\sqrt2P\\sin\\alpha$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Związek $a=2\\sqrt2h\\sin\\alpha$ oraz $P=2ah$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z tych związków."
+    }
+   ],
+   "odpowiedz": "$k=\\frac{\\sqrt2}{36}$",
+   "hint": [
+    "Spodki wysokości sąsiednich ścian są odległe o $\\frac{a\\sqrt2}2$, więc $\\sin\\alpha=\\frac{a\\sqrt2/4}{h}$.",
+    "Wyraź $a^2$ i $H^2=h^2-\\frac{a^2}4$ przez $P$ i $\\alpha$, potem $V^2=\\frac19a^4H^2$."
+   ],
+   "rozwiazanie": "$a=2\\sqrt2h\\sin\\alpha$, $P=2ah=4\\sqrt2h^2\\sin\\alpha$, $a^2=\\sqrt2P\\sin\\alpha$, $H^2=\\frac{P\\cos2\\alpha}{4\\sqrt2\\sin\\alpha}$. $V^2=\\frac19\\cdot2P^2\\sin^2\\alpha\\cdot\\frac{P\\cos2\\alpha}{4\\sqrt2\\sin\\alpha}=\\frac{\\sqrt2}{36}P^3\\sin\\alpha\\cos2\\alpha$.",
+   "latwosc_est": 0.29
+  },
+  {
+   "id": "PR-2023-P-11",
+   "zrodlo": "CKE, przykładowy arkusz egzaminacyjny z matematyki (formuła 2023), poziom rozszerzony, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Egzamin składa się z $15$ zadań zamkniętych; w każdym są cztery odpowiedzi, z których tylko jedna jest poprawna. Zdający zalicza egzamin, jeśli udzieli poprawnych odpowiedzi w co najmniej $11$ zadaniach. Pewien student w każdym zadaniu wybierał losowo odpowiedź (każdą z jednakowym prawdopodobieństwem).\n\n**Oblicz prawdopodobieństwo, że ten student zaliczył egzamin.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{123\\,841}{4^{15}}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór Bernoullego dla $k=11,\\ldots,15$ i addytywność."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zaliczenie jako suma zdarzeń $S_{15}=k$, $k\\in\\{11,\\ldots,15\\}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Prawdopodobieństwo sukcesu $\\frac14$ i porażki $\\frac34$."
+    }
+   ],
+   "odpowiedz": "$\\frac{123\\,841}{4^{15}}\\approx0{,}000115$",
+   "hint": [
+    "Schemat Bernoullego: $n=15$, $p=\\frac14$.",
+    "$P=\\sum_{k=11}^{15}\\binom{15}{k}\\left(\\frac14\\right)^k\\left(\\frac34\\right)^{15-k}=\\frac{\\sum\\binom{15}k3^{15-k}}{4^{15}}$."
+   ],
+   "rozwiazanie": "$\\binom{15}{11}3^4+\\binom{15}{12}3^3+\\binom{15}{13}3^2+\\binom{15}{14}\\cdot3+1=110\\,565+12\\,285+945+45+1=123\\,841$, więc $P=\\frac{123\\,841}{4^{15}}$.",
+   "latwosc_est": 0.4
+  },
+  {
+   "id": "PR-2023-P-1-B",
+   "blizniak_od": "PR-2023-P-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "I"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "1",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Dane są liczby $a=\\log_35$ oraz $b=\\log_52$.\n\n**Wyraź $\\log_94$ za pomocą liczb $a$ oraz $b$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $\\log_94=ab$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\log_94=\\log_32$ i $\\log_32=\\log_35\\cdot\\log_52$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zamiana podstawy logarytmu."
+    }
+   ],
+   "odpowiedz": "$\\log_94=ab$",
+   "hint": [
+    "$\\log_94=\\frac{\\log_34}{\\log_39}=\\log_32$.",
+    "$\\log_32=\\log_35\\cdot\\log_52$ (zamiana podstawy)."
+   ],
+   "rozwiazanie": "$\\log_94=\\frac{2\\log_32}{2}=\\log_32=\\log_35\\cdot\\log_52=ab$."
+  },
+  {
+   "id": "PR-2023-P-2-B",
+   "blizniak_od": "PR-2023-P-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2",
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "2",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^2+5}{x-2}$ dla $x\\ne2$.\n\n**Wyznacz równanie stycznej do wykresu tej funkcji w punkcie $P=\\left(0,-\\frac52\\right)$.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $y=-\\frac54x-\\frac52$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$f'(0)=-\\frac54$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$f'(x)=\\frac{x^2-4x-5}{(x-2)^2}$."
+    }
+   ],
+   "odpowiedz": "$y=-\\frac54x-\\frac52$",
+   "hint": [
+    "Pochodna ilorazu.",
+    "Styczna: $y=f'(0)\\cdot x-\\frac52$."
+   ],
+   "rozwiazanie": "$f'(0)=\\frac{-5}{4}$, styczna $y=-\\frac54x-\\frac52$."
+  },
+  {
+   "id": "PR-2023-P-3-B",
+   "blizniak_od": "PR-2023-P-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "3",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Suma trzech początkowych wyrazów nieskończonego ciągu geometrycznego $(a_n)$ jest równa $13$, a suma $S$ wszystkich jego wyrazów – $\\frac{27}2$.\n\n**Wyznacz wszystkie $n$, dla których** $\\left|\\frac{S-S_n}{S_n}\\right|\\lt0{,}001$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $n\\ge7$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\frac{q^n}{1-q^n}\\lt0{,}001$ z $q=\\frac13$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$q=\\frac13$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzory na $S_n$ i $S$."
+    }
+   ],
+   "odpowiedz": "$n\\ge7$",
+   "hint": [
+    "$1-q^3=\\frac{S_3}{S}=\\frac{26}{27}$.",
+    "$\\frac{q^n}{1-q^n}=\\frac1{3^n-1}$."
+   ],
+   "rozwiazanie": "$q=\\frac13$, $a_1=9$; $3^n-1\\gt1000\\iff3^n\\gt1001\\iff n\\ge7$."
+  },
+  {
+   "id": "PR-2023-P-4-B",
+   "blizniak_od": "PR-2023-P-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "4",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dane jest równanie $(x+4)\\cdot\\left[(m-1)x^2+2(m+1)x+m-3\\right]=0$ z parametrem $m\\in\\mathbb R$.\n\n**Wyznacz wszystkie wartości $m$, dla których równanie ma trzy różne rozwiązania tego samego znaku.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m\\in(3,+\\infty)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wszystkie warunki rozwiązane: $m\\ne1$, $\\Delta\\gt0$, $x_1x_2\\gt0$, $x_1+x_2\\lt0$, $m\\ne3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\Delta\\gt0\\iff m\\gt\\frac13$; $x_1x_2\\gt0\\iff m\\lt1\\vee m\\gt3$; $x_1+x_2\\lt0\\iff m\\lt-1\\vee m\\gt1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykluczenie $m=1$ i układ warunków."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Trójmian musi mieć dwa różne pierwiastki ujemne, różne od $-4$."
+    }
+   ],
+   "odpowiedz": "$m\\in(3,+\\infty)$",
+   "hint": [
+    "$-4\\lt0$, więc pozostałe dwa rozwiązania muszą być ujemne i różne od $-4$.",
+    "Wartość trójmianu w $-4$: $9m-27$."
+   ],
+   "rozwiazanie": "$\\frac\\Delta4=6m-2\\gt0$; $\\frac{m-3}{m-1}\\gt0$; $\\frac{-2(m+1)}{m-1}\\lt0$; $m\\ne3$. Część wspólna: $m\\gt3$."
+  },
+  {
+   "id": "PR-2023-P-5-B",
+   "blizniak_od": "PR-2023-P-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "SP-I.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "5",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Udowodnij, że** suma sześcianów trzech kolejnych liczb całkowitych jest podzielna przez $9$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełny dowód."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $3n(n^2+2)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $(n-1)^3+n^3+(n+1)^3$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$(n-1)^3+n^3+(n+1)^3=3n^3+6n$.",
+    "Wykaż, że $3\\mid n(n^2+2)$ – rozważ reszty z dzielenia $n$ przez $3$."
+   ],
+   "rozwiazanie": "Suma $=3n(n^2+2)$. Jeśli $3\\mid n$ – koniec; inaczej $n^2\\equiv1\\pmod3$, więc $3\\mid n^2+2$. Zatem $9$ dzieli sumę."
+  },
+  {
+   "id": "PR-2023-P-6.1-B",
+   "blizniak_od": "PR-2023-P-6.1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6.1 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "6.1",
+   "typ": "otwarte",
+   "pkt": 2,
+   "tresc": "Niech $R$ będzie punktem wykresu $g$. **Wykaż, że** $|PR|=\\sqrt{\\frac14x^4+\\frac12x^3-\\frac{13}8x^2-\\frac{39}8x+\\frac{593}{64}}$, gdzie $x$ – pierwsza współrzędna $R$.",
+   "wstep": "Linię brzegową jeziora wymodelowano fragmentami wykresów funkcji $f(x)=x^2$ oraz $g(x)=-\\frac12\\left(x+\\frac12\\right)^2+4$ (między ich punktami przecięcia). Początek toru jest w punkcie $P=(1,1)$.",
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Doprowadzenie do podanej postaci."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$R=(x,g(x))$ i wzór na odległość."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$|PR|^2=(x-1)^2+(g(x)-1)^2$.",
+    "$g(x)-1=-\\frac12x^2-\\frac12x+\\frac{23}8$."
+   ],
+   "rozwiazanie": "$(x-1)^2+\\left(-\\frac12x^2-\\frac12x+\\frac{23}8\\right)^2$ po uporządkowaniu daje wzór."
+  },
+  {
+   "id": "PR-2023-P-6.2-B",
+   "blizniak_od": "PR-2023-P-6.2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6.2 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "6.2",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Koniec toru $K$ ma leżeć na linii brzegowej. **Oblicz współrzędne punktu $K$, dla którego tor jest najdłuższy, i długość tego toru.** Zapisz obliczenia.",
+   "wstep": "Linię brzegową jeziora wymodelowano fragmentami wykresów funkcji $f(x)=x^2$ oraz $g(x)=-\\frac12\\left(x+\\frac12\\right)^2+4$ (między ich punktami przecięcia). Początek toru jest w punkcie $P=(1,1)$.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Pełne uzasadnienie i wynik: $K=\\left(-\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Uzasadnienie maksimum w $x=-\\frac32$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Miejsca zerowe pochodnej i dziedzina $\\left[\\frac{-1-\\sqrt{94}}6,\\frac{-1+\\sqrt{94}}6\\right]$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pochodna kwadratu odległości."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Dziedzina (punkty wspólne wykresów)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Uzasadnienie, że $K$ leży na wykresie $g$."
+    }
+   ],
+   "odpowiedz": "$K=\\left(-\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$",
+   "hint": [
+    "$h'(x)=\\left(x+\\frac32\\right)\\left(x^2-\\frac{13}4\\right)$.",
+    "Pierwiastki $\\pm\\frac{\\sqrt{13}}2$ są poza dziedziną."
+   ],
+   "rozwiazanie": "Maksimum kwadratu odległości w $x=-\\frac32$: $K=\\left(-\\frac32,\\frac72\\right)$, $|PK|=\\frac{5\\sqrt2}2$."
+  },
+  {
+   "id": "PR-2023-P-7-B",
+   "blizniak_od": "PR-2023-P-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $\\cos(3x)=-2\\cos x$ **w zbiorze** $[0,\\pi]$. Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac\\pi3,\\frac\\pi2,\\frac{2\\pi}3$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Alternatywa i rozwiązanie dwóch równań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\cos x=0$ lub $4\\cos^2x-1=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$4\\cos^3x-3\\cos x=-2\\cos x$."
+    }
+   ],
+   "odpowiedz": "$\\frac\\pi3,\\ \\frac\\pi2,\\ \\frac{2\\pi}3$",
+   "hint": [
+    "$\\cos3x=4\\cos^3x-3\\cos x$.",
+    "$\\cos x(4\\cos^2x-1)=0$."
+   ],
+   "rozwiazanie": "$\\cos x=0$: $\\frac\\pi2$; $\\cos x=\\pm\\frac12$: $\\frac\\pi3$, $\\frac{2\\pi}3$."
+  },
+  {
+   "id": "PR-2023-P-8-B",
+   "blizniak_od": "PR-2023-P-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Trapez równoramienny $ABCD$ ($|AB|\\gt|CD|$) o obwodzie $l$ i wysokości $h$ jest opisany na okręgu i wpisany w okrąg.\n\n**Wykaż, że** promień okręgu opisanego na trapezie jest równy $R=\\frac{l\\sqrt{l^2+16h^2}}{32h}$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Twierdzenie sinusów $2R=\\frac{d}{\\sin\\alpha}$ z $\\sin\\alpha=\\frac{4h}l$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Przekątna $d^2=h^2+\\frac{l^2}{16}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Ramię $c=\\frac l4$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$c=\\frac l4$, rzut przekątnej na dłuższą podstawę: $\\frac{a+b}2=\\frac l4$.",
+    "Okrąg opisany na trapezie jest opisany na trójkącie $ABC$."
+   ],
+   "rozwiazanie": "$d=\\sqrt{h^2+\\frac{l^2}{16}}$, $\\sin\\sphericalangle B=\\frac{4h}{l}$, $R=\\frac{d}{2\\sin B}=\\frac{l\\sqrt{16h^2+l^2}}{4\\cdot8h}$."
+  },
+  {
+   "id": "PR-2023-P-9-B",
+   "blizniak_od": "PR-2023-P-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.R1",
+    "IX.R4",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Punkt $A=(12,9)$ jest wierzchołkiem trójkąta $ABC$. Prosta $y=2x$ zawiera dwusieczną kąta $ABC$, a okrąg $(x-4)^2+(y-8)^2=16$ jest wpisany w ten trójkąt.\n\n**Oblicz współrzędne punktu styczności prostej $BC$ z tym okręgiem.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Prosta $BC$: $x=0$ i punkt styczności $(0,8)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Odrzucenie stycznej nieprzechodzącej przez $B$ i współrzędne $B$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$B=(0,0)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Styczne przez $A$: $y=\\frac34x$ i $y=-\\frac5{12}x+14$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Równanie z współczynnikiem kierunkowym stycznej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Warunek styczności."
+    }
+   ],
+   "odpowiedz": "$(0,8)$",
+   "hint": [
+    "Prosta $AB$ jest styczna przez $A$ i przecina $y=2x$ w $B$.",
+    "Prosta $BC$ to druga styczna z $B$."
+   ],
+   "rozwiazanie": "Styczne przez $A$: $y=\\frac34x$ (przez $(0,0)$) i $y=-\\frac{5}{12}x+14$. $B=(0,0)$; druga styczna z $B$: $x=0$, punkt styczności $(0,8)$."
+  },
+  {
+   "id": "PR-2023-P-10-B",
+   "blizniak_od": "PR-2023-P-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "X.4",
+    "X.5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Ostrosłup prawidłowy czworokątny ma pole powierzchni bocznej $2\\sqrt2$, a kąt między wysokościami sąsiednich ścian bocznych poprowadzonymi z wierzchołka ma miarę $60^\\circ$.\n\n**Oblicz objętość tego ostrosłupa.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $\\frac{\\sqrt2}3$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wysokość $H=\\frac{\\sqrt2}2$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$a=\\sqrt2$ i $h=1$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$a^2=\\sqrt2P\\sin30^\\circ$ albo $a$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a=2\\sqrt2h\\sin30^\\circ$ i $P=2ah$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z tych związków."
+    }
+   ],
+   "odpowiedz": "$V=\\frac{\\sqrt2}{3}$",
+   "hint": [
+    "Spodki wysokości sąsiednich ścian dzieli $\\frac{a\\sqrt2}2$: $\\sin30^\\circ=\\frac{a\\sqrt2/4}{h}$.",
+    "$P=2ah$."
+   ],
+   "rozwiazanie": "$a=\\sqrt2h$, $2\\sqrt2h^2=2\\sqrt2$: $h=1$, $a=\\sqrt2$, $H=\\sqrt{1-\\frac12}=\\frac{\\sqrt2}2$, $V=\\frac13\\cdot2\\cdot\\frac{\\sqrt2}2=\\frac{\\sqrt2}3$."
+  },
+  {
+   "id": "PR-2023-P-11-B",
+   "blizniak_od": "PR-2023-P-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (przykładowy arkusz CKE PR, formuła 2023)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2023-P",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Test składa się z $10$ pytań, w każdym są trzy odpowiedzi, z których jedna jest poprawna. Test zalicza się, odpowiadając poprawnie na co najmniej $8$ pytań. Uczeń zgaduje każdą odpowiedź.\n\n**Oblicz prawdopodobieństwo zaliczenia testu.** Zapisz obliczenia.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{67}{19\\,683}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór Bernoullego dla $k=8,9,10$ i suma."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zaliczenie jako suma zdarzeń $S_{10}=k$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$p=\\frac13$, $q=\\frac23$."
+    }
+   ],
+   "odpowiedz": "$\\frac{67}{19\\,683}\\approx0{,}0034$",
+   "hint": [
+    "$n=10$, $p=\\frac13$.",
+    "$\\frac{\\binom{10}8\\cdot4+\\binom{10}9\\cdot2+1}{3^{10}}$."
+   ],
+   "rozwiazanie": "$\\frac{45\\cdot4+10\\cdot2+1}{59\\,049}=\\frac{201}{59\\,049}=\\frac{67}{19\\,683}$."
+  }
+ ]
+}

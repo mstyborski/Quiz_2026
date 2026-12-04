@@ -1,0 +1,1283 @@
+{
+ "arkusz": {
+  "id": "PR-2022-05S",
+  "nazwa": "Matura PR formuła 2015, maj 2022",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 9
+ },
+ "tasks": [
+  {
+   "id": "PR-2022-05S-1",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $\\log_3\\sqrt{27}-\\log_{27}\\sqrt3$ jest równa",
+   "opcje": {
+    "A": "$\\frac43$",
+    "B": "$\\frac12$",
+    "C": "$\\frac{11}{12}$",
+    "D": "$3$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "$\\log_3\\sqrt{27}=\\frac32$, a $\\log_{27}\\sqrt3=\\frac16$ – policz każdy osobno.",
+    "C": "$\\log_{27}\\sqrt3=\\frac{1/2}{3}=\\frac16$, nie $\\frac{7}{12}$.",
+    "D": "To byłoby $\\log_3\\sqrt{27}\\cdot2$; odejmujemy $\\frac16$."
+   },
+   "hint": [
+    "Zapisz obie liczby jako potęgi trójki: $\\sqrt{27}=3^{3/2}$, $27=3^3$.",
+    "$\\log_{27}\\sqrt3=\\frac{\\log_3\\sqrt3}{\\log_327}$."
+   ],
+   "rozwiazanie": "$\\frac32-\\frac{1/2}{3}=\\frac32-\\frac16=\\frac43$.",
+   "latwosc_est": 0.63
+  },
+  {
+   "id": "PR-2022-05S-2",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja $f$ jest określona wzorem $f(x)=\\dfrac{x^3-8}{x-2}$ dla każdej liczby rzeczywistej $x\\ne2$. Wartość pochodnej tej funkcji dla argumentu $x=\\frac12$ jest równa",
+   "opcje": {
+    "A": "$\\frac34$",
+    "B": "$\\frac94$",
+    "C": "$3$",
+    "D": "$\\frac{54}8$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Po skróceniu $f(x)=x^2+2x+4$, więc $f'(x)=2x+2$; podstaw $x=\\frac12$.",
+    "B": "Sprawdź, czy liczysz pochodną: $f'(x)=2x+2$, a nie wartość wyrażenia.",
+    "D": "Przy wzorze na pochodną ilorazu łatwo o błąd w znaku; prościej najpierw skrócić ułamek."
+   },
+   "hint": [
+    "$x^3-8=(x-2)(x^2+2x+4)$, więc $f(x)=x^2+2x+4$ dla $x\\ne2$.",
+    "$f'(x)=2x+2$."
+   ],
+   "rozwiazanie": "$f(x)=x^2+2x+4$, $f'(x)=2x+2$, $f'\\left(\\frac12\\right)=3$.",
+   "latwosc_est": 0.59
+  },
+  {
+   "id": "PR-2022-05S-3",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Jeżeli $\\cos\\beta=-\\frac13$ i $\\beta\\in\\left(\\pi,\\frac32\\pi\\right)$, to wartość wyrażenia $\\sin\\left(\\beta-\\frac13\\pi\\right)$ jest równa",
+   "opcje": {
+    "A": "$\\frac{-2\\sqrt2+\\sqrt3}6$",
+    "B": "$\\frac{2\\sqrt6+1}6$",
+    "C": "$\\frac{2\\sqrt2+\\sqrt3}6$",
+    "D": "$\\frac{1-2\\sqrt6}6$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Sprawdź wzór: $\\sin(\\beta-\\gamma)=\\sin\\beta\\cos\\gamma-\\cos\\beta\\sin\\gamma$; $\\cos\\frac\\pi3=\\frac12$, $\\sin\\frac\\pi3=\\frac{\\sqrt3}2$.",
+    "C": "W III ćwiartce $\\sin\\beta\\lt0$: $\\sin\\beta=-\\frac{2\\sqrt2}3$.",
+    "D": "Zamieniono role $\\sin\\frac\\pi3$ i $\\cos\\frac\\pi3$."
+   },
+   "hint": [
+    "W przedziale $\\left(\\pi,\\frac32\\pi\\right)$ sinus jest ujemny: $\\sin\\beta=-\\frac{2\\sqrt2}3$.",
+    "$\\sin\\left(\\beta-\\frac\\pi3\\right)=\\sin\\beta\\cdot\\frac12-\\cos\\beta\\cdot\\frac{\\sqrt3}2$."
+   ],
+   "rozwiazanie": "$-\\frac{2\\sqrt2}3\\cdot\\frac12+\\frac13\\cdot\\frac{\\sqrt3}2=\\frac{-2\\sqrt2+\\sqrt3}6$.",
+   "latwosc_est": 0.5
+  },
+  {
+   "id": "PR-2022-05S-4",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Dane są dwie urny, w każdej po siedem kul: w pierwszej jedna biała i sześć czarnych, w drugiej cztery białe i trzy czarne. Rzucamy symetryczną monetą: jeśli wypadnie reszka, losujemy kulę z pierwszej urny, w przeciwnym razie – z drugiej. Prawdopodobieństwo wylosowania kuli białej jest równe",
+   "opcje": {
+    "A": "$\\frac5{14}$",
+    "B": "$\\frac9{14}$",
+    "C": "$\\frac57$",
+    "D": "$\\frac67$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "To prawdopodobieństwo wylosowania kuli czarnej.",
+    "C": "Pominięto prawdopodobieństwa $\\frac12$ wyboru urny: $\\frac17+\\frac47$ trzeba pomnożyć przez $\\frac12$.",
+    "D": "Policz białe kule: w obu urnach razem jest ich $5$, nie $6$; i uwzględnij wybór urny."
+   },
+   "hint": [
+    "Prawdopodobieństwo całkowite: $P(B)=\\frac12P(B|U_1)+\\frac12P(B|U_2)$.",
+    "$P(B|U_1)=\\frac17$, $P(B|U_2)=\\frac47$."
+   ],
+   "rozwiazanie": "$\\frac12\\cdot\\frac17+\\frac12\\cdot\\frac47=\\frac5{14}$.",
+   "latwosc_est": 0.44
+  },
+  {
+   "id": "PR-2022-05S-5",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "Ciąg $(a_n)$ jest określony dla $n\\ge1$ wzorem $$a_n=\\frac{(7p-1)n^3+5pn-3}{(p+1)n^3+n^2+p},$$ gdzie $p$ jest liczbą rzeczywistą dodatnią.\n\n**Oblicz wartość $p$, dla której granica ciągu $(a_n)$ jest równa $\\frac43$.** Wpisz kolejno pierwszą, drugą i trzecią cyfrę po przecinku nieskończonego rozwinięcia dziesiętnego wyniku.",
+   "luki": [
+    {
+     "etykieta": "Trzy cyfry po przecinku:",
+     "odpowiedz": "411",
+     "akceptowane": [
+      "411",
+      "0,411"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "333": "Granica to $\\frac{7p-1}{p+1}$, a nie $7p-1$.",
+     "571": "$\\frac47$ to nie wynik – rozwiąż $3(7p-1)=4(p+1)$."
+    }
+   },
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $4$, $1$, $1$ ($p=\\frac7{17}=0{,}4117\\ldots$)."
+    }
+   ],
+   "hint": [
+    "Granica ilorazu wielomianów tego samego stopnia to iloraz współczynników przy $n^3$.",
+    "$\\frac{7p-1}{p+1}=\\frac43$."
+   ],
+   "rozwiazanie": "$3(7p-1)=4(p+1)\\Rightarrow17p=7$, $p=\\frac7{17}\\approx0{,}41176$. Cyfry: $4$, $1$, $1$.",
+   "latwosc_est": 0.58
+  },
+  {
+   "id": "PR-2022-05S-6",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla każdej liczby rzeczywistej $x$ i każdej liczby rzeczywistej $y$ takich, że $2x\\gt y$, spełniona jest nierówność $$7x^3+4x^2y\\ge y^3+2xy^2-x^3 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: postać $(2x-y)(2x+y)^2\\ge0$ i uzasadnienie znaków czynników."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(2x-y)(2x+y)^2\\ge0$ lub równoważna z czynnikiem $(2x-y)$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Postać $8x^3-y^3+4x^2y-2xy^2\\ge0$ i zastosowanie wzoru na różnicę sześcianów lub grupowanie."
+    }
+   ],
+   "uwagi": [
+    "Sprawdzenie nierówności tylko dla wybranych $x$, $y$: 0 pkt."
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Przenieś wszystko na lewą stronę: $8x^3+4x^2y-2xy^2-y^3\\ge0$.",
+    "Grupuj: $4x^2(2x+y)-y^2(2x+y)=(2x+y)(2x-y)(2x+y)$."
+   ],
+   "rozwiazanie": "$8x^3+4x^2y-2xy^2-y^3=(2x+y)(4x^2-y^2)=(2x-y)(2x+y)^2\\ge0$, bo $2x-y\\gt0$ i $(2x+y)^2\\ge0$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2022-05S-7",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie** $$|x-3|=2x+11 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x=-\\frac83$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie w jednym przypadku i zapis drugiego przypadku bez wartości bezwzględnej."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Rozważenie dwóch przypadków ($x\\ge3$, $x\\lt3$) i zapis jednego z równań bez wartości bezwzględnej."
+    }
+   ],
+   "uwagi": [
+    "Opuszczenie wartości bezwzględnej bez uwzględnienia przedziału: 0 pkt za ten przypadek."
+   ],
+   "odpowiedz": "$x=-\\frac83$",
+   "hint": [
+    "Rozważ przypadki $x\\ge3$ i $x\\lt3$.",
+    "Sprawdź, czy otrzymane rozwiązanie należy do rozważanego przedziału (prawa strona musi być nieujemna)."
+   ],
+   "rozwiazanie": "$x\\ge3$: $x-3=2x+11$, $x=-14$ – poza przedziałem. $x\\lt3$: $3-x=2x+11$, $x=-\\frac83$.",
+   "latwosc_est": 0.52
+  },
+  {
+   "id": "PR-2022-05S-8",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Punkt $P$ jest punktem przecięcia przekątnych trapezu $ABCD$. Długość podstawy $CD$ jest o $2$ mniejsza od długości podstawy $AB$. Promień okręgu opisanego na trójkącie ostrokątnym $CPD$ jest o $3$ mniejszy od promienia okręgu opisanego na trójkącie $APB$.\n\n**Wykaż, że** $$|DP|^2+|CP|^2-|CD|^2=\\frac{4\\sqrt2}3\\cdot|DP|\\cdot|CP| .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $\\sin\\varphi=\\frac13$ ($\\varphi=|\\sphericalangle DPC|=|\\sphericalangle APB|$) albo $\\cos\\varphi=\\frac{2\\sqrt2}3$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów dla obu trójkątów: $|CD|=2r\\sin\\varphi$, $|AB|=2R\\sin\\varphi$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Kąty $DPC$ i $APB$ są wierzchołkowe; z twierdzenia sinusów $|CD|=2r\\sin\\varphi$ i $|AB|=2R\\sin\\varphi$.",
+    "Odejmij: $2=6\\sin\\varphi$. Lewa strona tezy to z twierdzenia cosinusów $2|DP||CP|\\cos\\varphi$."
+   ],
+   "rozwiazanie": "$|AB|-|CD|=2(R-r)\\sin\\varphi=6\\sin\\varphi=2$, $\\sin\\varphi=\\frac13$, trójkąt $CPD$ ostrokątny, więc $\\cos\\varphi=\\frac{2\\sqrt2}3$. Z twierdzenia cosinusów: $|DP|^2+|CP|^2-|CD|^2=2|DP||CP|\\cos\\varphi=\\frac{4\\sqrt2}3|DP||CP|$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2022-05S-9",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "II.R2",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Reszta z dzielenia wielomianu $W(x)=4x^3-6x^2-(5m+1)x-2m$ przez dwumian $x+2$ jest równa $(-30)$.\n\n**Oblicz $m$ i dla wyznaczonej wartości $m$ rozwiąż nierówność** $W(x)\\ge0$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $m=3$, $x\\in\\left[-1,-\\frac12\\right]\\cup[3,+\\infty)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozkład $W(x)=2(x+1)(2x+1)(x-3)$ (wszystkie pierwiastki)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $m=3$ i jednego pierwiastka wielomianu (np. $-1$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $W(-2)=-30$."
+    }
+   ],
+   "odpowiedz": "$m=3$; $x\\in\\left[-1,-\\frac12\\right]\\cup[3,+\\infty)$",
+   "hint": [
+    "Twierdzenie o reszcie: $W(-2)=-30$.",
+    "Dla $m=3$: $W(x)=4x^3-6x^2-16x-6$; szukaj pierwiastka wśród dzielników – sprawdź $x=-1$."
+   ],
+   "rozwiazanie": "$W(-2)=8m-54=-30$, $m=3$. $W(x)=2(2x^3-3x^2-8x-3)=2(x+1)(2x+1)(x-3)\\ge0\\iff x\\in\\left[-1,-\\frac12\\right]\\cup[3,\\infty)$.",
+   "latwosc_est": 0.42
+  },
+  {
+   "id": "PR-2022-05S-10",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Ciąg $(a_n)$, określony dla $n\\ge1$, jest geometryczny i ma wszystkie wyrazy dodatnie. Ponadto $a_1=675$ i $a_{22}=\\frac54a_{23}+\\frac15a_{21}$. Ciąg $(b_n)$, określony dla $n\\ge1$, jest arytmetyczny. Suma wszystkich wyrazów ciągu $(a_n)$ jest równa sumie dwudziestu pięciu początkowych wyrazów ciągu $(b_n)$. Ponadto $a_3=b_4$.\n\n**Oblicz $b_1$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $b_1=129$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $S=1125$, $a_3=108$ i układ $b_1+3r=108$, $b_1+12r=45$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $q=\\frac25$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $q=\\frac54q^2+\\frac15$ (lub równoważne)."
+    }
+   ],
+   "uwagi": [
+    "Pomylenie własności ciągu arytmetycznego i geometrycznego: 0 pkt."
+   ],
+   "odpowiedz": "$b_1=129$",
+   "hint": [
+    "Podziel warunek przez $a_{21}\\ne0$: $q=\\frac54q^2+\\frac15$.",
+    "Suma szeregu $S=\\frac{675}{1-q}$; dla ciągu arytmetycznego $S_{25}=\\frac{2b_1+24r}{2}\\cdot25$."
+   ],
+   "rozwiazanie": "$25q^2-20q+4=0$, $q=\\frac25$. $S=\\frac{675}{3/5}=1125$, $a_3=675\\cdot\\frac4{25}=108$. $b_1+3r=108$, $b_1+12r=45$: $r=-7$, $b_1=129$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2022-05S-11",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $\\sin x+\\sin2x+\\sin3x=0$ **w przedziale** $\\langle0,\\pi\\rangle$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $0,\\frac\\pi2,\\frac{2\\pi}3,\\pi$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Alternatywa $\\sin2x=0$ lub $\\cos x=-\\frac12$ i rozwiązanie jednego z równań w przedziale."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin2x(2\\cos x+1)=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór na sumę sinusów: $\\sin x+\\sin3x=2\\sin2x\\cos x$."
+    }
+   ],
+   "odpowiedz": "$0,\\ \\frac\\pi2,\\ \\frac{2\\pi}3,\\ \\pi$",
+   "hint": [
+    "Pogrupuj $\\sin x+\\sin3x$ i zamień na iloczyn.",
+    "Wyłącz $\\sin2x$ przed nawias."
+   ],
+   "rozwiazanie": "$2\\sin2x\\cos x+\\sin2x=\\sin2x(2\\cos x+1)=0$: $\\sin2x=0$ ($0,\\frac\\pi2,\\pi$) lub $\\cos x=-\\frac12$ ($\\frac{2\\pi}3$).",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2022-05S-12",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $m$, dla których równanie** $$x^2-(m+1)x+m=0$$ **ma dwa różne rozwiązania rzeczywiste $x_1$, $x_2$ spełniające warunki** $x_1\\ne0$, $x_2\\ne0$ oraz $$\\frac1{x_1}+\\frac1{x_2}+2=\\frac1{x_1^2}+\\frac1{x_2^2}.$$",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m=-1$ lub $m=\\frac12$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie równania $2m^2+m-1=0$ bez sprawdzenia warunków albo z błędem w ich uwzględnieniu."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z niewiadomą $m$ wynikające z warunku (np. przez wzory Viète’a)."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunki $\\Delta\\gt0$ ($m\\ne1$) i $x_1x_2\\ne0$ ($m\\ne0$) oraz zapis warunku przez sumę i iloczyn pierwiastków."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z warunków $m\\ne1$ albo $m\\ne0$."
+    }
+   ],
+   "uwagi": [
+    "Dodatkowe założenie (np. $x_1+x_2\\ne0$) bez uzasadnienia: co najwyżej 4 pkt."
+   ],
+   "odpowiedz": "$m=-1$ lub $m=\\frac12$",
+   "hint": [
+    "Pierwiastki można zgadnąć: $1$ i $m$ (suma $m+1$, iloczyn $m$).",
+    "Podstaw $x_1=1$, $x_2=m$: $3+\\frac1m=1+\\frac1{m^2}$."
+   ],
+   "rozwiazanie": "Pierwiastki: $1$ i $m$, $m\\ne1$, $m\\ne0$. $3+\\frac1m=1+\\frac1{m^2}\\iff2m^2+m-1=0\\iff m=\\frac12\\vee m=-1$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2022-05S-13",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest graniastosłup prosty $ABCDEFGH$ o podstawie prostokątnej $ABCD$. Przekątne $AH$ i $AF$ ścian bocznych tworzą kąt ostry o mierze $\\alpha$ takiej, że $\\sin\\alpha=\\frac{12}{13}$. Pole trójkąta $AFH$ jest równe $26{,}4$.\n\n**Oblicz wysokość $h$ tego graniastosłupa.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 280 250\" width=\"280\" height=\"250\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,220 190,220 190,80 40,80\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"190,220 260,170 260,30 190,80\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"80\" x2=\"110\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"110\" y1=\"30\" x2=\"260\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"40\" y1=\"220\" x2=\"110\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"170\" x2=\"260\" y2=\"170\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"110\" y1=\"170\" x2=\"110\" y2=\"30\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"190\" y1=\"220\" x2=\"40\" y2=\"80\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"190\" y1=\"220\" x2=\"260\" y2=\"30\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"40\" y1=\"80\" x2=\"260\" y2=\"30\" stroke=\"#222\" stroke-width=\"1\" stroke-dasharray=\"5 4\"/><text x=\"30\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"196\" y=\"234\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"270\" y=\"174\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"98\" y=\"170\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"30\" y=\"76\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">H</text><text x=\"196\" y=\"74\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"268\" y=\"24\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text><text x=\"104\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">G</text><text x=\"168\" y=\"196\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">α</text><text x=\"30\" y=\"150\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">h</text></svg>",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $h=\\sqrt{22}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie z jedną niewiadomą $h$, np. $2h^2=2\\cdot57{,}2\\cdot\\frac5{13}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Twierdzenie cosinusów dla trójkąta $AFH$ z $|FH|^2=a^2+b^2$ i $|AF|\\cdot|AH|=57{,}2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $|AF|\\cdot|AH|=57{,}2$ i $\\cos\\alpha=\\frac5{13}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór na pole trójkąta $AFH$ albo $\\cos\\alpha=\\frac5{13}$."
+    }
+   ],
+   "odpowiedz": "$h=\\sqrt{22}$",
+   "hint": [
+    "$|AF|^2=a^2+h^2$, $|AH|^2=b^2+h^2$, $|FH|^2=a^2+b^2$ ($a$, $b$ – krawędzie podstawy).",
+    "Z pola: $|AF||AH|=\\frac{2\\cdot26{,}4}{\\sin\\alpha}$; twierdzenie cosinusów w trójkącie $AFH$ eliminuje $a$ i $b$."
+   ],
+   "rozwiazanie": "$|AF||AH|=\\frac{52{,}8\\cdot13}{12}=57{,}2$. $a^2+b^2=a^2+b^2+2h^2-2\\cdot57{,}2\\cdot\\frac5{13}\\Rightarrow2h^2=44$, $h=\\sqrt{22}$.",
+   "latwosc_est": 0.28
+  },
+  {
+   "id": "PR-2022-05S-14",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Punkt $A=(-3,2)$ jest wierzchołkiem trójkąta równoramiennego $ABC$, w którym $|AC|=|BC|$. Pole tego trójkąta jest równe $15$. Bok $BC$ zawarty jest w prostej o równaniu $y=x-1$.\n\n**Oblicz współrzędne wierzchołków $B$ i $C$ tego trójkąta.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $C=(4,3)$ i $B=(9,8)$ lub $B=(-1,-2)$; $C=(-4,-5)$ i $B=(1,0)$ lub $B=(-9,-10)$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Obie możliwości dla $C$ i jedna para $(B,C)$, albo wszystkie z jednym błędem rachunkowym."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Współrzędne $C$: $(4,3)$ i $(-4,-5)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z niewiadomą – pierwszą współrzędną $C$: $(t+3)^2+(t-3)^2=50$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $|BC|=5\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Odległość $A$ od prostej $BC$: $3\\sqrt2$."
+    }
+   ],
+   "odpowiedz": "$C=(4,3)$, $B\\in\\{(9,8),(-1,-2)\\}$ albo $C=(-4,-5)$, $B\\in\\{(1,0),(-9,-10)\\}$",
+   "hint": [
+    "Wysokość z $A$ to odległość $A$ od prostej $x-y-1=0$: $3\\sqrt2$; stąd $|BC|=5\\sqrt2$.",
+    "$|AC|=|BC|=5\\sqrt2$ i $C=(t,t-1)$; potem $B$ na prostej w odległości $5\\sqrt2$ od $C$."
+   ],
+   "rozwiazanie": "$d(A,BC)=\\frac{|-3-2-1|}{\\sqrt2}=3\\sqrt2$, $|BC|=\\frac{30}{3\\sqrt2}=5\\sqrt2$. $(t+3)^2+(t-3)^2=50$, $t=\\pm4$. $B=C\\pm(5,5)$.",
+   "latwosc_est": 0.38
+  },
+  {
+   "id": "PR-2022-05S-15",
+   "zrodlo": "CKE, egzamin maturalny z matematyki (formuła 2015), poziom rozszerzony, maj 2022, zad. 15",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 7,
+   "tresc": "Rozpatrujemy wszystkie trójkąty równoramienne o obwodzie równym $18$.\n\na) **Wykaż, że** pole $P$ każdego z tych trójkątów, jako funkcja długości $b$ ramienia, wyraża się wzorem $P(b)=\\dfrac{(18-2b)\\cdot\\sqrt{18b-81}}{2}$.\n\nb) **Wyznacz dziedzinę funkcji $P$.**\n\nc) **Oblicz długości boków tego z rozpatrywanych trójkątów, który ma największe pole.**",
+   "schemat": [
+    {
+     "pkt": 7,
+     "kryterium": "Wykazanie wzoru, dziedzina $\\left(\\frac92,9\\right)$, uzasadnienie maksimum i wynik: boki $6$, $6$, $6$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Jak wyżej bez podania długości boków albo z błędem rachunkowym w części c)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wzór, dziedzina i miejsce zerowe pochodnej w dziedzinie: $b=6$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wzór, dziedzina i pochodna funkcji $P$ (lub $P^2$)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór i dziedzina."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wykazanie wzoru (albo dziedzina i wysokość w zależności od $b$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wysokość: $h=\\sqrt{b^2-(9-b)^2}$ albo dziedzina."
+    }
+   ],
+   "uwagi": [
+    "CKE punktuje części osobno: a) 1 pkt, b) 1 pkt, c) 5 pkt."
+   ],
+   "odpowiedz": "a) dowód; b) $\\left(\\frac92,9\\right)$; c) $6$, $6$, $6$",
+   "hint": [
+    "Podstawa ma długość $18-2b$, a wysokość opuszczona na podstawę: $\\sqrt{b^2-(9-b)^2}=\\sqrt{18b-81}$.",
+    "Maksymalizuj $f(b)=P(b)^2=(9-b)^2(18b-81)$ – łatwiej różniczkować."
+   ],
+   "rozwiazanie": "a) $P=\\frac12(18-2b)\\sqrt{18b-81}$. b) $18b-81\\gt0$ i $18-2b\\gt0$: $b\\in\\left(\\frac92,9\\right)$. c) $\\left[(9-b)^2(18b-81)\\right]'=-54(9-b)(b-6)$: dodatnia na $\\left(\\frac92,6\\right)$, ujemna na $(6,9)$. Maksimum dla $b=6$: trójkąt równoboczny o boku $6$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2022-05S-1-B",
+   "blizniak_od": "PR-2022-05S-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.9",
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $\\log_5\\sqrt{125}+\\log_{125}\\sqrt5$ jest równa",
+   "opcje": {
+    "A": "$\\frac53$",
+    "B": "$\\frac43$",
+    "C": "$1$",
+    "D": "$\\frac76$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Logarytmy się dodaje, nie odejmuje.",
+    "C": "$\\log_5\\sqrt{125}=\\frac32$, nie $\\frac56$.",
+    "D": "$\\log_{125}\\sqrt5=\\frac16$, a $\\log_5\\sqrt{125}=\\frac32$."
+   },
+   "hint": [
+    "$\\sqrt{125}=5^{3/2}$, $125=5^3$.",
+    "$\\log_{125}\\sqrt5=\\frac{1/2}{3}$."
+   ],
+   "rozwiazanie": "$\\frac32+\\frac16=\\frac53$."
+  },
+  {
+   "id": "PR-2022-05S-2-B",
+   "blizniak_od": "PR-2022-05S-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Funkcja $f(x)=\\dfrac{x^3+27}{x+3}$ jest określona dla $x\\ne-3$. Wartość pochodnej tej funkcji dla $x=\\frac12$ jest równa",
+   "opcje": {
+    "A": "$2$",
+    "B": "$-2$",
+    "C": "$-\\frac52$",
+    "D": "$\\frac{31}4$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Znak: $f'(x)=2x-3$, więc $f'\\left(\\frac12\\right)=-2$.",
+    "C": "Pochodna funkcji $x^2-3x+9$ to $2x-3$.",
+    "D": "To wartość funkcji $f\\left(\\frac12\\right)$, a nie pochodnej."
+   },
+   "hint": [
+    "$x^3+27=(x+3)(x^2-3x+9)$.",
+    "$f'(x)=2x-3$."
+   ],
+   "rozwiazanie": "$f(x)=x^2-3x+9$, $f'\\left(\\frac12\\right)=1-3=-2$."
+  },
+  {
+   "id": "PR-2022-05S-3-B",
+   "blizniak_od": "PR-2022-05S-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Jeżeli $\\sin\\beta=-\\frac13$ i $\\beta\\in\\left(\\frac32\\pi,2\\pi\\right)$, to $\\cos\\left(\\beta+\\frac13\\pi\\right)$ jest równy",
+   "opcje": {
+    "A": "$\\frac{2\\sqrt2+\\sqrt3}6$",
+    "B": "$\\frac{2\\sqrt2-\\sqrt3}6$",
+    "C": "$\\frac{-2\\sqrt2+\\sqrt3}6$",
+    "D": "$\\frac{\\sqrt6+1}6$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "$\\cos(\\beta+\\gamma)=\\cos\\beta\\cos\\gamma-\\sin\\beta\\sin\\gamma$, a $\\sin\\beta\\lt0$ – minus razy minus.",
+    "C": "W IV ćwiartce cosinus jest dodatni: $\\cos\\beta=\\frac{2\\sqrt2}3$.",
+    "D": "Zamieniono $\\sin\\frac\\pi3$ i $\\cos\\frac\\pi3$."
+   },
+   "hint": [
+    "$\\cos\\beta=\\frac{2\\sqrt2}3$ (IV ćwiartka).",
+    "$\\cos\\left(\\beta+\\frac\\pi3\\right)=\\cos\\beta\\cdot\\frac12-\\sin\\beta\\cdot\\frac{\\sqrt3}2$."
+   ],
+   "rozwiazanie": "$\\frac{2\\sqrt2}3\\cdot\\frac12+\\frac13\\cdot\\frac{\\sqrt3}2=\\frac{2\\sqrt2+\\sqrt3}6$."
+  },
+  {
+   "id": "PR-2022-05S-4-B",
+   "blizniak_od": "PR-2022-05S-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W pierwszej urnie są dwie kule białe i pięć czarnych, w drugiej – pięć białych i dwie czarne. Rzucamy kostką: jeśli wypadnie szóstka, losujemy kulę z pierwszej urny, w przeciwnym razie – z drugiej. Prawdopodobieństwo wylosowania kuli białej jest równe",
+   "opcje": {
+    "A": "$\\frac9{14}$",
+    "B": "$\\frac12$",
+    "C": "$\\frac{27}{49}$",
+    "D": "$\\frac5{14}$"
+   },
+   "poprawna": "A",
+   "bledy": {
+    "B": "Urny nie są wybierane z prawdopodobieństwem $\\frac12$, tylko $\\frac16$ i $\\frac56$.",
+    "C": "Mianownik: $6\\cdot7=42$, a $\\frac{27}{42}=\\frac9{14}$.",
+    "D": "To prawdopodobieństwo wylosowania kuli czarnej."
+   },
+   "hint": [
+    "$P(B)=\\frac16\\cdot\\frac27+\\frac56\\cdot\\frac57$.",
+    "Sprowadź do wspólnego mianownika $42$."
+   ],
+   "rozwiazanie": "$\\frac{2}{42}+\\frac{25}{42}=\\frac{27}{42}=\\frac9{14}$."
+  },
+  {
+   "id": "PR-2022-05S-5-B",
+   "blizniak_od": "PR-2022-05S-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "Ciąg $a_n=\\dfrac{(3p+1)n^3+2pn-5}{(p+2)n^3+n+p}$, $p\\gt0$.\n\n**Oblicz $p$, dla którego granica ciągu jest równa $\\frac23$.** Wpisz trzy pierwsze cyfry po przecinku rozwinięcia dziesiętnego wyniku.",
+   "luki": [
+    {
+     "etykieta": "Trzy cyfry po przecinku:",
+     "odpowiedz": "142",
+     "akceptowane": [
+      "142",
+      "0,142"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $1$, $4$, $2$ ($p=\\frac17$)."
+    }
+   ],
+   "hint": [
+    "Granica: $\\frac{3p+1}{p+2}$.",
+    "$3(3p+1)=2(p+2)$."
+   ],
+   "rozwiazanie": "$9p+3=2p+4$, $p=\\frac17=0{,}142857\\ldots$"
+  },
+  {
+   "id": "PR-2022-05S-6-B",
+   "blizniak_od": "PR-2022-05S-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla wszystkich liczb rzeczywistych $x$, $y$ takich, że $x\\gt2y$, prawdziwa jest nierówność $x^3+2x^2y\\ge4xy^2+8y^3$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: $(x-2y)(x+2y)^2\\ge0$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(x-2y)(x+2y)^2\\ge0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Grupowanie wyrazów."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$x^2(x+2y)-4y^2(x+2y)$.",
+    "$(x+2y)(x^2-4y^2)$."
+   ],
+   "rozwiazanie": "$x^3+2x^2y-4xy^2-8y^3=(x-2y)(x+2y)^2\\ge0$."
+  },
+  {
+   "id": "PR-2022-05S-7-B",
+   "blizniak_od": "PR-2022-05S-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "III.R4"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Rozwiąż równanie** $|x+4|=3x-2$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Poprawny wynik: $x=3$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie w jednym przypadku i zapis drugiego."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Dwa przypadki."
+    }
+   ],
+   "odpowiedz": "$x=3$",
+   "hint": [
+    "Przypadki $x\\ge-4$ i $x\\lt-4$.",
+    "Sprawdź przynależność do przedziału."
+   ],
+   "rozwiazanie": "$x\\ge-4$: $x+4=3x-2$, $x=3$. $x\\lt-4$: $-x-4=3x-2$, $x=-\\frac12$ – poza przedziałem."
+  },
+  {
+   "id": "PR-2022-05S-8-B",
+   "blizniak_od": "PR-2022-05S-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.R7",
+    "VIII.R3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "Przekątne trapezu $ABCD$ przecinają się w punkcie $P$. Podstawa $CD$ jest o $4$ krótsza od podstawy $AB$, a promień okręgu opisanego na trójkącie ostrokątnym $CPD$ jest o $5$ mniejszy od promienia okręgu opisanego na trójkącie $APB$.\n\n**Wykaż, że** $|DP|^2+|CP|^2-|CD|^2=\\frac{2\\sqrt{21}}5\\cdot|DP|\\cdot|CP|$.",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\sin\\varphi=\\frac25$ i $\\cos\\varphi=\\frac{\\sqrt{21}}5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów dla obu trójkątów."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$|AB|-|CD|=2(R-r)\\sin\\varphi$.",
+    "Twierdzenie cosinusów w trójkącie $CPD$."
+   ],
+   "rozwiazanie": "$4=10\\sin\\varphi$, $\\sin\\varphi=\\frac25$, $\\cos\\varphi=\\frac{\\sqrt{21}}5$; $|DP|^2+|CP|^2-|CD|^2=2|DP||CP|\\cos\\varphi$."
+  },
+  {
+   "id": "PR-2022-05S-9-B",
+   "blizniak_od": "PR-2022-05S-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "II.R2",
+    "III.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Reszta z dzielenia wielomianu $W(x)=2x^3-3x^2-(2m+1)x+m+1$ przez dwumian $x+1$ jest równa $12$.\n\n**Oblicz $m$ i rozwiąż nierówność** $W(x)\\ge0$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $m=5$, $x\\in\\left[-2,\\frac12\\right]\\cup[3,+\\infty)$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozkład $W(x)=(x-3)(2x-1)(x+2)$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$m=5$ i jeden pierwiastek."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $W(-1)=12$."
+    }
+   ],
+   "odpowiedz": "$m=5$; $x\\in\\left[-2,\\frac12\\right]\\cup[3,+\\infty)$",
+   "hint": [
+    "$W(-1)=3m-3$.",
+    "Dla $m=5$ sprawdź $x=3$."
+   ],
+   "rozwiazanie": "$3m-3=12$, $m=5$; $W(x)=2x^3-3x^2-11x+6=(x-3)(2x-1)(x+2)\\ge0$."
+  },
+  {
+   "id": "PR-2022-05S-10-B",
+   "blizniak_od": "PR-2022-05S-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Ciąg geometryczny $(a_n)$ o wyrazach dodatnich spełnia $a_1=900$ i $a_{22}=a_{23}+\\frac14a_{21}$. Ciąg arytmetyczny $(b_n)$ spełnia: suma dwudziestu pięciu początkowych wyrazów jest równa sumie wszystkich wyrazów ciągu $(a_n)$ oraz $a_3=b_4$.\n\n**Oblicz $b_1$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $b_1=276$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$S=1800$, $a_3=225$ i układ $b_1+3r=225$, $b_1+12r=72$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$q=\\frac12$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $q=q^2+\\frac14$."
+    }
+   ],
+   "odpowiedz": "$b_1=276$",
+   "hint": [
+    "Podziel przez $a_{21}$: $q=q^2+\\frac14$.",
+    "$S_{25}=25(b_1+12r)$."
+   ],
+   "rozwiazanie": "$q=\\frac12$, $S=1800$, $a_3=225$; $b_1+12r=72$, $b_1+3r=225$: $r=-17$, $b_1=276$."
+  },
+  {
+   "id": "PR-2022-05S-11-B",
+   "blizniak_od": "PR-2022-05S-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $\\cos x+\\cos2x+\\cos3x=0$ **w przedziale** $\\langle0,\\pi\\rangle$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac\\pi4,\\frac{2\\pi}3,\\frac{3\\pi}4$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Alternatywa i rozwiązanie jednego równania."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\cos2x(2\\cos x+1)=0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\cos x+\\cos3x=2\\cos2x\\cos x$."
+    }
+   ],
+   "odpowiedz": "$\\frac\\pi4,\\ \\frac{2\\pi}3,\\ \\frac{3\\pi}4$",
+   "hint": [
+    "Zamień $\\cos x+\\cos3x$ na iloczyn.",
+    "Wyłącz $\\cos2x$."
+   ],
+   "rozwiazanie": "$\\cos2x(2\\cos x+1)=0$: $\\cos2x=0$ ($\\frac\\pi4$, $\\frac{3\\pi}4$) lub $\\cos x=-\\frac12$ ($\\frac{2\\pi}3$)."
+  },
+  {
+   "id": "PR-2022-05S-12-B",
+   "blizniak_od": "PR-2022-05S-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości $m$, dla których równanie** $x^2-(m+2)x+2m=0$ **ma dwa różne rozwiązania $x_1\\ne0$, $x_2\\ne0$ spełniające warunek** $\\frac1{x_1}+\\frac1{x_2}+\\frac74=\\frac1{x_1^2}+\\frac1{x_2^2}$.",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $m=-1$ lub $m=\\frac12$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązanie $2m^2+m-1=0$ bez sprawdzenia warunków."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z $m$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Warunki $m\\ne2$, $m\\ne0$ i zapis warunku."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden z warunków."
+    }
+   ],
+   "odpowiedz": "$m=-1$ lub $m=\\frac12$",
+   "hint": [
+    "Pierwiastki: $2$ i $m$.",
+    "$\\frac12+\\frac1m+\\frac74=\\frac14+\\frac1{m^2}$."
+   ],
+   "rozwiazanie": "$2+\\frac1m-\\frac1{m^2}=0\\iff2m^2+m-1=0\\iff m\\in\\left\\{-1,\\frac12\\right\\}$ (oba różne od $0$ i $2$)."
+  },
+  {
+   "id": "PR-2022-05S-13-B",
+   "blizniak_od": "PR-2022-05S-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "W graniastosłupie prostym o podstawie prostokątnej $ABCD$ przekątne $AH$ i $AF$ ścian bocznych tworzą kąt ostry $\\alpha$, $\\sin\\alpha=\\frac45$. Pole trójkąta $AFH$ jest równe $20$.\n\n**Oblicz wysokość $h$ graniastosłupa.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $h=\\sqrt{30}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie $2h^2=2\\cdot50\\cdot\\frac35$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Twierdzenie cosinusów z $|AF||AH|=50$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|AF||AH|=50$, $\\cos\\alpha=\\frac35$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wzór na pole trójkąta."
+    }
+   ],
+   "odpowiedz": "$h=\\sqrt{30}$",
+   "hint": [
+    "$|AF||AH|=\\frac{40}{4/5}$.",
+    "Twierdzenie cosinusów: $|FH|^2=a^2+b^2$."
+   ],
+   "rozwiazanie": "$|AF||AH|=50$, $2h^2=2\\cdot50\\cdot\\frac35=60$, $h=\\sqrt{30}$."
+  },
+  {
+   "id": "PR-2022-05S-14-B",
+   "blizniak_od": "PR-2022-05S-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "IX.2",
+    "IX.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Punkt $A=(1,-4)$ jest wierzchołkiem trójkąta równoramiennego $ABC$ ($|AC|=|BC|$) o polu $15$. Bok $BC$ zawiera się w prostej $y=-x+3$.\n\n**Oblicz współrzędne wierzchołków $B$ i $C$.**",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "$C=(0,3)$, $B\\in\\{(5,-2),(-5,8)\\}$; $C=(8,-5)$, $B\\in\\{(13,-10),(3,0)\\}$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Obie możliwości dla $C$ i jedna para $(B,C)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Oba punkty $C$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie $(t-1)^2+(7-t)^2=50$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|BC|=5\\sqrt2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Odległość $A$ od prostej: $3\\sqrt2$."
+    }
+   ],
+   "odpowiedz": "$C=(0,3)$, $B\\in\\{(5,-2),(-5,8)\\}$ albo $C=(8,-5)$, $B\\in\\{(13,-10),(3,0)\\}$",
+   "hint": [
+    "Odległość $A$ od prostej $x+y-3=0$ to wysokość.",
+    "$C=(t,3-t)$, $|AC|=5\\sqrt2$."
+   ],
+   "rozwiazanie": "$h=3\\sqrt2$, $|BC|=5\\sqrt2$; $2t^2-16t=0$, $t\\in\\{0,8\\}$; $B=C\\pm(5,-5)$."
+  },
+  {
+   "id": "PR-2022-05S-15-B",
+   "blizniak_od": "PR-2022-05S-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (matura PR formuła 2015, maj 2022)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2022-05S",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 7,
+   "tresc": "Rozpatrujemy trójkąty równoramienne o obwodzie $12$.\n\na) **Wykaż, że** pole jako funkcja ramienia $b$ wyraża się wzorem $P(b)=\\frac{(12-2b)\\sqrt{12b-36}}{2}$.\n\nb) **Wyznacz dziedzinę funkcji $P$.**\n\nc) **Oblicz długości boków trójkąta o największym polu.**",
+   "schemat": [
+    {
+     "pkt": 7,
+     "kryterium": "Wzór, dziedzina $(3,6)$, uzasadnienie maksimum i boki $4,4,4$."
+    },
+    {
+     "pkt": 6,
+     "kryterium": "Jak wyżej z drobnym błędem w części c)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Wzór, dziedzina i $b=4$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Wzór, dziedzina i pochodna."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Wzór i dziedzina."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wzór."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wysokość albo dziedzina."
+    }
+   ],
+   "odpowiedz": "b) $(3,6)$; c) $4$, $4$, $4$",
+   "hint": [
+    "Wysokość: $\\sqrt{b^2-(6-b)^2}=\\sqrt{12b-36}$.",
+    "Maksymalizuj $(6-b)^2(12b-36)$."
+   ],
+   "rozwiazanie": "$[(6-b)^2(12b-36)]'=-36(6-b)(b-4)$; maksimum w $b=4$: trójkąt równoboczny o boku $4$."
+  }
+ ]
+}

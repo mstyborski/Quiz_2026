@@ -1,0 +1,1273 @@
+{
+ "arkusz": {
+  "id": "PR-2021-03S",
+  "nazwa": "Test diagnostyczny CKE PR, marzec 2021 (formuła 2015)",
+  "poziom": "PR",
+  "pkt": 50,
+  "kolejnosc": 9.2
+ },
+ "tasks": [
+  {
+   "id": "PR-2021-03S-1",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 1",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $\\log_29$ jest równa",
+   "opcje": {
+    "A": "$\\frac{1}{\\log_34}$",
+    "B": "$\\log_34$",
+    "C": "$\\frac1{\\log_3\\sqrt2}$",
+    "D": "$\\log_3\\sqrt2$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "$\\frac1{\\log_34}=\\log_43=\\frac12\\log_23$, a $\\log_29=2\\log_23$.",
+    "B": "Zamiana podstawy odwraca role liczb: $\\log_ab=\\frac1{\\log_ba}$.",
+    "D": "To odwrotność poprawnej odpowiedzi."
+   },
+   "hint": [
+    "$\\log_29=\\frac{\\log_39}{\\log_32}=\\frac{2}{\\log_32}$.",
+    "$2\\cdot\\frac1{\\log_32}=\\frac1{\\frac12\\log_32}$."
+   ],
+   "rozwiazanie": "$\\log_29=\\frac2{\\log_32}=\\frac1{\\log_3\\sqrt2}$.",
+   "latwosc_est": 0.59
+  },
+  {
+   "id": "PR-2021-03S-2",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 2",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W pierwszej urnie jest $10$ kul: $8$ białych i $2$ czarne, w drugiej – $8$ kul: $5$ białych i $3$ czarne. Wylosowanie każdej z urn jest jednakowo prawdopodobne. Wylosowano urnę i wyciągnięto z niej kulę – okazała się czarna. Prawdopodobieństwo, że pochodziła z pierwszej urny, jest równe",
+   "opcje": {
+    "A": "$\\frac2{18}$",
+    "B": "$\\frac{15}{23}$",
+    "C": "$\\frac8{23}$",
+    "D": "$\\frac5{18}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Kul nie można łączyć w jedną urnę – urny mają różne liczby kul.",
+    "B": "To prawdopodobieństwo, że kula pochodziła z drugiej urny.",
+    "D": "Potrzebny jest wzór Bayesa: $\\frac{P(U_1)P(C|U_1)}{P(C)}$."
+   },
+   "hint": [
+    "$P(C)=\\frac12\\cdot\\frac2{10}+\\frac12\\cdot\\frac38$.",
+    "Wzór Bayesa: $P(U_1|C)=\\frac{\\frac12\\cdot\\frac2{10}}{P(C)}$."
+   ],
+   "rozwiazanie": "$P(C)=\\frac1{10}+\\frac3{16}=\\frac{23}{80}$, $P(U_1|C)=\\frac{8/80}{23/80}=\\frac8{23}$.",
+   "latwosc_est": 0.44
+  },
+  {
+   "id": "PR-2021-03S-3",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 3",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Prosta $y=\\frac12x+\\frac32$ jest prostopadła do stycznej do wykresu funkcji $f(x)=x^4-3x^3+x^2+x+5$ w punkcie",
+   "opcje": {
+    "A": "$(-1,6)$",
+    "B": "$(0,5)$",
+    "C": "$(1,5)$",
+    "D": "$(2,3)$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "$f(-1)=1+3+1-1+5=9$, więc ten punkt nie leży nawet na wykresie.",
+    "B": "$f'(0)=1$, a potrzebny jest współczynnik $-2$.",
+    "D": "$f'(2)=32-36+4+1=1\\ne-2$."
+   },
+   "hint": [
+    "Prostopadła do prostej o współczynniku $\\frac12$ ma współczynnik $-2$.",
+    "Rozwiąż $f'(x)=4x^3-9x^2+2x+1=-2$ albo sprawdź podane punkty."
+   ],
+   "rozwiazanie": "$f'(1)=4-9+2+1=-2$ i $f(1)=5$.",
+   "latwosc_est": 0.59
+  },
+  {
+   "id": "PR-2021-03S-4",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 4",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $x$ jest sumą wszystkich wyrazów nieskończonego ciągu geometrycznego o pierwszym wyrazie $1$ i ilorazie $\\frac1{\\sqrt3}$. Liczba $y$ jest sumą wszystkich wyrazów nieskończonego ciągu geometrycznego o pierwszym wyrazie $1$ i ilorazie $\\left(-\\frac1{\\sqrt3}\\right)$. Liczba $x-y$ jest równa",
+   "opcje": {
+    "A": "$0$",
+    "B": "$\\sqrt3$",
+    "C": "$\\frac2{\\sqrt3-1}$",
+    "D": "$3$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "Sumy różnią się, bo w drugim szeregu wyrazy nieparzyste mają ujemny znak.",
+    "C": "To $x$ pomnożone przez $\\frac2{\\sqrt3}$ – odejmij $y$.",
+    "D": "Sprawdź usuwanie niewymierności: $x-y=\\frac{2\\sqrt3}{2}$."
+   },
+   "hint": [
+    "$x=\\frac{1}{1-\\frac1{\\sqrt3}}=\\frac{\\sqrt3}{\\sqrt3-1}$, $y=\\frac{\\sqrt3}{\\sqrt3+1}$.",
+    "Sprowadź do wspólnego mianownika $(\\sqrt3)^2-1=2$."
+   ],
+   "rozwiazanie": "$x-y=\\sqrt3\\cdot\\frac{(\\sqrt3+1)-(\\sqrt3-1)}{2}=\\sqrt3$.",
+   "latwosc_est": 0.65
+  },
+  {
+   "id": "PR-2021-03S-5",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 5",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "**Oblicz, ile jest liczb dziesięciocyfrowych takich, że suma cyfr w każdej z nich jest równa $13$ i żadna cyfra nie jest zerem.** Wpisz kolejno cyfrę setek, dziesiątek i jedności wyniku.",
+   "luki": [
+    {
+     "etykieta": "Cyfry setek, dziesiątek, jedności:",
+     "odpowiedz": "220",
+     "akceptowane": [
+      "220"
+     ]
+    }
+   ],
+   "bledy_luk": {
+    "1": {
+     "120": "Uwzględnij też układ „jedna cyfra $4$”: $10$ liczb.",
+     "210": "Zapomniano o $10$ liczbach z jedną czwórką."
+    }
+   },
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $2$, $2$, $0$."
+    }
+   ],
+   "hint": [
+    "Każda cyfra jest co najmniej $1$, więc „nadwyżka” ponad jedynki wynosi $3$.",
+    "Rozłóż $3$: jedna czwórka ($10$), trójka i dwójka ($10\\cdot9$), trzy dwójki ($\\binom{10}3$)."
+   ],
+   "rozwiazanie": "$10+90+120=220$.",
+   "latwosc_est": 0.58
+  },
+  {
+   "id": "PR-2021-03S-6",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 6",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla każdej liczby rzeczywistej $x$ większej od $2$ i dla każdej liczby rzeczywistej $y$ prawdziwa jest nierówność $$5x^2-6xy+3y^2-2x-4\\gt0 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie, np. postać $(\\sqrt3y-\\sqrt3x)^2+2x^2-2x-4\\gt0$ z uzasadnieniem dodatniości $2(x-2)(x+1)$ dla $x\\gt2$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać z kwadratem i trójmianem $2x^2-2x-4$ (albo wyróżnik trójmianu względem $y$: $\\Delta=-24(x^2-x-2)$)."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyodrębnienie kwadratu $3(y-x)^2$ albo potraktowanie lewej strony jako trójmianu zmiennej $y$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "Potraktuj lewą stronę jako trójmian zmiennej $y$: $3y^2-6xy+(5x^2-2x-4)$.",
+    "Uzupełnij do kwadratu: $3(y-x)^2+2x^2-2x-4$, a $2x^2-2x-4=2(x-2)(x+1)$."
+   ],
+   "rozwiazanie": "$5x^2-6xy+3y^2-2x-4=3(y-x)^2+2(x-2)(x+1)$. Dla $x\\gt2$ drugi składnik jest dodatni, a pierwszy nieujemny.",
+   "latwosc_est": 0.46
+  },
+  {
+   "id": "PR-2021-03S-7",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 7",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $$\\sin\\left(x+\\frac14\\pi\\right)\\cdot\\cos\\left(x+\\frac14\\pi\\right)=\\frac{\\sqrt2}4 .$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac\\pi8+k\\pi$ lub $x=-\\frac\\pi8+k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\cos2x=\\frac{\\sqrt2}2$ i rozwiązanie z jednym błędem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin\\left(2x+\\frac\\pi2\\right)=\\frac{\\sqrt2}2$ albo $\\cos2x=\\frac{\\sqrt2}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na $\\sin2\\alpha$."
+    }
+   ],
+   "odpowiedz": "$x=\\pm\\frac\\pi8+k\\pi$",
+   "hint": [
+    "$\\sin\\alpha\\cos\\alpha=\\frac12\\sin2\\alpha$.",
+    "$\\sin\\left(2x+\\frac\\pi2\\right)=\\cos2x$."
+   ],
+   "rozwiazanie": "$\\frac12\\sin\\left(2x+\\frac\\pi2\\right)=\\frac{\\sqrt2}4\\iff\\cos2x=\\frac{\\sqrt2}2\\iff2x=\\pm\\frac\\pi4+2k\\pi$.",
+   "latwosc_est": 0.32
+  },
+  {
+   "id": "PR-2021-03S-8",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 8",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.4",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Na przeciwprostokątnej $AB$ trójkąta prostokątnego $ABC$ zbudowano kwadrat $ABDE$. Stosunek pola trójkąta do pola kwadratu jest równy $k$.\n\n**Wykaż, że** suma tangensów kątów ostrych tego trójkąta jest równa $\\frac1{2k}$.",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 270\" width=\"240\" height=\"270\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"50,110 190,110 100,30\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"50,110 190,110 190,250 50,250\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"38\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"202\" y=\"110\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"100\" y=\"22\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"200\" y=\"262\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"40\" y=\"262\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\operatorname{tg}\\alpha+\\operatorname{tg}\\beta=\\frac{c^2}{ab}$ i $k=\\frac{ab}{2c^2}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $k=\\frac{ab}{2c^2}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis $\\operatorname{tg}\\alpha=\\frac ab$, $\\operatorname{tg}\\beta=\\frac ba$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$\\operatorname{tg}\\alpha+\\operatorname{tg}\\beta=\\frac ab+\\frac ba=\\frac{a^2+b^2}{ab}$.",
+    "Twierdzenie Pitagorasa: $a^2+b^2=c^2$, a $k=\\frac{ab/2}{c^2}$."
+   ],
+   "rozwiazanie": "$\\frac{a^2+b^2}{ab}=\\frac{c^2}{ab}=\\frac{1}{2\\cdot\\frac{ab}{2c^2}}=\\frac1{2k}$.",
+   "latwosc_est": 0.29
+  },
+  {
+   "id": "PR-2021-03S-9",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 9",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VII.R7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Czworokąt $ABCD$ jest wpisany w okrąg o promieniu $R=5\\sqrt2$. Przekątna $BD$ ma długość $10$. Kąty wewnętrzne $BAD$ i $ADC$ są ostre, a iloczyn sinusów wszystkich kątów wewnętrznych czworokąta jest równy $\\frac38$.\n\n**Oblicz miary kątów wewnętrznych tego czworokąta.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $|\\sphericalangle A|=45^\\circ$, $|\\sphericalangle B|=120^\\circ$, $|\\sphericalangle C|=135^\\circ$, $|\\sphericalangle D|=60^\\circ$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $\\sin^2\\beta=\\frac34$ (lub $\\sin\\delta=\\frac{\\sqrt3}2$) z $\\alpha=45^\\circ$, $\\gamma=135^\\circ$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $\\alpha=45^\\circ$ i $\\gamma=135^\\circ$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów: $\\sin\\alpha=\\frac{|BD|}{2R}=\\frac{\\sqrt2}2$."
+    }
+   ],
+   "odpowiedz": "$45^\\circ$, $120^\\circ$, $135^\\circ$, $60^\\circ$",
+   "hint": [
+    "Twierdzenie sinusów w trójkącie $ABD$: $\\sin\\sphericalangle A=\\frac{10}{2\\cdot5\\sqrt2}$.",
+    "Kąty przeciwległe sumują się do $180^\\circ$, więc ich sinusy są równe."
+   ],
+   "rozwiazanie": "$\\alpha=45^\\circ$, $\\gamma=135^\\circ$; $\\frac{\\sqrt2}2\\cdot\\frac{\\sqrt2}2\\sin^2\\delta=\\frac38$, $\\sin\\delta=\\frac{\\sqrt3}2$, $\\delta$ ostry: $60^\\circ$, $\\beta=120^\\circ$.",
+   "latwosc_est": 0.37
+  },
+  {
+   "id": "PR-2021-03S-10",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 10",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "II.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Reszty z dzielenia wielomianu $W(x)=x^4+bx^3+cx^2$ przez dwumiany $(x-2)$ i $(x-3)$ są odpowiednio równe $(-8)$ oraz $(-18)$.\n\n**Oblicz resztę z dzielenia wielomianu $W$ przez dwumian $(x-4)$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $0$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $b=-5$ i $c=4$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ $16+8b+4c=-8$, $81+27b+9c=-18$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie o reszcie: $W(2)=-8$ albo $W(3)=-18$."
+    }
+   ],
+   "odpowiedz": "$0$",
+   "hint": [
+    "Twierdzenie o reszcie: $W(2)=-8$, $W(3)=-18$.",
+    "Po wyznaczeniu $b$ i $c$ oblicz $W(4)$."
+   ],
+   "rozwiazanie": "$2b+c=-6$, $3b+c=-11$: $b=-5$, $c=4$; $W(4)=256-320+64=0$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2021-03S-11",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 11",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest graniastosłup prawidłowy trójkątny $ABCDEF$. Krawędź podstawy ma długość $4$, a wysokość graniastosłupa jest równa $6$.\n\n**Oblicz sinus kąta $AFB$.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 270\" width=\"240\" height=\"270\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"14\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><polygon points=\"40,240 180,240\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"240\" x2=\"130\" y2=\"195\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"130\" y1=\"195\" x2=\"180\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><polygon points=\"40,80 180,80 130,35\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"240\" x2=\"40\" y2=\"80\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"180\" y1=\"240\" x2=\"180\" y2=\"80\" stroke=\"#222\" stroke-width=\"1.4\"/><line x1=\"130\" y1=\"195\" x2=\"130\" y2=\"35\" stroke=\"#222\" stroke-width=\"1.4\" stroke-dasharray=\"5 4\"/><line x1=\"40\" y1=\"240\" x2=\"130\" y2=\"35\" stroke=\"#222\" stroke-width=\"1\"/><line x1=\"180\" y1=\"240\" x2=\"130\" y2=\"35\" stroke=\"#222\" stroke-width=\"1\"/><text x=\"30\" y=\"254\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">A</text><text x=\"190\" y=\"254\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">B</text><text x=\"142\" y=\"199\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">C</text><text x=\"28\" y=\"80\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">D</text><text x=\"192\" y=\"80\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">E</text><text x=\"130\" y=\"27\" text-anchor=\"middle\" font-size=\"14\" font-style=\"italic\">F</text></svg>",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{4\\sqrt3}{13}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Obliczenie $\\cos\\sphericalangle AFB=\\frac{11}{13}$ albo sinusa i cosinusa połowy kąta."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Obliczenie $|AF|=|BF|=2\\sqrt{13}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zauważenie, że trójkąt $ABF$ jest równoramienny, albo długość jednej z przekątnych ścian."
+    }
+   ],
+   "odpowiedz": "$\\frac{4\\sqrt3}{13}$",
+   "hint": [
+    "$F$ leży nad $C$: $|AF|=|BF|=\\sqrt{4^2+6^2}$.",
+    "Twierdzenie cosinusów w trójkącie $ABF$ albo połowa kąta w trójkącie prostokątnym."
+   ],
+   "rozwiazanie": "$|AF|=2\\sqrt{13}$; $\\cos\\sphericalangle AFB=\\frac{52+52-16}{104}=\\frac{11}{13}$, $\\sin=\\frac{\\sqrt{169-121}}{13}=\\frac{4\\sqrt3}{13}$.",
+   "latwosc_est": 0.29
+  },
+  {
+   "id": "PR-2021-03S-12",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 12",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Czterowyrazowy ciąg $(a,b,c,d)$ jest rosnący i arytmetyczny. Kwadrat największego wyrazu jest równy podwojonej sumie kwadratów pozostałych wyrazów. Ponadto ciąg $(a+100,b,c)$ jest geometryczny.\n\n**Oblicz wyrazy ciągu $(a,b,c,d)$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $(-36,144,324,504)$ (z odrzuceniem przypadku $b=0$)."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Obliczenie $r=180$ albo rozpatrzenie obu przypadków z błędem w jednym."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie z jedną niewiadomą dla przypadku $a=-\\frac r5$: $\\left(\\frac45r\\right)^2=\\left(100-\\frac r5\\right)\\cdot\\frac95r$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zależność $a=-\\frac r5$ lub $a=-r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $(a+3r)^2=2(a^2+(a+r)^2+(a+2r)^2)$."
+    }
+   ],
+   "uwagi": [
+    "Przypadek $a=-r$ daje $b=0$, a ciąg $(100-r,0,r)$ z $r=100$ nie jest geometryczny – trzeba go odrzucić."
+   ],
+   "odpowiedz": "$(-36,\\ 144,\\ 324,\\ 504)$",
+   "hint": [
+    "Wyraź wszystko przez $a$ i $r\\gt0$: $5a^2+6ar+r^2=0$, czyli $(5a+r)(a+r)=0$.",
+    "W ciągu geometrycznym o wyrazie zerowym iloraz nie istnieje – odrzuć przypadek $b=0$."
+   ],
+   "rozwiazanie": "$a=-\\frac r5$: $b=\\frac45r$, $c=\\frac95r$; $\\frac{16}{25}r^2=\\left(100-\\frac r5\\right)\\frac95r\\Rightarrow r=180$. Ciąg: $(-36,144,324,504)$; $(64,144,324)$ – geometryczny z ilorazem $\\frac94$.",
+   "latwosc_est": 0.43
+  },
+  {
+   "id": "PR-2021-03S-13",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 13",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.1",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest równoległobok, którego boki zawierają się w prostych $y=x+b$, $y=x+2b$, $y=b$, $y=2$, gdzie $b\\ne2$ i $b\\ne0$.\n\n**Wyznacz wszystkie wartości parametru $b$, dla których pole tego równoległoboku jest równe $1$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $b\\in\\{1-\\sqrt2,\\ 1,\\ 1+\\sqrt2\\}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie $|b|\\cdot|2-b|=1$ i rozwiązanie jednego z przypadków."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pole w zależności od $b$: $P=|b|\\cdot|2-b|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Wierzchołki równoległoboku albo długość boku poziomego $|b|$ i wysokość $|2-b|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Współrzędne jednego wierzchołka."
+    }
+   ],
+   "odpowiedz": "$b\\in\\{1-\\sqrt2,\\ 1,\\ 1+\\sqrt2\\}$",
+   "hint": [
+    "Boki poziome leżą na $y=b$ i $y=2$: wysokość to $|2-b|$.",
+    "Na prostej $y=2$ proste ukośne przecinają ją w $x=2-b$ i $x=2-2b$ – długość boku to $|b|$."
+   ],
+   "rozwiazanie": "$P=|b|\\,|2-b|=1\\iff b(2-b)=\\pm1$: $b=1$ lub $b^2-2b-1=0$, $b=1\\pm\\sqrt2$.",
+   "latwosc_est": 0.37
+  },
+  {
+   "id": "PR-2021-03S-14",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 14",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $a$, dla których równanie** $x^2-2ax+a^3-2a=0$ **ma dwa różne rozwiązania dodatnie.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $a\\in(\\sqrt2,2)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Rozwiązane wszystkie trzy warunki, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Rozwiązanie warunku $\\Delta\\gt0$: $a\\in(-\\infty,-1)\\cup(0,2)$ i jednego z warunków Viète’a."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie $\\Delta\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis warunków: $\\Delta\\gt0$, $x_1+x_2\\gt0$, $x_1x_2\\gt0$."
+    }
+   ],
+   "odpowiedz": "$a\\in(\\sqrt2,2)$",
+   "hint": [
+    "Trzy warunki: $\\Delta\\gt0$, $x_1+x_2=2a\\gt0$, $x_1x_2=a^3-2a\\gt0$.",
+    "$\\frac\\Delta4=a^2-a^3+2a=-a(a-2)(a+1)$."
+   ],
+   "rozwiazanie": "$\\Delta\\gt0\\iff a\\in(-\\infty,-1)\\cup(0,2)$; $a\\gt0$; $a(a^2-2)\\gt0\\iff a\\in(-\\sqrt2,0)\\cup(\\sqrt2,\\infty)$. Część wspólna: $(\\sqrt2,2)$.",
+   "latwosc_est": 0.39
+  },
+  {
+   "id": "PR-2021-03S-15",
+   "zrodlo": "CKE, test diagnostyczny z matematyki (formuła 2015), poziom rozszerzony, marzec 2021, zad. 15",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Rozpatrujemy wszystkie trójkąty $ABC$, których wierzchołki $A$ i $B$ leżą na wykresie funkcji $f(x)=\\dfrac{9}{x^4}$ ($x\\ne0$), są położone symetrycznie względem osi $Oy$, a $C=\\left(0,-\\frac13\\right)$.\n\n**Oblicz współrzędne wierzchołków $A$ i $B$, dla których pole trójkąta $ABC$ jest najmniejsze. Oblicz to najmniejsze pole.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 208\" width=\"304\" height=\"208\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"184\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"56\" y1=\"184\" x2=\"56\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"88\" y1=\"184\" x2=\"88\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"184\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"152\" y1=\"184\" x2=\"152\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"184\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"184\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"248\" y1=\"184\" x2=\"248\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"280\" y1=\"184\" x2=\"280\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"280\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"152\" x2=\"280\" y2=\"152\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"88\" x2=\"280\" y2=\"88\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"56\" x2=\"280\" y2=\"56\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"280\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"152\" x2=\"290\" y2=\"152\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"152\" y1=\"190\" x2=\"152\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"292\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"164\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"56\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"88\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"120\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"184\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"216\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"248\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"280\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"146\" y=\"188\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"146\" y=\"124\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"146\" y=\"92\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"146\" y=\"60\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"146\" y=\"28\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"146\" y=\"167\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"180.8,-287 182,-218.8 183.3,-163.4 184.5,-118 185.8,-80.5 187,-49.2 188.2,-23.1 189.5,-1 190.7,17.6 192,33.6 193.2,47.2 194.4,58.9 195.7,69 196.9,77.8 198.2,85.5 199.4,92.2 200.6,98 201.9,103.2 203.1,107.8 204.4,111.8 205.6,115.4 206.8,118.6 208.1,121.5 209.3,124 210.6,126.3 211.8,128.4 213,130.2 214.3,131.9 215.5,133.4 216.8,134.8 218,136.1 219.2,137.2 220.5,138.3 221.7,139.2 223,140.1 224.2,140.9 225.4,141.6 226.7,142.3 227.9,142.9 229.2,143.5 230.4,144 231.6,144.5 232.9,144.9 234.1,145.4 235.4,145.7 236.6,146.1 237.8,146.4 239.1,146.7 240.3,147 241.6,147.3 242.8,147.6 244,147.8 245.3,148 246.5,148.2 247.8,148.4 249,148.6 250.2,148.8 251.5,148.9 252.7,149.1 254,149.2 255.2,149.3 256.4,149.5 257.7,149.6 258.9,149.7 260.2,149.8 261.4,149.9 262.6,150 263.9,150.1 265.1,150.2 266.4,150.2 267.6,150.3 268.8,150.4 270.1,150.4 271.3,150.5 272.6,150.6 273.8,150.6 275,150.7 276.3,150.7 277.5,150.8 278.8,150.8 280,150.9\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"24,150.9 25.2,150.8 26.5,150.8 27.7,150.7 29,150.7 30.2,150.6 31.4,150.6 32.7,150.5 33.9,150.4 35.2,150.4 36.4,150.3 37.6,150.2 38.9,150.2 40.1,150.1 41.4,150 42.6,149.9 43.8,149.8 45.1,149.7 46.3,149.6 47.6,149.5 48.8,149.3 50,149.2 51.3,149.1 52.5,148.9 53.8,148.8 55,148.6 56.2,148.4 57.5,148.2 58.7,148 60,147.8 61.2,147.6 62.4,147.3 63.7,147 64.9,146.7 66.2,146.4 67.4,146.1 68.6,145.7 69.9,145.4 71.1,144.9 72.4,144.5 73.6,144 74.8,143.5 76.1,142.9 77.3,142.3 78.6,141.6 79.8,140.9 81,140.1 82.3,139.2 83.5,138.3 84.8,137.2 86,136.1 87.2,134.8 88.5,133.4 89.7,131.9 91,130.2 92.2,128.4 93.4,126.3 94.7,124 95.9,121.5 97.2,118.6 98.4,115.4 99.6,111.8 100.9,107.8 102.1,103.2 103.4,98 104.6,92.2 105.8,85.5 107.1,77.8 108.3,69 109.6,58.9 110.8,47.2 112,33.6 113.3,17.6 114.5,-1 115.8,-23.1 117,-49.2 118.2,-80.5 119.5,-118 120.7,-163.4 122,-218.8 123.2,-287\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"222.4,139.7 81.6,139.7 152,162.7\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"230.4\" y=\"133.7\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"73.6\" y=\"133.7\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"162\" y=\"172.7\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">C</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $A=\\left(3,\\frac19\\right)$, $B=\\left(-3,\\frac19\\right)$, $P_{\\min}=\\frac43$ (z uzasadnieniem minimum)."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Uzasadnienie minimum dla $a=3$ i błąd w obliczeniu pola lub współrzędnych."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Miejsce zerowe pochodnej $a=3$ i badanie znaku."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Pochodna: $P'(a)=\\frac{a^4-81}{3a^4}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Funkcja pola $P(a)=\\frac9{a^3}+\\frac a3$ z dziedziną $a\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podstawa $2a$ i wysokość $\\frac9{a^4}+\\frac13$."
+    }
+   ],
+   "uwagi": [
+    "CKE: etap modelowania (2 pkt), analiza (4 pkt)."
+   ],
+   "odpowiedz": "$A=\\left(3,\\frac19\\right)$, $B=\\left(-3,\\frac19\\right)$, $P_{\\min}=\\frac43$",
+   "hint": [
+    "$A=\\left(a,\\frac9{a^4}\\right)$, $B=\\left(-a,\\frac9{a^4}\\right)$, $a\\gt0$; wysokość to $\\frac9{a^4}+\\frac13$.",
+    "$P(a)=\\frac9{a^3}+\\frac a3$; zbadaj znak pochodnej."
+   ],
+   "rozwiazanie": "$P'(a)=-\\frac{27}{a^4}+\\frac13=\\frac{a^4-81}{3a^4}$: ujemna na $(0,3)$, dodatnia dla $a\\gt3$. $P(3)=\\frac13+1=\\frac43$.",
+   "latwosc_est": 0.41
+  },
+  {
+   "id": "PR-2021-03S-1-B",
+   "blizniak_od": "PR-2021-03S-1",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 1 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "I.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "1",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $\\log_325$ jest równa",
+   "opcje": {
+    "A": "$\\frac1{\\log_59}$",
+    "B": "$\\log_59$",
+    "C": "$\\frac1{\\log_5\\sqrt3}$",
+    "D": "$\\log_5\\sqrt3$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "$\\frac1{\\log_59}=\\log_95=\\frac12\\log_35$, a $\\log_325=2\\log_35$.",
+    "B": "$\\log_ab=\\frac1{\\log_ba}$ – zamiana podstawy odwraca liczbę.",
+    "D": "To odwrotność poprawnej odpowiedzi."
+   },
+   "hint": [
+    "$\\log_325=\\frac{\\log_525}{\\log_53}=\\frac2{\\log_53}$.",
+    "$\\frac2{\\log_53}=\\frac1{\\frac12\\log_53}$."
+   ],
+   "rozwiazanie": "$\\log_325=\\frac2{\\log_53}=\\frac1{\\log_5\\sqrt3}$."
+  },
+  {
+   "id": "PR-2021-03S-2-B",
+   "blizniak_od": "PR-2021-03S-2",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 2 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XII.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "2",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "W pierwszej urnie jest $10$ kul: $6$ białych i $4$ czarne, w drugiej – $8$ kul: $3$ białe i $5$ czarnych. Wylosowanie każdej z urn jest jednakowo prawdopodobne. Wylosowano urnę i wyciągnięto z niej kulę – okazała się czarna. Prawdopodobieństwo, że pochodziła z pierwszej urny, jest równe",
+   "opcje": {
+    "A": "$\\frac4{18}$",
+    "B": "$\\frac{25}{41}$",
+    "C": "$\\frac{16}{41}$",
+    "D": "$\\frac9{18}$"
+   },
+   "poprawna": "C",
+   "bledy": {
+    "A": "Urn nie można łączyć w jedną – mają różne liczby kul.",
+    "B": "To prawdopodobieństwo, że kula pochodziła z drugiej urny.",
+    "D": "Potrzebny jest wzór Bayesa."
+   },
+   "hint": [
+    "$P(C)=\\frac12\\cdot\\frac4{10}+\\frac12\\cdot\\frac58$.",
+    "$P(U_1|C)=\\frac{\\frac12\\cdot\\frac4{10}}{P(C)}$."
+   ],
+   "rozwiazanie": "$P(C)=\\frac{16}{80}+\\frac{25}{80}=\\frac{41}{80}$, $P(U_1|C)=\\frac{16}{41}$."
+  },
+  {
+   "id": "PR-2021-03S-3-B",
+   "blizniak_od": "PR-2021-03S-3",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 3 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "3",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Prosta $y=-\\frac19x+2$ jest prostopadła do stycznej do wykresu funkcji $f(x)=x^3-3x^2+2$ w punkcie",
+   "opcje": {
+    "A": "$(0,2)$",
+    "B": "$(1,0)$",
+    "C": "$(2,-2)$",
+    "D": "$(3,2)$"
+   },
+   "poprawna": "D",
+   "bledy": {
+    "A": "$f'(0)=0$ – styczna pozioma.",
+    "B": "$f'(1)=-3\\ne9$.",
+    "C": "$f'(2)=0$ – styczna pozioma."
+   },
+   "hint": [
+    "Prostopadła do prostej o współczynniku $-\\frac19$ ma współczynnik $9$.",
+    "$f'(x)=3x^2-6x=9\\iff x^2-2x-3=0$."
+   ],
+   "rozwiazanie": "$x=3$ lub $x=-1$; wśród odpowiedzi jest $(3,f(3))=(3,2)$."
+  },
+  {
+   "id": "PR-2021-03S-4-B",
+   "blizniak_od": "PR-2021-03S-4",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 4 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "VI.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "4",
+   "typ": "wybor",
+   "pkt": 1,
+   "tresc": "Liczba $x$ jest sumą nieskończonego ciągu geometrycznego o pierwszym wyrazie $1$ i ilorazie $\\frac1{\\sqrt2}$, a $y$ – sumą nieskończonego ciągu geometrycznego o pierwszym wyrazie $1$ i ilorazie $\\left(-\\frac1{\\sqrt2}\\right)$. Liczba $x-y$ jest równa",
+   "opcje": {
+    "A": "$0$",
+    "B": "$2\\sqrt2$",
+    "C": "$\\frac{2}{\\sqrt2-1}$",
+    "D": "$2$"
+   },
+   "poprawna": "B",
+   "bledy": {
+    "A": "W drugim szeregu co drugi wyraz jest ujemny – sumy są różne.",
+    "C": "Sprawdź odejmowanie: $x-y=\\sqrt2\\cdot\\frac{(\\sqrt2+1)-(\\sqrt2-1)}{1}$.",
+    "D": "Zgubiony czynnik $\\sqrt2$."
+   },
+   "hint": [
+    "$x=\\frac{\\sqrt2}{\\sqrt2-1}$, $y=\\frac{\\sqrt2}{\\sqrt2+1}$.",
+    "Wspólny mianownik: $(\\sqrt2)^2-1=1$."
+   ],
+   "rozwiazanie": "$x-y=\\sqrt2\\cdot2=2\\sqrt2$."
+  },
+  {
+   "id": "PR-2021-03S-5-B",
+   "blizniak_od": "PR-2021-03S-5",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 5 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "XI.R1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "5",
+   "typ": "krotka",
+   "pkt": 2,
+   "tresc": "**Oblicz, ile jest liczb dziewięciocyfrowych takich, że suma cyfr w każdej z nich jest równa $12$ i żadna cyfra nie jest zerem.** Wpisz kolejno cyfrę setek, dziesiątek i jedności wyniku.",
+   "luki": [
+    {
+     "etykieta": "Cyfry setek, dziesiątek, jedności:",
+     "odpowiedz": "165",
+     "akceptowane": [
+      "165"
+     ]
+    }
+   ],
+   "schemat": [
+    {
+     "pkt": 2,
+     "kryterium": "Poprawne cyfry: $1$, $6$, $5$."
+    }
+   ],
+   "hint": [
+    "Nadwyżka ponad dziewięć jedynek wynosi $3$.",
+    "Jedna czwórka ($9$), trójka i dwójka ($9\\cdot8$), trzy dwójki ($\\binom93$)."
+   ],
+   "rozwiazanie": "$9+72+84=165$."
+  },
+  {
+   "id": "PR-2021-03S-6-B",
+   "blizniak_od": "PR-2021-03S-6",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 6 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "II.1"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "6",
+   "typ": "otwarte",
+   "pkt": 3,
+   "tresc": "**Wykaż, że** dla każdej liczby rzeczywistej $x\\gt2$ i każdej liczby rzeczywistej $y$ prawdziwa jest nierówność $$2x^2-4xy+4y^2-x-2\\gt0 .$$",
+   "schemat": [
+    {
+     "pkt": 3,
+     "kryterium": "Pełne rozumowanie: $(2y-x)^2+(x-2)(x+1)\\gt0$ z uzasadnieniem."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $(2y-x)^2+x^2-x-2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Wyodrębnienie kwadratu albo trójmian zmiennej $y$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$4y^2-4xy+x^2=(2y-x)^2$.",
+    "Reszta: $x^2-x-2=(x-2)(x+1)$."
+   ],
+   "rozwiazanie": "$2x^2-4xy+4y^2-x-2=(2y-x)^2+(x-2)(x+1)$; dla $x\\gt2$ drugi składnik jest dodatni."
+  },
+  {
+   "id": "PR-2021-03S-7-B",
+   "blizniak_od": "PR-2021-03S-7",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 7 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VII.R5",
+    "VII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "7",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "**Rozwiąż równanie** $$\\sin\\left(x-\\frac\\pi6\\right)\\cdot\\cos\\left(x-\\frac\\pi6\\right)=\\frac{\\sqrt3}4 .$$",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $x=\\frac\\pi3+k\\pi$ lub $x=\\frac\\pi2+k\\pi$, $k\\in\\mathbb Z$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Postać $\\sin\\left(2x-\\frac\\pi3\\right)=\\frac{\\sqrt3}2$ i jedna seria rozwiązań."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Postać $\\sin\\left(2x-\\frac\\pi3\\right)=\\frac{\\sqrt3}2$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zastosowanie wzoru na $\\sin2\\alpha$."
+    }
+   ],
+   "odpowiedz": "$x=\\frac\\pi3+k\\pi$ lub $x=\\frac\\pi2+k\\pi$",
+   "hint": [
+    "$\\sin\\alpha\\cos\\alpha=\\frac12\\sin2\\alpha$.",
+    "$\\sin t=\\frac{\\sqrt3}2\\iff t=\\frac\\pi3+2k\\pi$ lub $t=\\frac{2\\pi}3+2k\\pi$."
+   ],
+   "rozwiazanie": "$2x-\\frac\\pi3=\\frac\\pi3+2k\\pi$ lub $2x-\\frac\\pi3=\\frac{2\\pi}3+2k\\pi$."
+  },
+  {
+   "id": "PR-2021-03S-8-B",
+   "blizniak_od": "PR-2021-03S-8",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 8 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "IV"
+   ],
+   "wym_szczegolowe": [
+    "VII.4",
+    "VIII.11"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "8",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Na przeciwprostokątnej $AB$ trójkąta prostokątnego $ABC$ zbudowano kwadrat $ABDE$. Stosunek pola trójkąta do pola kwadratu jest równy $k$.\n\n**Wykaż, że** iloczyn sinusów kątów ostrych tego trójkąta jest równy $2k$.",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Pełne rozumowanie."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\sin\\alpha\\sin\\beta=\\frac{ab}{c^2}$ i $k=\\frac{ab}{2c^2}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Zapis $k=\\frac{ab}{2c^2}$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "$\\sin\\alpha=\\frac ac$, $\\sin\\beta=\\frac bc$."
+    }
+   ],
+   "odpowiedz": "dowód",
+   "hint": [
+    "$\\sin\\alpha=\\frac ac$, $\\sin\\beta=\\frac bc$.",
+    "Pole trójkąta $\\frac{ab}2$, pole kwadratu $c^2$."
+   ],
+   "rozwiazanie": "$\\sin\\alpha\\sin\\beta=\\frac{ab}{c^2}=2\\cdot\\frac{ab}{2c^2}=2k$."
+  },
+  {
+   "id": "PR-2021-03S-9-B",
+   "blizniak_od": "PR-2021-03S-9",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 9 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VIII.R1",
+    "VII.R7"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "9",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Czworokąt $ABCD$ jest wpisany w okrąg o promieniu $R=4$. Przekątna $BD$ ma długość $4\\sqrt3$. Kąty wewnętrzne $BAD$ i $ADC$ są ostre, a iloczyn sinusów wszystkich kątów wewnętrznych czworokąta jest równy $\\frac38$.\n\n**Oblicz miary kątów wewnętrznych tego czworokąta.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $60^\\circ$, $135^\\circ$, $120^\\circ$, $45^\\circ$ (kolejno $A$, $B$, $C$, $D$)."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\sin^2\\delta=\\frac12$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$\\alpha=60^\\circ$, $\\gamma=120^\\circ$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie sinusów: $\\sin\\alpha=\\frac{\\sqrt3}2$."
+    }
+   ],
+   "odpowiedz": "$|\\sphericalangle A|=60^\\circ$, $|\\sphericalangle B|=135^\\circ$, $|\\sphericalangle C|=120^\\circ$, $|\\sphericalangle D|=45^\\circ$",
+   "hint": [
+    "$\\sin\\sphericalangle A=\\frac{4\\sqrt3}{2\\cdot4}$.",
+    "Kąty przeciwległe mają równe sinusy."
+   ],
+   "rozwiazanie": "$\\alpha=60^\\circ$, $\\gamma=120^\\circ$; $\\frac34\\sin^2\\delta=\\frac38$, $\\delta=45^\\circ$, $\\beta=135^\\circ$."
+  },
+  {
+   "id": "PR-2021-03S-10-B",
+   "blizniak_od": "PR-2021-03S-10",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 10 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "II"
+   ],
+   "wym_szczegolowe": [
+    "II.R2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "10",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Reszty z dzielenia wielomianu $W(x)=x^4+bx^3+cx^2$ przez dwumiany $(x-1)$ i $(x-2)$ są odpowiednio równe $(-2)$ oraz $(-4)$.\n\n**Oblicz resztę z dzielenia wielomianu $W$ przez dwumian $(x+1)$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $2$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$b=-2$, $c=-1$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Układ $b+c=-3$, $2b+c=-5$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Twierdzenie o reszcie."
+    }
+   ],
+   "odpowiedz": "$2$",
+   "hint": [
+    "$W(1)=-2$, $W(2)=-4$.",
+    "Reszta z dzielenia przez $(x+1)$ to $W(-1)$."
+   ],
+   "rozwiazanie": "$b=-2$, $c=-1$; $W(-1)=1+2-1=2$."
+  },
+  {
+   "id": "PR-2021-03S-11-B",
+   "blizniak_od": "PR-2021-03S-11",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 11 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "X.3",
+    "VII.3"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "11",
+   "typ": "otwarte",
+   "pkt": 4,
+   "tresc": "Dany jest graniastosłup prawidłowy trójkątny $ABCDEF$ (krawędź $CF$ jest boczna). Krawędź podstawy ma długość $8$, a wysokość graniastosłupa jest równa $6$.\n\n**Oblicz sinus kąta $AFB$.**",
+   "schemat": [
+    {
+     "pkt": 4,
+     "kryterium": "Poprawny wynik: $\\frac{4\\sqrt{21}}{25}$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\cos\\sphericalangle AFB=\\frac{17}{25}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$|AF|=|BF|=10$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Trójkąt $ABF$ równoramienny."
+    }
+   ],
+   "odpowiedz": "$\\frac{4\\sqrt{21}}{25}$",
+   "hint": [
+    "$|AF|=\\sqrt{8^2+6^2}=10$.",
+    "Twierdzenie cosinusów w trójkącie $ABF$."
+   ],
+   "rozwiazanie": "$\\cos=\\frac{100+100-64}{200}=\\frac{17}{25}$, $\\sin=\\frac{\\sqrt{336}}{25}=\\frac{4\\sqrt{21}}{25}$."
+  },
+  {
+   "id": "PR-2021-03S-12-B",
+   "blizniak_od": "PR-2021-03S-12",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 12 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "VI.5",
+    "VI.6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "12",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Czterowyrazowy ciąg $(a,b,c,d)$ jest rosnący i arytmetyczny. Kwadrat największego wyrazu jest równy podwojonej sumie kwadratów pozostałych wyrazów. Ponadto ciąg $(a+50,b,c)$ jest geometryczny.\n\n**Oblicz wyrazy ciągu $(a,b,c,d)$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $(-18,72,162,252)$ z odrzuceniem $b=0$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "$r=90$."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "Równanie $\\left(\\frac45r\\right)^2=\\left(50-\\frac r5\\right)\\frac95r$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$a=-\\frac r5$ lub $a=-r$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Równanie $(a+3r)^2=2(a^2+(a+r)^2+(a+2r)^2)$."
+    }
+   ],
+   "odpowiedz": "$(-18,\\ 72,\\ 162,\\ 252)$",
+   "hint": [
+    "$5a^2+6ar+r^2=0$, czyli $(5a+r)(a+r)=0$.",
+    "Przypadek $b=0$ odpada – ciąg geometryczny nie ma wyrazu zerowego w środku."
+   ],
+   "rozwiazanie": "$a=-\\frac r5$: $\\frac{16}{25}r^2=\\left(50-\\frac r5\\right)\\frac95r\\Rightarrow r=90$; $(32,72,162)$ ma iloraz $\\frac94$."
+  },
+  {
+   "id": "PR-2021-03S-13-B",
+   "blizniak_od": "PR-2021-03S-13",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 13 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "IX.1",
+    "IX.2"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "13",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "Dany jest równoległobok, którego boki zawierają się w prostych $y=x+b$, $y=x+3b$, $y=b$, $y=3$, gdzie $b\\ne0$ i $b\\ne3$.\n\n**Wyznacz wszystkie wartości parametru $b$, dla których pole tego równoległoboku jest równe $4$.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $b\\in\\left\\{1,\\ 2,\\ \\frac{3-\\sqrt{17}}2,\\ \\frac{3+\\sqrt{17}}2\\right\\}$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Równanie $2|b|\\,|3-b|=4$ i jeden przypadek."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$P=2|b|\\,|3-b|$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Bok poziomy $2|b|$ i wysokość $|3-b|$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Jeden wierzchołek."
+    }
+   ],
+   "odpowiedz": "$b\\in\\left\\{1,\\ 2,\\ \\frac{3\\pm\\sqrt{17}}2\\right\\}$",
+   "hint": [
+    "Na prostej $y=3$ wierzchołki mają $x=3-b$ i $x=3-3b$.",
+    "Wysokość to odległość prostych $y=b$ i $y=3$."
+   ],
+   "rozwiazanie": "$|b(3-b)|=2$: $b^2-3b+2=0$ ($b=1,2$) lub $b^2-3b-2=0$ ($b=\\frac{3\\pm\\sqrt{17}}2$)."
+  },
+  {
+   "id": "PR-2021-03S-14-B",
+   "blizniak_od": "PR-2021-03S-14",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 14 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "III.R3",
+    "III.R5"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "14",
+   "typ": "otwarte",
+   "pkt": 5,
+   "tresc": "**Wyznacz wszystkie wartości parametru $a$, dla których równanie** $x^2-2ax+a^3-6a=0$ **ma dwa różne rozwiązania dodatnie.**",
+   "schemat": [
+    {
+     "pkt": 5,
+     "kryterium": "Poprawny wynik: $a\\in(\\sqrt6,3)$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Trzy warunki rozwiązane, błąd w części wspólnej."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$\\Delta\\gt0\\iff a\\in(-\\infty,-2)\\cup(0,3)$ i jeden warunek Viète’a."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "Rozwiązanie $\\Delta\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Zapis trzech warunków."
+    }
+   ],
+   "odpowiedz": "$a\\in(\\sqrt6,3)$",
+   "hint": [
+    "$\\frac\\Delta4=a^2-a^3+6a=-a(a-3)(a+2)$.",
+    "$x_1x_2=a(a^2-6)\\gt0$, $x_1+x_2=2a\\gt0$."
+   ],
+   "rozwiazanie": "$(0,3)\\cap(\\sqrt6,\\infty)=(\\sqrt6,3)$."
+  },
+  {
+   "id": "PR-2021-03S-15-B",
+   "blizniak_od": "PR-2021-03S-15",
+   "zrodlo": "Q Matura – zadanie bliźniacze do zad. 15 (test diagnostyczny PR formuła 2015, marzec 2021)",
+   "poziom": "PR",
+   "wym_ogolne": [
+    "III"
+   ],
+   "wym_szczegolowe": [
+    "XIII.R4",
+    "XIII.R5",
+    "XIII.R6"
+   ],
+   "latwosc_cke": null,
+   "arkusz": "PR-2021-03S",
+   "nr": "15",
+   "typ": "otwarte",
+   "pkt": 6,
+   "tresc": "Rozpatrujemy wszystkie trójkąty $ABC$, których wierzchołki $A$ i $B$ leżą na wykresie funkcji $f(x)=\\dfrac{27}{x^4}$ ($x\\ne0$), są położone symetrycznie względem osi $Oy$, a $C=(0,-1)$.\n\n**Oblicz współrzędne wierzchołków $A$ i $B$, dla których pole trójkąta $ABC$ jest najmniejsze. Oblicz to najmniejsze pole.**",
+   "rysunek": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 240\" width=\"304\" height=\"240\" font-family=\"Cambria Math, Times New Roman, serif\" font-size=\"13\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0,0 L10,5 L0,10 z\" fill=\"#222\"/></marker></defs><line x1=\"24\" y1=\"216\" x2=\"24\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"56\" y1=\"216\" x2=\"56\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"88\" y1=\"216\" x2=\"88\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"120\" y1=\"216\" x2=\"120\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"152\" y1=\"216\" x2=\"152\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"184\" y1=\"216\" x2=\"184\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"216\" y1=\"216\" x2=\"216\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"248\" y1=\"216\" x2=\"248\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"280\" y1=\"216\" x2=\"280\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"216\" x2=\"280\" y2=\"216\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"184\" x2=\"280\" y2=\"184\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"152\" x2=\"280\" y2=\"152\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"120\" x2=\"280\" y2=\"120\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"88\" x2=\"280\" y2=\"88\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"56\" x2=\"280\" y2=\"56\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"24\" y1=\"24\" x2=\"280\" y2=\"24\" stroke=\"#bbb\" stroke-width=\"0.7\"/><line x1=\"18\" y1=\"152\" x2=\"290\" y2=\"152\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><line x1=\"152\" y1=\"222\" x2=\"152\" y2=\"14\" stroke=\"#222\" stroke-width=\"1.2\" marker-end=\"url(#ar)\"/><text x=\"292\" y=\"168\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">x</text><text x=\"164\" y=\"20\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">y</text><text x=\"24\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−4</text><text x=\"56\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−3</text><text x=\"88\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−2</text><text x=\"120\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">−1</text><text x=\"184\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">1</text><text x=\"216\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">2</text><text x=\"248\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">3</text><text x=\"280\" y=\"167\" text-anchor=\"middle\" font-size=\"13\">4</text><text x=\"146\" y=\"220\" text-anchor=\"end\" font-size=\"13\">−2</text><text x=\"146\" y=\"188\" text-anchor=\"end\" font-size=\"13\">−1</text><text x=\"146\" y=\"124\" text-anchor=\"end\" font-size=\"13\">1</text><text x=\"146\" y=\"92\" text-anchor=\"end\" font-size=\"13\">2</text><text x=\"146\" y=\"60\" text-anchor=\"end\" font-size=\"13\">3</text><text x=\"146\" y=\"28\" text-anchor=\"end\" font-size=\"13\">4</text><text x=\"146\" y=\"167\" text-anchor=\"end\" font-size=\"13\">0</text><polyline points=\"203.2,20.2 204.2,29.6 205.1,38.2 206.1,46.1 207,53.3 208,59.9 209,65.9 209.9,71.5 210.9,76.6 211.8,81.3 212.8,85.7 213.8,89.7 214.7,93.5 215.7,96.9 216.6,100.1 217.6,103.1 218.6,105.8 219.5,108.4 220.5,110.8 221.4,113 222.4,115.1 223.4,117.1 224.3,118.9 225.3,120.6 226.2,122.2 227.2,123.7 228.2,125.1 229.1,126.4 230.1,127.6 231,128.8 232,129.9 233,130.9 233.9,131.9 234.9,132.8 235.8,133.7 236.8,134.5 237.8,135.3 238.7,136 239.7,136.7 240.6,137.3 241.6,137.9 242.6,138.5 243.5,139.1 244.5,139.6 245.4,140.1 246.4,140.6 247.4,141 248.3,141.5 249.3,141.9 250.2,142.3 251.2,142.6 252.2,143 253.1,143.3 254.1,143.7 255,144 256,144.3 257,144.5 257.9,144.8 258.9,145.1 259.8,145.3 260.8,145.5 261.8,145.8 262.7,146 263.7,146.2 264.6,146.4 265.6,146.6 266.6,146.7 267.5,146.9 268.5,147.1 269.4,147.2 270.4,147.4 271.4,147.5 272.3,147.7 273.3,147.8 274.2,147.9 275.2,148.1 276.2,148.2 277.1,148.3 278.1,148.4 279,148.5 280,148.6\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"24,148.6 25,148.5 25.9,148.4 26.9,148.3 27.8,148.2 28.8,148.1 29.8,147.9 30.7,147.8 31.7,147.7 32.6,147.5 33.6,147.4 34.6,147.2 35.5,147.1 36.5,146.9 37.4,146.7 38.4,146.6 39.4,146.4 40.3,146.2 41.3,146 42.2,145.8 43.2,145.5 44.2,145.3 45.1,145.1 46.1,144.8 47,144.5 48,144.3 49,144 49.9,143.7 50.9,143.3 51.8,143 52.8,142.6 53.8,142.3 54.7,141.9 55.7,141.5 56.6,141 57.6,140.6 58.6,140.1 59.5,139.6 60.5,139.1 61.4,138.5 62.4,137.9 63.4,137.3 64.3,136.7 65.3,136 66.2,135.3 67.2,134.5 68.2,133.7 69.1,132.8 70.1,131.9 71,130.9 72,129.9 73,128.8 73.9,127.6 74.9,126.4 75.8,125.1 76.8,123.7 77.8,122.2 78.7,120.6 79.7,118.9 80.6,117.1 81.6,115.1 82.6,113 83.5,110.8 84.5,108.4 85.4,105.8 86.4,103.1 87.4,100.1 88.3,96.9 89.3,93.5 90.2,89.7 91.2,85.7 92.2,81.3 93.1,76.6 94.1,71.5 95,65.9 96,59.9 97,53.3 97.9,46.1 98.9,38.2 99.8,29.6 100.8,20.2\" fill=\"none\" stroke=\"#222\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"228.8,126 75.2,126 152,184\" fill=\"none\" stroke=\"#222\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><text x=\"236.8\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">A</text><text x=\"67.2\" y=\"120\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">B</text><text x=\"162\" y=\"194\" text-anchor=\"middle\" font-size=\"13\" font-style=\"italic\">C</text></svg>",
+   "schemat": [
+    {
+     "pkt": 6,
+     "kryterium": "Poprawny wynik: $A=\\left(3,\\frac13\\right)$, $B=\\left(-3,\\frac13\\right)$, $P_{\\min}=4$."
+    },
+    {
+     "pkt": 5,
+     "kryterium": "Uzasadnienie minimum dla $a=3$."
+    },
+    {
+     "pkt": 4,
+     "kryterium": "Miejsce zerowe pochodnej i znak."
+    },
+    {
+     "pkt": 3,
+     "kryterium": "$P'(a)=\\frac{a^4-81}{a^4}$."
+    },
+    {
+     "pkt": 2,
+     "kryterium": "$P(a)=\\frac{27}{a^3}+a$, $a\\gt0$."
+    },
+    {
+     "pkt": 1,
+     "kryterium": "Podstawa $2a$, wysokość $\\frac{27}{a^4}+1$."
+    }
+   ],
+   "odpowiedz": "$A=\\left(3,\\frac13\\right)$, $B=\\left(-3,\\frac13\\right)$, $P_{\\min}=4$",
+   "hint": [
+    "$P(a)=\\frac12\\cdot2a\\left(\\frac{27}{a^4}+1\\right)$.",
+    "$P'(a)=1-\\frac{81}{a^4}$."
+   ],
+   "rozwiazanie": "$P$ maleje na $(0,3]$, rośnie na $[3,\\infty)$; $P(3)=1+3=4$."
+  }
+ ]
+}
