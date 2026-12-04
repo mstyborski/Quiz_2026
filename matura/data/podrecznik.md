@@ -6,18 +6,18 @@
 
 Podręcznik opisuje, na czym opiera się Q Matura: jakie dane zbiera, jak je przetwarza, jak interpretować wyniki i jakie interwencje dydaktyczne z nich wynikają. Rozdziały 1–3 przedstawiają ideę i katalog sygnałów, rozdziały 4–7 opisują metody ilościowe (kalibrację pewności, model pomiaru, dobór zadań i powtórki), rozdziały 8–10 dotyczą pracy z uczniem, a rozdział 11 opisuje plan rozwoju metody jako przedsięwzięcia badawczego.
 
-Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Metoda«” są jednocześnie treścią zakładki ucznia. Są napisane prostszym językiem i w drugiej osobie. Uczeń powinien wiedzieć, jakie dane zbiera aplikacja i po co zadaje mu dodatkowe pytania. Taka przejrzystość jest uczciwa wobec ucznia, a refleksja nad własnym uczeniem się (metapoznanie) sprzyja skuteczności nauki.
+Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Metoda«” są jednocześnie treścią zakładki ucznia. Są napisane prostszym językiem i w drugiej osobie. Uczeń ma prawo wiedzieć, jakie dane zbiera aplikacja i po co zadaje mu dodatkowe pytania. Ta wiedza pomaga mu też świadomie kierować własną nauką (metapoznanie).
 
 ## 1. Idea
 
 Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Metodę nazywamy **diagnozą zadanie po zadaniu**: łączy analitykę uczenia się (ang. *learning analytics*), ocenianie kształtujące i pomiar psychometryczny. Składają się na nią cztery elementy:
 
 1. **Analityka uczenia się** – diagnoza na poziomie jednego zadania i jednego wymagania podstawy programowej, z sygnałów takich jak czas, użyte podpowiedzi, typ błędu i samoocena (rozdz. 2–3).
-2. **Kalibracja pewności** – uczeń deklaruje pewność *przed* sprawdzeniem odpowiedzi, co pozwala mierzyć jego metawiedzę, a nie tylko wiedzę (rozdz. 4).
+2. **Kalibracja pewności** – uczeń deklaruje pewność *przed* sprawdzeniem odpowiedzi, dzięki czemu mierzymy także to, co uczeń wie o własnej wiedzy (rozdz. 4).
 3. **Pomiar psychometryczny** – umiejętność ucznia jest szacowana modelem Rascha [czyt. rasz] z trudnościami zadań wyznaczonymi z łatwości podanych przez CKE. Prognoza wyniku ma jawny przedział niepewności (rozdz. 5).
 4. **Adaptacja i powtórki** – zadania są dobierane w strefie najbliższego rozwoju, a błędy wracają w rosnących odstępach czasu (rozdz. 6–7).
 
-Celem jest to, by prowadzący przychodził na spotkanie z konkretną hipotezą o trudnościach ucznia, którą sprawdza w rozmowie.
+Dzięki temu prowadzący przychodzi na spotkanie z konkretnym przypuszczeniem, co sprawia uczniowi trudność, i sprawdza je w rozmowie.
 
 :::uczen idea
 ### Czym Q Matura różni się od zbioru zadań
@@ -38,7 +38,7 @@ Trzy zasady:
 
 - **Sygnał jest hipotezą.** Panel podpowiada, co sprawdzić w rozmowie, a rozstrzyga dopiero rozmowa z uczniem.
 - **Interwencję dobiera się do rodzaju trudności.** Ten sam błąd w ciągach może wynikać z braku pojęcia, z kłopotu ze startem albo z niepewności, a każdy z tych przypadków wymaga innej pomocy.
-- **Uczeń nie wysyła rozwiązań na kartce.** Zamiast tego wskazuje, czego potrzebuje (pojęcie, start, szczegół, pewność, inna metoda). Rozmowa służy temu, czego aplikacja nie rozstrzygnie.
+- **Uczeń nie wysyła rozwiązań na kartce.** Zamiast tego wskazuje, czego potrzebuje (pojęcie, start, szczegół, pewność, inna metoda). Na rozmowę zostaje to, czego aplikacja nie rozstrzygnie.
 
 Każde zadanie rozwiązane w aplikacji zapisuje sześć informacji. Uczeń nie wykonuje przy tym dodatkowej pracy poza dwoma kliknięciami: deklaracją pewności i samooceną.
 
@@ -63,7 +63,7 @@ Przy każdym zadaniu aplikacja zapisuje wynik, czas, użyte podpowiedzi, Twoją 
 - **wystarczyła pierwsza podpowiedź** – wiedza jest, ale nie od razu rozpoznajesz, czego dotyczy zadanie;
 - **ten sam błąd kilka razy** – prawdopodobnie utrwalone błędne przekonanie, które warto omówić na lekcji.
 
-Korzystanie z podpowiedzi nie jest więc porażką: pokazuje, czego zabrakło, i pomaga dobrać właściwą pomoc. Trudniej ustalić przyczynę kłopotu, gdy długo zmagasz się z zadaniem bez podpowiedzi albo je pomijasz.
+Sięgnięcie po podpowiedź pokazuje, czego zabrakło, i pomaga dobrać właściwą pomoc. Przyczynę kłopotu trudniej ustalić, gdy długo zmagasz się z zadaniem bez podpowiedzi albo je pomijasz.
 :::
 
 ## 3. Katalog sygnałów
@@ -80,10 +80,10 @@ Piętnaście sygnałów tworzy pięć rodzin: kalibrację (co uczeń wie o swoje
 | Sygnał | Kiedy się zapala | Co może znaczyć | Co zrobić |
 | --- | --- | --- | --- |
 | Luka nieuświadomiona | utrata punktów bez zgłoszenia | uczeń nie wie, czego nie wie; najważniejsze do wychwycenia przed egzaminem | głośne rozwiązanie zadania bez komentarza prowadzącego, potem zadanie bliźniacze |
-| Pewny, a błędnie | deklaracja „na pewno”, utrata punktów | najczystszy pomiar luki nieuświadomionej: błędne przekonanie, nie zgadywanie | konflikt poznawczy; pytanie „co dawało pewność?”; rutyna sprawdzania |
+| Pewny, a błędnie | deklaracja „na pewno”, utrata punktów | najwyraźniejsza postać luki nieuświadomionej: uczeń jest przekonany do błędnej odpowiedzi | konflikt poznawczy; pytanie „co dawało pewność?”; rutyna sprawdzania |
 | Zgadywał, a trafił | deklaracja „zgaduję”, pełne punkty (≥ 2 razy) | wiedza niepewna albo szczęście; prognoza może ją przeszacować | prośba o uzasadnienie; jeśli poprawne – kryterium pewności |
-| Niedoszacowanie siebie | pełne punkty, zgłoszona wątpliwość | brak pewności, nie wiedzy; na egzaminie porzucanie dobrych rozwiązań i strata czasu | nie tłumaczyć od nowa; poprosić o uzasadnienie kroków |
-| Luka uświadomiona | utrata punktów, zgłoszony problem | najlepszy punkt startu: motywacja jest, brakuje klucza | zacząć od powodu wskazanego przez ucznia |
+| Niedoszacowanie siebie | pełne punkty, zgłoszona wątpliwość | uczeń umie, ale sobie nie ufa; na egzaminie może porzucać dobre rozwiązania i tracić czas | nie tłumaczyć od nowa; poprosić o uzasadnienie kroków |
+| Luka uświadomiona | utrata punktów, zgłoszony problem | dobry punkt wyjścia: uczeń wie, czego nie rozumie, i chce to zmienić | zacząć od powodu wskazanego przez ucznia |
 | Deklarowana pomyłka | utrata punktów, „rozumiem, ale pomyliłem się” | pojedynczo – przypadek; powtarzalnie – wzorzec | reagować dopiero przy powtórzeniu tego samego rodzaju |
 | Szybko i błędnie | czas < 25% normy, utrata punktów | zgadywanie, pobieżne czytanie, fałszywy schemat | przed odpowiedzią jedno zdanie: „o co pytają?” |
 | Poprawnie, ale wolno | czas > 200% normy, pełne punkty | wiedza nieautomatyczna | 2–3 krótkie powtórki dziennie przez tydzień |
@@ -94,7 +94,7 @@ Piętnaście sygnałów tworzy pięć rodzin: kalibrację (co uczeń wie o swoje
 | Powtarzający się błąd | ta sama diagnoza ≥ 2 razy | utrwalone błędne przekonanie | konflikt poznawczy |
 | Umiał, zapomniał | wcześniej pełne punkty, teraz utrata | wiedza nauczona „na raz” | powtórki rozłożone (rozdz. 7) |
 | Rozpoznaje, ale nie konstruuje | w jednym wymaganiu zamknięte ✓, otwarte ✗ | wiedza rozpoznawcza bez umiejętności budowy rozumowania | pisemne uzasadnienie zadania zamkniętego |
-| Unikanie | ≥ 2 pominięcia lub ≥ 2 przerwane sesje | częściej lęk lub przeciążenie niż brak chęci | mniejsza porcja, start od zadania wykonalnego, życzliwa rozmowa |
+| Unikanie | ≥ 2 pominięcia lub ≥ 2 przerwane sesje | zwykle lęk albo przeciążenie, rzadziej brak chęci | mniejsza porcja, start od zadania wykonalnego, życzliwa rozmowa |
 
 Normy czasu: zadanie zamknięte 120 s, krótka odpowiedź 150 s, uzupełnianie 60 s + 90 s za punkt, zadanie otwarte 240 s za punkt. Czas jest mierzony do chwili udzielenia odpowiedzi, bez czasu deklaracji pewności.
 
@@ -135,7 +135,7 @@ Komunikaty dla ucznia pojawiają się od 4 deklaracji danego typu: przy „na pe
 - Trzy poziomy to kompromis między precyzją a kosztem (jedno kliknięcie). Skala ciągła dałaby dokładniejszy pomiar, ale wydłużyłaby pracę i zwiększyła szum.
 - Wartości $\hat p$ są umowne. W zadaniach otwartych „zgaduję” oznacza raczej „nie wiem, czy dobrze”, a nie dosłowne zgadywanie.
 - Deklaracja może być strategiczna, np. uczeń zawsze wybiera „raczej tak”. Brak zróżnicowania deklaracji sam w sobie jest sygnałem do rozmowy.
-- Efekt Dunninga–Krugera [czyt. daninga–krugera], często przywoływany w tym kontekście, ma w literaturze także interpretacje statystyczne (regresja do średniej). Dlatego w rozmowie z uczniem mówimy o konkretnych odpowiedziach, a nie o „typie osobowości”.
+- Efekt Dunninga–Krugera [czyt. daninga–krugera], często przywoływany w tym kontekście, ma w literaturze także interpretacje statystyczne (regresja do średniej). Dlatego w rozmowie z uczniem mówimy o konkretnych odpowiedziach i unikamy etykiet.
 
 :::uczen kalibracja
 ### Dlaczego pytamy o pewność przed sprawdzeniem
@@ -179,11 +179,11 @@ Obcięcie chroni przed nieskończonymi wartościami. Zadanie bliźniacze dziedzi
 
 Łatwości dla poszczególnych zadań CKE publikuje tylko dla sesji majowych. W bazie mają je arkusze PP i PR z maja 2025 i maja 2026 (98 pozycji, łącznie z indeksem bazy CKE). Dla pozostałych zadań (sesje czerwcowe i sierpniowe, matury próbne, formuła 2015) narzędzie `latwosc.py` liczy szacunek $\hat\pi$ z modelu liniowego na skali logitowej:
 $$\operatorname{logit}\hat\pi=\beta_0+\beta_{\text{PR}}+\beta_{\text{otw}}+\beta_{\text{pkt}}(n-1)+\overline{\delta}_{\text{dział}}+\overline{\rho}_{\text{wymaganie}},$$
-dopasowanego do zadań z łatwością CKE metodą najmniejszych kwadratów z karą grzbietową (ridge) na efektach działów $\delta$ i wymagań szczegółowych $\rho$. Kara ściąga efekty do zera, więc wymaganie bez danych nie zmienia szacunku, a wymaganie z kilkoma zadaniami CKE przesuwa go w stronę ich łatwości. To jest formalna wersja oceny „na podstawie podobieństwa”. Walidacja krzyżowa leave-one-out daje średni błąd bezwzględny **10,5 pp** wobec **12,3 pp** dla naiwnego szacunku (średnia łatwość na danym poziomie). Poprawa jest realna, ale umiarkowana: szacunek rozróżnia zadania wyraźnie łatwe i wyraźnie trudne, a nie zadania o podobnej trudności.
+dopasowanego do zadań z łatwością CKE metodą najmniejszych kwadratów z karą grzbietową (ridge) na efektach działów $\delta$ i wymagań szczegółowych $\rho$. Kara ściąga efekty do zera, więc wymaganie bez danych nie zmienia szacunku, a wymaganie z kilkoma zadaniami CKE przesuwa go w stronę ich łatwości. Tak wygląda w praktyce szacowanie „przez podobieństwo”. Walidacja krzyżowa leave-one-out daje średni błąd bezwzględny **10,5 pp** wobec **12,3 pp** dla naiwnego szacunku (średnia łatwość na danym poziomie). Poprawa jest umiarkowana. Szacunek dobrze odróżnia zadania wyraźnie łatwe od wyraźnie trudnych, ale nie rozróżnia zadań o zbliżonej trudności.
 
 Konsekwencje w aplikacji: zadania z łatwością szacowaną wchodzą do estymacji $\theta$ z wagą $0{,}5$ (mnożnik logarytmu wiarygodności) i biorą udział w doborze zadań w strefie najbliższego rozwoju. Nie wchodzą do arkusza referencyjnego prognozy i nigdy nie są pokazywane uczniowi jako „odsetek maturzystów, którzy rozwiązali zadanie”. Gdy zbierze się wystarczająco dużo prób uczniów, szacunki należy zastąpić trudnościami wyestymowanymi z danych aplikacji (rozdz. 11).
 
-Jest to przybliżenie. Logit średniej łatwości nie jest dokładnie trudnością Rascha, bo zależy od rozkładu umiejętności w populacji, a średnia funkcji logistycznej nie jest funkcją logistyczną średniej. Przy umiarkowanym rozrzucie umiejętności błąd jest mały, a zysk istotny: trudności są skalibrowane na całej populacji zdających, a nie na kilku uczniach. Skala jest zakotwiczona tak, że $\theta=0$ odpowiada przeciętnemu maturzyście z 2026 r.
+Jest to przybliżenie. Logit średniej łatwości nie jest dokładnie trudnością Rascha, bo zależy od rozkładu umiejętności w populacji, a średnia funkcji logistycznej nie jest funkcją logistyczną średniej. Przy umiarkowanym rozrzucie umiejętności błąd jest mały. W zamian trudności opierają się na wynikach wszystkich zdających. Skala jest zakotwiczona tak, że $\theta=0$ odpowiada przeciętnemu maturzyście z 2026 r.
 
 ### 5.3. Zadania wielopunktowe i podpowiedzi
 
@@ -201,7 +201,7 @@ Mianownik w punkcie optimum to informacja Fishera $I(\hat\theta)$ powiększona o
 
 ### 5.5. Prognoza i jej zakres
 
-Prognoza procentowa na ekranie startowym pochodzi z metody empirycznej. Bierze rzeczywiste wyniki ucznia na zadaniach z arkuszy referencyjnych, a dla zadań jeszcze nierozwiązanych – łatwości CKE skorygowane o wyniki ucznia i opanowanie wymagań. Model Rascha dostarcza **niepewności** tej prognozy. Oczekiwany odsetek punktów na arkuszu referencyjnym to
+Prognoza procentowa na ekranie startowym pochodzi z metody empirycznej. Bierze rzeczywiste wyniki ucznia na zadaniach z arkuszy referencyjnych, a dla zadań jeszcze nierozwiązanych – łatwości CKE skorygowane o wyniki ucznia i opanowanie wymagań. Model Rascha służy do oszacowania jej **niepewności**. Oczekiwany odsetek punktów na arkuszu referencyjnym to
 $$E(\theta)=\frac{\sum_j p_j\,\sigma(\theta-b_j)}{\sum_j p_j},$$
 gdzie $p_j$ to punkty za zadanie $j$. Przedział 80% wyznaczają wartości $E$ w punktach $\hat\theta\pm1{,}2816\cdot SE$, przesunięte tak, by środkiem była prognoza empiryczna. Przedział zwęża się w miarę rozwiązywania zadań. Uczniowi łatwo to wyjaśnić: im więcej danych, tym pewniejsza prognoza.
 
@@ -212,7 +212,7 @@ gdzie $\theta_{30}$ wyznacza się metodą bisekcji. Tej liczby **nie pokazujemy 
 ### 5.6. Ograniczenia
 
 - Założenie lokalnej niezależności jest naruszane przez zadania bliźniacze i powtórki tego samego zadania. Dlatego do pomiaru wchodzi tylko ostatnia próba zadania.
-- Model jednowymiarowy zakłada jedną umiejętność „matematyka na maturze”. Profil działów pokazuje Mapa umiejętności, a nie $\theta$.
+- Model jednowymiarowy zakłada jedną umiejętność „matematyka na maturze”. Mocne i słabe działy pokazuje Mapa umiejętności.
 - Trudności CKE pochodzą z warunków egzaminacyjnych, a praca w aplikacji odbywa się w domu, bez presji czasu i z dostępem do wzorów. Zwykle zawyża to wyniki, więc prognozę warto weryfikować pełną próbą generalną.
 - Alternatywą jest system Elo [czyt. elo], znany z szachów: aktualizacja przyrostowa zamiast estymacji, prostsza, ale bez naturalnego błędu standardowego.
 
@@ -232,7 +232,7 @@ Zadania do puli tygodnia i szybkich sesji są losowane z wagami. Waga rośnie dl
 
 Od 5 zadań w pomiarze waga uwzględnia **strefę najbliższego rozwoju** w ujęciu Wygotskiego: obszar zadań, których uczeń jeszcze nie wykonuje samodzielnie bez trudu, ale może wykonać z wysiłkiem lub niewielkim wsparciem. Operacjonalizujemy ją przez przewidywaną szansę sukcesu $P=\sigma(\hat\theta-b)$ i mnożnik
 $$w \leftarrow w\cdot\Big(0{,}5+\exp\!\big(-\big(\tfrac{P-0{,}7}{0{,}2}\big)^2\big)\Big).$$
-Zadania z szansą około 70% są wybierane trzykrotnie częściej niż zadania bardzo łatwe lub bardzo trudne, ale żadne zadanie nie jest wykluczone. Wartość 70% to decyzja projektowa, nie wynik konkretnego badania. Opiera się na dwóch obserwacjach. Pierwsza to „pożądane trudności” Bjorka [czyt. bjorka]: wysiłek przy wydobywaniu wiedzy z pamięci wzmacnia jej utrwalenie. Druga dotyczy motywacji: seria porażek zniechęca, a same łatwe sukcesy uczą niewiele. Mieszanie zadań z różnych działów odpowiada przeplataniu (Rohrer [czyt. rorer] i Taylor), które uczy rozpoznawania metody.
+Zadania z szansą około 70% są wybierane trzykrotnie częściej niż zadania bardzo łatwe lub bardzo trudne, ale żadne zadanie nie jest wykluczone. Wartość 70% przyjęliśmy sami, bo żadne pojedyncze badanie jej nie wyznacza. Opiera się na dwóch obserwacjach. Pierwsza to „pożądane trudności” Bjorka [czyt. bjorka]: wysiłek przy wydobywaniu wiedzy z pamięci wzmacnia jej utrwalenie. Druga dotyczy motywacji: seria porażek zniechęca, a same łatwe sukcesy uczą niewiele. Mieszanie zadań z różnych działów odpowiada przeplataniu (Rohrer [czyt. rorer] i Taylor), które uczy rozpoznawania metody.
 
 :::uczen dobor
 ### Jak dobierane są zadania
@@ -270,7 +270,7 @@ Przy powtórce nie zaglądaj od razu do rozwiązania. Najwięcej daje samodzieln
 
 Na przygotowanie wystarcza 10–15 minut przed lekcją, jeśli raport czyta się w stałej kolejności:
 
-1. **Pula tygodnia i seria.** Ile zadań zrobiono, czy praca była rozłożona, czy zrobiona jednego wieczoru. Niewykonana pula to temat do rozmowy, nie zarzut.
+1. **Pula tygodnia i seria.** Ile zadań zrobiono, czy praca była rozłożona, czy zrobiona jednego wieczoru. Niewykonana pula to temat do spokojnej rozmowy.
 2. **Pomiar i kalibracja.** Zmiana $\hat\theta$ względem poprzedniego tygodnia (czy zmiana przekracza ok. $2\,SE$?), indeks pewności, zaległe powtórki.
 3. **Luki nieuświadomione i „pewny, a błędnie”.** Wybierz jedno zadanie do głośnego rozwiązania na początku spotkania.
 4. **Agenda zgłoszeń.** Kolejność priorytetu: „nie rozumiem pojęcia” z utratą punktów, potem „nie wiem, jak zacząć”, potem wątpliwości przy poprawnych rozwiązaniach.
@@ -283,7 +283,7 @@ Realny limit spotkania to 2–3 wymagania. Reszta trafia do puli na kolejny tydz
 
 Prowadzący może włączyć uczniowi widoczność spotkań (lista uczniów, kolumna „Spotkania”, albo przełącznik w raporcie ucznia). Uczeń widzi wtedy na stronie startowej najbliższe spotkania: datę, godzinę i czas trwania, bez płatności i notatek prowadzącego. Może potwierdzić termin, napisać, że nie pasuje, i zaproponować do trzech innych, albo sam poprosić o spotkanie. Prowadzący może też od razu dać kilka terminów do wyboru; uczeń wybiera jeden i spotkanie przenosi się na ten termin. Odpowiedzi ucznia widać w zakładce „Spotkania” (filtr „Do odpowiedzi”); kliknięcie propozycji ucznia przyjmuje ją jako nowy termin.
 
-Widoczność jest wyróżnieniem, a nie obowiązkiem: warto ją włączać uczniom, którzy sami pilnują kalendarza. Dla pozostałych termin ustala się jak dotąd, w rozmowie.
+Widoczności nie trzeba włączać wszystkim. Najlepiej sprawdza się u uczniów, którzy sami pilnują kalendarza. Z pozostałymi termin ustala się jak dotąd, w rozmowie.
 
 ## 9. Repertuar interwencji
 
@@ -302,7 +302,7 @@ Każdemu typowi trudności odpowiada inna technika.
 
 ## 10. Motywacja, dobrostan i etyka danych
 
-System motywacji ma budować regularność i poczucie kompetencji. Nie korzysta z mechanizmów, które przyciągają uwagę kosztem spokoju ucznia.
+System motywacji ma pomagać w regularnej pracy i budować poczucie, że coraz więcej się umie. Nie stosujemy sztuczek, które przyciągają uwagę kosztem spokoju ucznia.
 
 - **Małe porcje.** 1, 3 lub 5 zadań (ok. 3, 10, 15–20 min); tryb „bez kartki” na telefon.
 - **Pula tygodnia z terminem lekcji.** Konkretny, osiągalny cel zamiast ogólnego „ucz się”.
@@ -313,21 +313,21 @@ System motywacji ma budować regularność i poczucie kompetencji. Nie korzysta 
 
 ### 10.1. Język i emocje
 
-Troska o język i emocje ucznia jest wyróżnikiem Q Matury, a nie dodatkiem. Matura budzi lęk, a komunikat aplikacji pojawia się zwykle w chwili, gdy uczeń właśnie się pomylił. Dlatego każdy tekst, który uczeń widzi, piszemy według kilku zasad.
+Matura budzi lęk, a komunikat aplikacji pojawia się zwykle wtedy, gdy uczeń właśnie się pomylił. Dlatego o język dbamy szczególnie starannie. Każdy tekst, który widzi uczeń, piszemy według kilku zasad.
 
-1. **Opisujemy zadanie, a nie ucznia.** Piszemy „to zadanie sprawiło kłopot połowie rocznika”, a nie „nie umiesz”. Błąd jest informacją o tym, co jeszcze poćwiczyć.
-2. **Chwalimy pracę i sposób działania, a nie talent.** Pochwała za wysiłek i strategię lepiej podtrzymuje motywację po porażce niż pochwała za zdolności (Mueller i Dweck [czyt. miuler i dłek], 1998).
-3. **Nie porównujemy z innymi uczniami.** Dane o roczniku służą do pokazania, że zadanie było trudne dla wielu osób, a nie do rywalizacji („wyprzedziłeś”).
-4. **Uznajemy emocje, zamiast je unieważniać.** Nie piszemy, że stres „bierze się z tego, co sobie opowiadamy”. Piszemy, że jest zrozumiały, i proponujemy mały krok.
+1. **Opisujemy zadanie, nie ucznia.** Piszemy „to zadanie sprawiło kłopot połowie rocznika”, a nie „nie umiesz”. Błąd jest informacją o tym, co jeszcze poćwiczyć.
+2. **Chwalimy pracę i sposób działania.** Pochwała za wysiłek i strategię lepiej podtrzymuje motywację po porażce niż pochwała za zdolności (Mueller i Dweck [czyt. miuler i dłek], 1998).
+3. **Nie porównujemy z innymi uczniami.** Dane o roczniku pokazują najwyżej, że zadanie było trudne dla wielu osób. Nie piszemy „wyprzedziłeś”.
+4. **Szanujemy emocje.** Nie piszemy, że stres „bierze się z tego, co sobie opowiadamy”. Piszemy, że jest zrozumiały, i proponujemy mały krok.
 5. **Mówimy prawdę bez dramatyzowania.** Bez superlatywów („najcenniejsza informacja”), bez obietnic, których nie umiemy spełnić, bez presji („każdy procent to przewaga w rekrutacji”).
 6. **Zawsze proponujemy następny mały krok:** jedno zadanie, powtórkę, podpowiedź albo rozmowę na lekcji.
-7. **Piszemy prosto i po polsku.** Krótkie zdania, zwykłe słowa, formy zgodne z płcią ucznia (aplikacja dobiera je automatycznie). Unikamy sloganów, metafor i efektownych przeciwstawień typowych dla tekstów generowanych maszynowo.
+7. **Piszemy prosto i po polsku.** Krótkie zdania, zwykłe słowa, formy zgodne z płcią ucznia (aplikacja dobiera je automatycznie). Unikamy sloganów, ozdobnych metafor i efektownych przeciwstawień.
 
 Te same zasady obowiązują prowadzącego w rozmowie. Sygnały z panelu, takie jak „luka nieuświadomiona” albo „unikanie”, są nazwami roboczymi dla prowadzącego. W rozmowie z uczniem lepiej opisać konkretną sytuację: „przy tym zadaniu byłeś pewny odpowiedzi – zobaczmy razem, co cię zmyliło”.
 
 **Przerywniki** co trzy zadania: cytaty ze źródłem, dobierane do sytuacji, oraz karty „Metoda, która działa” z badaniami nad uczeniem się (Roediger i Karpicke 2006; Cepeda i in. 2006; Rohrer i Taylor 2007; Chi [czyt. czi] i in. 1989; Gollwitzer [czyt. golwicer] i Sheeran [czyt. szirin] 2006; Jamieson [czyt. dżejmison] i in. 2010; Ramirez i Beilock [czyt. bajlok] 2011; Walker [czyt. łoker] i Stickgold 2006).
 
-**Quiz ABCD.** Quiz z zadań zamkniętych (10 pytań, punkty za poprawność i szybkość, seria poprawnych odpowiedzi) służy rozluźnieniu i przypominaniu wiedzy w sytuacji niskiej stawki. Jego wyniki są celowo **oddzielone od pomiaru**: zapisują się wyłącznie w pamięci urządzenia ucznia, nie trafiają do arkusza ani do raportu i nie wpływają na prognozę. Powód jest metodologiczny: odpowiedzi udzielane szybko i „na wyczucie” zaburzyłyby kalibrację pewności, sygnały tempa i oszacowanie $\theta$. Powód dydaktyczny: przypominanie wiedzy działa niezależnie od stawki (efekt testowania), a w sytuacji, w której błąd nic nie kosztuje, uczeń odpowiada odważniej i chętniej wraca po porażce. Dlatego uczeń dowiaduje się o tym wprost przy pierwszym uruchomieniu quizu. Błędne odpowiedzi z quizu wracają po dwóch dniach do powtórek na tym urządzeniu – już jako zwykłe zadania, które trafiają do pomiaru. Komunikat dla ucznia unika słowa „ocenianie”, bo Q Matura nie wystawia ocen w ogóle.
+**Quiz ABCD.** Quiz z zadań zamkniętych (10 pytań, punkty za poprawność i szybkość, seria poprawnych odpowiedzi) służy rozluźnieniu i przypominaniu wiedzy w sytuacji niskiej stawki. Jego wyniki celowo **oddzieliliśmy od pomiaru**: zapisują się wyłącznie w pamięci urządzenia ucznia, nie trafiają do arkusza ani do raportu i nie wpływają na prognozę. Pierwszy powód jest metodologiczny: odpowiedzi udzielane szybko i „na wyczucie” zaburzyłyby kalibrację pewności, sygnały tempa i oszacowanie $\theta$. Drugi powód jest dydaktyczny: przypominanie wiedzy działa niezależnie od stawki (efekt testowania), a w sytuacji, w której błąd nic nie kosztuje, uczeń odpowiada odważniej i chętniej wraca po porażce. Uczeń dowiaduje się o tym przy pierwszym uruchomieniu quizu. Pytania z błędną odpowiedzią wracają po dwóch dniach do powtórek na tym urządzeniu, już jako zwykłe zadania liczone w pomiarze. W komunikatach dla ucznia nie używamy słowa „ocenianie”, bo Q Matura nie wystawia ocen.
 
 :::uczen quiz
 ### Quiz ABCD – dlaczego wyniki zostają na Twoim telefonie
@@ -346,7 +346,7 @@ Pytania, na które odpowiesz źle, wrócą po dwóch dniach w powtórkach jako z
 
 Aplikacja nie porównuje Cię z innymi uczniami. Rankingi w grupie częściej zniechęcają osoby z dalszych miejsc, niż je mobilizują. Postęp mierzymy względem Twoich wcześniejszych wyników i względem wyników wszystkich maturzystów (dane CKE).
 
-Twoje wyniki widzą tylko Twój prowadzący i autor Q Matury. Służą do przygotowania lekcji pod to, czego potrzebujesz. Sygnały z aplikacji nie są ocenami, tylko punktem wyjścia do rozmowy.
+Twoje wyniki widzą tylko Twój prowadzący i autor Q Matury. Służą do przygotowania lekcji pod to, czego potrzebujesz. Sygnały z aplikacji nie są ocenami. Są punktem wyjścia do rozmowy.
 :::
 
 ## 11. Rozwój metody i plan badawczy
@@ -366,7 +366,7 @@ Otwarte pytania: czy uczniowie w trybie konsultacji zgłaszają trudności czę�
 
 ### 11.1 Ankieta uczniów
 
-Ankieta jest schowana na dole Ustawień ucznia. Aplikacja nigdy o nią nie prosi ani nie przypomina; prowadzący prosi o nią osobiście, gdy uzna to za stosowne. Wypełnienie zajmuje około minuty, a celem jest wyłącznie ulepszanie aplikacji, nie ocena ucznia ani prowadzącego.
+Ankieta jest schowana na dole Ustawień ucznia. Aplikacja nigdy o nią nie prosi ani nie przypomina; prowadzący prosi o nią osobiście, gdy uzna to za stosowne. Wypełnienie zajmuje około minuty, a służy wyłącznie ulepszaniu aplikacji. Nie ocenia ani ucznia, ani prowadzącego.
 
 **Budowa.** Dziesięć pierwszych stwierdzeń to skala SUS (*System Usability Scale*, Brooke [czyt. bruk], 1996), najczęściej stosowana krótka miara użyteczności. Stwierdzenia nieparzyste są sformułowane pozytywnie, parzyste negatywnie; zmusza to do czytania każdego zdania i ogranicza odpowiadanie „na jedno kopyto”. Wynik: dla stwierdzeń nieparzystych liczy się odpowiedź minus 1, dla parzystych 5 minus odpowiedź, sumę mnoży się przez 2,5, co daje skalę 0–100. Średnia z kilkuset badań wynosi około 68 (Sauro [czyt. sałro] i Lewis [czyt. luis], 2016); wynik SUS nie jest procentem. Tłumaczenie jest nasze, w formie bezosobowej (bez końcówek rodzajowych); nie jest to zwalidowana polska adaptacja, więc porównanie z normami jest orientacyjne. Trzy kolejne stwierdzenia są własne: czy aplikacja pomaga się uczyć, czy komunikaty są jasne i życzliwe, czy uczeń czuje się pewniej przed maturą. Dwa pytania otwarte są nieobowiązkowe.
 
@@ -374,7 +374,7 @@ Ankieta jest schowana na dole Ustawień ucznia. Aplikacja nigdy o nią nie prosi
 
 Granice tej anonimowości trzeba znać i uczciwie o nich mówić. Przy kilku uczniach odpowiedź otwartą da się czasem rozpoznać po stylu albo treści. Historia wersji arkusza Google zapisuje czas każdej zmiany; autor zobowiązuje się nie używać jej do ustalania, kto co napisał. Skrót kodu można w zasadzie odtworzyć, znając listę kodów, ale ujawnia on tylko to, kto ankietę wypełnił, a nie co odpowiedział.
 
-**Jak czytać wyniki.** Przy kilkunastu odpowiedziach liczy się kierunek, nie dziesiąte części punktu. Najwięcej wnoszą odpowiedzi otwarte i stwierdzenia z wyraźnie słabym wynikiem. Ankietę warto powtarzać co kilka miesięcy i porównywać wyniki po większych zmianach w aplikacji.
+**Jak czytać wyniki.** Przy kilkunastu odpowiedziach liczy się ogólny kierunek. Dziesiąte części punktu nie mają znaczenia. Najwięcej wnoszą odpowiedzi otwarte i stwierdzenia z wyraźnie słabym wynikiem. Ankietę warto powtarzać co kilka miesięcy i porównywać wyniki po większych zmianach w aplikacji.
 
 :::uczen ankieta
 ### Ankieta – jak dbamy o anonimowość
