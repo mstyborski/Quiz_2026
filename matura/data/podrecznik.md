@@ -10,9 +10,9 @@ Fragmenty w ramce oznaczonej „👁 Ten fragment uczeń widzi w zakładce »Met
 
 ## 1. Idea
 
-Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny i łączy cztery elementy:
+Zbiór zadań z kluczem odpowiada na pytanie, czy uczeń umie rozwiązać zadanie. Nie mówi, dlaczego mu się nie udało ani co z tym zrobić. Q Matura traktuje każde rozwiązanie jako mały pomiar diagnostyczny. Metodę nazywamy **diagnozą zadanie po zadaniu**: łączy analitykę uczenia się (ang. *learning analytics*), ocenianie kształtujące i pomiar psychometryczny. Składają się na nią cztery elementy:
 
-1. **Nanodydaktyka** – diagnoza na poziomie jednego zadania i jednego wymagania podstawy programowej, z sygnałów takich jak czas, użyte podpowiedzi, typ błędu i samoocena (rozdz. 2–3).
+1. **Analityka uczenia się** – diagnoza na poziomie jednego zadania i jednego wymagania podstawy programowej, z sygnałów takich jak czas, użyte podpowiedzi, typ błędu i samoocena (rozdz. 2–3).
 2. **Kalibracja pewności** – uczeń deklaruje pewność *przed* sprawdzeniem odpowiedzi, co pozwala mierzyć jego metawiedzę, a nie tylko wiedzę (rozdz. 4).
 3. **Pomiar psychometryczny** – umiejętność ucznia jest szacowana modelem Rascha [czyt. rasz] z trudnościami zadań wyznaczonymi z łatwości podanych przez CKE. Prognoza wyniku ma jawny przedział niepewności (rozdz. 5).
 4. **Adaptacja i powtórki** – zadania są dobierane w strefie najbliższego rozwoju, a błędy wracają w rosnących odstępach czasu (rozdz. 6–7).
@@ -32,7 +32,7 @@ Zbiór zadań pokazuje, ile punktów zdobyłeś. Q Matura zapisuje przy każdym 
 Te rozwiązania pochodzą z badań nad uczeniem się oraz z psychometrii, czyli nauki o pomiarze wiedzy i umiejętności. Od Ciebie wymagają tylko dwóch kliknięć przy zadaniu: oceny pewności i krótkiej samooceny.
 :::
 
-## 2. Nanodydaktyka: źródła danych
+## 2. Analityka uczenia się: źródła danych
 
 Trzy zasady:
 
@@ -158,7 +158,16 @@ Wiedzę o własnej wiedzy psychologowie nazywają **metapoznaniem**. Można ją 
 
 Model Rascha (Georg Rasch, duński matematyk i statystyk, 1960) jest podstawowym modelem teorii odpowiedzi na zadanie (IRT). Prawdopodobieństwo poprawnej odpowiedzi ucznia o umiejętności $\theta$ na zadanie o trudności $b$ wynosi
 $$P(X=1\mid\theta,b)=\sigma(\theta-b)=\frac{e^{\theta-b}}{1+e^{\theta-b}} .$$
-Umiejętność i trudność leżą na wspólnej skali logitowej. Logit prawdopodobieństwa $p$ to logarytm naturalny szans: $\operatorname{logit}p=\ln\frac{p}{1-p}$, funkcja odwrotna do $\sigma$. Skala nie jest procentowa: jednostką („logitem”) jest wzrost logarytmu szans o $1$, czyli $e\approx2{,}72$-krotny wzrost stosunku sukcesów do porażek. Dzięki temu ta sama różnica $\theta-b$ znaczy to samo dla zadań łatwych i trudnych. Gdy $\theta=b$, szansa sukcesu wynosi 50%. Różnica $\theta-b=1$ daje około 73%, a $\theta-b=2$ około 88%.
+Umiejętność i trudność leżą na wspólnej skali logitowej (wyjaśnienie poniżej). Gdy $\theta=b$, szansa sukcesu wynosi 50%. Różnica $\theta-b=1$ daje około 73%, a $\theta-b=2$ około 88%.
+
+<details class="przypis"><summary>Co to jest skala logitowa?</summary>
+
+**Szanse** zdarzenia o prawdopodobieństwie $p$ to stosunek $\frac{p}{1-p}$ – „ile sukcesów na jedną porażkę”. Dla $p=50\%$ szanse wynoszą $1:1$, dla $p=75\%$ – $3:1$, dla $p=90\%$ – $9:1$. **Logit** to logarytm naturalny szans:
+$$\operatorname{logit}p=\ln\frac{p}{1-p},$$
+czyli funkcja odwrotna do $\sigma$ z modelu Rascha. Przyjmuje dowolne wartości rzeczywiste: $p=50\%$ daje $0$, prawdopodobieństwa większe od $50\%$ – liczby dodatnie, mniejsze – ujemne.
+
+Na skali logitowej jednostką jest wzrost logarytmu szans o $1$, czyli $e\approx2{,}72$-krotny wzrost szans. Skala nie jest procentowa: przejście z $50\%$ do $73\%$ to $1$ logit, tak samo jak przejście z $88\%$ do $95\%$. Dlatego różnica $\theta-b$ ma to samo znaczenie dla zadań łatwych i trudnych, a umiejętność ucznia i trudność zadania można mierzyć w tych samych jednostkach. Przykład: zadanie o łatwości CKE $\pi=27\%$ ma trudność $b=\ln\frac{0{,}73}{0{,}27}\approx1$; uczeń o umiejętności $\theta=1$ rozwiąże je z prawdopodobieństwem $50\%$.
+</details>
 
 ### 5.2. Trudności zadań
 

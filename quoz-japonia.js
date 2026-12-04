@@ -132,7 +132,7 @@
     'Czego uczniowie potrzebują': '生徒に必要なこと', 'Agenda (wg priorytetu)': '議題（優先順）', 'Baza zadań CKE': 'CKE問題集',
     'Błędy bez zgłoszenia': '未報告のミス', 'Dodaj ucznia': '生徒を追加', 'Nauczyciele': '先生', 'Grupy nauczycieli': '先生のグループ',
     'Załóż konto nauczyciela': '先生のアカウントを作成', 'Tryb konsultacji': '相談モード', 'Ustawienia domyślne': '初期設定',
-    'Ustawienia puli tygodnia': '今週の問題の設定', 'Sygnały nanodydaktyczne': 'ナノ教育のシグナル',
+    'Ustawienia puli tygodnia': '今週の問題の設定', 'Sygnały diagnostyczne': '診断シグナル',
     'Q Matura · prowadzący': 'Q マトゥラ・講師', 'Q Matura · uczniowie': 'Q マトゥラ・生徒',
     'Przedziały': '区間', 'Schemat Hornera': 'ホーナー法', 'Twierdzenie Bézouta': '剰余の定理', 'Trójkąt Pascala': 'パスカルの三角形',
     'Dwumian Newtona': '二項定理', 'Układ kartezjański': 'デカルト座標', 'Funkcja liniowa': '一次関数', 'Funkcja kwadratowa': '二次関数',

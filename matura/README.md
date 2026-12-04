@@ -39,11 +39,11 @@ Zdarzenia czekają w kolejce w przeglądarce i są wysyłane paczkami z identyfi
 
 ## Panel prowadzącego
 
-Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały nanodydaktyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Karta „Pomiar”: umiejętność θ z modelu Rascha z błędem standardowym, zakres prognozy 80%, szansa na ≥ 30% (tylko dla prowadzącego), zaległe powtórki, kalibracja pewności (krzywa, miara Briera, indeks pewności).
+Lista uczniów z liczbą prób i otwartych zgłoszeń, dodawanie uczniów, blokada, domyślna data lekcji i wielkość puli. Raport ucznia: sygnały diagnostyczne (kalibracja, tempo, drabinka podpowiedzi, powtarzający się błąd, retencja, transfer, unikanie) z interpretacją i propozycją interwencji, agenda zgłoszeń według priorytetu z kartą przygotowania merytorycznego dla każdego wymagania, ustawienie daty lekcji i nowej puli, oznaczanie zgłoszeń jako omówione. Karta „Pomiar”: umiejętność θ z modelu Rascha z błędem standardowym, zakres prognozy 80%, szansa na ≥ 30% (tylko dla prowadzącego), zaległe powtórki, kalibracja pewności (krzywa, miara Briera, indeks pewności).
 
 ## Metodologia
 
-`matura/data/podrecznik.md` to podręcznik metodologiczny prowadzącego (zakładka „Podręcznik” w panelu): nanodydaktyka i katalog sygnałów, kalibracja pewności, model pomiaru Rascha, dobór zadań w strefie najbliższego rozwoju, powtórki rozłożone (2/5/12 dni), interwencje, etyka danych, plan badawczy i bibliografia. Bloki `:::uczen <id>` … `:::` są jednocześnie treścią zakładki ucznia „Metoda” (jedno źródło); prowadzący widzi je w ramce i ma podgląd zakładki ucznia.
+`matura/data/podrecznik.md` to podręcznik metodologiczny prowadzącego (zakładka „Podręcznik” w panelu): diagnoza zadanie po zadaniu (analityka uczenia się) i katalog sygnałów, kalibracja pewności, model pomiaru Rascha, dobór zadań w strefie najbliższego rozwoju, powtórki rozłożone (2/5/12 dni), interwencje, etyka danych, plan badawczy i bibliografia. Bloki `:::uczen <id>` … `:::` są jednocześnie treścią zakładki ucznia „Metoda” (jedno źródło); prowadzący widzi je w ramce i ma podgląd zakładki ucznia.
 
 ## Kopia zapasowa
 
