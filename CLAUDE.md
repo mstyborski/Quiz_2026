@@ -1,0 +1,73 @@
+# QUOZ – zasady pracy dla Claude
+
+Ten plik jest wczytywany na początku każdej sesji. Opisuje stałe ustalenia z właścicielem projektu. Gdy ustalimy coś nowego na stałe, dopisz to tutaj w tym samym commicie.
+
+## Właściciel i komunikacja
+
+- Właściciel: Marcin Styborski (MSt), matematyk, wykładowca Politechniki Gdańskiej. Stopka praw autorskich: „© 2026 QUOZ · MSt”.
+- Odpowiadaj po polsku, formalnie, zwięźle, prozą, bez powitań i bez przekreśleń. Na końcu pracy: co zrobiono, co sprawdzić, czy trzeba wdrożyć Apps Script.
+- Uwagi właściciela przychodzą często paczkami po kilka punktów. Zaplanuj je razem, wykonaj, przetestuj raz.
+
+## Czym jest QUOZ
+
+Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (GitHub Pages). Repozytorium jest **publiczne**.
+
+| Katalog | Moduł | Serwer |
+|---|---|---|
+| `index.html` | strona startowa z kafelkami | – |
+| `v2/` | Quiz, Głosowanie i opinie, historia wyników, podręcznik prowadzącego (`v2/podrecznik.html`) | `v2/apps_script.gs` |
+| `impo/` | Q Impo (Impostor) | `impo/apps_script.gs` |
+| `fiszki/` | Q Fiszki | `fiszki/apps_script.gs` |
+| `pytania/` | Q Pytania (pytania z sali) | `pytania/apps_script.gs` |
+| `test/` | Q Test (sprawdzian na telefonie) | `test/apps_script.gs` |
+| `matura/` | Q Matura (kurs maturalny z matematyki) | `matura/apps_script.gs` |
+| `profil/` | profil i skórki użytkownika | – |
+
+Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, fonty). Nie ładuj bibliotek z CDN.
+
+Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITEKTURA.md`. Każdy moduł ma osobny projekt Apps Script i osobny arkusz Google w folderze „Q” na Dysku właściciela.
+
+## Zasady stałe
+
+- **Commity bezpośrednio na `main`**, bez gałęzi i PR. Wiadomość commita po polsku, zaczyna się od nazwy modułu, np. „Q Matura: …”, „QUOZ: …”.
+- **Wersje Apps Script.** Każda zmiana pliku `*/apps_script.gs` wymaga ręcznego wdrożenia przez właściciela. Wtedy zawsze podaj gotowy do wklejenia opis wersji: `vX.Y · RRRR-MM-DD · opis · skrót commita`. Każdy moduł ma własną numerację. Q Matura: wdrożona v1.9 (commit 8ce8079), następna to **v1.10**. Numerów pozostałych modułów nie znamy – zapytaj przy pierwszym wdrożeniu i dopisz je tutaj.
+- **Zmiany tylko w HTML/JS/danych** wchodzą same po pushu (GitHub Pages). Powiedz wprost, że wdrożenie Apps Script nie jest potrzebne.
+- **Bezpieczeństwo.** Repozytorium jest publiczne: żadnych prawdziwych PIN-ów, kodów uczniów, nazwisk ani danych. PIN 1213 istnieje wyłącznie w danych testowych. Prawdziwe PIN-y mają co najmniej 8 cyfr i żyją tylko w arkuszach. Uprawnienia sprawdza serwer, nie interfejs.
+- **Gotowość do migracji.** Strony znają tylko adres serwera i kontrakt API. Nie wiąż interfejsu z Apps Script; nowe funkcje projektuj tak, by dało się je przenieść na własny serwer i bazę (`docs/ARCHITEKTURA.md`).
+- **Telefon na pierwszym miejscu.** Wszystko musi działać jedną ręką na telefonie; sprawdzaj w trybie nocnym i przy skórkach (kontrast linków i przycisków).
+
+## Język i treści
+
+- Język polski jest równie ważny jak matematyka. Proste, życzliwe zdania; bez sloganów, ozdobnych metafor i sztucznych przeciwstawień typu „X, a nie Y”. Komunikat opisuje sytuację, nie ocenia osoby. Zasady szczegółowe: `matura/data/podrecznik.md`, rozdział 10.1.
+- Przy trudnych do wymówienia obcych nazwiskach dodawaj wymowę: „Descartes [czyt. dekart]”.
+- Wzory w materiałach dydaktycznych zapisujemy w LaTeX (KaTeX).
+- Formy zależne od płci ucznia dobiera aplikacja; nie pisz form „zrobiłeś/aś”.
+
+## Testy
+
+Wymagania: Node 18+, Python 3 z `playwright` i Chromium. Mock uruchamia prawdziwy `apps_script.gs` w Node na arkuszu z pliku `tests/*_fixture.json`. Pełna lista poleceń: `tests/README.md`. Najczęstsze:
+
+```
+node tests/server.js 8787                                                      # v2: quiz, głosowania
+GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791
+MARKED=vendor/marked.min.js KATEX=vendor/katex python3 tests/e2e_matura.py http://localhost:8791
+```
+
+Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_security.py` przy zmianach serwera). Nie zgłaszaj zakończenia, jeśli testy nie przechodzą. Przy zmianach wyglądu zrób zrzut ekranu Playwrightem i obejrzyj go.
+
+## Q Matura – szczegóły
+
+- Dane: `matura/data/` (`content.json`, `katalog.json`, `arkusze/*.json`, `podrecznik.md`). Podręcznik prowadzącego jest jedynym źródłem; bloki `:::uczen <id>` … `:::` trafiają też do zakładki ucznia „Metoda”.
+- Arkusz CKE dodaje się skryptem `matura/narzedzia/arkusze/<ID>.py` (klasa `Arkusz` z `wspolne.py`), a bliźniaki skryptem `<ID>_B.py` (klasa `Blizniaki`, sufiks `-B`). Każdy skrypt kończy się **asercjami sprawdzającymi wszystkie wyniki** – bez nich zadanie nie wchodzi do bazy.
+- Identyfikatory: `PP-RRRR-MM`, `PR-RRRR-MM`; sufiks `S` – formuła 2015, `X` – dawny arkusz II (przed 2005), `P` w miejscu miesiąca – arkusz przykładowy.
+- Typy zadań: `wybor` (opcje, poprawna, `bledy` z diagnozą każdego dystraktora), `krotka` (luki przez `luka()`), `otwarte` (schemat punktowania, 2 podpowiedzi, rozwiązanie, odpowiedź). Wymagania (`wym`) według podstawy z 2024 r.; zadanie spoza podstawy dostaje uwagę „Zagadnienie spoza podstawy programowej z 2024 r.” i najbliższe wymaganie.
+- Kolejność po dodaniu arkusza: skrypt arkusza → skrypt bliźniaków → `python3 matura/narzedzia/latwosc.py` → `python3 matura/narzedzia/buduj.py` → testy. `buduj.py` sprawdza kody wymagań, KaTeX i schematy; brakujący kod wymagania dopisz do `wym` w `content.json`.
+- Łatwości: `latwosc_cke` (sprawozdania CKE, tylko sesje majowe) albo `latwosc_est` (model „przez podobieństwo” z `latwosc.py`).
+- PDF-y arkuszy: `pdftotext` gubi pierwiastki i ułamki. Wątpliwe miejsca sprawdzaj w kluczu albo na obrazie strony (`pdftoppm`). Pliki wejściowe trzymaj w `wejscie/` (folder jest w `.gitignore`).
+- Ciekawostki leżą bezpośrednio w `content.json` (`ciekawostki`), z przypisanym działem `dz`.
+
+## Do zrobienia / otwarte sprawy
+
+- Zadania spoza podstawy w arkuszach `PR-2002-05X`, `PR-2003-01X`, `PR-2003-05X`: do decyzji, czy wyłączyć je z losowania w ćwiczeniach.
+- Redakcja językowa komunikatów, które uczeń widzi w aplikacji Q Matura (podręcznik już po redakcji).
+- Kwestia praw autorskich do treści CKE – do opinii prawnej.
