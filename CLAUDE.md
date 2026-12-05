@@ -23,9 +23,17 @@ Rodzina narzędzi dla grup i do nauki pod `https://mstyborski.github.io/quoz/` (
 | `matura/` | Q Matura (kurs maturalny z matematyki) | `matura/apps_script.gs` |
 | `profil/` | profil i skórki użytkownika | – |
 
-Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, fonty). Nie ładuj bibliotek z CDN.
+Wspólne pliki w katalogu głównym: `quoz-config.js` (adresy serwerów w jednym miejscu), `quoz-nav.js`, `quoz-logo.js`, `quoz-profil.js`, `quoz-swieta.js` (motyw świąteczny), `quoz-japonia.js` (skórka Japonia z tłumaczeniami), `haptyka.js`. Biblioteki zewnętrzne leżą w `vendor/` (KaTeX, marked, qrcode, xlsx, część fontów). Nowych bibliotek nie ładuj z CDN, tylko dodaj do `vendor/`. Fonty stron są jeszcze częściowo z Google Fonts – do przeniesienia do `vendor/fonts` przy migracji.
 
 Architektura, kontrakt API, model bezpieczeństwa i plan migracji: `docs/ARCHITEKTURA.md`. Każdy moduł ma osobny projekt Apps Script i osobny arkusz Google w folderze „Q” na Dysku właściciela.
+
+## Kontekst produktu
+
+- QUOZ zaczął się jako quiz dla grup (sekcja żeglarska PG), teraz służy też do zajęć ze studentami (Q Test, Q Pytania, Q Fiszki) i do kursu maturalnego (Q Matura). Branding neutralny, logo „Q”; każdy moduł ma własną ikonę w rodzinie Q.
+- Q Matura: cotygodniowe zajęcia z maturzystami (poziom podstawowy i rozszerzony, matura maj 2027). Uczniowie logują się kodem (logowanie Google przygotowane, wyłączone). Docelowo konta nauczycieli z własnymi uczniami; właściciel widzi wszystko i statystyki zbiorcze. Baza zadań ma być jak największa.
+- Quiz ABCD w Q Maturze jest celowo oddzielony od pomiaru i raportu nauczyciela. Ankieta uczniów jest schowana w Ustawieniach, aplikacja nigdy o nią nie prosi.
+- Q Fiszki: dostęp tylko dla osób dopuszczonych przez właściciela.
+- Plany: własna domena, instalowanie modułów jako aplikacji na telefonie (Q Matura ma już manifest i ikony), profil i skórki wspólne dla całego QUOZ.
 
 ## Zasady stałe
 
@@ -56,7 +64,7 @@ Q Matura będzie przechowywać dane osobowe uczniów i nauczycieli, w tym osób 
 
 ## Testy
 
-Wymagania: Node 18+, Python 3 z `playwright` i Chromium. Mock uruchamia prawdziwy `apps_script.gs` w Node na arkuszu z pliku `tests/*_fixture.json`. Pełna lista poleceń: `tests/README.md`. Najczęstsze:
+Wymagania: Node 18+, Python 3 z `playwright` i Chromium. Mock uruchamia prawdziwy `apps_script.gs` w Node na arkuszu z pliku `tests/*_fixture.json`. Pełna lista poleceń: `tests/README.md`. Instrukcja pracy w Claude Code dla właściciela: `docs/CLAUDE_CODE.md`. Najczęstsze:
 
 ```
 node tests/server.js 8787                                                      # v2: quiz, głosowania
@@ -64,7 +72,7 @@ GS=matura/apps_script.gs FIX=tests/matura_fixture.json node tests/server.js 8791
 MARKED=vendor/marked.min.js KATEX=vendor/katex python3 tests/e2e_matura.py http://localhost:8791
 ```
 
-Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_security.py` przy zmianach serwera). Nie zgłaszaj zakończenia, jeśli testy nie przechodzą. Przy zmianach wyglądu zrób zrzut ekranu Playwrightem i obejrzyj go.
+Wszystkie testy jednym poleceniem: `bash tests/wszystkie.sh` (albo tylko wybrane moduły, np. `bash tests/wszystkie.sh matura`); trwa kilkanaście minut. Po każdej zmianie uruchom testy modułu, którego dotyczy (i `tests/e2e_security.py` przy zmianach serwera). Nie zgłaszaj zakończenia, jeśli testy nie przechodzą. Przy zmianach wyglądu zrób zrzut ekranu Playwrightem i obejrzyj go.
 
 ## Q Matura – szczegóły
 

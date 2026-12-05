@@ -1,5 +1,7 @@
 # Testy lokalne
 
+Wszystkie moduły naraz: `bash tests/wszystkie.sh` (wybrane: `bash tests/wszystkie.sh matura test`). Skrypt sam uruchamia mocki na portach 8787–8792 i korzysta z bibliotek z `vendor/`.
+
 PIN 1213 w danych testowych dotyczy wyłącznie lokalnego mocka. PIN-y w prawdziwych arkuszach muszą być inne (co najmniej 8 cyfr), bo to repozytorium jest publiczne.
 
 Mock uruchamia prawdziwy `v2/apps_script.gs` w Node na arkuszu w pamięci (`fixture.json`)
